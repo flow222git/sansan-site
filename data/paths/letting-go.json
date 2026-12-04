@@ -1,0 +1,32 @@
+{
+  "id": "letting-go",
+  "title": "放不下",
+  "question": null,
+  "summary": null,
+  "steps": [
+    {
+      "node": "no-abiding",
+      "note": null
+    },
+    {
+      "node": "diamond",
+      "note": null
+    },
+    {
+      "node": "no-form",
+      "note": null
+    },
+    {
+      "node": "emptiness",
+      "note": null
+    },
+    {
+      "node": "practice",
+      "note": null
+    }
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

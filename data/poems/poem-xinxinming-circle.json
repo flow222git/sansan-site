@@ -1,0 +1,50 @@
+{
+  "id": "poem-xinxinming-circle",
+  "type": "poem",
+  "title": "圓同太虛",
+  "summary": "像虛空一樣圓滿，沒有缺少，也沒有多餘。",
+  "era": "傳為隋代，成書年代有疑",
+  "attribution": "傳 僧璨《信心銘》",
+  "facets": [
+    "禪文",
+    "禪理"
+  ],
+  "original": {
+    "text": "圓同太虛，無欠無餘。\n良由取捨，所以不如。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "信心銘",
+      "edition": null,
+      "locator": "全文前段",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2010",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "不缺什麼，也不多什麼；是挑揀讓它不一樣了。",
+    "medium": "《信心銘》開頭說「至道無難，唯嫌揀擇」。這四句接著說：本來像虛空一樣圓滿，是因為我們不停地要這個、不要那個，才覺得它不圓滿。",
+    "deep": "《信心銘》傳統上歸於三祖僧璨，但作者與成書年代學界有不同看法，多認為成於較晚時期。文中「圓」的意象，與後世禪門的圓相常被放在一起理解，兩者是否有直接關係，待查核。"
+  },
+  "interpretations": [
+    {
+      "kind": "dispute",
+      "label": "作者歸屬",
+      "text": "是否為僧璨所作，尚無定論。"
+    }
+  ],
+  "inquiry": "此刻你覺得缺的那樣東西，是真的缺，還是比較出來的？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "enso"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

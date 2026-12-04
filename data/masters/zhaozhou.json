@@ -1,0 +1,71 @@
+{
+  "id": "zhaozhou",
+  "type": "master",
+  "seedType": "master",
+  "title": "趙州從諗",
+  "summary": "唐代禪師，許多公案以日常事物為媒介。",
+  "era": "唐（778–897）",
+  "attribution": null,
+  "facets": [
+    "禪語"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "T48n2005",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "無門關，T48n2005"
+    },
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷十・趙州從諗禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "唐代禪師，許多公案以日常事物為媒介。",
+    "medium": "研究其語錄與後世公案集的版本差異。\n\n趙州年輕時跟隨南泉普願，晚年住在趙州觀音院，世稱趙州古佛。他留下的問答多半極短，用的是吃茶、洗缽、柏樹這類眼前的事物。",
+    "deep": "生卒年依傳統說法，享壽之長歷來有討論。語錄的版本與各則公案的出處，待查核後補入。"
+  },
+  "outline": {
+    "prompt": "日常事物何以成為參究入口？",
+    "sourceLocator": "無門關，T48n2005",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "日常事物何以成為參究入口？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "koan-tree",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "master-zhaozhou"
+  ]
+}

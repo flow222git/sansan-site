@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/><feGaussianBlur stdDeviation="1.8"/></filter>
+<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="96" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="92"/><feColorMatrix values="0 0 0 0 0.21  0 0 0 0 0.21  0 0 0 0 0.19  0 0 0 0.11 0"/></filter>
+</defs>
+<rect width="1600" height="900" fill="#ECE6D8"/>
+<rect width="1600" height="900" filter="url(#paper)"/>
+<g fill="none" stroke-linecap="butt" filter="url(#ink)">
+<path d="M520 940 V-40" stroke="#353631" stroke-width="40" stroke-dasharray="190 12" opacity=".8"/>
+<path d="M660 940 V-40" stroke="#7D8772" stroke-width="28" stroke-dasharray="230 10" opacity=".75"/>
+<path d="M1010 940 V-40" stroke="#353631" stroke-width="22" stroke-dasharray="170 9" opacity=".4"/>
+<path d="M1160 940 V-40" stroke="#7D8772" stroke-width="34" stroke-dasharray="210 12" opacity=".5"/>
+</g>
+<g fill="#353631" opacity=".78" filter="url(#ink)">
+<path d="M540 300 Q660 250 780 300 Q660 320 540 300Z"/><path d="M540 310 Q640 380 700 470 Q600 420 540 310Z"/>
+<path d="M670 520 Q790 480 880 520 Q780 545 670 520Z"/></g>
+<circle cx="840" cy="760" r="20" fill="#986F58" opacity=".75" filter="url(#ink)"/>
+</svg>

@@ -1,0 +1,69 @@
+{
+  "id": "enso",
+  "type": "painting",
+  "seedType": "art",
+  "title": "圓相",
+  "summary": "以圓形筆墨表現或提示不同修行意涵。",
+  "era": "唐以降；墨跡盛行於日本江戶時期",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "待補具體作品及館藏",
+      "edition": null,
+      "locator": null,
+      "url": "https://colbase.nich.go.jp/",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "待補具體作品及館藏"
+    }
+  ],
+  "reading": {
+    "short": "以圓形筆墨表現或提示不同修行意涵。",
+    "medium": "圓相的意義依作者與作品脈絡而異，不設單一象徵解答。\n\n圓相是禪門墨跡中常見的題材：一口氣、一筆畫成一個圓。畫的人當下的狀態會留在筆跡裡，快慢、乾濕、起筆收筆都藏不住。有的圓首尾相接，有的留著一段沒有合上。",
+    "deep": "圓相在禪門中的使用，傳統上追溯到唐代（南陽慧忠、溈仰宗，待查核）。留有缺口的圓是否帶有特定意義，並無定說；把「未完成」讀作侘寂之美，是現代常見的讀法，屬於美學上的理解，不等同禪宗教義。來源待點點補入。"
+  },
+  "outline": {
+    "prompt": "不完整的圓仍然是圓嗎？",
+    "sourceLocator": "待補具體作品及館藏",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [
+    {
+      "kind": "dispute",
+      "label": "缺口的意思",
+      "text": "是未完成、是敞開，還是只是筆到此處墨盡，各有說法。"
+    }
+  ],
+  "inquiry": "不完整的圓仍然是圓嗎？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "words",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "koan-xiangyan-bamboo",
+      "origin": "demo"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "painting-enso"
+  ]
+}

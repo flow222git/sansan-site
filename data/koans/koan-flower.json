@@ -1,0 +1,90 @@
+{
+  "id": "koan-flower",
+  "type": "koan",
+  "seedType": "koan",
+  "title": "拈花微笑",
+  "summary": "禪宗傳統敘事以拈花與微笑象徵傳法。",
+  "era": "宋代成書",
+  "attribution": null,
+  "facets": [
+    "禪語"
+  ],
+  "original": {
+    "text": "世尊昔在靈山會上，拈花示眾。是時眾皆默然，惟迦葉尊者破顏微笑。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "T48n2005，第6則",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "無門關，T48n2005，第6則"
+    },
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "第六則・世尊拈花",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "禪宗傳統敘事以拈花與微笑象徵傳法。",
+    "medium": "《無門關》第6則。傳統敘事不等同可證實的早期印度佛教史。\n\n這是禪宗講述自身起源的故事：佛陀在法會上不說法，只拈起一朵花。大眾不明所以，唯有迦葉微笑。佛陀於是說，有一種不靠文字的傳授，交付給了迦葉。",
+    "deep": "這個故事不見於早期漢譯經典，一般認為是宋代前後在禪門中成形的傳法敘事；常被提及的出處《大梵天王問佛決疑經》，其真偽歷來有疑。它的重要性不在史實，而在於表達禪宗「不立文字，教外別傳」的自我理解。《無門關》原文後段尚有佛陀付囑之語，待查核後補入。"
+  },
+  "outline": {
+    "prompt": "不用文字能傳達什麼？",
+    "sourceLocator": "無門關，T48n2005，第6則",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "以心傳心",
+      "text": "所傳的不是一段內容，而是當下的相契。"
+    },
+    {
+      "kind": "dispute",
+      "label": "史實爭議",
+      "text": "學界多視為後出的宗門敘事，而非歷史事件。"
+    }
+  ],
+  "inquiry": "不用文字能傳達什麼？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "words",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "chan",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "awakening",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "enso",
+      "origin": "demo"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "koan-flower-smile"
+  ]
+}

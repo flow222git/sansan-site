@@ -1,0 +1,80 @@
+{
+  "id": "poem-snow",
+  "type": "poem",
+  "seedType": "poem",
+  "title": "江雪",
+  "summary": "孤舟蓑笠翁，獨釣寒江雪。",
+  "era": "唐",
+  "attribution": "柳宗元（773–819）",
+  "facets": [
+    "禪文"
+  ],
+  "original": {
+    "text": "千山鳥飛絕，萬徑人蹤滅。\n孤舟蓑笠翁，獨釣寒江雪。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "柳宗元《江雪》",
+      "edition": null,
+      "locator": null,
+      "url": "https://zh.wikisource.org/wiki/江雪",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "柳宗元《江雪》"
+    },
+    {
+      "work": "全唐詩",
+      "edition": null,
+      "locator": "柳宗元〈江雪〉",
+      "url": null,
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "孤舟蓑笠翁，獨釣寒江雪。",
+    "medium": "柳宗元詩，禪意為策展式閱讀，不應直接認定為禪宗偈頌。\n\n前兩句把天地間的活動全部抹去，後兩句才出現一葉舟、一個人。畫面極靜，卻不是空無一物。這首詩常被拿來配寒江獨釣的水墨畫，也常被讀出禪意。",
+    "deep": "這首詩作於柳宗元被貶永州期間，傳統解讀多著眼於孤高與處境。柳宗元與佛教有往來，但此詩並非禪宗文本；放在這裡，是作為「受禪影響的閱讀方式」的例子，而不是禪宗教義。"
+  },
+  "outline": {
+    "prompt": "孤獨與寂靜有何差異？",
+    "sourceLocator": "柳宗元《江雪》",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [
+    {
+      "kind": "dispute",
+      "label": "孤絕或寂靜",
+      "text": "有人讀到的是政治失意的孤獨，有人讀到的是無所求的安靜。"
+    }
+  ],
+  "inquiry": "孤獨與寂靜有何差異？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "silent",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "poem-cloud",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "painting-six-persimmons",
+      "origin": "demo"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "poem-river-snow"
+  ]
+}

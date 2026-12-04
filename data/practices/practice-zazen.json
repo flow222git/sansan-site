@@ -1,0 +1,27 @@
+{
+  "id": "practice-zazen",
+  "type": "practice",
+  "title": "坐禪",
+  "summary": "安靜地坐著。禪門最基本、也最常被重新追問的修習。",
+  "era": null,
+  "attribution": null,
+  "facets": [
+    "禪身",
+    "禪觀"
+  ],
+  "original": null,
+  "sources": [],
+  "reading": {
+    "short": "坐下來，然後呢？",
+    "medium": "坐禪是調整身體、呼吸與心的修習，各宗派的方法與說明不同，例如看話頭與默照。這張卡目前只是占位，具體方法需由點點依原典與可靠的現代指導整理後補入。",
+    "deep": "修習方法待補。提醒：若要進行長時間或高強度的禪修，請尋求有經驗的老師指導；若出現明顯的身心不適，請尋求專業協助。"
+  },
+  "interpretations": [],
+  "inquiry": "你坐下來的時候，是在等什麼發生嗎？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

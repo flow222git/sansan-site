@@ -1,0 +1,14 @@
+{
+  "id": "hero-01-clouds",
+  "title": "山間浮雲",
+  "asset": "asset-hero-01-clouds",
+  "quote": "行到水窮處，坐看雲起時。",
+  "attribution": "王維〈終南別業〉",
+  "inquiry": "路走到盡頭的時候，你會先做什麼？",
+  "primaryNode": "poem-cloud",
+  "related": [
+    "concept-ordinary-mind",
+    "poem-snow"
+  ],
+  "reviewStatus": "draft"
+}

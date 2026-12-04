@@ -1,0 +1,95 @@
+{
+  "id": "koan-tree",
+  "type": "koan",
+  "seedType": "koan",
+  "title": "庭前柏樹子",
+  "summary": "僧問祖師西來意，趙州答庭前柏樹子。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪語"
+  ],
+  "original": {
+    "text": "趙州因僧問：「如何是祖師西來意？」州云：「庭前柏樹子。」",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "T48n2005，第37則",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "無門關，T48n2005，第37則"
+    },
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "第三十七則・庭前柏樹",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "僧問祖師西來意，趙州答庭前柏樹子。",
+    "medium": "《無門關》第37則。可研究提問與回應的關係，不設唯一心理學答案。\n\n「祖師西來意」問的是：達摩從西方來，究竟帶來了什麼？這是禪門裡問根本的一種問法。趙州不談教義，只說出庭前的柏樹。回答沒有解釋任何事，卻也沒有離開提問的那個當下。",
+    "deep": "《無門關》只錄這一問一答。較長的版本裡，僧人追問「和尚莫將境示人」，趙州答「我不將境示人」；再問，仍是庭前柏樹子（此段出處與文字待查核）。讀法的分歧在於：柏樹是用外境作答，還是不落於「境」的直指。兩種讀法都不宜取代自己去看那棵樹。"
+  },
+  "outline": {
+    "prompt": "回答一定要符合問題的形式嗎？",
+    "sourceLocator": "無門關，T48n2005，第37則",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "截斷思路",
+      "text": "答案無法被推論，提問者慣用的理解方式在此停下。"
+    },
+    {
+      "kind": "interpretation",
+      "label": "當下現成",
+      "text": "所問之事不在別處，就在眼前所見。"
+    }
+  ],
+  "inquiry": "回答一定要符合問題的形式嗎？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "zhaozhou",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "words",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "zhaozhou",
+      "origin": "demo"
+    },
+    {
+      "type": "associated_with",
+      "target": "koan-zhaozhou-tea",
+      "origin": "demo"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "koan-cypress-tree"
+  ]
+}

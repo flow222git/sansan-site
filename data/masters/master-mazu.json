@@ -1,0 +1,41 @@
+{
+  "id": "master-mazu",
+  "type": "master",
+  "title": "馬祖道一",
+  "summary": "南嶽懷讓的弟子，在江西弘法，門下人才極盛。",
+  "era": "唐（709–788）",
+  "attribution": null,
+  "facets": [
+    "禪理",
+    "禪語"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷六・江西道一禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "從坐著想成佛的年輕人，到說出「平常心是道」的老師。",
+    "medium": "馬祖早年在南嶽坐禪，因懷讓磨磚的提醒而轉向。後來在江西一帶教學，弟子眾多，其門風後世稱為洪州宗。「平常心是道」「即心是佛」等語與他關係密切。",
+    "deep": "洪州宗的思想特色及其在禪宗史上的位置，學界討論甚多，待點點補入研究摘要與出處。"
+  },
+  "interpretations": [],
+  "inquiry": "你是從哪一次被提醒之後，開始換個方向的？",
+  "relations": [
+    {
+      "type": "teacher_of",
+      "target": "master-nanquan"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

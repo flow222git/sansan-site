@@ -1,0 +1,45 @@
+/* 設計代幣。色票出自規格第 10 節（提案）；文字用色另取較深的同色相，
+   以通過 4.5:1 對比（由 tests/contrast.test.mjs 實測）。 */
+:root {
+  /* 色票 */
+  --washi: #F2EEE4;
+  --kareha: #D1C4AE;
+  --stone: #A39B8D;
+  --moss: #7D8772;
+  --clay: #986F58;
+  --ink: #353631;
+
+  /* 文字用色（需通過對比測試） */
+  --text: #353631;
+  --text-soft: #5C5950;
+  --text-link: #74503C;
+  --text-moss: #56604A;
+
+  /* 介面 */
+  --surface: #EDE7DA;
+  --line: rgba(53, 54, 49, 0.2);
+  --line-soft: rgba(53, 54, 49, 0.1);
+
+  /* 字體：不載入外部字型，使用系統內建的明體／宋體 */
+  --font-serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC",
+    "PMingLiU", "MingLiU", serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --step--1: 0.84rem;
+  --step-0: 1.02rem;
+  --step-1: 1.22rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.4rem;
+  --space-4: 2.4rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+
+  --measure: 42em; /* 點點設計規格：閱讀寬度約 38–48 個中文字 */
+  --page: 68rem;
+  /* 不對稱的圓角：像手撕的紙，不像元件 */
+  --torn: 2px 9px 3px 12px / 10px 3px 8px 2px;
+}

@@ -1,0 +1,58 @@
+{
+  "id": "huatou",
+  "type": "practice",
+  "seedType": "practice",
+  "title": "參話頭",
+  "summary": "以關鍵語句參究，不以概念解答為終點。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "大慧普覺禪師語錄",
+      "edition": null,
+      "locator": "T47n1998A",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T1998A",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "大慧普覺禪師語錄，T47n1998A"
+    }
+  ],
+  "reading": {
+    "short": "以關鍵語句參究，不以概念解答為終點。",
+    "medium": "正式修習宜由有經驗的老師指導，不以持續緊繃或失眠為精進。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "我是否把參究當作解謎？",
+    "sourceLocator": "大慧普覺禪師語錄，T47n1998A",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "我是否把參究當作解謎？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "dahui",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "silent",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

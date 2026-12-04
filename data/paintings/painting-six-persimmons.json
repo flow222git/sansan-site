@@ -1,0 +1,51 @@
+{
+  "id": "painting-six-persimmons",
+  "type": "painting",
+  "title": "六柿圖",
+  "summary": "六個柿子，墨色各不相同，背景什麼都沒有。",
+  "era": "南宋，十三世紀",
+  "attribution": "傳 牧谿",
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "六柿圖",
+      "edition": null,
+      "locator": "紙本水墨，傳藏京都大德寺龍光院",
+      "url": null,
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "六個柿子，沒有一個是一樣的。",
+    "medium": "畫面上只有六個柿子，一個在前，五個在後，排列看似隨意。墨色從最濃到幾乎只剩輪廓，蒂頭只用幾筆交代。沒有桌面，沒有影子，其餘全是空白。",
+    "deep": "此畫傳為南宋禪僧牧谿所作，長期收藏於日本並受到珍視，二十世紀以後常被視為禪畫的代表。但「禪畫」這個分類多為後世所建立，牧谿在中國畫史上的評價也曾有起伏（待查核補入）。原作影像的授權尚未確認，此處暫不放圖。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "平凡之物",
+      "text": "題材是最尋常的果物，沒有象徵上的炫示。"
+    },
+    {
+      "kind": "dispute",
+      "label": "「禪畫」的界定",
+      "text": "它是修行的表達，還是後人用禪的眼光去看的畫，並無定論。"
+    }
+  ],
+  "inquiry": "如果只是看著，不替它想出意思，你能看多久？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "enso"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

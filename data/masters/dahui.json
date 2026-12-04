@@ -1,0 +1,58 @@
+{
+  "id": "dahui",
+  "type": "master",
+  "seedType": "master",
+  "title": "大慧宗杲",
+  "summary": "宋代看話禪的重要提倡者。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "大慧普覺禪師語錄",
+      "edition": null,
+      "locator": "T47n1998A",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T1998A",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "大慧普覺禪師語錄，T47n1998A"
+    }
+  ],
+  "reading": {
+    "short": "宋代看話禪的重要提倡者。",
+    "medium": "研究其書信與語錄，區分參究與文字知解。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "何時理解反而限制了探索？",
+    "sourceLocator": "大慧普覺禪師語錄，T47n1998A",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "何時理解反而限制了探索？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "huatou",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "hongzhi",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "words",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

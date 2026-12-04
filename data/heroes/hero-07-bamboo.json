@@ -1,0 +1,14 @@
+{
+  "id": "hero-07-bamboo",
+  "title": "竹林",
+  "asset": "asset-hero-07-bamboo",
+  "quote": "一擊忘所知，更不假修持。",
+  "attribution": "香嚴智閑　見《景德傳燈錄》卷十一",
+  "inquiry": "有哪一個聲音，曾經讓你停下來？",
+  "primaryNode": "koan-xiangyan-bamboo",
+  "related": [
+    "master-xiangyan",
+    "koan-flower"
+  ],
+  "reviewStatus": "draft"
+}

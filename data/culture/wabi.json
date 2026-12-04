@@ -1,0 +1,53 @@
+{
+  "id": "wabi",
+  "type": "culture",
+  "seedType": "culture",
+  "title": "侘寂",
+  "summary": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "文化研究待補；設計詮釋",
+      "edition": null,
+      "locator": null,
+      "url": "https://plato.stanford.edu/entries/japanese-aesthetics/",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "文化研究待補；設計詮釋"
+    }
+  ],
+  "reading": {
+    "short": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
+    "medium": "參參採用其美學方向，但不把侘寂等同禪宗教義。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "時間留下的痕跡一定需要被消除嗎？",
+    "sourceLocator": "文化研究待補；設計詮釋",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "時間留下的痕跡一定需要被消除嗎？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "impermanence",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "enso",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

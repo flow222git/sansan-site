@@ -1,0 +1,40 @@
+{
+  "id": "master-huairang",
+  "type": "master",
+  "title": "南嶽懷讓",
+  "summary": "六祖慧能的弟子，住南嶽般若寺，馬祖道一的老師。",
+  "era": "唐（677–744）",
+  "attribution": null,
+  "facets": [
+    "禪語"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷五・南嶽懷讓禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "拿起一塊磚，磨給坐禪的人看。",
+    "medium": "懷讓在慧能門下多年，之後住在南嶽。他留下的記載不多，最為人知的是以磨磚點醒馬祖的故事。",
+    "deep": "生平與師承的史料問題，待查核後補入。"
+  },
+  "interpretations": [],
+  "inquiry": "你會用什麼方式，提醒一個很努力的人？",
+  "relations": [
+    {
+      "type": "teacher_of",
+      "target": "master-mazu"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

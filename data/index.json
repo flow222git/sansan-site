@@ -1,0 +1,1601 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "awakening",
+      "type": "concept",
+      "title": "明心見性",
+      "summary": "禪宗以見性成佛表述覺悟的可能。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/awakening.json"
+    },
+    {
+      "id": "buddhanature",
+      "type": "concept",
+      "title": "佛性",
+      "summary": "大乘佛教的重要思想，涉及成佛的可能。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/buddhanature.json"
+    },
+    {
+      "id": "chan",
+      "type": "concept",
+      "title": "禪宗",
+      "summary": "禪宗是中國佛教發展出的傳統，重視覺悟的直接體現。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/chan.json"
+    },
+    {
+      "id": "compassion",
+      "type": "concept",
+      "title": "慈悲",
+      "summary": "關注眾生的苦並願意適切回應。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/compassion.json"
+    },
+    {
+      "id": "concept-ordinary-mind",
+      "type": "concept",
+      "title": "平常心",
+      "summary": "不另外造作出一個目標的心。不是隨便，也不是習以為常。",
+      "reviewStatus": "draft",
+      "file": "concepts/concept-ordinary-mind.json"
+    },
+    {
+      "id": "dependent",
+      "type": "concept",
+      "title": "緣起",
+      "summary": "現象依條件而生滅。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/dependent.json"
+    },
+    {
+      "id": "emptiness",
+      "type": "concept",
+      "title": "空性",
+      "summary": "諸法不具獨立固定的自性。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/emptiness.json"
+    },
+    {
+      "id": "impermanence",
+      "type": "concept",
+      "title": "無常",
+      "summary": "有為現象會變化。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/impermanence.json"
+    },
+    {
+      "id": "no-abiding",
+      "type": "concept",
+      "title": "無住",
+      "summary": "不固著於所經歷的境。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/no-abiding.json"
+    },
+    {
+      "id": "no-form",
+      "type": "concept",
+      "title": "無相",
+      "summary": "面對形相而不將它執為固定本質。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/no-form.json"
+    },
+    {
+      "id": "no-self",
+      "type": "concept",
+      "title": "無我",
+      "summary": "不把身心經驗視為獨立恆常的主宰。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/no-self.json"
+    },
+    {
+      "id": "no-thought",
+      "type": "concept",
+      "title": "無念",
+      "summary": "不是強迫自己沒有念頭。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/no-thought.json"
+    },
+    {
+      "id": "samadhi-wisdom",
+      "type": "concept",
+      "title": "定慧不二",
+      "summary": "定與慧不是截然分離的修習。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/samadhi-wisdom.json"
+    },
+    {
+      "id": "words",
+      "type": "concept",
+      "title": "不立文字",
+      "summary": "文字能指引修行，但不能取代親身體會。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "concepts/words.json"
+    },
+    {
+      "id": "diamond",
+      "type": "text",
+      "title": "金剛經",
+      "summary": "應無所住而生其心。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "texts/diamond.json"
+    },
+    {
+      "id": "bodhidharma",
+      "type": "master",
+      "title": "菩提達摩",
+      "summary": "傳統禪宗尊為東土初祖。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "masters/bodhidharma.json"
+    },
+    {
+      "id": "dahui",
+      "type": "master",
+      "title": "大慧宗杲",
+      "summary": "宋代看話禪的重要提倡者。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "masters/dahui.json"
+    },
+    {
+      "id": "hongzhi",
+      "type": "master",
+      "title": "宏智正覺",
+      "summary": "宋代曹洞宗禪師，與默照思想密切相關。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "masters/hongzhi.json"
+    },
+    {
+      "id": "huineng",
+      "type": "master",
+      "title": "慧能",
+      "summary": "傳統禪宗第六祖，《壇經》的核心人物。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "masters/huineng.json"
+    },
+    {
+      "id": "master-huairang",
+      "type": "master",
+      "title": "南嶽懷讓",
+      "summary": "六祖慧能的弟子，住南嶽般若寺，馬祖道一的老師。",
+      "reviewStatus": "draft",
+      "file": "masters/master-huairang.json"
+    },
+    {
+      "id": "master-mazu",
+      "type": "master",
+      "title": "馬祖道一",
+      "summary": "南嶽懷讓的弟子，在江西弘法，門下人才極盛。",
+      "reviewStatus": "draft",
+      "file": "masters/master-mazu.json"
+    },
+    {
+      "id": "master-nanquan",
+      "type": "master",
+      "title": "南泉普願",
+      "summary": "馬祖道一的弟子，趙州從諗的老師，住池州南泉山。",
+      "reviewStatus": "draft",
+      "file": "masters/master-nanquan.json"
+    },
+    {
+      "id": "master-xiangyan",
+      "type": "master",
+      "title": "香嚴智閑",
+      "summary": "溈山靈祐的弟子，因擊竹之聲有省。",
+      "reviewStatus": "draft",
+      "file": "masters/master-xiangyan.json"
+    },
+    {
+      "id": "zhaozhou",
+      "type": "master",
+      "title": "趙州從諗",
+      "summary": "唐代禪師，許多公案以日常事物為媒介。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "masters/zhaozhou.json"
+    },
+    {
+      "id": "koan-flower",
+      "type": "koan",
+      "title": "拈花微笑",
+      "summary": "禪宗傳統敘事以拈花與微笑象徵傳法。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "koans/koan-flower.json"
+    },
+    {
+      "id": "koan-mu",
+      "type": "koan",
+      "title": "趙州狗子",
+      "summary": "僧問狗子還有佛性也無，趙州答無。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "koans/koan-mu.json"
+    },
+    {
+      "id": "koan-ordinary-mind",
+      "type": "koan",
+      "title": "平常心是道",
+      "summary": "趙州問什麼是道，南泉說：平常心是道。",
+      "reviewStatus": "draft",
+      "file": "koans/koan-ordinary-mind.json"
+    },
+    {
+      "id": "koan-polishing-tile",
+      "type": "koan",
+      "title": "磨磚作鏡",
+      "summary": "懷讓在坐禪的馬祖面前磨起一塊磚，說要磨成鏡子。",
+      "reviewStatus": "draft",
+      "file": "koans/koan-polishing-tile.json"
+    },
+    {
+      "id": "koan-tree",
+      "type": "koan",
+      "title": "庭前柏樹子",
+      "summary": "僧問祖師西來意，趙州答庭前柏樹子。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "koans/koan-tree.json"
+    },
+    {
+      "id": "koan-xiangyan-bamboo",
+      "type": "koan",
+      "title": "香嚴擊竹",
+      "summary": "一片瓦礫打中竹子，一聲之下，多年的問題忽然落地。",
+      "reviewStatus": "draft",
+      "file": "koans/koan-xiangyan-bamboo.json"
+    },
+    {
+      "id": "koan-zhaozhou-tea",
+      "type": "koan",
+      "title": "吃茶去",
+      "summary": "到過也好，沒到過也好，趙州都只說一句：吃茶去。",
+      "reviewStatus": "draft",
+      "file": "koans/koan-zhaozhou-tea.json"
+    },
+    {
+      "id": "poem-cloud",
+      "type": "poem",
+      "title": "終南別業",
+      "summary": "行到水窮處，坐看雲起時。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "poems/poem-cloud.json"
+    },
+    {
+      "id": "poem-diamond-gatha",
+      "type": "poem",
+      "title": "如夢幻泡影",
+      "summary": "《金剛經》結尾的四句偈：一切造作出來的，都像夢、像泡沫。",
+      "reviewStatus": "draft",
+      "file": "poems/poem-diamond-gatha.json"
+    },
+    {
+      "id": "poem-oxherding-search",
+      "type": "poem",
+      "title": "尋牛",
+      "summary": "十牛圖的第一幅：撥開草叢去找牛，卻連腳印都還沒看見。",
+      "reviewStatus": "draft",
+      "file": "poems/poem-oxherding-search.json"
+    },
+    {
+      "id": "poem-snow",
+      "type": "poem",
+      "title": "江雪",
+      "summary": "孤舟蓑笠翁，獨釣寒江雪。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "poems/poem-snow.json"
+    },
+    {
+      "id": "poem-xinxinming-circle",
+      "type": "poem",
+      "title": "圓同太虛",
+      "summary": "像虛空一樣圓滿，沒有缺少，也沒有多餘。",
+      "reviewStatus": "draft",
+      "file": "poems/poem-xinxinming-circle.json"
+    },
+    {
+      "id": "enso",
+      "type": "painting",
+      "title": "圓相",
+      "summary": "以圓形筆墨表現或提示不同修行意涵。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "paintings/enso.json"
+    },
+    {
+      "id": "ox",
+      "type": "painting",
+      "title": "十牛圖",
+      "summary": "以尋牛等圖像呈現修習譬喻。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "paintings/ox.json"
+    },
+    {
+      "id": "painting-six-persimmons",
+      "type": "painting",
+      "title": "六柿圖",
+      "summary": "六個柿子，墨色各不相同，背景什麼都沒有。",
+      "reviewStatus": "draft",
+      "file": "paintings/painting-six-persimmons.json"
+    },
+    {
+      "id": "wabi",
+      "type": "culture",
+      "title": "侘寂",
+      "summary": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "culture/wabi.json"
+    },
+    {
+      "id": "huatou",
+      "type": "practice",
+      "title": "參話頭",
+      "summary": "以關鍵語句參究，不以概念解答為終點。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "practices/huatou.json"
+    },
+    {
+      "id": "practice-zazen",
+      "type": "practice",
+      "title": "坐禪",
+      "summary": "安靜地坐著。禪門最基本、也最常被重新追問的修習。",
+      "reviewStatus": "draft",
+      "file": "practices/practice-zazen.json"
+    },
+    {
+      "id": "practice",
+      "type": "practice",
+      "title": "日用與禪",
+      "summary": "行住坐臥皆可成為觀察與實踐的場域。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "practices/practice.json"
+    },
+    {
+      "id": "silent",
+      "type": "practice",
+      "title": "默照禪",
+      "summary": "寂靜而清楚地覺照。",
+      "reviewStatus": "draft_pending_primary_check",
+      "file": "practices/silent.json"
+    }
+  ],
+  "edges": [
+    {
+      "from": "awakening",
+      "type": "associated_with",
+      "to": "chan",
+      "origin": "seed"
+    },
+    {
+      "from": "awakening",
+      "type": "associated_with",
+      "to": "buddhanature",
+      "origin": "seed"
+    },
+    {
+      "from": "awakening",
+      "type": "associated_with",
+      "to": "no-self",
+      "origin": "seed"
+    },
+    {
+      "from": "buddhanature",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "buddhanature",
+      "type": "associated_with",
+      "to": "no-self",
+      "origin": "seed"
+    },
+    {
+      "from": "buddhanature",
+      "type": "associated_with",
+      "to": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "from": "chan",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "chan",
+      "type": "associated_with",
+      "to": "words",
+      "origin": "seed"
+    },
+    {
+      "from": "chan",
+      "type": "associated_with",
+      "to": "bodhidharma",
+      "origin": "seed"
+    },
+    {
+      "from": "compassion",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "compassion",
+      "type": "associated_with",
+      "to": "dependent",
+      "origin": "seed"
+    },
+    {
+      "from": "compassion",
+      "type": "associated_with",
+      "to": "diamond",
+      "origin": "seed"
+    },
+    {
+      "from": "concept-ordinary-mind",
+      "type": "associated_with",
+      "to": "master-mazu"
+    },
+    {
+      "from": "dependent",
+      "type": "associated_with",
+      "to": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "from": "dependent",
+      "type": "associated_with",
+      "to": "impermanence",
+      "origin": "seed"
+    },
+    {
+      "from": "dependent",
+      "type": "associated_with",
+      "to": "compassion",
+      "origin": "seed"
+    },
+    {
+      "from": "emptiness",
+      "type": "associated_with",
+      "to": "dependent",
+      "origin": "seed"
+    },
+    {
+      "from": "emptiness",
+      "type": "associated_with",
+      "to": "no-self",
+      "origin": "seed"
+    },
+    {
+      "from": "emptiness",
+      "type": "associated_with",
+      "to": "diamond",
+      "origin": "seed"
+    },
+    {
+      "from": "impermanence",
+      "type": "associated_with",
+      "to": "dependent",
+      "origin": "seed"
+    },
+    {
+      "from": "impermanence",
+      "type": "associated_with",
+      "to": "no-self",
+      "origin": "seed"
+    },
+    {
+      "from": "impermanence",
+      "type": "associated_with",
+      "to": "poem-cloud",
+      "origin": "seed"
+    },
+    {
+      "from": "no-abiding",
+      "type": "associated_with",
+      "to": "no-thought",
+      "origin": "seed"
+    },
+    {
+      "from": "no-abiding",
+      "type": "associated_with",
+      "to": "no-form",
+      "origin": "seed"
+    },
+    {
+      "from": "no-abiding",
+      "type": "associated_with",
+      "to": "diamond",
+      "origin": "seed"
+    },
+    {
+      "from": "no-form",
+      "type": "associated_with",
+      "to": "no-thought",
+      "origin": "seed"
+    },
+    {
+      "from": "no-form",
+      "type": "associated_with",
+      "to": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "from": "no-form",
+      "type": "associated_with",
+      "to": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "from": "no-self",
+      "type": "associated_with",
+      "to": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "from": "no-self",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "no-self",
+      "type": "associated_with",
+      "to": "buddhanature",
+      "origin": "seed"
+    },
+    {
+      "from": "no-thought",
+      "type": "associated_with",
+      "to": "huineng",
+      "origin": "seed"
+    },
+    {
+      "from": "no-thought",
+      "type": "associated_with",
+      "to": "no-form",
+      "origin": "seed"
+    },
+    {
+      "from": "no-thought",
+      "type": "associated_with",
+      "to": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "from": "samadhi-wisdom",
+      "type": "associated_with",
+      "to": "huineng",
+      "origin": "seed"
+    },
+    {
+      "from": "samadhi-wisdom",
+      "type": "associated_with",
+      "to": "silent",
+      "origin": "seed"
+    },
+    {
+      "from": "samadhi-wisdom",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "words",
+      "type": "associated_with",
+      "to": "chan",
+      "origin": "seed"
+    },
+    {
+      "from": "words",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "words",
+      "type": "associated_with",
+      "to": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "from": "diamond",
+      "type": "associated_with",
+      "to": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "from": "diamond",
+      "type": "associated_with",
+      "to": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "from": "diamond",
+      "type": "associated_with",
+      "to": "compassion",
+      "origin": "seed"
+    },
+    {
+      "from": "bodhidharma",
+      "type": "associated_with",
+      "to": "chan",
+      "origin": "seed"
+    },
+    {
+      "from": "bodhidharma",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "bodhidharma",
+      "type": "associated_with",
+      "to": "huineng",
+      "origin": "seed"
+    },
+    {
+      "from": "dahui",
+      "type": "associated_with",
+      "to": "huatou",
+      "origin": "seed"
+    },
+    {
+      "from": "dahui",
+      "type": "associated_with",
+      "to": "hongzhi",
+      "origin": "seed"
+    },
+    {
+      "from": "dahui",
+      "type": "associated_with",
+      "to": "words",
+      "origin": "seed"
+    },
+    {
+      "from": "hongzhi",
+      "type": "associated_with",
+      "to": "silent",
+      "origin": "seed"
+    },
+    {
+      "from": "hongzhi",
+      "type": "associated_with",
+      "to": "samadhi-wisdom",
+      "origin": "seed"
+    },
+    {
+      "from": "hongzhi",
+      "type": "associated_with",
+      "to": "dahui",
+      "origin": "seed"
+    },
+    {
+      "from": "huineng",
+      "type": "associated_with",
+      "to": "no-thought",
+      "origin": "seed"
+    },
+    {
+      "from": "huineng",
+      "type": "associated_with",
+      "to": "no-form",
+      "origin": "seed"
+    },
+    {
+      "from": "huineng",
+      "type": "associated_with",
+      "to": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "from": "huineng",
+      "type": "associated_with",
+      "to": "samadhi-wisdom",
+      "origin": "seed"
+    },
+    {
+      "from": "master-huairang",
+      "type": "teacher_of",
+      "to": "master-mazu"
+    },
+    {
+      "from": "master-mazu",
+      "type": "teacher_of",
+      "to": "master-nanquan"
+    },
+    {
+      "from": "master-nanquan",
+      "type": "teacher_of",
+      "to": "zhaozhou"
+    },
+    {
+      "from": "zhaozhou",
+      "type": "associated_with",
+      "to": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "from": "zhaozhou",
+      "type": "associated_with",
+      "to": "koan-tree",
+      "origin": "seed"
+    },
+    {
+      "from": "zhaozhou",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-flower",
+      "type": "associated_with",
+      "to": "words",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-flower",
+      "type": "associated_with",
+      "to": "chan",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-flower",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-flower",
+      "type": "associated_with",
+      "to": "enso",
+      "origin": "demo"
+    },
+    {
+      "from": "koan-mu",
+      "type": "associated_with",
+      "to": "buddhanature",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-mu",
+      "type": "associated_with",
+      "to": "zhaozhou",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-mu",
+      "type": "associated_with",
+      "to": "huatou",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-ordinary-mind",
+      "type": "associated_with",
+      "to": "master-nanquan"
+    },
+    {
+      "from": "koan-ordinary-mind",
+      "type": "associated_with",
+      "to": "zhaozhou"
+    },
+    {
+      "from": "koan-ordinary-mind",
+      "type": "illustrates",
+      "to": "concept-ordinary-mind"
+    },
+    {
+      "from": "koan-polishing-tile",
+      "type": "associated_with",
+      "to": "master-huairang"
+    },
+    {
+      "from": "koan-polishing-tile",
+      "type": "associated_with",
+      "to": "master-mazu"
+    },
+    {
+      "from": "koan-polishing-tile",
+      "type": "contrasts_with",
+      "to": "practice-zazen"
+    },
+    {
+      "from": "koan-tree",
+      "type": "associated_with",
+      "to": "zhaozhou",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-tree",
+      "type": "associated_with",
+      "to": "words",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-tree",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "koan-tree",
+      "type": "associated_with",
+      "to": "zhaozhou",
+      "origin": "demo"
+    },
+    {
+      "from": "koan-tree",
+      "type": "associated_with",
+      "to": "koan-zhaozhou-tea",
+      "origin": "demo"
+    },
+    {
+      "from": "koan-xiangyan-bamboo",
+      "type": "associated_with",
+      "to": "master-xiangyan"
+    },
+    {
+      "from": "koan-xiangyan-bamboo",
+      "type": "associated_with",
+      "to": "koan-flower"
+    },
+    {
+      "from": "koan-zhaozhou-tea",
+      "type": "associated_with",
+      "to": "zhaozhou"
+    },
+    {
+      "from": "koan-zhaozhou-tea",
+      "type": "illustrates",
+      "to": "concept-ordinary-mind"
+    },
+    {
+      "from": "poem-cloud",
+      "type": "associated_with",
+      "to": "impermanence",
+      "origin": "seed"
+    },
+    {
+      "from": "poem-cloud",
+      "type": "associated_with",
+      "to": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "from": "poem-cloud",
+      "type": "associated_with",
+      "to": "concept-ordinary-mind",
+      "origin": "demo"
+    },
+    {
+      "from": "poem-cloud",
+      "type": "associated_with",
+      "to": "poem-snow",
+      "origin": "demo"
+    },
+    {
+      "from": "poem-diamond-gatha",
+      "type": "associated_with",
+      "to": "poem-xinxinming-circle"
+    },
+    {
+      "from": "poem-diamond-gatha",
+      "type": "appears_in",
+      "to": "diamond"
+    },
+    {
+      "from": "poem-oxherding-search",
+      "type": "associated_with",
+      "to": "practice-zazen"
+    },
+    {
+      "from": "poem-oxherding-search",
+      "type": "appears_in",
+      "to": "ox"
+    },
+    {
+      "from": "poem-snow",
+      "type": "associated_with",
+      "to": "silent",
+      "origin": "seed"
+    },
+    {
+      "from": "poem-snow",
+      "type": "associated_with",
+      "to": "poem-cloud",
+      "origin": "seed"
+    },
+    {
+      "from": "poem-snow",
+      "type": "associated_with",
+      "to": "painting-six-persimmons",
+      "origin": "demo"
+    },
+    {
+      "from": "poem-xinxinming-circle",
+      "type": "associated_with",
+      "to": "enso"
+    },
+    {
+      "from": "enso",
+      "type": "associated_with",
+      "to": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "from": "enso",
+      "type": "associated_with",
+      "to": "words",
+      "origin": "seed"
+    },
+    {
+      "from": "enso",
+      "type": "associated_with",
+      "to": "koan-xiangyan-bamboo",
+      "origin": "demo"
+    },
+    {
+      "from": "ox",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    },
+    {
+      "from": "ox",
+      "type": "associated_with",
+      "to": "awakening",
+      "origin": "seed"
+    },
+    {
+      "from": "ox",
+      "type": "associated_with",
+      "to": "enso",
+      "origin": "seed"
+    },
+    {
+      "from": "painting-six-persimmons",
+      "type": "associated_with",
+      "to": "enso"
+    },
+    {
+      "from": "wabi",
+      "type": "associated_with",
+      "to": "impermanence",
+      "origin": "seed"
+    },
+    {
+      "from": "wabi",
+      "type": "associated_with",
+      "to": "enso",
+      "origin": "seed"
+    },
+    {
+      "from": "huatou",
+      "type": "associated_with",
+      "to": "dahui",
+      "origin": "seed"
+    },
+    {
+      "from": "huatou",
+      "type": "associated_with",
+      "to": "koan-mu",
+      "origin": "seed"
+    },
+    {
+      "from": "huatou",
+      "type": "associated_with",
+      "to": "silent",
+      "origin": "seed"
+    },
+    {
+      "from": "practice",
+      "type": "associated_with",
+      "to": "bodhidharma",
+      "origin": "seed"
+    },
+    {
+      "from": "practice",
+      "type": "associated_with",
+      "to": "compassion",
+      "origin": "seed"
+    },
+    {
+      "from": "practice",
+      "type": "associated_with",
+      "to": "zhaozhou",
+      "origin": "seed"
+    },
+    {
+      "from": "silent",
+      "type": "associated_with",
+      "to": "hongzhi",
+      "origin": "seed"
+    },
+    {
+      "from": "silent",
+      "type": "associated_with",
+      "to": "samadhi-wisdom",
+      "origin": "seed"
+    },
+    {
+      "from": "silent",
+      "type": "associated_with",
+      "to": "practice",
+      "origin": "seed"
+    }
+  ],
+  "aliases": {
+    "master-zhaozhou": "zhaozhou",
+    "koan-flower-smile": "koan-flower",
+    "koan-cypress-tree": "koan-tree",
+    "poem-wangwei-clouds": "poem-cloud",
+    "poem-river-snow": "poem-snow",
+    "painting-enso": "enso"
+  },
+  "heroes": [
+    {
+      "id": "hero-01-clouds",
+      "title": "山間浮雲",
+      "asset": "asset-hero-01-clouds",
+      "quote": "行到水窮處，坐看雲起時。",
+      "attribution": "王維〈終南別業〉",
+      "inquiry": "路走到盡頭的時候，你會先做什麼？",
+      "primaryNode": "poem-cloud",
+      "related": [
+        "concept-ordinary-mind",
+        "poem-snow"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-02-tea",
+      "title": "一盞茶",
+      "asset": "asset-hero-02-tea",
+      "quote": "吃茶去。",
+      "attribution": "趙州從諗　見《五燈會元》卷四",
+      "inquiry": "這一口茶，你喝到了嗎？",
+      "primaryNode": "koan-zhaozhou-tea",
+      "related": [
+        "zhaozhou",
+        "koan-ordinary-mind"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-03-moon",
+      "title": "水中月",
+      "asset": "asset-hero-03-moon",
+      "quote": "一切有為法，如夢幻泡影，如露亦如電，應作如是觀。",
+      "attribution": "《金剛經》　鳩摩羅什譯",
+      "inquiry": "水裡的月亮，撈得起來嗎？",
+      "primaryNode": "poem-diamond-gatha",
+      "related": [
+        "poem-xinxinming-circle"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-04-cypress",
+      "title": "庭前柏樹",
+      "asset": "asset-hero-04-cypress",
+      "quote": "庭前柏樹子。",
+      "attribution": "趙州從諗　見《無門關》第三十七則",
+      "inquiry": "此刻你的眼前，有什麼？",
+      "primaryNode": "koan-tree",
+      "related": [
+        "zhaozhou",
+        "koan-zhaozhou-tea"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-05-enso",
+      "title": "未完成圓相",
+      "asset": "asset-hero-05-enso",
+      "quote": "圓同太虛，無欠無餘。",
+      "attribution": "傳 僧璨《信心銘》",
+      "inquiry": "沒有合上的地方，是缺口，還是入口？",
+      "primaryNode": "enso",
+      "related": [
+        "poem-xinxinming-circle",
+        "painting-six-persimmons"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-06-ox",
+      "title": "牧牛人",
+      "asset": "asset-hero-06-ox",
+      "quote": "茫茫撥草去追尋，水闊山遙路更深。",
+      "attribution": "廓庵師遠《十牛圖頌》尋牛",
+      "inquiry": "你在找的，是牛，還是找牛的那個人？",
+      "primaryNode": "poem-oxherding-search",
+      "related": [
+        "practice-zazen"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-07-bamboo",
+      "title": "竹林",
+      "asset": "asset-hero-07-bamboo",
+      "quote": "一擊忘所知，更不假修持。",
+      "attribution": "香嚴智閑　見《景德傳燈錄》卷十一",
+      "inquiry": "有哪一個聲音，曾經讓你停下來？",
+      "primaryNode": "koan-xiangyan-bamboo",
+      "related": [
+        "master-xiangyan",
+        "koan-flower"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-08-persimmons",
+      "title": "六柿",
+      "asset": "asset-hero-08-persimmons",
+      "quote": null,
+      "attribution": null,
+      "inquiry": "只是看著，不替它想出意思，可以嗎？",
+      "primaryNode": "painting-six-persimmons",
+      "related": [
+        "enso"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-09-boat",
+      "title": "寒江孤舟",
+      "asset": "asset-hero-09-boat",
+      "quote": "孤舟蓑笠翁，獨釣寒江雪。",
+      "attribution": "柳宗元〈江雪〉",
+      "inquiry": "一切都安靜下來之後，還剩下什麼？",
+      "primaryNode": "poem-snow",
+      "related": [
+        "poem-cloud"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-10-tile",
+      "title": "磚與鏡",
+      "asset": "asset-hero-10-tile",
+      "quote": "磨塼既不成鏡，坐禪豈得成佛耶？",
+      "attribution": "南嶽懷讓　見《景德傳燈錄》卷五（文字待核）",
+      "inquiry": "你正在磨的是什麼？",
+      "primaryNode": "koan-polishing-tile",
+      "related": [
+        "master-mazu",
+        "master-huairang",
+        "practice-zazen"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-11-flower",
+      "title": "一朵花",
+      "asset": "asset-hero-11-flower",
+      "quote": "世尊拈花示眾，惟迦葉尊者破顏微笑。",
+      "attribution": "節自《無門關》第六則",
+      "inquiry": "有什麼是你懂了，卻說不出來的？",
+      "primaryNode": "koan-flower",
+      "related": [
+        "koan-xiangyan-bamboo"
+      ],
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "hero-12-stones",
+      "title": "雨後石頭",
+      "asset": "asset-hero-12-stones",
+      "quote": "平常心是道。",
+      "attribution": "南泉普願　見《無門關》第十九則",
+      "inquiry": "雨停了，石頭還是石頭。你呢？",
+      "primaryNode": "koan-ordinary-mind",
+      "related": [
+        "concept-ordinary-mind",
+        "master-nanquan",
+        "practice"
+      ],
+      "reviewStatus": "draft",
+      "seedId": "stone"
+    },
+    {
+      "id": "hero-13-autumn",
+      "seedId": "autumn",
+      "title": "秋葉",
+      "asset": "asset-hero-13-autumn",
+      "quote": "無常",
+      "attribution": "參參策展主題・非原典引句",
+      "quoteStatus": "editorial_theme_not_verified_quote",
+      "inquiry": "今天有何事物與昨天不同？",
+      "primaryNode": "impermanence",
+      "related": [
+        "dependent",
+        "no-self"
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    },
+    {
+      "id": "hero-14-window-tea",
+      "seedId": "tea",
+      "title": "茶與窗光",
+      "asset": "asset-hero-14-window-tea",
+      "quote": "不急著抵達",
+      "attribution": "參參策展主題・非原典引句",
+      "quoteStatus": "editorial_theme_not_verified_quote",
+      "inquiry": "此刻心停留在哪裡？",
+      "primaryNode": "no-abiding",
+      "related": [
+        "no-thought",
+        "no-form"
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "letting-go",
+      "title": "放不下",
+      "question": null,
+      "summary": null,
+      "steps": [
+        {
+          "node": "no-abiding",
+          "note": null
+        },
+        {
+          "node": "diamond",
+          "note": null
+        },
+        {
+          "node": "no-form",
+          "note": null
+        },
+        {
+          "node": "emptiness",
+          "note": null
+        },
+        {
+          "node": "practice",
+          "note": null
+        }
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    },
+    {
+      "id": "path-ordinary-mind",
+      "title": "平常心",
+      "question": "什麼都不特別的時候，道在哪裡？",
+      "summary": "從一句問答出發，經過茶、樹、磚與雲，看「平常」是怎麼被一再指出來的。",
+      "steps": [
+        {
+          "node": "koan-ordinary-mind",
+          "note": "先聽南泉怎麼回答年輕的趙州。"
+        },
+        {
+          "node": "concept-ordinary-mind",
+          "note": "這句話更早來自馬祖。他說的「平常」是什麼？"
+        },
+        {
+          "node": "koan-zhaozhou-tea",
+          "note": "多年後，趙州自己成了老師。他怎麼說？"
+        },
+        {
+          "node": "koan-tree",
+          "note": "同一個人，另一個問題，同樣落在眼前。"
+        },
+        {
+          "node": "koan-polishing-tile",
+          "note": "往回走一步：馬祖年輕時，是怎麼被提醒的？"
+        },
+        {
+          "node": "poem-cloud",
+          "note": "最後離開禪門，看一位詩人怎麼走到水的盡頭。"
+        }
+      ],
+      "reviewStatus": "draft",
+      "provenance": [
+        "claude-demo"
+      ]
+    },
+    {
+      "id": "quiet",
+      "title": "動與靜",
+      "question": null,
+      "summary": null,
+      "steps": [
+        {
+          "node": "samadhi-wisdom",
+          "note": null
+        },
+        {
+          "node": "hongzhi",
+          "note": null
+        },
+        {
+          "node": "silent",
+          "note": null
+        },
+        {
+          "node": "practice",
+          "note": null
+        },
+        {
+          "node": "compassion",
+          "note": null
+        }
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    },
+    {
+      "id": "who",
+      "title": "我是誰",
+      "question": null,
+      "summary": null,
+      "steps": [
+        {
+          "node": "no-self",
+          "note": null
+        },
+        {
+          "node": "buddhanature",
+          "note": null
+        },
+        {
+          "node": "awakening",
+          "note": null
+        },
+        {
+          "node": "huineng",
+          "note": null
+        },
+        {
+          "node": "no-thought",
+          "note": null
+        }
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    },
+    {
+      "id": "words",
+      "title": "言與默",
+      "question": null,
+      "summary": null,
+      "steps": [
+        {
+          "node": "words",
+          "note": null
+        },
+        {
+          "node": "koan-flower",
+          "note": null
+        },
+        {
+          "node": "koan-tree",
+          "note": null
+        },
+        {
+          "node": "zhaozhou",
+          "note": null
+        },
+        {
+          "node": "huatou",
+          "note": null
+        }
+      ],
+      "reviewStatus": "draft_pending_primary_check",
+      "provenance": [
+        "diandian-seed-0.1"
+      ]
+    }
+  ],
+  "assets": {
+    "asset-hero-01-clouds": {
+      "id": "asset-hero-01-clouds",
+      "file": "assets/heroes/hero-01-clouds.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "遠山之間浮著幾抹淡雲",
+      "focus": {
+        "x": 45,
+        "y": 55
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-02-tea": {
+      "id": "asset-hero-02-tea",
+      "file": "assets/heroes/hero-02-tea.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "一只深色茶碗，碗上有淡淡的熱氣",
+      "focus": {
+        "x": 50,
+        "y": 60
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-03-moon": {
+      "id": "asset-hero-03-moon",
+      "file": "assets/heroes/hero-03-moon.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "夜色中的月亮，水面上有斷續的倒影",
+      "focus": {
+        "x": 68,
+        "y": 45
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-04-cypress": {
+      "id": "asset-hero-04-cypress",
+      "file": "assets/heroes/hero-04-cypress.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "庭院一側站著一棵柏樹",
+      "focus": {
+        "x": 70,
+        "y": 40
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-05-enso": {
+      "id": "asset-hero-05-enso",
+      "file": "assets/heroes/hero-05-enso.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "一筆畫成、左上方留有缺口的墨圓",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-06-ox": {
+      "id": "asset-hero-06-ox",
+      "file": "assets/heroes/hero-06-ox.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "緩坡上一個小小的人影，遠處有一頭牛",
+      "focus": {
+        "x": 62,
+        "y": 60
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-07-bamboo": {
+      "id": "asset-hero-07-bamboo",
+      "file": "assets/heroes/hero-07-bamboo.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "幾竿竹子，竹下有一小片瓦礫",
+      "focus": {
+        "x": 42,
+        "y": 50
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-08-persimmons": {
+      "id": "asset-hero-08-persimmons",
+      "file": "assets/heroes/hero-08-persimmons.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "六個墨色濃淡不一的柿子",
+      "focus": {
+        "x": 50,
+        "y": 55
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-09-boat": {
+      "id": "asset-hero-09-boat",
+      "file": "assets/heroes/hero-09-boat.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "大片留白的江面上，一葉小舟與垂釣的人",
+      "focus": {
+        "x": 68,
+        "y": 62
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-10-tile": {
+      "id": "asset-hero-10-tile",
+      "file": "assets/heroes/hero-10-tile.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "一塊赤土色的磚，旁邊是一面圓鏡",
+      "focus": {
+        "x": 50,
+        "y": 55
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-11-flower": {
+      "id": "asset-hero-11-flower",
+      "file": "assets/heroes/hero-11-flower.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "一枝細莖上開著一朵花",
+      "focus": {
+        "x": 54,
+        "y": 42
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-12-stones": {
+      "id": "asset-hero-12-stones",
+      "file": "assets/heroes/hero-12-stones.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "雨後濕潤的幾塊石頭，石上有一點青苔",
+      "focus": {
+        "x": 42,
+        "y": 70
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-13-autumn": {
+      "id": "asset-hero-13-autumn",
+      "file": "assets/heroes/hero-13-autumn.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "一段枝條與幾片飄落的秋葉",
+      "focus": {
+        "x": 55,
+        "y": 35
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    },
+    "asset-hero-14-window-tea": {
+      "id": "asset-hero-14-window-tea",
+      "file": "assets/heroes/hero-14-window-tea.svg",
+      "author": "Claude Code（程式產生）",
+      "source": "tools/make-placeholders.mjs",
+      "license": "專案內部占位使用",
+      "alt": "窗邊的光裡放著一只茶碗",
+      "focus": {
+        "x": 60,
+        "y": 62
+      },
+      "aiGenerated": true,
+      "placeholder": true
+    }
+  }
+}

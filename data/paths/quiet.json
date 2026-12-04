@@ -1,0 +1,32 @@
+{
+  "id": "quiet",
+  "title": "動與靜",
+  "question": null,
+  "summary": null,
+  "steps": [
+    {
+      "node": "samadhi-wisdom",
+      "note": null
+    },
+    {
+      "node": "hongzhi",
+      "note": null
+    },
+    {
+      "node": "silent",
+      "note": null
+    },
+    {
+      "node": "practice",
+      "note": null
+    },
+    {
+      "node": "compassion",
+      "note": null
+    }
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

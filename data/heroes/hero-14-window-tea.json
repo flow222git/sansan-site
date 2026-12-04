@@ -1,0 +1,19 @@
+{
+  "id": "hero-14-window-tea",
+  "seedId": "tea",
+  "title": "茶與窗光",
+  "asset": "asset-hero-14-window-tea",
+  "quote": "不急著抵達",
+  "attribution": "參參策展主題・非原典引句",
+  "quoteStatus": "editorial_theme_not_verified_quote",
+  "inquiry": "此刻心停留在哪裡？",
+  "primaryNode": "no-abiding",
+  "related": [
+    "no-thought",
+    "no-form"
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

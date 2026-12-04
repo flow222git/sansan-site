@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/><feGaussianBlur stdDeviation="1.8"/></filter>
+<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="44" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="40"/><feColorMatrix values="0 0 0 0 0.21  0 0 0 0 0.21  0 0 0 0 0.19  0 0 0 0.11 0"/></filter>
+</defs>
+<rect width="1600" height="900" fill="#ECE6D8"/>
+<rect width="1600" height="900" filter="url(#paper)"/>
+<rect x="-100" y="-100" width="1800" height="640" fill="#353631" opacity=".3" filter="url(#wash)"/>
+<circle cx="1090" cy="270" r="112" fill="#F7F3EA" filter="url(#ink)"/>
+<path d="M-50 560 H1650" stroke="#353631" stroke-width="6" opacity=".35" filter="url(#ink)"/>
+<g stroke="#F7F3EA" stroke-width="12" stroke-linecap="round" opacity=".9" filter="url(#ink)">
+<path d="M1010 640 H1170"/><path d="M1040 690 H1150"/><path d="M990 742 H1130"/><path d="M1060 792 H1120"/></g>
+<rect x="-100" y="580" width="1800" height="400" fill="#353631" opacity=".14" filter="url(#wash)"/>
+</svg>

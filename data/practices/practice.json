@@ -1,0 +1,58 @@
+{
+  "id": "practice",
+  "type": "practice",
+  "seedType": "practice",
+  "title": "日用與禪",
+  "summary": "行住坐臥皆可成為觀察與實踐的場域。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "SEP Chan Buddhism；二入四行論",
+      "edition": null,
+      "locator": null,
+      "url": "https://plato.stanford.edu/entries/buddhism-chan/",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "SEP Chan Buddhism；二入四行論"
+    }
+  ],
+  "reading": {
+    "short": "行住坐臥皆可成為觀察與實踐的場域。",
+    "medium": "不等於任何行為自然就是禪修；仍需留意倫理與智慧。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "今天一件平常小事如何被看見？",
+    "sourceLocator": "SEP Chan Buddhism；二入四行論",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "今天一件平常小事如何被看見？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "bodhidharma",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "compassion",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "zhaozhou",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

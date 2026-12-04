@@ -1,0 +1,36 @@
+{
+  "id": "master-xiangyan",
+  "type": "master",
+  "title": "香嚴智閑",
+  "summary": "溈山靈祐的弟子，因擊竹之聲有省。",
+  "era": "唐（？–898）",
+  "attribution": null,
+  "facets": [
+    "禪語",
+    "禪文"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷十一・鄧州香嚴智閑禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "燒掉了所有筆記之後，才聽見那一聲。",
+    "medium": "香嚴原本以博學聞名。被溈山問住之後，他放下所學，去為南陽慧忠的遺跡守墓。除草時瓦礫擊竹，他因此有省，留下擊竹偈。",
+    "deep": "卒年與行跡細節，待查核後補入。"
+  },
+  "interpretations": [],
+  "inquiry": "你捨得放下哪一樣你最擅長的東西？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

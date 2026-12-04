@@ -1,0 +1,58 @@
+{
+  "id": "silent",
+  "type": "practice",
+  "seedType": "practice",
+  "title": "默照禪",
+  "summary": "寂靜而清楚地覺照。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "宏智禪師廣錄",
+      "edition": null,
+      "locator": "T48n2001",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2001",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "宏智禪師廣錄，T48n2001"
+    }
+  ],
+  "reading": {
+    "short": "寂靜而清楚地覺照。",
+    "medium": "不宜把無所追逐誤作壓抑念頭；正式修行需適當指導。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "安靜時仍能清楚知道什麼？",
+    "sourceLocator": "宏智禪師廣錄，T48n2001",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "安靜時仍能清楚知道什麼？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "hongzhi",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "samadhi-wisdom",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

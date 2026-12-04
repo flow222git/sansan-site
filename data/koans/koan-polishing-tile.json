@@ -1,0 +1,63 @@
+{
+  "id": "koan-polishing-tile",
+  "type": "koan",
+  "title": "磨磚作鏡",
+  "summary": "懷讓在坐禪的馬祖面前磨起一塊磚，說要磨成鏡子。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪語",
+    "禪身"
+  ],
+  "original": {
+    "text": "磨塼既不成鏡，坐禪豈得成佛耶？",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷五・南嶽懷讓禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "磚磨不成鏡。那麼，坐著是為了成為什麼？",
+    "medium": "馬祖在南嶽終日坐禪。懷讓問他坐禪圖什麼，他說圖作佛。懷讓便拿一塊磚在庵前石上磨了起來。馬祖問磨磚做什麼，答要磨成鏡子；馬祖說磚怎麼磨得成鏡，懷讓就反問了上面這一句。",
+    "deep": "這則故事不宜簡化為否定坐禪。懷讓接著談的是學「坐禪」與學「坐佛」之別：若執著於坐的樣子，就是把佛當成可以造作出來的東西。後世另有詮釋把「磨磚」本身讀作修行（如道元，出處待查核）。各本文字略有出入，此處原文採通行說法，尚未逐字核對，故標為轉述。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "破除有所得",
+      "text": "修行若是為了換取某個結果，方向已經偏了。"
+    },
+    {
+      "kind": "dispute",
+      "label": "是否否定坐禪",
+      "text": "有讀法視為對坐禪的批評，也有讀法認為批評的只是對坐相的執著。"
+    }
+  ],
+  "inquiry": "你正在努力磨的那塊磚，是想把它磨成什麼？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "master-huairang"
+    },
+    {
+      "type": "associated_with",
+      "target": "master-mazu"
+    },
+    {
+      "type": "contrasts_with",
+      "target": "practice-zazen"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

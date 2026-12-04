@@ -1,0 +1,14 @@
+{
+  "id": "hero-04-cypress",
+  "title": "庭前柏樹",
+  "asset": "asset-hero-04-cypress",
+  "quote": "庭前柏樹子。",
+  "attribution": "趙州從諗　見《無門關》第三十七則",
+  "inquiry": "此刻你的眼前，有什麼？",
+  "primaryNode": "koan-tree",
+  "related": [
+    "zhaozhou",
+    "koan-zhaozhou-tea"
+  ],
+  "reviewStatus": "draft"
+}

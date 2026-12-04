@@ -1,0 +1,58 @@
+{
+  "id": "koan-ordinary-mind",
+  "type": "koan",
+  "title": "平常心是道",
+  "summary": "趙州問什麼是道，南泉說：平常心是道。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪語",
+    "禪理"
+  ],
+  "original": {
+    "text": "南泉因趙州問：「如何是道？」泉云：「平常心是道。」州云：「還可趣向否？」泉云：「擬向即乖。」",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "第十九則・平常是道",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "想要朝它走去的那一刻，就已經偏離了。",
+    "medium": "年輕的趙州問老師南泉：什麼是道？南泉說平常心就是。趙州接著問：那可以朝它努力嗎？南泉說，一起了「要朝向它」的念頭，就背離了。這裡的「平常」不是隨便或習以為常，而是不另外造作出一個目標。",
+    "deep": "原文後段，趙州問「不擬爭知是道」，南泉答以道不屬於知、也不屬於不知（文字待查核後補入）。「平常心是道」一語更早見於馬祖道一的開示，南泉是馬祖的弟子。現代把「平常心」當作「放輕鬆」的用法，與原來的脈絡有距離。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "無造作",
+      "text": "不在日常之外另立一個要達成的境界。"
+    }
+  ],
+  "inquiry": "今天有哪一刻，你沒有想要它變成別的樣子？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "master-nanquan"
+    },
+    {
+      "type": "associated_with",
+      "target": "zhaozhou"
+    },
+    {
+      "type": "illustrates",
+      "target": "concept-ordinary-mind"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

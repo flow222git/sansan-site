@@ -1,0 +1,49 @@
+{
+  "id": "concept-ordinary-mind",
+  "type": "concept",
+  "title": "平常心",
+  "summary": "不另外造作出一個目標的心。不是隨便，也不是習以為常。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪理"
+  ],
+  "original": {
+    "text": "平常心是道。何謂平常心？無造作，無是非，無取捨，無斷常，無凡無聖。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷二十八・江西大寂道一禪師語",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "不造作、不挑揀時的那個心。",
+    "medium": "馬祖道一說平常心就是道，並用一連串的「無」來說明：沒有刻意造作，沒有是非取捨，也不分凡聖。重點不在於壓抑這些念頭，而在於不再以它們為依據去追求一個別的狀態。",
+    "deep": "現代中文裡「保持平常心」多指情緒上的鎮定，這與禪門原意有距離。此概念與「無事」「無修之修」等說法的關係，以及後世對洪州宗「作用即性」的批評，待點點補入研究與出處。"
+  },
+  "interpretations": [
+    {
+      "kind": "dispute",
+      "label": "是否流於放任",
+      "text": "禪門內外都有人質疑「平常即道」可能被誤用為不必修行的藉口。"
+    }
+  ],
+  "inquiry": "「不刻意」是可以刻意做到的嗎？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "master-mazu"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

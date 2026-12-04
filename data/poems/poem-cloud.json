@@ -1,0 +1,90 @@
+{
+  "id": "poem-cloud",
+  "type": "poem",
+  "seedType": "poem",
+  "title": "終南別業",
+  "summary": "行到水窮處，坐看雲起時。",
+  "era": "唐",
+  "attribution": "王維（約 701–761）",
+  "facets": [
+    "禪文"
+  ],
+  "original": {
+    "text": "中歲頗好道，晚家南山陲。\n興來每獨往，勝事空自知。\n行到水窮處，坐看雲起時。\n偶然值林叟，談笑無還期。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "王維《終南別業》",
+      "edition": null,
+      "locator": null,
+      "url": "https://zh.wikisource.org/wiki/終南別業",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "王維《終南別業》"
+    },
+    {
+      "work": "全唐詩",
+      "edition": null,
+      "locator": "王維〈終南別業〉",
+      "url": null,
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "行到水窮處，坐看雲起時。",
+    "medium": "王維詩句，可作與禪意相關的文學探索，不等於禪宗教義。\n\n王維晚年住在終南山下，興致來了就獨自出門。沿著溪水走到源頭，無路可走，他沒有折返，也沒有另找出路，只是坐下來看雲。詩裡沒有一個字說禪，卻常被拿來形容不執著於目的的自在。",
+    "deep": "王維與當時的禪門有實際往來，曾為六祖慧能撰寫碑銘（細節待查核）。但這首詩是文學作品，屬於「受禪影響的文學」，不是禪宗的教義文本；把「水窮雲起」讀成修行境界，是後人的詮釋，不必當作詩的唯一意思。"
+  },
+  "outline": {
+    "prompt": "當預期的路走完，還能看見什麼？",
+    "sourceLocator": "王維《終南別業》",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "隨緣",
+      "text": "處境改變時，不抗拒也不強求。"
+    },
+    {
+      "kind": "dispute",
+      "label": "文學與教義",
+      "text": "此詩是否「說禪」，取決於讀者；詩本身並未自稱。"
+    }
+  ],
+  "inquiry": "當預期的路走完，還能看見什麼？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "impermanence",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "concept-ordinary-mind",
+      "origin": "demo"
+    },
+    {
+      "type": "associated_with",
+      "target": "poem-snow",
+      "origin": "demo"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1",
+    "claude-demo"
+  ],
+  "aliases": [
+    "poem-wangwei-clouds"
+  ]
+}

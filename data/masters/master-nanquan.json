@@ -1,0 +1,40 @@
+{
+  "id": "master-nanquan",
+  "type": "master",
+  "title": "南泉普願",
+  "summary": "馬祖道一的弟子，趙州從諗的老師，住池州南泉山。",
+  "era": "唐（748–834）",
+  "attribution": null,
+  "facets": [
+    "禪語"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷八・池州南泉普願禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "「平常心是道」是他回答趙州的話。",
+    "medium": "南泉在馬祖門下得法，後來在池州南泉山住了三十年。他與弟子趙州之間的問答，留下了多則後世反覆參究的公案。",
+    "deep": "生平細節與相關公案出處，待查核後補入。"
+  },
+  "interpretations": [],
+  "inquiry": "你會怎麼回答一個問你「什麼是道」的人？",
+  "relations": [
+    {
+      "type": "teacher_of",
+      "target": "zhaozhou"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

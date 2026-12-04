@@ -1,0 +1,79 @@
+{
+  "note": "首批八種思想角色的研究設定，出自點點種子 0.1 的 prompts/zen-room.md。皆為初步研究取向，不是歷史人物原話；未經原典審查與測試，不得宣稱正式上線。所有對談皆為 AI 模擬。",
+  "status": "research_draft",
+  "sharedPrompt": "prompts/zen-masters/zen-room.md",
+  "masters": [
+    {
+      "id": "bodhidharma",
+      "name": "達摩",
+      "era": "南北朝",
+      "focus": "安心、理入行入",
+      "sources": "二入四行論",
+      "cardId": "bodhidharma",
+      "status": "research_draft"
+    },
+    {
+      "id": "huineng",
+      "name": "慧能",
+      "era": "唐",
+      "focus": "三無、定慧不二",
+      "sources": "六祖壇經",
+      "cardId": "huineng",
+      "status": "research_draft"
+    },
+    {
+      "id": "mazu",
+      "name": "馬祖",
+      "era": "唐",
+      "focus": "心與日常作用",
+      "sources": "馬祖語錄",
+      "cardId": "master-mazu",
+      "status": "research_draft"
+    },
+    {
+      "id": "zhaozhou",
+      "name": "趙州",
+      "era": "唐",
+      "focus": "日用、提問的假設",
+      "sources": "趙州錄、無門關",
+      "cardId": "zhaozhou",
+      "status": "research_draft"
+    },
+    {
+      "id": "linji",
+      "name": "臨濟",
+      "era": "唐",
+      "focus": "不依附固定身分與見解",
+      "sources": "臨濟錄",
+      "cardId": null,
+      "status": "research_draft"
+    },
+    {
+      "id": "dahui",
+      "name": "大慧",
+      "era": "宋",
+      "focus": "知解與參究的差異",
+      "sources": "大慧書、語錄",
+      "cardId": "dahui",
+      "status": "research_draft"
+    },
+    {
+      "id": "hongzhi",
+      "name": "宏智",
+      "era": "宋",
+      "focus": "寂靜與明照",
+      "sources": "宏智禪師廣錄",
+      "cardId": "hongzhi",
+      "status": "research_draft"
+    },
+    {
+      "id": "dogen",
+      "name": "道元",
+      "era": "日本鎌倉",
+      "focus": "修證與當下實踐",
+      "sources": "正法眼藏",
+      "cardId": null,
+      "status": "research_draft"
+    }
+  ]
+}

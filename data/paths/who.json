@@ -1,0 +1,32 @@
+{
+  "id": "who",
+  "title": "我是誰",
+  "question": null,
+  "summary": null,
+  "steps": [
+    {
+      "node": "no-self",
+      "note": null
+    },
+    {
+      "node": "buddhanature",
+      "note": null
+    },
+    {
+      "node": "awakening",
+      "note": null
+    },
+    {
+      "node": "huineng",
+      "note": null
+    },
+    {
+      "node": "no-thought",
+      "note": null
+    }
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

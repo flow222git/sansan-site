@@ -1,0 +1,58 @@
+{
+  "id": "samadhi-wisdom",
+  "type": "concept",
+  "seedType": "concept",
+  "title": "定慧不二",
+  "summary": "定與慧不是截然分離的修習。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "六祖大師法寶壇經",
+      "edition": null,
+      "locator": "T48n2008",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2008",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "六祖大師法寶壇經，T48n2008"
+    }
+  ],
+  "reading": {
+    "short": "定與慧不是截然分離的修習。",
+    "medium": "《壇經》以燈與光說明兩者的關係。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "安靜與清楚有何不同？",
+    "sourceLocator": "六祖大師法寶壇經，T48n2008",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "安靜與清楚有何不同？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "huineng",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "silent",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

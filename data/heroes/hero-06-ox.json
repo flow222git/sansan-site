@@ -1,0 +1,13 @@
+{
+  "id": "hero-06-ox",
+  "title": "牧牛人",
+  "asset": "asset-hero-06-ox",
+  "quote": "茫茫撥草去追尋，水闊山遙路更深。",
+  "attribution": "廓庵師遠《十牛圖頌》尋牛",
+  "inquiry": "你在找的，是牛，還是找牛的那個人？",
+  "primaryNode": "poem-oxherding-search",
+  "related": [
+    "practice-zazen"
+  ],
+  "reviewStatus": "draft"
+}

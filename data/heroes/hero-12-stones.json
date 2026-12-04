@@ -1,0 +1,16 @@
+{
+  "id": "hero-12-stones",
+  "title": "雨後石頭",
+  "asset": "asset-hero-12-stones",
+  "quote": "平常心是道。",
+  "attribution": "南泉普願　見《無門關》第十九則",
+  "inquiry": "雨停了，石頭還是石頭。你呢？",
+  "primaryNode": "koan-ordinary-mind",
+  "related": [
+    "concept-ordinary-mind",
+    "master-nanquan",
+    "practice"
+  ],
+  "reviewStatus": "draft",
+  "seedId": "stone"
+}

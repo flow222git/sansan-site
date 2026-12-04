@@ -1,0 +1,58 @@
+{
+  "id": "hongzhi",
+  "type": "master",
+  "seedType": "master",
+  "title": "宏智正覺",
+  "summary": "宋代曹洞宗禪師，與默照思想密切相關。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "宏智禪師廣錄",
+      "edition": null,
+      "locator": "T48n2001",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2001",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "宏智禪師廣錄，T48n2001"
+    }
+  ],
+  "reading": {
+    "short": "宋代曹洞宗禪師，與默照思想密切相關。",
+    "medium": "以其廣錄及默照銘研究寂靜與明照的關係。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "安靜是否等於昏沉？",
+    "sourceLocator": "宏智禪師廣錄，T48n2001",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "安靜是否等於昏沉？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "silent",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "samadhi-wisdom",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "dahui",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "hero-13-autumn",
+  "seedId": "autumn",
+  "title": "秋葉",
+  "asset": "asset-hero-13-autumn",
+  "quote": "無常",
+  "attribution": "參參策展主題・非原典引句",
+  "quoteStatus": "editorial_theme_not_verified_quote",
+  "inquiry": "今天有何事物與昨天不同？",
+  "primaryNode": "impermanence",
+  "related": [
+    "dependent",
+    "no-self"
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

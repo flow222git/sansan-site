@@ -1,0 +1,58 @@
+{
+  "id": "diamond",
+  "type": "text",
+  "seedType": "text",
+  "title": "金剛經",
+  "summary": "應無所住而生其心。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "金剛般若波羅蜜經",
+      "edition": null,
+      "locator": "鳩摩羅什譯，T08n0235",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T0235",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "金剛般若波羅蜜經，鳩摩羅什譯，T08n0235"
+    }
+  ],
+  "reading": {
+    "short": "應無所住而生其心。",
+    "medium": "般若經典；無住不能簡化成漠不關心。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "不執著是否仍能行動？",
+    "sourceLocator": "金剛般若波羅蜜經，鳩摩羅什譯，T08n0235",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "不執著是否仍能行動？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "no-abiding",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "emptiness",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "compassion",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

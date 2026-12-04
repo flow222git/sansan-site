@@ -1,0 +1,14 @@
+{
+  "id": "hero-02-tea",
+  "title": "一盞茶",
+  "asset": "asset-hero-02-tea",
+  "quote": "吃茶去。",
+  "attribution": "趙州從諗　見《五燈會元》卷四",
+  "inquiry": "這一口茶，你喝到了嗎？",
+  "primaryNode": "koan-zhaozhou-tea",
+  "related": [
+    "zhaozhou",
+    "koan-ordinary-mind"
+  ],
+  "reviewStatus": "draft"
+}

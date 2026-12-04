@@ -1,0 +1,58 @@
+{
+  "id": "emptiness",
+  "type": "concept",
+  "seedType": "concept",
+  "title": "空性",
+  "summary": "諸法不具獨立固定的自性。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "中論",
+      "edition": null,
+      "locator": "T30n1564",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T1564",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "中論，T30n1564"
+    }
+  ],
+  "reading": {
+    "short": "諸法不具獨立固定的自性。",
+    "medium": "空並非虛無；應與緣起及中道一同理解。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "什麼條件使眼前事物成立？",
+    "sourceLocator": "中論，T30n1564",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "什麼條件使眼前事物成立？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "dependent",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "no-self",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "diamond",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

@@ -1,0 +1,58 @@
+{
+  "id": "no-abiding",
+  "type": "concept",
+  "seedType": "concept",
+  "title": "無住",
+  "summary": "不固著於所經歷的境。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "六祖大師法寶壇經",
+      "edition": null,
+      "locator": "T48n2008；金剛經 T08n0235",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2008",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "六祖大師法寶壇經，T48n2008；金剛經 T08n0235"
+    }
+  ],
+  "reading": {
+    "short": "不固著於所經歷的境。",
+    "medium": "《壇經》以無住為本；與《金剛經》無住生心的思想可互相參照。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "此刻心停留在哪裡？",
+    "sourceLocator": "六祖大師法寶壇經，T48n2008；金剛經 T08n0235",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "此刻心停留在哪裡？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "no-thought",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "no-form",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "diamond",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

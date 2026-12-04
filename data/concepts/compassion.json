@@ -1,0 +1,58 @@
+{
+  "id": "compassion",
+  "type": "concept",
+  "seedType": "concept",
+  "title": "慈悲",
+  "summary": "關注眾生的苦並願意適切回應。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "SEP Chan Buddhism；菩薩道相關文獻",
+      "edition": null,
+      "locator": null,
+      "url": "https://plato.stanford.edu/entries/buddhism-chan/",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "SEP Chan Buddhism；菩薩道相關文獻"
+    }
+  ],
+  "reading": {
+    "short": "關注眾生的苦並願意適切回應。",
+    "medium": "禪的生活實踐不可忽略倫理及他人福祉。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "如何在照顧自己時也照顧他人？",
+    "sourceLocator": "SEP Chan Buddhism；菩薩道相關文獻",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "如何在照顧自己時也照顧他人？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "dependent",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "diamond",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}

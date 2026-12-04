@@ -1,0 +1,32 @@
+{
+  "id": "words",
+  "title": "言與默",
+  "question": null,
+  "summary": null,
+  "steps": [
+    {
+      "node": "words",
+      "note": null
+    },
+    {
+      "node": "koan-flower",
+      "note": null
+    },
+    {
+      "node": "koan-tree",
+      "note": null
+    },
+    {
+      "node": "zhaozhou",
+      "note": null
+    },
+    {
+      "node": "huatou",
+      "note": null
+    }
+  ],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ox",
+  "type": "painting",
+  "seedType": "art",
+  "title": "十牛圖",
+  "summary": "以尋牛等圖像呈現修習譬喻。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "廓庵十牛圖頌",
+      "edition": null,
+      "locator": "版本待核",
+      "url": "https://cbetaonline.dila.edu.tw/",
+      "checkedAt": null,
+      "citationType": "paraphrase",
+      "seedTitle": "廓庵十牛圖頌，版本待核"
+    }
+  ],
+  "reading": {
+    "short": "以尋牛等圖像呈現修習譬喻。",
+    "medium": "不同十牛圖版本的圖次及詮釋可能不同，先研究廓庵系統。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "圖像能否呈現語言難以說明的經驗？",
+    "sourceLocator": "廓庵十牛圖頌，版本待核",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "圖像能否呈現語言難以說明的經驗？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "practice",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "awakening",
+      "origin": "seed"
+    },
+    {
+      "type": "associated_with",
+      "target": "enso",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.1"
+  ],
+  "aliases": []
+}
