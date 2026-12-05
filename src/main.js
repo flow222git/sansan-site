@@ -89,7 +89,10 @@ async function render() {
     else a.removeAttribute('aria-current');
   }
   if (!firstRender) {
-    window.scrollTo(0, 0);
+    const y = Number(node.dataset.scrollY) || 0;
+    window.scrollTo(0, y);
+    // 圖片載入後版面可能再變動，下一個畫格再對一次位置。
+    if (y) requestAnimationFrame(() => window.scrollTo(0, y));
     main.focus({ preventScroll: true }); // 讓鍵盤與螢幕報讀使用者落在新內容
   }
   firstRender = false;

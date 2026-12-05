@@ -373,7 +373,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-daisenin",
@@ -389,7 +390,8 @@
         "school": null,
         "coordinates": null,
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-daitokuji",
@@ -411,7 +413,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-ddm-jinshan",
@@ -433,7 +436,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-eiheiji",
@@ -455,7 +459,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-engakuji",
@@ -477,7 +482,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-genkoan",
@@ -499,7 +505,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-ginkakuji",
@@ -521,7 +528,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-kenchoji",
@@ -543,7 +551,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-kenninji",
@@ -565,7 +574,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-kotoin",
@@ -581,7 +591,8 @@
         "school": null,
         "coordinates": null,
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-lingquan",
@@ -603,7 +614,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-manpukuji",
@@ -625,7 +637,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-myoshinji",
@@ -647,7 +660,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-nanzenji",
@@ -669,7 +683,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-nongchan",
@@ -691,7 +706,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-ryoanji",
@@ -713,7 +729,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-ryogenin",
@@ -729,7 +746,8 @@
         "school": null,
         "coordinates": null,
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-saihoji",
@@ -751,7 +769,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-shokokuji",
@@ -773,7 +792,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-sojiji",
@@ -795,7 +815,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-taizoin",
@@ -811,7 +832,8 @@
         "school": null,
         "coordinates": null,
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-tenryuji",
@@ -833,7 +855,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-tiannan",
@@ -855,7 +878,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-tofukuji",
@@ -877,7 +901,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-xiangguang",
@@ -899,7 +924,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-yunlai",
@@ -921,7 +947,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-zhaiming",
@@ -943,7 +970,8 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "temple-zuihoin",
@@ -959,7 +987,8 @@
         "school": null,
         "coordinates": null,
         "stories": 0
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-daisenin-shoin",
@@ -970,7 +999,8 @@
       "file": "gardens/garden-daisenin-shoin.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-ginkakuji-ginshadan",
@@ -981,7 +1011,8 @@
       "file": "gardens/garden-ginkakuji-ginshadan.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-kenninji-daioen",
@@ -992,7 +1023,8 @@
       "file": "gardens/garden-kenninji-daioen.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-nanzenji-hojo",
@@ -1003,7 +1035,8 @@
       "file": "gardens/garden-nanzenji-hojo.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-ryoanji-hojo",
@@ -1014,7 +1047,8 @@
       "file": "gardens/garden-ryoanji-hojo.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-ryogenin-totekiko",
@@ -1025,7 +1059,8 @@
       "file": "gardens/garden-ryogenin-totekiko.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-saihoji-karesansui",
@@ -1036,7 +1071,8 @@
       "file": "gardens/garden-saihoji-karesansui.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-taizoin-motonobu",
@@ -1047,7 +1083,8 @@
       "file": "gardens/garden-taizoin-motonobu.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-tofukuji-hojo",
@@ -1058,7 +1095,8 @@
       "file": "gardens/garden-tofukuji-hojo.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     },
     {
       "id": "garden-zuihoin-dokuzatei",
@@ -1069,7 +1107,8 @@
       "file": "gardens/garden-zuihoin-dokuzatei.json",
       "garden": {
         "style": "karesansui"
-      }
+      },
+      "stub": true
     }
   ],
   "edges": [

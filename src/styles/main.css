@@ -380,3 +380,41 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   .facts { grid-template-columns: 4.2em minmax(0, 1fr); }
   .temple-map text { font-size: 26px; }
 }
+
+/* ---- 隨意逛逛：相遇 ---- */
+.wander__actions { margin-block: var(--space-3); }
+.btn--primary { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+.btn--primary:hover { background: var(--clay); border-color: var(--clay); color: var(--washi); }
+.meet-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; max-width: 62rem; }
+/* 自然錯落：寬窄交替，但畫面順序就是 DOM 順序（不使用 dense 或 order）。 */
+.meet { grid-column: span 3; padding-top: var(--space-2); border-top: 1px solid var(--line-soft); min-width: 0; }
+.meet:nth-child(5n + 1) { grid-column: span 4; }
+.meet:nth-child(5n + 2) { grid-column: span 2; margin-top: var(--space-3); }
+.meet:nth-child(5n + 5) { grid-column: 2 / span 4; }
+.meet__meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); }
+.meet__title { font-size: var(--step-1); font-weight: 500; letter-spacing: 0.1em; margin: 0.5rem 0; }
+.meet__title a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.meet__title a:hover { color: var(--text-link); }
+.meet__summary { color: var(--text); margin: 0.4rem 0; line-height: 1.9; }
+.meet__figure { margin: 0.4rem 0 0.8rem; position: relative; }
+.meet__figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+.meet__figure figcaption { margin-top: 0.4rem; }
+.meet__quote { margin: 0.6rem 0; padding: var(--space-3) 0 var(--space-3) var(--space-2); border-left: 2px solid var(--clay); font-size: var(--step-1); line-height: 2.1; white-space: pre-line; color: var(--ink); }
+.meet__quote footer { margin-top: 0.6rem; font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-soft); }
+.meet__inquiry { margin: 0.6rem 0; padding: var(--space-2) 0 var(--space-2) var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); font-size: var(--step-1); line-height: 2; }
+.meet__inquiry small { display: block; margin-bottom: 0.3rem; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
+.meet__actions { margin-top: 0.8rem; }
+.meet__actions .btn { min-height: 2.75rem; }
+.meet__trail { margin: 0.6rem 0 0; color: var(--text-soft); }
+.meet__trail a { display: inline-block; margin-right: 1.2em; padding-block: 0.65rem; }
+.onward { margin-top: var(--space-3); }
+.onward__list { list-style: none; padding: 0; margin: 0; max-width: var(--measure); }
+.onward__list li { border-bottom: 1px solid var(--line-soft); }
+.onward__list a { display: inline-block; padding-block: 0.7rem; }
+[data-theme="scenic"] .view--wander > .eyebrow, [data-theme="scenic"] .view--wander > .page-title, [data-theme="scenic"] .view--wander > .lede { text-align: center; }
+[data-theme="scenic"] .wander__actions { justify-content: center; }
+[data-theme="scenic"] .meet-list { margin-inline: auto; }
+@media (max-width: 720px) {
+  .meet-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .meet, .meet:nth-child(n) { grid-column: auto; margin-top: 0; }
+}

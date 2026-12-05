@@ -1,6 +1,7 @@
 // 一參一卡：同一份資料逐層展開（30 秒／3 分鐘／15 分鐘），不是三篇文章。
 import { NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
+import { nextEncounters } from '../wander/encounters.js';
 import { accountsSection, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 
@@ -182,6 +183,28 @@ export async function card(ctx, route) {
             ),
           )
         : h('p', { class: 'muted' }, '還沒有連到別處。'),
+      h(
+        'section',
+        { class: 'onward', 'aria-label': '隨處再參' },
+        h('h2', { class: 'section-title' }, '隨處再參'),
+        h(
+          'ul',
+          { class: 'onward__list' },
+          nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) =>
+            h(
+              'li',
+              null,
+              h('a', { href: href(`card/${n.node.id}`) }, n.node.title),
+              h(
+                'span',
+                { class: 'small muted' },
+                n.reason === 'edge' ? `　${n.label}` : `　同為${typeLabel(n.node.type)}（策展上的鄰近，不是語義關聯）`,
+              ),
+            ),
+          ),
+          h('li', null, h('a', { href: href('wander') }, '回到隨意逛逛'), h('span', { class: 'small muted' }, '　再遇見一些')),
+        ),
+      ),
     ),
   );
 }
