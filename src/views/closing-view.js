@@ -33,16 +33,22 @@ export async function closingWorks(artEngine, closing) {
  */
 export function closingPanel(ctx, { closing, works, isDemo, getRole, onBack, onLeave }) {
   const status = h('p', { class: 'small zen__status', role: 'status' });
-  const keepBtn = h('button', { class: 'btn btn--primary', type: 'button' }, '留下');
+  const keepBtn = h('button', { class: 'btn btn--primary', type: 'button', 'aria-describedby': 'closing-save-note' }, '留下');
+  const saveNote = h(
+    'p',
+    { id: 'closing-save-note', class: 'small muted' },
+    ctx.store.persistent ? '「留下」只把作品存到這台裝置。' : '「留下」只會在這次瀏覽暫存作品。',
+    '作品可能保留其中可見的對談片段，匯出時也會一併帶走。完整對談不會儲存。',
+  );
   keepBtn.addEventListener('click', async () => {
     keepBtn.disabled = true;
     try {
-      // 存的是作品與它的參數；不存對談，也不存取自對談的引文。
       for (const item of works) {
         await ctx.artworks.add({ mode: item.mode, work: item.work, brief: { ...item.brief, theme: '' }, seed: item.seed, madeOn: today(), role: getRole() });
       }
       keepBtn.hidden = true;
-      status.replaceChildren('留下了，在這台裝置的', h('a', { href: href('works') }, '化境集'), '。對談沒有存。');
+      saveNote.hidden = true;
+      status.replaceChildren(ctx.store.persistent ? '作品已留在這台裝置的' : '作品已暫存在這次瀏覽的', h('a', { href: href('works') }, '化境集'), '。');
     } catch (error) {
       keepBtn.disabled = false;
       status.textContent = `沒有留下來：${error.message}`;
@@ -53,7 +59,7 @@ export function closingPanel(ctx, { closing, works, isDemo, getRole, onBack, onL
   const source = closing.care
     ? null
     : isDemo
-      ? '本機示範，沒有接 AI：這句話和作品是用字詞比對與固定的句子、形狀排出來的，不是誰理解了你。對談沒有被保存。'
+      ? '本機示範，沒有接 AI。這句話和作品由字詞比對及固定的句子、形狀排出。'
       : '現代 AI 創作，不是任何禪師的話或作品，也不是對你的評估。';
   const basis =
     closing.care || !closing.evidence.length
@@ -69,6 +75,7 @@ export function closingPanel(ctx, { closing, works, isDemo, getRole, onBack, onL
     works.map((item) => h('div', { class: `art__frame art__frame--${item.mode} zen__closing-work`, 'aria-label': MODES[item.mode] }, workNode(item.mode, item.work))),
     basis && h('p', { class: 'small muted zen__closing-basis' }, basis),
     source && h('p', { class: 'small muted' }, source),
+    works.length > 0 && saveNote,
     status,
     h(
       'div',

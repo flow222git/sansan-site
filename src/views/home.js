@@ -4,6 +4,7 @@ import { href } from '../router.js';
 import { favoriteButton, h, statusBadge, view } from '../ui/dom.js';
 
 const ENTRANCES = [
+  { to: 'garden', title: '入一方庭', text: '遠看只有線條，選一組石走近。' },
   { to: 'wander', title: '隨意逛逛', text: '禪機處處，隨處可參。' },
   { to: 'paths', title: '走一條禪徑', text: '帶著一個問題，走過幾個節點。' },
   { to: 'master', title: '進禪室', text: '坐一會兒；想說話，就說。' },
@@ -106,13 +107,12 @@ export async function home(ctx) {
     ),
     h(
       'nav',
-      { class: 'entrances', 'aria-label': '四個入口' },
+      { class: 'entrances', 'aria-label': '入口' },
       ENTRANCES.map((e) => h('a', { href: href(e.to) }, h('strong', null, e.title), h('span', null, e.text))),
     ),
     h(
       'p',
       { class: 'beyond' },
-      h('a', { href: href('garden') }, '入庭：黑白枯山水（原型）'),
       h('a', { href: href('temples') }, '尋禪：寺院與枯山水'),
       h('a', { href: href('pick') }, '拾禪：拾起此刻'),
       h('a', { href: href('wander', { find: 1 }) }, '全部知識與搜尋'),

@@ -1,5 +1,6 @@
 // 替一個內容節點找一張圖（隨意逛逛的相遇卡用，Issue #11）。
-// 節點不直接指向檔案：先對到意象（assets/visual/node-map.json），再由登錄表找圖。
+// 對應表（assets/visual/node-map.json）可以替節點指定一張專屬的圖（素材 id），也保留意象作備援；
+// 節點不直接指向檔案，一律經過登錄表。
 // 所以點點補上正式圖、或改對應，都只動清單，不必改頁面程式。
 // 純函式，瀏覽器與測試共用。
 import { createRegistry, heroAssets, normalizeAsset, renderAsset } from './registry.js';
@@ -36,18 +37,26 @@ export function motifsForNode(nodeMap, entry) {
  * 一個節點的圖。回傳：
  * - asset：登錄表裡的素材紀錄
  * - picture：{ box, marks }（程式畫的）或 null（檔案素材，用 asset.source.path）
- * - alt、placeholder（是不是暫用示意）、motif、seed
+ * - alt、placeholder（還不是正式素材：暫用的示意，或審查中的版畫）、motif、seed
+ * - site：寺院或庭園的圖。那是對卡文的策展轉譯，不是實景，畫面上要標明
+ * - label：畫面上要標的字（沒有要標的是 null）
  * 同一個節點永遠得到同一張；不同節點的種子不同，所以同一個意象也各自不同。
  */
-export function visualForNode({ registry, nodeMap }, entry) {
+export function visualForNode({ registry, nodeMap }, entry, { dedicatedOnly = false } = {}) {
   const seed = seedFrom(entry.id);
   const named = Object.hasOwn(nodeMap.nodes, entry.id) ? registry.get(nodeMap.nodes[entry.id].asset ?? '') : null;
+  if (dedicatedOnly && !named) return null;
   const { asset, motif } = named ? { asset: named, motif: named.motifs[0] ?? null } : registry.resolve(motifsForNode(nodeMap, entry));
   const picture = renderAsset(asset, { seed });
   const placeholder = asset.status !== 'final';
+  const isMotifArt = asset.category === 'motif' && motif;
+  const site = entry.type === 'temple' || entry.type === 'garden';
   // 示意圖的替代文字說的是意象，不是這張卡的人物或寺院：不把示意當成史實。
-  const alt = asset.category === 'motif' && motif ? `${MOTIFS[motif].label}（示意圖，暫用）` : `${asset.alt}${placeholder ? '（暫用）' : ''}`;
-  return { asset, picture, alt, placeholder, motif, seed };
+  // 寺院與庭園的圖一律標「策展示意」（素材自己的說明沒寫就補上）。
+  const described = site && !isMotifArt && !asset.alt.includes('策展示意') ? `${asset.alt}（策展示意）` : asset.alt;
+  const alt = isMotifArt ? `${MOTIFS[motif].label}（示意圖，暫用）` : `${described}${placeholder ? (asset.category === 'illustration' ? '（審查中）' : '（暫用）') : ''}`;
+  const label = isMotifArt ? '示意圖・暫用' : site ? '策展示意・不是實景' : placeholder ? (asset.category === 'illustration' ? '參參原創版畫・審查中' : '暫用') : null;
+  return { asset, picture, alt, placeholder, motif, seed, site, label };
 }
 
 /** 從清單組出登錄表與對應表。任何一份讀不到或格式不對，就只用內建的素材，頁面照常。 */

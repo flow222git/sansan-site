@@ -10,29 +10,39 @@
     "禪身"
   ],
   "original": {
-    "text": "磨塼既不成鏡，坐禪豈得成佛耶？",
+    "text": "坐禪豈得成佛耶？",
     "language": "lzh"
   },
   "sources": [
     {
       "work": "景德傳燈錄",
+      "edition": "大正藏 T51, no. 2076",
+      "locator": "卷五〈南嶽懷讓禪師〉，p. 240c18–28",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T51n2076_p0240c18",
+      "checkedAt": "2026-12-05",
+      "citationType": "quote",
+      "verificationScope": "selected_passages_parallel_text"
+    },
+    {
+      "work": "《景德傳燈錄》卷五校注（大正藏校勘記：明本異文）",
       "edition": null,
-      "locator": "卷五・南嶽懷讓禪師",
-      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
-      "checkedAt": null,
-      "citationType": "paraphrase"
+      "locator": "校注 40（CBETA 校勘 0240016）",
+      "url": "https://tripitaka.zensoul.org/T/T2076/5",
+      "checkedAt": "2026-12-05",
+      "citationType": "paraphrase",
+      "verificationScope": "selected_passages_parallel_text"
     }
   ],
   "reading": {
-    "short": "磚磨不成鏡。那麼，坐著是為了成為什麼？",
-    "medium": "馬祖在南嶽終日坐禪。懷讓問他坐禪圖什麼，他說圖作佛。懷讓便拿一塊磚在庵前石上磨了起來。馬祖問磨磚做什麼，答要磨成鏡子；馬祖說磚怎麼磨得成鏡，懷讓就反問了上面這一句。",
-    "deep": "這則故事不宜簡化為否定坐禪。懷讓接著談的是學「坐禪」與學「坐佛」之別：若執著於坐的樣子，就是把佛當成可以造作出來的東西。後世另有詮釋把「磨磚」本身讀作修行（如道元，出處待查核）。各本文字略有出入，此處原文採通行說法，尚未逐字核對，故標為轉述。"
+    "short": "馬祖坐禪，盼著成佛。懷讓便在庵前的石上磨磚，說要磨成鏡子。馬祖問磚怎會成鏡，懷讓反問：坐禪又怎會使人成佛呢？",
+    "medium": "懷讓接著用牛車打比方：車不走時，要打的是車，還是牛？問答把視線從坐的姿勢移回用心。這是燈錄記下的禪門問答；可以拿來反省自己怎麼坐，不必把它讀成停止坐禪的指令。",
+    "deep": "原典與版本：這一段出自《景德傳燈錄》卷五〈南嶽懷讓禪師〉，《大正藏》第 51 冊 no. 2076，頁 240 下欄第 18 至 28 行。上面引的「坐禪豈得成佛耶」用的是大正藏底本的文字。\n\n異文：大正藏底本在道一問「磨塼豈得成鏡耶」之後，直接接「坐禪豈得成佛耶」。校勘記記明本在這一句前面多了「師曰磨塼既不成鏡」，也就是常見的長句「磨塼既不成鏡，坐禪豈得成佛耶」。兩種文字來自不同版本，這裡分開記，不混成一句。\n\n策展讀法（參參的讀法，不是原典的話）：後文懷讓說「若學坐禪，禪非坐臥」，又說「若執坐相，非達其理」。對照著讀，一種讀法是：這段問答反省的是把姿態或功夫當成取得結果的憑證。這只是一種讀法；它沒有說坐禪無用，也沒有替「該怎麼修」下結論。"
   },
   "interpretations": [
     {
       "kind": "interpretation",
-      "label": "破除有所得",
-      "text": "修行若是為了換取某個結果，方向已經偏了。"
+      "label": "姿態不是憑證",
+      "text": "一種讀法：反省的是把坐的樣子或用功的量，當成換取結果的憑證。"
     },
     {
       "kind": "dispute",
@@ -40,7 +50,7 @@
       "text": "有讀法視為對坐禪的批評，也有讀法認為批評的只是對坐相的執著。"
     }
   ],
-  "inquiry": "你正在努力磨的那塊磚，是想把它磨成什麼？",
+  "inquiry": "此刻，你有沒有急著把什麼變成另一個樣子？",
   "relations": [
     {
       "type": "associated_with",
@@ -58,6 +68,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-demo"
-  ]
+    "claude-demo",
+    "diandian-brief"
+  ],
+  "readingNote": "原文短引、原典位置與明本異文由點點查核（2026-12-05，Claude Code 另對照 CBETA 該段行文與校勘記）。查核只限這一段引文與校注，整張卡仍是草稿。15 分鐘這一層的文字由 Claude Code 依點點的提綱寫成，待點點審查。"
 }

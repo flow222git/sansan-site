@@ -54,6 +54,12 @@ async function pickMomentAdapter() {
   }
 }
 
+const main = document.getElementById('main');
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus();
+});
+
 const store = createPersonalStore(pickAdapter());
 const ctx = {
   config,
@@ -75,7 +81,6 @@ const ctx = {
 
 const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden, pick, myGarden, works };
 const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'temples', temples: 'temples' };
-const main = document.getElementById('main');
 let firstRender = true;
 let renderToken = 0;
 
@@ -125,7 +130,10 @@ async function render() {
     window.scrollTo(0, y);
     // 圖片載入後版面可能再變動，下一個畫格再對一次位置。
     if (y) requestAnimationFrame(() => window.scrollTo(0, y));
-    main.focus({ preventScroll: true }); // 讓鍵盤與螢幕報讀使用者落在新內容
+    // 讓鍵盤與螢幕報讀使用者落在新內容；畫面可以用 data-return-focus 指定回來時該落在哪個控制項。
+    const target = node.querySelector('[data-return-focus]');
+    if (target) target.focus({ preventScroll: Boolean(y) });
+    else main.focus({ preventScroll: true });
   }
   firstRender = false;
 }

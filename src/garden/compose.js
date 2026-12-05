@@ -63,6 +63,14 @@ export const COMPOSITIONS = [
   },
 ];
 
+/** 每次入庭都保留一組石給這張卡（Issue #14：第一次來的人從庭裡走到這則公案）。其他石組照常輪替。 */
+export const FEATURED_ID = 'koan-polishing-tile';
+/** 保留的是哪一組石：構圖裡低矮的那一組（沒有就第一組）。 */
+export function featuredSlot(composition) {
+  const i = composition.slots.findIndex((s) => s.shape === 'low');
+  return i < 0 ? 0 : i;
+}
+
 export const findComposition = (id) => COMPOSITIONS.find((c) => c.id === id) ?? null;
 
 /** 石組的可點範圍：以石組為中心的正方形，至少 MIN_HIT。 */
@@ -124,6 +132,7 @@ export function nextComposition(lastId) {
  * - session 是這次瀏覽已經定下來的庭（構圖與石組對應的節點）：還有效就沿用，當次固定。
  * - 沒有或已失效（節點不在了、變成空卡）：換下一種構圖，重新挑節點。
  * - 只用有內容的節點；節點比石組少時，石組跟著減少。
+ * - 保留的那張卡（FEATURED_ID）有內容時一定在庭裡，放在 featuredSlot 那一組石；沿用的庭裡沒有它就重新挑。
  * - restore 為真時連視角與選取一起沿用（從卡片返回）。
  * 回傳 { composition, ids, depth, chosen, fresh }。
  */
@@ -137,7 +146,8 @@ export function enterGarden({ nodes, session = {}, lastId = null, restore = fals
     ids.length > 0 &&
     ids.length === Math.min(kept.slots.length, usable.length) &&
     new Set(ids).size === ids.length &&
-    ids.every((id) => known.has(id));
+    ids.every((id) => known.has(id)) &&
+    (!known.has(FEATURED_ID) || ids.includes(FEATURED_ID));
 
   if (valid) {
     const chosen = Number.isInteger(session.chosen) && session.chosen >= 0 && session.chosen < ids.length ? session.chosen : null;
@@ -145,7 +155,12 @@ export function enterGarden({ nodes, session = {}, lastId = null, restore = fals
     return { composition: kept.id, ids, depth, chosen: depth === 'far' && !restore ? null : chosen, fresh: false };
   }
   const composition = nextComposition(lastId);
-  const picked = pickBatch(usable, { size: composition.slots.length, random }).ids;
+  let picked = pickBatch(usable, { size: composition.slots.length, random }).ids;
+  if (known.has(FEATURED_ID)) {
+    const rest = picked.filter((id) => id !== FEATURED_ID).slice(0, Math.max(picked.length - 1, 0));
+    const at = Math.min(featuredSlot(composition), rest.length);
+    picked = [...rest.slice(0, at), FEATURED_ID, ...rest.slice(at)];
+  }
   return { composition: composition.id, ids: picked, depth: 'far', chosen: null, fresh: true };
 }
 

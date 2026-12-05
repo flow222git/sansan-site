@@ -1,11 +1,12 @@
 // 入庭：一方黑白枯山水。每組石是一張有內容的知識卡。
-// 遠觀只有輪廓 → 走近一組石，顯出石面與刻面 → 再近，看到細刻與斜視 → 進原本的知識卡。
+// 遠觀只有輪廓 → 走近一組石，顯出石面與刻面，這裡就可以直接讀那張卡 → 想看細刻再近一些（選用）。
+// 每次入庭都有一組石留給「磨磚作鏡」，遠觀時有一個按鈕可以直接走近它（Issue #14）。
 // 石形與砂紋是點點的原創素材（src/garden/atlas.js）：橫用線刻、斜用木版刻白、環用剪紙，都只有黑與白。
 // 不自動輪播：構圖只在「入庭」時輪替，這次瀏覽之內固定。
 import { href } from '../router.js';
 import { favoriteButton, h, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { DEFAULT_STYLE, ENTRY_STYLES, STYLES, frameArt, sandArt, stoneArt } from '../garden/atlas.js';
-import { CANVAS, COMPOSITIONS, DEPTHS, DEPTH_LABELS, camera, enterGarden, findComposition, hitBox, sandLayers, step } from '../garden/compose.js';
+import { CANVAS, COMPOSITIONS, DEPTHS, DEPTH_LABELS, FEATURED_ID, camera, enterGarden, findComposition, hitBox, sandLayers, step } from '../garden/compose.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 function s(tag, attrs, ...children) {
@@ -63,7 +64,7 @@ export async function garden(ctx) {
   const head = [
     h('p', { class: 'eyebrow' }, '入庭'),
     h('h1', { class: 'page-title' }, '入一方庭'),
-    h('p', { class: 'lede' }, '遠看只有線條。選一組石走近，再近一些，就到了它背後的那張卡。'),
+    h('p', { class: 'lede' }, '遠看只有線條。選一組石走近，就可以讀它背後的那張卡。'),
   ];
   const composition = findComposition(entered.composition);
   const entries = await ctx.repo.entries(entered.ids);
@@ -74,6 +75,8 @@ export async function garden(ctx) {
   const favorites = await Promise.all(entries.map((e) => favoriteButton(ctx, e.id)));
   const slots = composition.slots.slice(0, entries.length);
   let state = { depth: entered.depth, chosen: entered.chosen };
+  const featured = entries.findIndex((e) => e.id === FEATURED_ID);
+  const readLabel = (entry) => (entry.type === 'koan' ? '讀公案' : '讀其意');
 
   // ---- 庭（SVG）
   const hint = h('p', { class: 'small garden__hint', 'aria-hidden': 'true' }, ' ');
@@ -154,12 +157,20 @@ export async function garden(ctx) {
     DEPTHS.map((d) => h('li', { 'data-depth': d }, DEPTH_LABELS[d])),
   );
   const panel = h('div', { class: 'garden__panel', 'aria-live': 'polite' });
-  const closerBtn = h('button', { class: 'btn btn--primary', type: 'button', onClick: () => act({ type: 'closer' }) }, '再近一些');
+  const closerBtn = h('button', { class: 'btn', type: 'button', onClick: () => act({ type: 'closer' }) }, '再近一些');
   const backBtn = h('button', { class: 'btn', type: 'button', onClick: () => act({ type: 'back' }) }, '退一步');
 
   function describe() {
     if (state.depth === 'far' || state.chosen == null) {
-      return [h('p', { class: 'garden__prompt' }, `庭中有 ${entries.length} 組石。選一組走近。`)];
+      return [
+        h('p', { class: 'garden__prompt' }, `庭中有 ${entries.length} 組石。選一組走近。`),
+        featured >= 0 &&
+          h(
+            'p',
+            { class: 'garden__open' },
+            h('button', { class: 'btn btn--primary', type: 'button', onClick: () => act({ type: 'choose', i: featured }) }, `走近「${entries[featured].title}」`),
+          ),
+      ];
     }
     const entry = entries[state.chosen];
     const node = nodes[state.chosen];
@@ -169,20 +180,18 @@ export async function garden(ctx) {
       h('span', null, typeLabel(entry.type)),
       entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
     );
+    const inquiry = node?.inquiry && h('p', { class: 'meet__inquiry' }, h('small', null, '參　', h('span', { class: 'badge badge--quiet' }, '參參提問')), node.inquiry);
+    const read = h('a', { class: 'btn btn--primary', href: href(`card/${entry.id}`), 'aria-label': `${readLabel(entry)}：${entry.title}` }, readLabel(entry));
     if (state.depth === 'mid') {
-      return [meta, h('h2', { class: 'garden__title' }, entry.title), h('p', { class: 'garden__prompt' }, '再近一些，看它的細刻。')];
+      // 漸近就可以讀：題目、提問、一個主要動作。再近一些是選用的。
+      return [meta, h('h2', { class: 'garden__title' }, entry.title), inquiry, h('div', { class: 'btn-row garden__open' }, read)];
     }
     return [
       meta,
       h('h2', { class: 'garden__title' }, h('a', { href: href(`card/${entry.id}`) }, entry.title)),
       h('p', { class: 'garden__summary' }, entry.summary),
-      node?.inquiry && h('p', { class: 'meet__inquiry' }, h('small', null, '參　', h('span', { class: 'badge badge--quiet' }, '策展提問')), node.inquiry),
-      h(
-        'div',
-        { class: 'btn-row garden__open' },
-        h('a', { class: 'btn btn--primary', href: href(`card/${entry.id}`), 'aria-label': `讀其意：${entry.title}` }, '讀其意'),
-        favorites[state.chosen],
-      ),
+      inquiry,
+      h('div', { class: 'btn-row garden__open' }, read, favorites[state.chosen]),
     ];
   }
 
@@ -204,16 +213,19 @@ export async function garden(ctx) {
     panel.replaceChildren(...describe().filter(Boolean));
   }
 
+  let lastPanel = [];
+  const panelHad = (el) => lastPanel.some((n) => n === el || n.contains?.(el));
   function act(action) {
     const next = step(state, action, entries.length);
     if (next === state) return;
     const focused = document.activeElement;
+    lastPanel = [...panel.children];
     state = next;
     draw();
     writeSession({ depth: state.depth, chosen: state.chosen });
-    // 原本聚焦的按鈕收起來了：把焦點交回那組石，鍵盤不會掉到頁首。
-    if ((focused === closerBtn || focused === backBtn) && focused.hidden) {
-      (state.depth === 'far' ? stones[state.chosen ?? 0].g : backBtn).focus({ preventScroll: true });
+    // 原本聚焦的按鈕收起來或被換掉了：遠觀時把焦點交回那組石，走近後交給主要動作，鍵盤不會掉到頁首。
+    if (focused && root.contains(focused) === false ? panelHad(focused) : focused?.hidden) {
+      (state.depth === 'far' ? stones[state.chosen ?? 0].g : panel.querySelector('.btn--primary') ?? backBtn).focus({ preventScroll: true });
     }
   }
 
@@ -247,5 +259,9 @@ export async function garden(ctx) {
   });
   if (saved.returning) root.dataset.scrollY = String(saved.scrollY ?? 0);
   draw();
+  // 從卡片回來：焦點回到剛才那組石的主要動作（遠觀時回到那組石），看得出自己在哪。
+  if (saved.returning && state.chosen != null) {
+    (state.depth === 'far' ? stones[state.chosen].g : panel.querySelector('.btn--primary'))?.setAttribute('data-return-focus', '');
+  }
   return root;
 }

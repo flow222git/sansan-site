@@ -40,8 +40,9 @@ function artNode(visual) {
  */
 async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
   const big = layout === 'image';
-  // 大圖：這張卡有主圖就用主圖，否則用它的意象圖。
-  const figure = big && asset?.file
+  // 大圖：這張卡有專屬的版畫就用版畫；沒有才用主圖，再沒有就是它的意象圖。
+  const own = visual.asset.category === 'illustration';
+  const figure = big && asset?.file && !own
     ? h(
         'figure',
         { class: 'meet__figure' },
@@ -52,7 +53,8 @@ async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
         'figure',
         { class: big ? 'meet__figure meet__figure--art' : 'meet__art' },
         artNode(visual),
-        big && visual.placeholder && h('figcaption', null, h('span', { class: 'badge' }, '示意圖・暫用')),
+        // 大圖下標明圖的性質；小圖只在寺院與庭園標（那不是實景），其餘的說明在清單底下。
+        big ? visual.label && h('figcaption', null, h('span', { class: 'badge' }, visual.label)) : visual.site && h('figcaption', { class: 'meet__art-note' }, '策展示意'),
       );
   const body = {
     image: () => null,
@@ -192,7 +194,7 @@ export async function wander(ctx, route) {
     { id: 'wander-meet', 'aria-label': '此刻遇見的' },
     meetStatus,
     meetList,
-    h('p', { class: 'small muted meet__note' }, '這裡的圖目前都是暫用的示意圖（黑白的是依每張卡的意象畫的），不是正式插畫，也不是人物或寺院的實際樣子。'),
+    h('p', { class: 'small muted meet__note' }, '這裡的圖是參參原創的黑白版畫（AI 協作繪製），還在審查中。寺院與庭園的圖是依卡片文字做的策展示意，不是實際的樣子；人物的圖也不是肖像。'),
   );
   const findPanel = h(
     'section',

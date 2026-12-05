@@ -6,13 +6,20 @@
 // - 「靜觀」把介面收起來只留景，隨時可以回來，對談還在。
 // - 「今日至此」（Issue #13）：一個動作收束這一次對談——一句話，加上一件作品，由收束的一方決定是詩、畫還是庭。
 //   沒有表單。可以留下、再談一會，或就此別過；不留下也可以結束。照護回覆之後不做成作品。
+// - 帶著一問進來（Issue #14，?from=<名單上的節點 ID>）：景旁顯示那張卡的參參提問；可以靜觀，也可以什麼都不說就別過，
+//   別過回到那張卡，不產生作品、不收藏。問題只顯示，不預填、不送出。一般入口不顯示。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { SCENES, SCENE_BOX, nextScene, sceneMarks, sceneOrDefault } from '../zen/scenes.js';
+import { arrivedFromCard, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
 
-export async function master(ctx) {
+export async function master(ctx, route = { query: {} }) {
+  const fromId = sitSource(route.query?.from);
+  const fromNode = fromId ? await ctx.repo.getNode(fromId) : null;
+  const carried = fromNode?.inquiry ? fromNode : null;
+  const cameFromCard = carried ? arrivedFromCard(carried.id) : false;
   const { masters } = await ctx.fetchJson('prompts/zen-masters/roster.json');
   const messages = [];
   const demo = ctx.engine.isDemo;
@@ -47,8 +54,34 @@ export async function master(ctx) {
   );
 
   // ---- 靜觀：只留景。對談不會消失。
-  const stillBtn = h('button', { class: 'btn btn--plain', type: 'button', 'aria-pressed': 'false', onClick: () => setStill(true) }, '靜觀');
-  const backBtn = h('button', { class: 'btn zen__back', type: 'button', onClick: () => setStill(false) }, '回到對談');
+  const stillBtn = h('button', { class: carried ? 'btn btn--primary' : 'btn btn--plain', type: 'button', 'aria-pressed': 'false', onClick: () => setStill(true) }, '靜觀');
+  const backBtn = h('button', { class: 'btn zen__back', type: 'button', onClick: () => setStill(false) }, carried ? '回來' : '回到對談');
+  // 帶著一問進來：不必說話、不必留下什麼，也可以直接別過，回到原本那張卡。
+  const leaveBtn =
+    carried &&
+    h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        onClick: () => {
+          messages.length = 0;
+          markReturning(carried.id);
+          if (cameFromCard) history.back();
+          else location.replace(href(`card/${carried.id}`));
+        },
+      },
+      '就此別過',
+    );
+  const question =
+    carried &&
+    h(
+      'div',
+      { class: 'zen__question' },
+      h('p', { class: 'zen__question-text' }, carried.inquiry),
+      h('p', { class: 'small muted zen__question-from' }, '參參提問・', h('a', { href: href(`card/${carried.id}`) }, carried.title)),
+      h('div', { class: 'btn-row zen__question-actions' }, stillBtn, leaveBtn),
+    );
   function setStill(on) {
     if (on) root.dataset.still = 'on';
     else delete root.dataset.still;
@@ -80,7 +113,7 @@ export async function master(ctx) {
   const log = h('div', { class: 'zen__log', role: 'log', 'aria-live': 'polite', 'aria-label': '這一次的對談' });
   const status = h('p', { class: 'small zen__status', role: 'status' });
   const input = h('textarea', { id: 'master-say', rows: '3', required: true });
-  const send = h('button', { class: 'btn btn--primary', type: 'submit' }, '說');
+  const send = h('button', { class: carried ? 'btn' : 'btn btn--primary', type: 'submit' }, '說');
   // 使用者表示想告一段落時，邀請一次（只一次）；不強迫，也不替他結束。
   const invite = h('p', { class: 'zen__invite', hidden: true }, '這一念，不妨留在這裡。');
   let invited = false;
@@ -96,7 +129,7 @@ export async function master(ctx) {
       demo
         ? '接下來你說的話會送到本機的測試服務（不是 AI）處理後回覆。'
         : '接下來這一次對談的內容會送到參參的後端，再交給 AI 模型處理，才能回應與收束。',
-      '只處理當次必要的對談，不會自動保存原始對話；只有你按「留下」的作品會存在這台裝置。',
+      '完整對談不會自動保存。你選擇留下的作品可能包含畫面上可見的對談片段。',
     ),
     h(
       'div',
@@ -286,7 +319,8 @@ export async function master(ctx) {
       'figure',
       { class: 'zen__scene' },
       h('div', { class: 'zen__frame' }, picture),
-      h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, stillBtn, backBtn),
+      h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, !carried && stillBtn, backBtn),
+      question,
     ),
     h(
       'div',
@@ -297,7 +331,8 @@ export async function master(ctx) {
         demo
           ? '這是示範對談：尚未接上 AI，回覆是固定的幾句現代擬寫提問，不是任何禪師的原話，也不代表其思想。'
           : '回應由 AI 模擬，不是真人，也不是宗門老師。',
-        remote ? ' 對談不會被自動保存，離開此頁即消失。' : ' 對談不會被保存，也不會送出，離開此頁即消失。',
+        remote ? ' 完整對談離開禪室後即消失。' : ' 對談不會送出，完整對談離開禪室後即消失。',
+        '你選擇留下的作品可能保留其中可見的片段。',
         '若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
       ),
       log,

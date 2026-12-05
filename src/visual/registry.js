@@ -66,9 +66,10 @@ export const GENERATORS = {
 };
 
 const DOT = { author: '點點（Codex）', source: '參參專案原創參數化 SVG', license: '參參專案內部使用', aiGenerated: true };
-const CLAUDE = { author: 'Claude Code（程式產生）', license: '專案內部占位使用', aiGenerated: true, placeholder: true };
+// 意象示意與禪室的景：點點的手刻向量路徑（Issue #11 交付，src/visual/handcut-motifs.js），還在審查中，所以仍標暫用。
+const HANDCUT = { author: '點點（Codex）', license: '參參專案內部使用', aiGenerated: true, placeholder: true };
 
-/** 程式裡內建的素材：點點的庭園素材（36 石、18 砂紋），以及 Claude Code 的占位（意象示意、禪室的景）。 */
+/** 程式裡內建的素材：點點的庭園素材（36 石、18 砂紋），以及點點的手刻意象示意與禪室的景（審查中）。 */
 export function builtinAssets() {
   const raw = [];
   for (const style of Object.keys(STYLES)) {
@@ -82,10 +83,10 @@ export function builtinAssets() {
     }
   }
   for (const key of MOTIF_KEYS) {
-    raw.push({ ...CLAUDE, id: `motif-${key}`, category: 'motif', style: 'woodcut', motifs: [key], alt: motifAlt(key), source: 'src/visual/motifs.js', generator: { name: 'motif', key } });
+    raw.push({ ...HANDCUT, id: `motif-${key}`, category: 'motif', style: 'woodcut', motifs: [key], alt: motifAlt(key), source: 'src/visual/motifs.js', generator: { name: 'motif', key } });
   }
   for (const key of SCENE_IDS) {
-    raw.push({ ...CLAUDE, id: `zen-scene-${key}`, category: 'scene', style: 'woodcut', motifs: [SCENES[key].visual], alt: SCENES[key].alt, source: 'src/zen/scenes.js', generator: { name: 'scene', key } });
+    raw.push({ ...HANDCUT, id: `zen-scene-${key}`, category: 'scene', style: 'woodcut', motifs: [SCENES[key].visual], alt: SCENES[key].alt, source: 'src/zen/scenes.js', generator: { name: 'scene', key } });
   }
   return raw.map((a) => normalizeAsset(a));
 }

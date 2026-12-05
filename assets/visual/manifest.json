@@ -1,5 +1,1775 @@
 {
-  "note": "點點交付的原創圖像登錄在這裡（檔案放 assets/visual/ 或 assets/illustrations/）。欄位與做法見 docs/VISUAL_DNA.md。目前還沒有任何一件。",
+  "note": "參參 Issue #11 本地手刻線條審查稿。六幅構圖修整以 revision: 2 標記，節點與素材 ID 沿用。",
   "version": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "ill-awakening",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-awakening.svg",
+      "motifs": [
+        "window",
+        "moon"
+      ],
+      "style": "woodcut",
+      "alt": "黑色折屏之間裂出一道天光，光線穿過門檻。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-buddhanature",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-buddhanature.svg",
+      "motifs": [
+        "leaf",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "裂殼向兩側打開，幼芽在黑土上成形。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-chan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-chan.svg",
+      "motifs": [
+        "leaf",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "祖師傳承以分枝的活樹表現，根與枝同時入畫。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-compassion",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-compassion.svg",
+      "motifs": [
+        "water",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "兩側伸來的手共同承住將墜落的水珠。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-concept-karesansui",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-concept-karesansui.svg",
+      "motifs": [
+        "stone",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "一片耙砂跨過三塊立石，近處緣側框住視線。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-concept-ordinary-mind",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-concept-ordinary-mind.svg",
+      "motifs": [
+        "tea",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "門口斜靠一把掃帚，剛掃過的地面上還剩一葉。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-dependent",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-dependent.svg",
+      "motifs": [
+        "water",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "三個落點的水波在同一片水面相交。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-emptiness",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-emptiness.svg",
+      "motifs": [
+        "tea",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "陶土、雙手留下的拉坯線與一只未封口的器皿相接。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-impermanence",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-impermanence.svg",
+      "motifs": [
+        "leaf",
+        "cloud"
+      ],
+      "style": "woodcut",
+      "alt": "從枝頭到地上，葉由完整、翻側到碎裂。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-no-abiding",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-no-abiding.svg",
+      "motifs": [
+        "water",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "一片葉穿過兩岸的轉折，水線並不因它停住。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-no-form",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-no-form.svg",
+      "motifs": [
+        "window",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "上方一枝黑影，下方的水面把枝葉折成數段。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-no-self",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-no-self.svg",
+      "motifs": [
+        "water",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "沙上足印一枚枚被潮線掩過。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-no-thought",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-no-thought.svg",
+      "motifs": [
+        "water",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "一滴水起而不住，水紋向畫面一側漸薄。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-samadhi-wisdom",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-samadhi-wisdom.svg",
+      "motifs": [
+        "moon",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "黑底上的白焰與光域由同一盞燈展開。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-words",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-words.svg",
+      "motifs": [
+        "moon",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "展開的書卷壓在近處，紙緣之外另有一輪月。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-diamond",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-diamond.svg",
+      "motifs": [
+        "water",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "一隻張開的手拂過經頁，手心與書頁之間留有間隙。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-bodhidharma",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-bodhidharma.svg",
+      "motifs": [
+        "stone",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "岩壁以黑面自左逼近，洞口內一個小小的背影面壁。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-dahui",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-dahui.svg",
+      "motifs": [
+        "leaf",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "斜展的信札留下文字刻痕，在一道無字缺口突然終止。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-hongzhi",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-hongzhi.svg",
+      "motifs": [
+        "moon",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "滿月映在一面不動的水鏡，岸際暗而月輪清楚。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-huineng",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-huineng.svg",
+      "motifs": [
+        "tea",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "米碓的槓桿踏向粗石臼，散米留在腳邊。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-master-huairang",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-master-huairang.svg",
+      "motifs": [
+        "stone",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "山庵前一隻伸出的手停在磚上，提示從手勢開始。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-master-mazu",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-master-mazu.svg",
+      "motifs": [
+        "mountain",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "兩重山稜錯開，一條踏徑自近坡分岔，僧人停在轉折處。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-master-nanquan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-master-nanquan.svg",
+      "motifs": [
+        "mountain",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "低矮的山腳下，兩人分坐粗編蓆上，席間留空。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-master-xiangyan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-master-xiangyan.svg",
+      "motifs": [
+        "bamboo",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "束起的紙頁被擱在畫角，遠處竹與草占據另一側。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-zhaozhou",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-zhaozhou.svg",
+      "motifs": [
+        "window",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "半扇院門在右，一道婆娑柏影橫越低門檻，左側留下可步入的白庭。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-koan-flower",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-flower.svg",
+      "motifs": [
+        "leaf",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "手指拈起花梗，花瓣周圍保持空白。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-mu",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-mu.svg",
+      "motifs": [
+        "empty",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "門檻旁蹲著一隻小狗，牠仰頭望向沒有人的門內。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-ordinary-mind",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-ordinary-mind.svg",
+      "motifs": [
+        "tea",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "水壺正倒入碗中，兩隻影子從畫幅之外伸入。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-polishing-tile",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-polishing-tile.svg",
+      "motifs": [
+        "stone",
+        "moon"
+      ],
+      "style": "woodcut",
+      "alt": "粗磚與光潔圓鏡隔著一道空隙，磚的稜角留下刀痕。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-tree",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-tree.svg",
+      "motifs": [
+        "leaf",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "一道低牆前只立一株柏；樹冠伸出牆上，樹根落在庭中。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-xiangyan-bamboo",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-xiangyan-bamboo.svg",
+      "motifs": [
+        "bamboo",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "瓦片自左下飛來，在竹節旁留下細短的裂聲白線。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-koan-zhaozhou-tea",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-koan-zhaozhou-tea.svg",
+      "motifs": [
+        "tea",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "三只粗陶碗各有碗形與釉痕，入口卻是同一片白。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-poem-cloud",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-poem-cloud.svg",
+      "motifs": [
+        "cloud",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "溪水停在岸邊，坐者望著山谷中從墨色裡抬起的雲氣。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-poem-diamond-gatha",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-poem-diamond-gatha.svg",
+      "motifs": [
+        "water",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "閃電裂過薄影，三枚泡影有不等粗細與斷口，葉尖掛露。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-poem-oxherding-search",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-poem-oxherding-search.svg",
+      "motifs": [
+        "leaf",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "牧童俯身撥草，左右高草遮住遠路，畫中不見牛。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-poem-snow",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-poem-snow.svg",
+      "motifs": [
+        "water",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "兩道雪山以深淺不同的斷刻和留白退入遠處，寒江上留一葉孤舟、一位笠翁與垂釣線。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-poem-xinxinming-circle",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-poem-xinxinming-circle.svg",
+      "motifs": [
+        "circle",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "四塊黑印環繞一個完整白圓，圓周由旁側墨面顯出。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-enso",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-enso.svg",
+      "motifs": [
+        "circle",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "一筆墨圓由濃入乾，右下留一段未合上的口。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-ox",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-ox.svg",
+      "motifs": [
+        "leaf",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "牛的寬額與外彎雙角朝向觀者，牽繩沉成弧線，站立牧童走在牛肩側。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-painting-six-persimmons",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-painting-six-persimmons.svg",
+      "motifs": [
+        "leaf",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "六顆柿子各有獨立輪廓與蒂向：兩顆濃墨、一顆中墨、兩顆刻紋薄墨、一顆近白。",
+      "author": "Codex／參參",
+      "source": "參參專案原創，依首輯文字記錄重繪",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-wabi",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-wabi.svg",
+      "motifs": [
+        "tea",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "矮陶罐偏向一側；三道燒痕與一道裂紋保留下來。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-huatou",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-huatou.svg",
+      "motifs": [
+        "empty",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "一道細繩自上方懸落，在結的前方停住。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-practice-zazen",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-practice-zazen.svg",
+      "motifs": [
+        "empty",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "正面坐姿落在寬扁的蒲團上，兩側留出等量空間。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-practice",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-practice.svg",
+      "motifs": [
+        "tea",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "衣袖捲起，在一盞日光下擰洗布巾。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-silent",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-silent.svg",
+      "motifs": [
+        "moon",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "開著的窗洞並不全亮，一束斜光落在幽暗的空室。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-chungtai",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-chungtai.svg",
+      "motifs": [
+        "mountain",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "居中的多層高塔以長直白線分出塔身，前方階梯漸寬。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-daisenin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-daisenin.svg",
+      "motifs": [
+        "stone",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "高石居畫脊，乾流繞過小橋與舟形石，最後流入右側留白。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-daitokuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-daitokuji.svg",
+      "motifs": [
+        "tea",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "層層屋脊讓視線穿入塔頭之間，近處一盞茶接住巷道。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-ddm-jinshan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-ddm-jinshan.svg",
+      "motifs": [
+        "mountain",
+        "cloud"
+      ],
+      "style": "woodcut",
+      "alt": "低屋嵌在金山坡地，白霧在遠坡和近山間橫過。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-eiheiji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-eiheiji.svg",
+      "motifs": [
+        "mountain",
+        "bamboo"
+      ],
+      "style": "woodcut",
+      "alt": "深林夾住上行迴廊，連續的廊柱逐段縮入暗處。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-engakuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-engakuji.svg",
+      "motifs": [
+        "stone",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "舍利殿剪影與近處洪鐘隔著空地相對。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-genkoan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-genkoan.svg",
+      "motifs": [
+        "window",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "一圓一方兩扇窗各取一截枝葉，框切出不同觀看方式。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-ginkakuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-ginkakuji.svg",
+      "motifs": [
+        "water",
+        "window",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "兩層觀音殿以偏側角度立在右岸，疊簷折入背山，左下只有鬆散的水中倒影（策展示意）。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-temple-kenchoji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-kenchoji.svg",
+      "motifs": [
+        "window",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "三座山門從近到遠層疊，石板踏路在門洞間收窄，鐘立在深處。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-kenninji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-kenninji.svg",
+      "motifs": [
+        "cloud",
+        "tea"
+      ],
+      "style": "woodcut",
+      "alt": "斜捲的風和折入畫幅的雷，在茶盞上方相遇。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-kotoin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-kotoin.svg",
+      "motifs": [
+        "leaf",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "向遠處收窄的石板徑穿過楓影，石燈籠偏在邊緣。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-lingquan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-lingquan.svg",
+      "motifs": [
+        "mountain",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "月眉形山脊下四條山線匯向一座小道場，取意於四大法脈。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-manpukuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-manpukuji.svg",
+      "motifs": [
+        "water",
+        "tea"
+      ],
+      "style": "woodcut",
+      "alt": "報時木魚懸在橫梁下，木紋沿著魚身，魚尾上翹。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-myoshinji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-myoshinji.svg",
+      "motifs": [
+        "circle",
+        "cloud"
+      ],
+      "style": "woodcut",
+      "alt": "梵鐘在下，畫作中抽取的盤龍在上，兩者隔著一道橫梁。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-nanzenji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-nanzenji.svg",
+      "motifs": [
+        "water",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "磚砌水路的連拱橫過畫面，山門從拱隙露出。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-nongchan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-nongchan.svg",
+      "motifs": [
+        "water",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "水月道場取一條低平長廊與長倒影，水面自畫心往下展開。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-ryoanji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-ryoanji.svg",
+      "motifs": [
+        "tea",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "鏡容池由枝影包圍，近處方口蹲踞把視線拉回岸邊。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-ryogenin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-ryogenin.svg",
+      "motifs": [
+        "window",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "方丈的走廊像折頁，隔出大小有別的庭景。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-ryoginan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-ryoginan.svg",
+      "motifs": [
+        "window",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "斜視的方丈由三側不同明暗的庭地環抱。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-saihoji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-saihoji.svg",
+      "motifs": [
+        "leaf",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "下段苔岸繞著池，畫上方另開一段林坡，兩者由一條窄徑相接。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-shodenji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-shodenji.svg",
+      "motifs": [
+        "window",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "人在深色緣側內，從長窗向外看見刈込、矮牆與比叡山。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-shokokuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-shokokuji.svg",
+      "motifs": [
+        "cloud",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "長卷在法堂簷下向兩側展開，以刻線暗示五山文學與水墨。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-sojiji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-sojiji.svg",
+      "motifs": [
+        "mountain",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "兩岸隔水，兩座山門朝向渡船，船後的水痕沿水勢散開。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-taizoin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-taizoin.svg",
+      "motifs": [
+        "water",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "葫蘆與鯰魚斜向交會，重新安排〈瓢鮎圖〉的提問。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-tenryuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-tenryuji.svg",
+      "motifs": [
+        "water",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "曹源池取寬闊的水帶，對岸石組在嵐山借景下顯得小。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-tiannan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-tiannan.svg",
+      "motifs": [
+        "mountain",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "坡道及竹林讓出一塊乾淨的禪堂空間，以靜坐道場為構圖主題。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-tofukuji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-tofukuji.svg",
+      "motifs": [
+        "leaf",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "通天橋被兩岸楓冠夾抱，橋下溪谷垂直下沉。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-xiangguang",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-xiangguang.svg",
+      "motifs": [
+        "leaf",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "三冊經書與一方燈照出的桌面，取意於尼眾教育。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-yunlai",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-yunlai.svg",
+      "motifs": [
+        "cloud",
+        "window"
+      ],
+      "style": "woodcut",
+      "alt": "雲影斷續穿過樓列，只有一扇較低的小窗裡有人靜坐。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-zhaiming",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-zhaiming.svg",
+      "motifs": [
+        "window",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "曲脊古寺與平頂禪堂隔著庭地，散置的石板把兩邊接起來。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-temple-zuihoin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-temple-zuihoin.svg",
+      "motifs": [
+        "stone",
+        "circle"
+      ],
+      "style": "woodcut",
+      "alt": "近乎俯視的石十字壓在炭黑庭地，砂痕由四方移入。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-daisenin-shoin",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-daisenin-shoin.svg",
+      "motifs": [
+        "stone",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "曲尺形庭內，乾瀑、橋、舟形石與砂堆沿折線排開。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-ginkakuji-ginshadan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-ginkakuji-ginshadan.svg",
+      "motifs": [
+        "moon",
+        "water"
+      ],
+      "style": "woodcut",
+      "alt": "低台砂紋整齊成線，削頂的砂錐在側方立起。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-kenninji-daioen",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-kenninji-daioen.svg",
+      "motifs": [
+        "stone",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "砂面幾乎全白，左側石苔在寬屋簷下聚成一小島。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-nanzenji-hojo",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-nanzenji-hojo.svg",
+      "motifs": [
+        "stone",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "牆邊聚著由大到小的樹石，前方只留下低低幾道砂線。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-ryoanji-hojo",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-ryoanji-hojo.svg",
+      "motifs": [
+        "stone",
+        "empty"
+      ],
+      "style": "woodcut",
+      "alt": "十五塊石分成五組，石影被白砂隔開，後方一線油土牆。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-ryogenin-totekiko",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-ryogenin-totekiko.svg",
+      "motifs": [
+        "water",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "窄壺庭夾在兩片黑廊影之間，五石分兩組，共有兩叢同心紋。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-ryoginan",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-ryoginan.svg",
+      "motifs": [
+        "stone",
+        "cloud"
+      ],
+      "style": "woodcut",
+      "alt": "三聯畫各留一種砂面：白場、龍的翻浪、與護幼故事的兩端。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-saihoji-karesansui",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-saihoji-karesansui.svg",
+      "motifs": [
+        "stone",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "三段枯瀧石組沿林坡下降，跌落的白線從石縫間穿過。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-shodenji",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-shodenji.svg",
+      "motifs": [
+        "leaf",
+        "water",
+        "mountain"
+      ],
+      "style": "woodcut",
+      "alt": "斜俯視的乾砂自左下打開，矮牆對角拉過畫面，三組刈込呈三、五、七的節奏，遠山只露一角（策展示意）。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-garden-taizoin-motonobu",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-taizoin-motonobu.svg",
+      "motifs": [
+        "stone",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "常綠樹壓住遠景，近處石橋把龜島、蓬萊與枯瀧串成一幅長景。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "ill-garden-tofukuji-hojo",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-tofukuji-hojo.svg",
+      "motifs": [
+        "stone",
+        "circle",
+        "leaf"
+      ],
+      "style": "woodcut",
+      "alt": "左下的方踏石在苔地上由密至疏，右側獨立砂地保留七枚圓柱石（策展示意）。",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "revision": 2
+    },
+    {
+      "id": "ill-garden-zuihoin-dokuzatei",
+      "category": "illustration",
+      "file": "assets/visual/illustrations/ill-garden-zuihoin-dokuzatei.svg",
+      "motifs": [
+        "water",
+        "stone"
+      ],
+      "style": "woodcut",
+      "alt": "砂紋大弧一道道繞過向右延伸的半島石列。（策展示意）",
+      "author": "Codex／參參",
+      "source": "參參專案原創向量構圖",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": true,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    }
+  ]
 }

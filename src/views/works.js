@@ -65,7 +65,7 @@ export async function works(ctx) {
       h('span', { class: 'badge' }, '參參現代創作・本機示範'),
       !ctx.store.persistent && h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。'),
     ),
-    h('p', { class: 'small muted prose' }, '這裡只有作品和你選的意象，沒有對談內容；對談離開禪室就消失了，回不來。'),
+    h('p', { class: 'small muted prose' }, '這裡只收藏你留下的作品。作品可能含對談片段，匯出時會一併帶走。完整對談離開禪室後即消失。'),
     items.length
       ? h('ul', { class: 'art__list' }, items)
       : h('p', { class: 'muted', style: 'margin-top:1.4rem' }, '還沒有收下什麼。', h('a', { href: href('master') }, '去禪室坐一會兒'), '，談過之後按「今日至此」，可以留下一件。'),

@@ -4,6 +4,8 @@ import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
 import { accountsSection, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
+import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
+import { visualForNode } from '../visual/for-node.js';
 
 const DEPTHS = [
   { key: 'short', label: '30 秒' },
@@ -18,6 +20,7 @@ const PROVENANCE_LABEL = {
   'claude-candidate': 'Claude Code 提出的候選（尚未經點點確認）',
   'claude-demo': 'Claude Code 示範內容',
   'claude-draft': 'Claude Code 依一般知識撰寫的草稿（未查核）',
+  'diandian-brief': '點點交付的原典定位與文案',
 };
 
 /** 以空行分段。 */
@@ -59,11 +62,38 @@ async function pathBar(ctx, node, query) {
   );
 }
 
+async function cardArt(ctx, node) {
+  if (!ctx.visuals) return null;
+  const visual = visualForNode(await ctx.visuals(), node, { dedicatedOnly: true });
+  if (visual?.asset.category !== 'illustration' || visual.asset.source.type !== 'file') return null;
+
+  const figure = h('figure', { class: 'card-page__art' });
+  figure.append(
+    h('img', {
+      src: visual.asset.source.path,
+      alt: visual.alt,
+      width: '600',
+      height: '400',
+      decoding: 'async',
+      onError: () => figure.remove(),
+    }),
+  );
+  if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, visual.label));
+  return figure;
+}
+
 export async function card(ctx, route) {
   const node = await ctx.repo.getNode(route.params.id);
   if (!node) return notFound();
   await ctx.history.record(node.id);
   const related = await ctx.repo.getRelated(node.id);
+
+  // 帶這一問，坐一會（Issue #14）：只有名單上的卡有；網址只帶這張卡的固定 ID。
+  const sit =
+    sitSource(node.id) && node.inquiry
+      ? h('a', { class: 'btn btn--primary', href: href('master', { from: node.id }), onClick: () => markLeavingCard(node.id) }, '帶這一問，坐一會')
+      : null;
+  if (sit && returnedFromSit(node.id)) sit.setAttribute('data-return-focus', '');
 
   const layers = {
     short: h(
@@ -77,7 +107,8 @@ export async function card(ctx, route) {
           h('footer', null, node.attribution ?? (node.sources[0] ? `《${node.sources[0].work}》${node.sources[0].locator ?? ''}` : '')),
         ),
       node.reading.short !== node.summary && h('p', { class: 'reading-short prose' }, node.reading.short),
-      node.inquiry && h('p', { class: 'inquiry' }, h('small', null, '參'), node.inquiry),
+      node.inquiry && h('p', { class: 'inquiry' }, h('small', null, sit ? '參參提問' : '參'), node.inquiry),
+      sit && h('p', { class: 'sit-onward' }, sit),
     ),
     medium: h(
       'section',
@@ -168,6 +199,7 @@ export async function card(ctx, route) {
         // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。
         (node.type === 'temple' || node.type === 'garden') && h('a', { class: 'btn', href: href('pick', { at: node.id }) }, '在這裡拾一則'),
       ),
+      await cardArt(ctx, node),
       layers.short,
       layers.medium,
       layers.deep,

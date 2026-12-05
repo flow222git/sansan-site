@@ -1,6 +1,5 @@
 // 化境集：使用者自己決定收下來的作品（詩、畫、庭）。
 // 私人資料：和收藏放在同一個個人儲存裡（只在這台裝置），會跟著山房的「匯出一份」與「全部刪除」。
-// 只存作品本身與使用者選的意象；不存對談內容。
 import { sanitizeBrief, isSeed, MODES } from '../art/brief.js';
 import { sanitizeWork } from '../art/engine.js';
 

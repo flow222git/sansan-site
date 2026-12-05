@@ -1,71 +1,680 @@
 {
-  "note": "內容節點 → 意象的對應（隨意逛逛的相遇卡用）。目前全部是 Claude Code 的暫定版，等點點的策展映射。nodes：個別指定（motifs 依序嘗試；也可以用 asset 直接指定一張登錄過的素材 id）。types：沒有個別指定的節點，依類型從這幾個意象裡取一個（由節點 id 決定，固定不變）。做法見 docs/VISUAL_DNA.md。",
+  "note": "88 張相遇卡各有明確專屬圖。motifs 保留作相容備援。",
   "version": 1,
-  "status": "provisional",
+  "status": "curated-review",
   "types": {
-    "concept": ["circle", "empty", "moon", "water"],
-    "text": ["leaf", "water"],
-    "master": ["mountain", "stone", "cloud", "bamboo"],
-    "koan": ["circle", "empty", "leaf"],
-    "poem": ["moon", "cloud", "water", "mountain"],
-    "painting": ["circle", "leaf"],
-    "culture": ["tea", "leaf"],
-    "practice": ["stone", "tea", "circle"],
-    "temple": ["mountain", "cloud", "bamboo", "window", "leaf", "moon"],
-    "garden": ["stone", "water"]
+    "concept": [
+      "circle",
+      "empty",
+      "moon",
+      "water"
+    ],
+    "text": [
+      "leaf",
+      "water"
+    ],
+    "master": [
+      "mountain",
+      "stone",
+      "cloud",
+      "bamboo"
+    ],
+    "koan": [
+      "circle",
+      "empty",
+      "leaf"
+    ],
+    "poem": [
+      "moon",
+      "cloud",
+      "water",
+      "mountain"
+    ],
+    "painting": [
+      "circle",
+      "leaf"
+    ],
+    "culture": [
+      "tea",
+      "leaf"
+    ],
+    "practice": [
+      "stone",
+      "tea",
+      "circle"
+    ],
+    "temple": [
+      "mountain",
+      "cloud",
+      "bamboo",
+      "window",
+      "leaf",
+      "moon"
+    ],
+    "garden": [
+      "stone",
+      "water"
+    ]
   },
   "nodes": {
-    "awakening": { "motifs": ["moon"] },
-    "buddhanature": { "motifs": ["circle"] },
-    "chan": { "motifs": ["mountain"] },
-    "compassion": { "motifs": ["water"] },
-    "concept-karesansui": { "motifs": ["stone", "water"] },
-    "concept-ordinary-mind": { "motifs": ["tea"] },
-    "dependent": { "motifs": ["water"] },
-    "emptiness": { "motifs": ["empty"] },
-    "impermanence": { "motifs": ["leaf"] },
-    "no-abiding": { "motifs": ["cloud"] },
-    "no-form": { "motifs": ["cloud"] },
-    "no-self": { "motifs": ["empty"] },
-    "no-thought": { "motifs": ["water"] },
-    "samadhi-wisdom": { "motifs": ["circle"] },
-    "words": { "motifs": ["moon"] },
-    "diamond": { "motifs": ["water"] },
-    "bodhidharma": { "motifs": ["stone"] },
-    "dahui": { "motifs": ["circle"] },
-    "hongzhi": { "motifs": ["moon"] },
-    "huineng": { "motifs": ["leaf"] },
-    "master-huairang": { "motifs": ["stone"] },
-    "master-mazu": { "motifs": ["mountain"] },
-    "master-nanquan": { "motifs": ["cloud"] },
-    "master-xiangyan": { "motifs": ["bamboo"] },
-    "zhaozhou": { "motifs": ["tea"] },
-    "koan-flower": { "motifs": ["leaf"] },
-    "koan-mu": { "motifs": ["empty"] },
-    "koan-ordinary-mind": { "motifs": ["window"] },
-    "koan-polishing-tile": { "motifs": ["stone"] },
-    "koan-tree": { "motifs": ["leaf"] },
-    "koan-xiangyan-bamboo": { "motifs": ["bamboo"] },
-    "koan-zhaozhou-tea": { "motifs": ["tea"] },
-    "poem-cloud": { "motifs": ["cloud", "water"] },
-    "poem-diamond-gatha": { "motifs": ["water"] },
-    "poem-oxherding-search": { "motifs": ["mountain"] },
-    "poem-snow": { "motifs": ["empty"] },
-    "poem-xinxinming-circle": { "motifs": ["circle"] },
-    "enso": { "motifs": ["circle"] },
-    "ox": { "motifs": ["mountain"] },
-    "painting-six-persimmons": { "motifs": ["leaf"] },
-    "wabi": { "motifs": ["tea"] },
-    "huatou": { "motifs": ["circle"] },
-    "practice-zazen": { "motifs": ["stone"] },
-    "practice": { "motifs": ["tea"] },
-    "silent": { "motifs": ["moon"] },
-    "temple-genkoan": { "motifs": ["window"] },
-    "temple-ginkakuji": { "motifs": ["moon"] },
-    "temple-ryoanji": { "motifs": ["stone"] },
-    "temple-saihoji": { "motifs": ["leaf"] },
-    "garden-ginkakuji-ginshadan": { "motifs": ["moon", "water"] },
-    "garden-ryoanji-hojo": { "motifs": ["stone"] },
-    "garden-ryogenin-totekiko": { "motifs": ["water"] }
+    "awakening": {
+      "asset": "ill-awakening",
+      "motifs": [
+        "window",
+        "moon"
+      ]
+    },
+    "buddhanature": {
+      "asset": "ill-buddhanature",
+      "motifs": [
+        "leaf",
+        "stone"
+      ]
+    },
+    "chan": {
+      "asset": "ill-chan",
+      "motifs": [
+        "leaf",
+        "mountain"
+      ]
+    },
+    "compassion": {
+      "asset": "ill-compassion",
+      "motifs": [
+        "water",
+        "leaf"
+      ]
+    },
+    "concept-karesansui": {
+      "asset": "ill-concept-karesansui",
+      "motifs": [
+        "stone",
+        "water"
+      ]
+    },
+    "concept-ordinary-mind": {
+      "asset": "ill-concept-ordinary-mind",
+      "motifs": [
+        "tea",
+        "empty"
+      ]
+    },
+    "dependent": {
+      "asset": "ill-dependent",
+      "motifs": [
+        "water",
+        "circle"
+      ]
+    },
+    "emptiness": {
+      "asset": "ill-emptiness",
+      "motifs": [
+        "tea",
+        "stone"
+      ]
+    },
+    "impermanence": {
+      "asset": "ill-impermanence",
+      "motifs": [
+        "leaf",
+        "cloud"
+      ]
+    },
+    "no-abiding": {
+      "asset": "ill-no-abiding",
+      "motifs": [
+        "water",
+        "leaf"
+      ]
+    },
+    "no-form": {
+      "asset": "ill-no-form",
+      "motifs": [
+        "window",
+        "water"
+      ]
+    },
+    "no-self": {
+      "asset": "ill-no-self",
+      "motifs": [
+        "water",
+        "stone"
+      ]
+    },
+    "no-thought": {
+      "asset": "ill-no-thought",
+      "motifs": [
+        "water",
+        "empty"
+      ]
+    },
+    "samadhi-wisdom": {
+      "asset": "ill-samadhi-wisdom",
+      "motifs": [
+        "moon",
+        "empty"
+      ]
+    },
+    "words": {
+      "asset": "ill-words",
+      "motifs": [
+        "moon",
+        "empty"
+      ]
+    },
+    "diamond": {
+      "asset": "ill-diamond",
+      "motifs": [
+        "water",
+        "empty"
+      ]
+    },
+    "bodhidharma": {
+      "asset": "ill-bodhidharma",
+      "motifs": [
+        "stone",
+        "empty"
+      ]
+    },
+    "dahui": {
+      "asset": "ill-dahui",
+      "motifs": [
+        "leaf",
+        "empty"
+      ]
+    },
+    "hongzhi": {
+      "asset": "ill-hongzhi",
+      "motifs": [
+        "moon",
+        "water"
+      ]
+    },
+    "huineng": {
+      "asset": "ill-huineng",
+      "motifs": [
+        "tea",
+        "leaf"
+      ]
+    },
+    "master-huairang": {
+      "asset": "ill-master-huairang",
+      "motifs": [
+        "stone",
+        "mountain"
+      ]
+    },
+    "master-mazu": {
+      "asset": "ill-master-mazu",
+      "motifs": [
+        "mountain",
+        "water"
+      ]
+    },
+    "master-nanquan": {
+      "asset": "ill-master-nanquan",
+      "motifs": [
+        "mountain",
+        "stone"
+      ]
+    },
+    "master-xiangyan": {
+      "asset": "ill-master-xiangyan",
+      "motifs": [
+        "bamboo",
+        "leaf"
+      ]
+    },
+    "zhaozhou": {
+      "asset": "ill-zhaozhou",
+      "motifs": [
+        "window",
+        "leaf"
+      ]
+    },
+    "koan-flower": {
+      "asset": "ill-koan-flower",
+      "motifs": [
+        "leaf",
+        "empty"
+      ]
+    },
+    "koan-mu": {
+      "asset": "ill-koan-mu",
+      "motifs": [
+        "empty",
+        "window"
+      ]
+    },
+    "koan-ordinary-mind": {
+      "asset": "ill-koan-ordinary-mind",
+      "motifs": [
+        "tea",
+        "water"
+      ]
+    },
+    "koan-polishing-tile": {
+      "asset": "ill-koan-polishing-tile",
+      "motifs": [
+        "stone",
+        "moon"
+      ]
+    },
+    "koan-tree": {
+      "asset": "ill-koan-tree",
+      "motifs": [
+        "leaf",
+        "window"
+      ]
+    },
+    "koan-xiangyan-bamboo": {
+      "asset": "ill-koan-xiangyan-bamboo",
+      "motifs": [
+        "bamboo",
+        "stone"
+      ]
+    },
+    "koan-zhaozhou-tea": {
+      "asset": "ill-koan-zhaozhou-tea",
+      "motifs": [
+        "tea",
+        "empty"
+      ]
+    },
+    "poem-cloud": {
+      "asset": "ill-poem-cloud",
+      "motifs": [
+        "cloud",
+        "water"
+      ]
+    },
+    "poem-diamond-gatha": {
+      "asset": "ill-poem-diamond-gatha",
+      "motifs": [
+        "water",
+        "leaf"
+      ]
+    },
+    "poem-oxherding-search": {
+      "asset": "ill-poem-oxherding-search",
+      "motifs": [
+        "leaf",
+        "mountain"
+      ]
+    },
+    "poem-snow": {
+      "asset": "ill-poem-snow",
+      "motifs": [
+        "water",
+        "mountain"
+      ]
+    },
+    "poem-xinxinming-circle": {
+      "asset": "ill-poem-xinxinming-circle",
+      "motifs": [
+        "circle",
+        "empty"
+      ]
+    },
+    "enso": {
+      "asset": "ill-enso",
+      "motifs": [
+        "circle",
+        "empty"
+      ]
+    },
+    "ox": {
+      "asset": "ill-ox",
+      "motifs": [
+        "leaf",
+        "empty"
+      ]
+    },
+    "painting-six-persimmons": {
+      "asset": "ill-painting-six-persimmons",
+      "motifs": [
+        "leaf",
+        "empty"
+      ]
+    },
+    "wabi": {
+      "asset": "ill-wabi",
+      "motifs": [
+        "tea",
+        "stone"
+      ]
+    },
+    "huatou": {
+      "asset": "ill-huatou",
+      "motifs": [
+        "empty",
+        "circle"
+      ]
+    },
+    "practice-zazen": {
+      "asset": "ill-practice-zazen",
+      "motifs": [
+        "empty",
+        "circle"
+      ]
+    },
+    "practice": {
+      "asset": "ill-practice",
+      "motifs": [
+        "tea",
+        "water"
+      ]
+    },
+    "silent": {
+      "asset": "ill-silent",
+      "motifs": [
+        "moon",
+        "window"
+      ]
+    },
+    "temple-genkoan": {
+      "asset": "ill-temple-genkoan",
+      "motifs": [
+        "window",
+        "leaf"
+      ]
+    },
+    "temple-ginkakuji": {
+      "asset": "ill-temple-ginkakuji",
+      "motifs": [
+        "water",
+        "window",
+        "mountain"
+      ]
+    },
+    "temple-ryoanji": {
+      "asset": "ill-temple-ryoanji",
+      "motifs": [
+        "tea",
+        "water"
+      ]
+    },
+    "temple-saihoji": {
+      "asset": "ill-temple-saihoji",
+      "motifs": [
+        "leaf",
+        "water"
+      ]
+    },
+    "garden-ginkakuji-ginshadan": {
+      "asset": "ill-garden-ginkakuji-ginshadan",
+      "motifs": [
+        "moon",
+        "water"
+      ]
+    },
+    "garden-ryoanji-hojo": {
+      "asset": "ill-garden-ryoanji-hojo",
+      "motifs": [
+        "stone",
+        "empty"
+      ]
+    },
+    "garden-ryogenin-totekiko": {
+      "asset": "ill-garden-ryogenin-totekiko",
+      "motifs": [
+        "water",
+        "stone"
+      ]
+    },
+    "temple-chungtai": {
+      "asset": "ill-temple-chungtai",
+      "motifs": [
+        "mountain",
+        "circle"
+      ]
+    },
+    "temple-daisenin": {
+      "asset": "ill-temple-daisenin",
+      "motifs": [
+        "stone",
+        "water"
+      ]
+    },
+    "temple-daitokuji": {
+      "asset": "ill-temple-daitokuji",
+      "motifs": [
+        "tea",
+        "window"
+      ]
+    },
+    "temple-ddm-jinshan": {
+      "asset": "ill-temple-ddm-jinshan",
+      "motifs": [
+        "mountain",
+        "cloud"
+      ]
+    },
+    "temple-eiheiji": {
+      "asset": "ill-temple-eiheiji",
+      "motifs": [
+        "mountain",
+        "bamboo"
+      ]
+    },
+    "temple-engakuji": {
+      "asset": "ill-temple-engakuji",
+      "motifs": [
+        "stone",
+        "circle"
+      ]
+    },
+    "temple-kenchoji": {
+      "asset": "ill-temple-kenchoji",
+      "motifs": [
+        "window",
+        "circle"
+      ]
+    },
+    "temple-kenninji": {
+      "asset": "ill-temple-kenninji",
+      "motifs": [
+        "cloud",
+        "tea"
+      ]
+    },
+    "temple-kotoin": {
+      "asset": "ill-temple-kotoin",
+      "motifs": [
+        "leaf",
+        "stone"
+      ]
+    },
+    "temple-lingquan": {
+      "asset": "ill-temple-lingquan",
+      "motifs": [
+        "mountain",
+        "water"
+      ]
+    },
+    "temple-manpukuji": {
+      "asset": "ill-temple-manpukuji",
+      "motifs": [
+        "water",
+        "tea"
+      ]
+    },
+    "temple-myoshinji": {
+      "asset": "ill-temple-myoshinji",
+      "motifs": [
+        "circle",
+        "cloud"
+      ]
+    },
+    "temple-nanzenji": {
+      "asset": "ill-temple-nanzenji",
+      "motifs": [
+        "water",
+        "stone"
+      ]
+    },
+    "temple-nongchan": {
+      "asset": "ill-temple-nongchan",
+      "motifs": [
+        "water",
+        "window"
+      ]
+    },
+    "temple-ryogenin": {
+      "asset": "ill-temple-ryogenin",
+      "motifs": [
+        "window",
+        "stone"
+      ]
+    },
+    "temple-ryoginan": {
+      "asset": "ill-temple-ryoginan",
+      "motifs": [
+        "window",
+        "stone"
+      ]
+    },
+    "temple-shodenji": {
+      "asset": "ill-temple-shodenji",
+      "motifs": [
+        "window",
+        "mountain"
+      ]
+    },
+    "temple-shokokuji": {
+      "asset": "ill-temple-shokokuji",
+      "motifs": [
+        "cloud",
+        "leaf"
+      ]
+    },
+    "temple-sojiji": {
+      "asset": "ill-temple-sojiji",
+      "motifs": [
+        "mountain",
+        "water"
+      ]
+    },
+    "temple-taizoin": {
+      "asset": "ill-temple-taizoin",
+      "motifs": [
+        "water",
+        "circle"
+      ]
+    },
+    "temple-tenryuji": {
+      "asset": "ill-temple-tenryuji",
+      "motifs": [
+        "water",
+        "mountain"
+      ]
+    },
+    "temple-tiannan": {
+      "asset": "ill-temple-tiannan",
+      "motifs": [
+        "mountain",
+        "empty"
+      ]
+    },
+    "temple-tofukuji": {
+      "asset": "ill-temple-tofukuji",
+      "motifs": [
+        "leaf",
+        "window"
+      ]
+    },
+    "temple-xiangguang": {
+      "asset": "ill-temple-xiangguang",
+      "motifs": [
+        "leaf",
+        "window"
+      ]
+    },
+    "temple-yunlai": {
+      "asset": "ill-temple-yunlai",
+      "motifs": [
+        "cloud",
+        "window"
+      ]
+    },
+    "temple-zhaiming": {
+      "asset": "ill-temple-zhaiming",
+      "motifs": [
+        "window",
+        "stone"
+      ]
+    },
+    "temple-zuihoin": {
+      "asset": "ill-temple-zuihoin",
+      "motifs": [
+        "stone",
+        "circle"
+      ]
+    },
+    "garden-daisenin-shoin": {
+      "asset": "ill-garden-daisenin-shoin",
+      "motifs": [
+        "stone",
+        "water"
+      ]
+    },
+    "garden-kenninji-daioen": {
+      "asset": "ill-garden-kenninji-daioen",
+      "motifs": [
+        "stone",
+        "empty"
+      ]
+    },
+    "garden-nanzenji-hojo": {
+      "asset": "ill-garden-nanzenji-hojo",
+      "motifs": [
+        "stone",
+        "leaf"
+      ]
+    },
+    "garden-ryoginan": {
+      "asset": "ill-garden-ryoginan",
+      "motifs": [
+        "stone",
+        "cloud"
+      ]
+    },
+    "garden-saihoji-karesansui": {
+      "asset": "ill-garden-saihoji-karesansui",
+      "motifs": [
+        "stone",
+        "mountain"
+      ]
+    },
+    "garden-shodenji": {
+      "asset": "ill-garden-shodenji",
+      "motifs": [
+        "leaf",
+        "water",
+        "mountain"
+      ]
+    },
+    "garden-taizoin-motonobu": {
+      "asset": "ill-garden-taizoin-motonobu",
+      "motifs": [
+        "stone",
+        "leaf"
+      ]
+    },
+    "garden-tofukuji-hojo": {
+      "asset": "ill-garden-tofukuji-hojo",
+      "motifs": [
+        "stone",
+        "circle",
+        "leaf"
+      ]
+    },
+    "garden-zuihoin-dokuzatei": {
+      "asset": "ill-garden-zuihoin-dokuzatei",
+      "motifs": [
+        "water",
+        "stone"
+      ]
+    }
   }
 }
