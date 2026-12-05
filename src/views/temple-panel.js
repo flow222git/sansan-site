@@ -1,4 +1,5 @@
 // 寺院卡片的專屬區塊：基本資料、參訪資訊、特色、不同性質的敘述、我的足跡。
+// 參訪資訊：開放時間與預約條件會變動，預設不抄錄，只引導到確認過的官網；沒有官網就整段不顯示。
 import { ACCOUNT_KINDS, COORDINATE_PRECISION, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
 import { externalMapUrl } from '../temples/projection.js';
@@ -7,7 +8,7 @@ import { h } from '../ui/dom.js';
 const ext = (url, text) => h('a', { href: url, rel: 'noopener noreferrer', target: '_blank' }, text);
 const pending = () => h('span', { class: 'muted' }, '待補');
 
-/** 基本資料與參訪資訊。沒有查核過的時間與預約條件一律不顯示，只引導到官網。 */
+/** 基本資料與參訪資訊。沒有查核過的時間與預約條件一律不顯示，只引導到官網；連官網都沒有確認過，就不顯示這一段。 */
 export function templeFacts(node) {
   const t = node.temple;
   const row = (label, value) => [h('dt', null, label), h('dd', null, value ?? pending())];
@@ -34,14 +35,10 @@ export function templeFacts(node) {
             ]
           : null,
       ),
-      row(
-        '官網',
-        t.officialUrl
-          ? [ext(t.officialUrl, t.officialUrl), t.officialUrlCheckedAt && h('span', { class: 'small muted' }, `　確認於 ${t.officialUrlCheckedAt}`)]
-          : null,
-      ),
+      t.officialUrl &&
+        row('官網', [ext(t.officialUrl, t.officialUrl), t.officialUrlCheckedAt && h('span', { class: 'small muted' }, `　確認於 ${t.officialUrlCheckedAt}`)]),
     ),
-    h('h2', { class: 'section-title' }, '參訪資訊'),
+    (hasVisitInfo || t.officialUrl) && h('h2', { class: 'section-title' }, '參訪資訊'),
     hasVisitInfo
       ? h(
           'dl',
@@ -51,12 +48,7 @@ export function templeFacts(node) {
           v.note && row('備註', v.note),
           row('資料來源', [ext(v.sourceUrl, '寺方公告'), h('span', { class: 'small muted' }, `　查核於 ${v.checkedAt}，之後可能已變動`)]),
         )
-      : h(
-          'p',
-          { class: 'notice' },
-          '開放時間、拜觀費用與預約條件會變動，這裡沒有經過查核的資料，所以不顯示。',
-          t.officialUrl ? ['請以', ext(t.officialUrl, '官網'), '為準。'] : '請以該寺官網為準。',
-        ),
+      : t.officialUrl && h('p', { class: 'notice' }, '開放時間、拜觀費用與預約條件會變動，這裡不抄錄。出發前請看', ext(t.officialUrl, '寺方官網'), '。'),
     (t.features ?? []).length > 0 && [
       h('h2', { class: 'section-title' }, '庭園、建築、藝術與禪修'),
       h(

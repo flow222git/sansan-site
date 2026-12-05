@@ -34,8 +34,8 @@
       "verified": false,
       "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
     },
-    "officialUrl": null,
-    "officialUrlCheckedAt": null,
+    "officialUrl": "https://www.kenchoji.com/",
+    "officialUrlCheckedAt": "2026-12-05",
     "visit": {
       "hours": null,
       "reservation": null,
