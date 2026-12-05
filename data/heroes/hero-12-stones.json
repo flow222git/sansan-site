@@ -12,5 +12,13 @@
     "practice"
   ],
   "reviewStatus": "draft",
-  "seedId": "stone"
+  "seedId": "stone",
+  "quoteStatus": "traditional_quote_locator_pending",
+  "quoteSource": {
+    "work": "無門關",
+    "edition": "大正藏 T48n2005",
+    "locator": "第19則 平常是道；頁欄待核",
+    "url": "https://cbetaonline.dila.edu.tw/zh/T2005"
+  },
+  "quoteNote": "傳統公案語句；待核對原文及頁欄，暫不標為已查核引文。"
 }

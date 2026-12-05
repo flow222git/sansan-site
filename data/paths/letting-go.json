@@ -1,32 +1,32 @@
 {
   "id": "letting-go",
   "title": "放不下",
-  "question": null,
-  "summary": null,
+  "question": "我想放下的，究竟是事情，還是對事情的要求？",
+  "summary": "從無住到空性，再回到日用；不要求你放棄責任，只邀請你辨識哪些執取正在增加苦。",
   "steps": [
     {
       "node": "no-abiding",
-      "note": null
+      "note": "先辨識心正在住於哪個經驗。"
     },
     {
       "node": "diamond",
-      "note": null
+      "note": "讀無住生心的脈絡：放下與行動可以並存。"
     },
     {
       "node": "no-form",
-      "note": null
+      "note": "試著分開眼前的形相與你加上的定義。"
     },
     {
       "node": "emptiness",
-      "note": null
+      "note": "看見此事依賴哪些條件，而非固定不變。"
     },
     {
       "node": "practice",
-      "note": null
+      "note": "選一件小事，觀察不執著是否改變你的回應。"
     }
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

@@ -15,6 +15,7 @@
       "locator": "T47n1998A",
       "url": "https://cbetaonline.dila.edu.tw/zh/T1998A",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "大慧普覺禪師語錄，T47n1998A"
     }
@@ -34,12 +35,12 @@
   "inquiry": "何時理解反而限制了探索？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "teaches",
       "target": "huatou",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "contrasts_with",
       "target": "hongzhi",
       "origin": "seed"
     },
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

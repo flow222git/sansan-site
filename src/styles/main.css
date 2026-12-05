@@ -332,3 +332,51 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- 尋禪：寺院圖鑑、地圖、足跡 ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin-block: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line-soft); }
+.tabs a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.1rem;
+  color: var(--text-soft); text-decoration: none; letter-spacing: 0.12em; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--clay); }
+.filter-row { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+.filter-row__label { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); padding-top: 0.75rem; }
+.chips a.btn { text-decoration: none; min-height: 2.75rem; padding: 0.2rem 0.85rem; display: inline-flex; align-items: center; }
+.chips a.btn[aria-current="true"], .chips .btn[aria-pressed="true"] { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+
+.facts { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0.55rem 1rem; max-width: var(--measure); margin-block: var(--space-2); }
+.facts dt { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); padding-top: 0.2em; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.temple-facts { margin-top: var(--space-3); }
+.feature-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+
+.account, .story { border-left: 2px solid var(--line); padding: 0.2rem 0 0.2rem 1rem; margin-block: var(--space-2); max-width: var(--measure); }
+.account--legend, .account--curatorial { border-left-style: dashed; }
+.account h3, .story__title { font-size: 1.05rem; margin: 0.4rem 0; font-weight: 500; }
+.account__kind, .story__head { margin: 0; }
+.story-list { list-style: none; padding: 0; }
+
+.footprint { margin-top: var(--space-3); display: grid; gap: var(--space-2); max-width: var(--measure); }
+.footprint .field { max-width: none; }
+
+.temple-map-wrap { border: 1px solid var(--line-soft); background: var(--surface); margin-block: var(--space-2); max-width: 46rem; }
+.temple-map { display: block; width: 100%; height: auto; }
+.temple-map text { font-family: var(--font-serif); font-size: 15px; fill: var(--text); }
+.temple-map__north { font-family: var(--font-sans) !important; font-size: 12px !important; fill: var(--text-soft) !important; letter-spacing: 0.1em; }
+.temple-map__hit { fill: transparent; }
+.temple-map__dot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.temple-map__point.is-visited .temple-map__dot { fill: var(--text-moss); stroke: var(--text-moss); }
+.temple-map__point:hover .temple-map__dot, .temple-map__point:focus-visible .temple-map__dot { fill: var(--clay); stroke: var(--clay); }
+.temple-map__point:focus-visible { outline: none; }
+.temple-map__point:focus-visible text { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .site-nav { gap: 0.7rem; }
+  .site-nav a { letter-spacing: 0.04em; }
+  .filter-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .filter-row__label { padding-top: 0; }
+  .facts { grid-template-columns: 4.2em minmax(0, 1fr); }
+  .temple-map text { font-size: 26px; }
+}

@@ -6,6 +6,7 @@
   "quote": "不急著抵達",
   "attribution": "參參策展主題・非原典引句",
   "quoteStatus": "editorial_theme_not_verified_quote",
+  "quoteNote": "參參策展主題，非特定原典引句。",
   "inquiry": "此刻心停留在哪裡？",
   "primaryNode": "no-abiding",
   "related": [
@@ -14,6 +15,6 @@
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

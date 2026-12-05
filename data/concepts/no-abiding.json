@@ -12,11 +12,32 @@
     {
       "work": "六祖大師法寶壇經",
       "edition": null,
-      "locator": "T48n2008；金剛經 T08n0235",
+      "locator": "T48n2008，定慧品第四",
       "url": "https://cbetaonline.dila.edu.tw/zh/T2008",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
-      "seedTitle": "六祖大師法寶壇經，T48n2008；金剛經 T08n0235"
+      "seedTitle": "六祖大師法寶壇經，T48n2008，定慧品第四"
+    },
+    {
+      "work": "金剛般若波羅蜜經",
+      "edition": null,
+      "locator": "T08n0235",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T0235",
+      "checkedAt": null,
+      "verificationScope": null,
+      "citationType": "paraphrase",
+      "seedTitle": "金剛般若波羅蜜經，T08n0235"
+    },
+    {
+      "work": "法鼓文理學院 DEDU 六祖壇經版本對讀",
+      "edition": null,
+      "locator": "定慧品，定-07 至定-08（頓漸、三無）；定慧段另見同品",
+      "url": "https://dedu.dila.edu.tw/view/67465ea7e1700",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "selected_passages_parallel_text",
+      "citationType": "paraphrase",
+      "seedTitle": "法鼓文理學院 DEDU 六祖壇經版本對讀"
     }
   ],
   "reading": {
@@ -34,17 +55,17 @@
   "inquiry": "此刻心停留在哪裡？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "no-thought",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "no-form",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "appears_in",
       "target": "diamond",
       "origin": "seed"
     }
@@ -52,7 +73,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

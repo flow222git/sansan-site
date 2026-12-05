@@ -1,32 +1,32 @@
 {
   "id": "quiet",
   "title": "動與靜",
-  "question": null,
-  "summary": null,
+  "question": "安靜時的清明，能否在活動中仍然存在？",
+  "summary": "從定慧關係、宏智默照進到日用和慈悲，觀察靜並不是修行的唯一條件。",
   "steps": [
     {
       "node": "samadhi-wisdom",
-      "note": null
+      "note": "以燈與光的譬喻思考定慧如何相應。"
     },
     {
       "node": "hongzhi",
-      "note": null
+      "note": "認識宏智的時代與曹洞脈絡。"
     },
     {
       "node": "silent",
-      "note": null
+      "note": "辨別清楚的覺照與昏沉、壓抑的不同。"
     },
     {
       "node": "practice",
-      "note": null
+      "note": "在一項平常活動中注意自己的反應。"
     },
     {
       "node": "compassion",
-      "note": null
+      "note": "回看這份安定是否也讓你更能照顧他人。"
     }
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

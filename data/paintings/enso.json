@@ -17,6 +17,7 @@
       "locator": null,
       "url": "https://colbase.nich.go.jp/",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "待補具體作品及館藏"
     }
@@ -42,12 +43,12 @@
   "inquiry": "不完整的圓仍然是圓嗎？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "emptiness",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "words",
       "origin": "seed"
     },
@@ -60,7 +61,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1",
+    "diandian-seed-0.2",
     "claude-demo"
   ],
   "aliases": [

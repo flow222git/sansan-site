@@ -10,6 +10,10 @@ export const NODE_TYPES = {
   painting: { dir: 'paintings', label: '禪畫', hall: '墨境' },
   culture: { dir: 'culture', label: '文化', hall: '墨境' },
   practice: { dir: 'practices', label: '修習', hall: '禪修堂' },
+  // 尋禪／禪的足跡：寺院也是知識圖譜的節點，和人物、公案用同一套關聯，不另立資料庫。
+  temple: { dir: 'temples', label: '寺院', hall: '尋禪' },
+  // 庭園（枯山水等）也是節點，以 garden_of 連到所在的寺院。
+  garden: { dir: 'gardens', label: '庭園', hall: '尋禪' },
 };
 
 export const REVIEW_STATUS = {
@@ -20,7 +24,8 @@ export const REVIEW_STATUS = {
 };
 
 // 有方向、有語義的關聯。label 用於「由此出發」，inverse 用於「指向此處」。
-// symmetric 的類型不分方向，兩端互指時只顯示一次。
+// symmetric 的類型不分方向。同一對節點若兩個方向的邊顯示成同一句話（對稱類型互指，
+// 或 teaches／taught_by 這種互為反向的類型），畫面只列一次。
 export const EDGE_TYPES = {
   teacher_of: { label: '弟子', inverse: '師承' },
   authored_by: { label: '作者', inverse: '作品' },
@@ -28,14 +33,67 @@ export const EDGE_TYPES = {
   illustrates: { label: '呈現', inverse: '見於' },
   responds_to: { label: '回應', inverse: '引出' },
   contrasts_with: { label: '對照', inverse: '對照', symmetric: true },
-  // 尚未標明語義的一般關聯。點點種子資料的 related 皆屬此類。
+  // 點點 v0.2 新增的語義（research/seed/0.2/data/relation-types.json；名稱需與該檔一致，測試會比對）。
+  // 這些是策展／知識索引，不等於歷史因果或教義同一，見 research/seed/0.2/docs/RELATIONS.md。
+  has_theme: { label: '思想主題', inverse: '所屬思想脈絡' },
+  exemplified_by: { label: '可由此例觀察', inverse: '例示' },
+  lineage_related_to: { label: '傳統法脈關聯（非直接師承）', inverse: '傳統法脈關聯（非直接師承）', symmetric: true },
+  teaches: { label: '闡述／提倡', inverse: '見於其教說' },
+  taught_by: { label: '見於其教說', inverse: '闡述／提倡' },
+  complementary_to: { label: '相互參照', inverse: '相互參照', symmetric: true },
+  in_tension_with: { label: '思想辨析', inverse: '思想辨析', symmetric: true },
+  questioned_in: { label: '在此被提問', inverse: '提出此問題' },
+  questions: { label: '提出此問題', inverse: '在此被提問' },
+  features: { label: '公案人物', inverse: '相關公案' },
+  featured_in: { label: '相關公案', inverse: '公案人物' },
+  practice_basis_for: { label: '修習素材', inverse: '取材於' },
+  based_on: { label: '取材於', inverse: '修習素材' },
+  curated_with: { label: '策展延伸（非教義等同）', inverse: '策展延伸（非教義等同）', symmetric: true },
+  // 寺院（尋禪）。塔頭與本山、寺院與祖師、故事與發生地。
+  subtemple_of: { label: '所屬本山', inverse: '塔頭' },
+  garden_of: { label: '所在寺院', inverse: '庭園' },
+  founded_by: { label: '開山／創建', inverse: '所創寺院' },
+  resided_at: { label: '曾駐錫', inverse: '曾駐祖師' },
+  located_at: { label: '發生地', inverse: '相關故事' },
+  // 尚未標明語義的一般關聯。
   associated_with: { label: '相關', inverse: '相關', symmetric: true, generic: true },
 };
 
 export const FACETS = ['禪理', '禪語', '禪文', '禪象', '禪境', '禪行', '禪身', '禪觀'];
 export const DEPTHS = ['short', 'medium', 'deep'];
 export const CITATION_TYPES = ['quote', 'paraphrase'];
-export const PROVENANCE = ['diandian-seed-0.1', 'claude-demo'];
+export const PROVENANCE = ['diandian-seed-0.1', 'diandian-seed-0.2', 'claude-demo', 'curation-candidate', 'claude-candidate'];
+
+// ---- 庭園（type: garden）的專屬欄位，放在 node.garden ----
+export const GARDEN_STYLES = { karesansui: '枯山水', pond: '池泉庭園', other: '其他' };
+
+// ---- 寺院（type: temple）的專屬欄位，放在 node.temple ----
+export const COUNTRIES = { tw: '台灣', jp: '日本' };
+// 座標的精確度：site 為寺院本身；approximate 為約略位置；city 只到城市。
+export const COORDINATE_PRECISION = { site: '寺院位置', approximate: '約略位置', city: '僅到城市' };
+export const FEATURE_KINDS = { garden: '庭園', architecture: '建築', art: '藝術', practice: '禪修活動' };
+
+// 敘述的性質。寺院的歷史常混著寺方說法、學術研究與傳說，必須分開標示。任何類型的節點都可以用。
+export const ACCOUNT_KINDS = {
+  temple_statement: '寺院自述',
+  historical_research: '歷史研究',
+  legend: '傳說',
+  curatorial: '策展詮釋',
+};
+/** 算作「故事」的敘述（尋禪的故事入口列出這些）。 */
+export const STORY_KINDS = ['legend', 'historical_research', 'temple_statement'];
+
+// 來源的查核範圍（點點 v0.2）。有 checkedAt 只代表做過這個範圍內的查核，
+// 不代表整張卡或原典已全部驗證；卡片是否已查核只看 reviewStatus。
+export const VERIFICATION_SCOPES = {
+  secondary_context_only: '僅對照二手資料的脈絡',
+  selected_passages_parallel_text: '僅對照部分段落（版本對讀）',
+  collection_and_case_locator_only: '僅確認所屬集與則數',
+  primary_locator_pending: '原典位置待核',
+};
+
+/** 關聯在畫面上的名稱：由此出發用 label，指向此處用 inverse。 */
+export const edgeLabel = (type, direction) => EDGE_TYPES[type]?.[direction === 'out' ? 'label' : 'inverse'] ?? type;
 
 // ID 一經建立不再更改。點點的種子 ID（例如 chan、koan-mu）原樣沿用，不強制類型前綴。
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -56,9 +114,11 @@ export function validateNode(node) {
   const where = node?.id ?? '(無 id)';
   if (!isId(node?.id)) errors.push(`${where}: id 格式不符`);
   if (!NODE_TYPES[node?.type]) errors.push(`${where}: 未知類型 ${node?.type}`);
-  for (const key of ['title', 'summary', 'inquiry']) {
+  // 寺院與庭園不一定有參究問題；其他類型必填。
+  for (const key of ['temple', 'garden'].includes(node?.type) ? ['title', 'summary'] : ['title', 'summary', 'inquiry']) {
     if (!isText(node?.[key])) errors.push(`${where}: 缺少 ${key}`);
   }
+  if (!optionalText(node?.inquiry)) errors.push(`${where}: inquiry 需為文字或 null`);
   if (!REVIEW_STATUS[node?.reviewStatus]) errors.push(`${where}: reviewStatus 不合法`);
   if (node?.original !== null && !isText(node?.original?.text)) {
     errors.push(`${where}: original 需為 null 或含 text`);
@@ -74,6 +134,9 @@ export function validateNode(node) {
     for (const s of node.sources) {
       if (!isText(s?.work)) errors.push(`${where}: 來源缺少 work`);
       if (!CITATION_TYPES.includes(s?.citationType)) errors.push(`${where}: 來源 citationType 不合法`);
+      if (s?.verificationScope != null && !VERIFICATION_SCOPES[s.verificationScope]) {
+        errors.push(`${where}: 未知的查核範圍 ${s.verificationScope}`);
+      }
     }
     // 已查核的節點必須有可追溯來源與查核日期。
     if (node.reviewStatus === 'verified') {
@@ -93,8 +156,76 @@ export function validateNode(node) {
   for (const a of node?.aliases ?? []) {
     if (!isId(a)) errors.push(`${where}: 別名格式不符 ${a}`);
   }
+  validateAccounts(node?.accounts, where, errors);
+  if (node?.type === 'temple') validateTemple(node.temple, where, errors);
+  else if (node?.temple != null) errors.push(`${where}: 只有寺院節點可以有 temple 欄位`);
+  if (node?.type === 'garden') validateGarden(node.garden, where, errors);
+  else if (node?.garden != null) errors.push(`${where}: 只有庭園節點可以有 garden 欄位`);
   validateRelations(node?.relations, where, errors);
   return errors;
+}
+
+const isHttpUrl = (v) => isText(v) && /^https?:\/\/\S+$/.test(v);
+const isDate = (v) => isText(v) && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+export function validateAccounts(accounts, where, errors) {
+  if (accounts == null) return;
+  if (!Array.isArray(accounts)) return errors.push(`${where}: accounts 必須是陣列`);
+  for (const a of accounts) {
+    if (!ACCOUNT_KINDS[a?.kind]) errors.push(`${where}: 敘述的性質不合法 ${a?.kind}`);
+    if (!isText(a?.text)) errors.push(`${where}: 敘述缺少 text`);
+    if (!optionalText(a?.title) || !optionalText(a?.source)) errors.push(`${where}: 敘述的 title、source 需為文字`);
+    // 寺院自述與歷史研究必須說得出是誰說的；傳說與策展詮釋可以沒有出處，但畫面會標明性質。
+    if (['temple_statement', 'historical_research'].includes(a?.kind) && !isText(a?.source)) {
+      errors.push(`${where}: 「${ACCOUNT_KINDS[a.kind]}」必須註明出處（source）`);
+    }
+  }
+}
+
+export function validateGarden(g, where, errors) {
+  if (g == null || typeof g !== 'object') return errors.push(`${where}: 庭園節點需要 garden 欄位`);
+  if (!GARDEN_STYLES[g.style]) errors.push(`${where}: garden.style 不合法 ${g.style}`);
+  // 作庭者與年代常有爭議：只放文字，是寺方說法、研究還是傳說，寫在 accounts 裡標明性質。
+  for (const key of ['designer', 'period']) {
+    if (!optionalText(g[key])) errors.push(`${where}: garden.${key} 需為文字或 null`);
+  }
+}
+
+export function validateTemple(t, where, errors) {
+  if (t == null || typeof t !== 'object') return errors.push(`${where}: 寺院節點需要 temple 欄位`);
+  if (!COUNTRIES[t.country]) errors.push(`${where}: temple.country 不合法 ${t.country}`);
+  for (const key of ['region', 'city', 'school', 'lineage', 'mountainName']) {
+    if (!optionalText(t[key])) errors.push(`${where}: temple.${key} 需為文字或 null`);
+  }
+  if (t.founded != null) {
+    if (!isText(t.founded.text)) errors.push(`${where}: temple.founded 需含 text`);
+    if (t.founded.year != null && !Number.isInteger(t.founded.year)) errors.push(`${where}: temple.founded.year 需為整數`);
+  }
+  if (t.coordinates != null) {
+    const { lat, lng, precision, verified, source } = t.coordinates;
+    if (!(typeof lat === 'number' && lat >= -90 && lat <= 90)) errors.push(`${where}: 緯度不合法`);
+    if (!(typeof lng === 'number' && lng >= -180 && lng <= 180)) errors.push(`${where}: 經度不合法`);
+    if (!COORDINATE_PRECISION[precision]) errors.push(`${where}: 座標精確度不合法 ${precision}`);
+    if (typeof verified !== 'boolean') errors.push(`${where}: 座標需標明 verified（true／false）`);
+    if (!isText(source)) errors.push(`${where}: 座標需註明來源`);
+  }
+  if (t.officialUrl != null && !isHttpUrl(t.officialUrl)) errors.push(`${where}: temple.officialUrl 需為網址`);
+  if (t.officialUrlCheckedAt != null && !isDate(t.officialUrlCheckedAt)) errors.push(`${where}: officialUrlCheckedAt 需為 YYYY-MM-DD`);
+  // 開放時間與預約條件會變動，不可臆造：有填就必須有來源網址與查核日期。
+  const v = t.visit;
+  if (v != null) {
+    for (const key of ['hours', 'reservation', 'note']) {
+      if (!optionalText(v[key])) errors.push(`${where}: temple.visit.${key} 需為文字或 null`);
+    }
+    if ((isText(v.hours) || isText(v.reservation)) && !(isHttpUrl(v.sourceUrl) && isDate(v.checkedAt))) {
+      errors.push(`${where}: 填寫開放時間或預約條件時，必須附上來源網址（sourceUrl）與查核日期（checkedAt）`);
+    }
+  }
+  for (const f of t.features ?? []) {
+    if (!FEATURE_KINDS[f?.kind]) errors.push(`${where}: 特色的類別不合法 ${f?.kind}`);
+    if (!isText(f?.text)) errors.push(`${where}: 特色缺少 text`);
+  }
+  if (t.features != null && !Array.isArray(t.features)) errors.push(`${where}: temple.features 必須是陣列`);
 }
 
 export function validateHero(hero) {

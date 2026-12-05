@@ -10,13 +10,24 @@
   "original": null,
   "sources": [
     {
-      "work": "二入四行論；SEP Chan Buddhism",
+      "work": "Stanford Encyclopedia of Philosophy, Chan Buddhism",
       "edition": null,
       "locator": null,
       "url": "https://plato.stanford.edu/entries/buddhism-chan/",
-      "checkedAt": null,
+      "checkedAt": "2026-12-05",
+      "verificationScope": "secondary_context_only",
       "citationType": "paraphrase",
-      "seedTitle": "二入四行論；SEP Chan Buddhism"
+      "seedTitle": "Stanford Encyclopedia of Philosophy, Chan Buddhism"
+    },
+    {
+      "work": "二入四行論（早期達摩相關文獻）",
+      "edition": null,
+      "locator": null,
+      "url": "https://cbetaonline.dila.edu.tw/",
+      "checkedAt": null,
+      "verificationScope": "primary_locator_pending",
+      "citationType": "paraphrase",
+      "seedTitle": "二入四行論（早期達摩相關文獻）"
     }
   ],
   "reading": {
@@ -44,7 +55,7 @@
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "lineage_related_to",
       "target": "huineng",
       "origin": "seed"
     }
@@ -52,7 +63,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

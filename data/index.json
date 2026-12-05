@@ -352,6 +352,724 @@
       "summary": "寂靜而清楚地覺照。",
       "reviewStatus": "draft_pending_primary_check",
       "file": "practices/silent.json"
+    },
+    {
+      "id": "temple-chungtai",
+      "type": "temple",
+      "title": "中台禪寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-chungtai.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 24.006,
+          "lng": 120.938,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-daisenin",
+      "type": "temple",
+      "title": "大仙院",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-daisenin.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-daitokuji",
+      "type": "temple",
+      "title": "大德寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-daitokuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0437,
+          "lng": 135.746,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-ddm-jinshan",
+      "type": "temple",
+      "title": "法鼓山金山",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-ddm-jinshan.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 25.2413,
+          "lng": 121.615,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-eiheiji",
+      "type": "temple",
+      "title": "永平寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-eiheiji.json",
+      "temple": {
+        "country": "jp",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 36.0553,
+          "lng": 136.3556,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-engakuji",
+      "type": "temple",
+      "title": "圓覺寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-engakuji.json",
+      "temple": {
+        "country": "jp",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.3373,
+          "lng": 139.5475,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-genkoan",
+      "type": "temple",
+      "title": "源光庵",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-genkoan.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0544,
+          "lng": 135.731,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-ginkakuji",
+      "type": "temple",
+      "title": "銀閣寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-ginkakuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.027,
+          "lng": 135.7982,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-kenchoji",
+      "type": "temple",
+      "title": "建長寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-kenchoji.json",
+      "temple": {
+        "country": "jp",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.3317,
+          "lng": 139.555,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-kenninji",
+      "type": "temple",
+      "title": "建仁寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-kenninji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0001,
+          "lng": 135.7737,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-kotoin",
+      "type": "temple",
+      "title": "高桐院",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-kotoin.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-lingquan",
+      "type": "temple",
+      "title": "靈泉禪寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-lingquan.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 25.118,
+          "lng": 121.76,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-manpukuji",
+      "type": "temple",
+      "title": "萬福寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-manpukuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": "宇治",
+        "school": null,
+        "coordinates": {
+          "lat": 34.9143,
+          "lng": 135.8062,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-myoshinji",
+      "type": "temple",
+      "title": "妙心寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-myoshinji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0233,
+          "lng": 135.7202,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-nanzenji",
+      "type": "temple",
+      "title": "南禪寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-nanzenji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0113,
+          "lng": 135.7937,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-nongchan",
+      "type": "temple",
+      "title": "農禪寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-nongchan.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 25.1259,
+          "lng": 121.4983,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-ryoanji",
+      "type": "temple",
+      "title": "龍安寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-ryoanji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0345,
+          "lng": 135.7183,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-ryogenin",
+      "type": "temple",
+      "title": "龍源院",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-ryogenin.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-saihoji",
+      "type": "temple",
+      "title": "西芳寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-saihoji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 34.992,
+          "lng": 135.6832,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-shokokuji",
+      "type": "temple",
+      "title": "相國寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-shokokuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.033,
+          "lng": 135.762,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-sojiji",
+      "type": "temple",
+      "title": "總持寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-sojiji.json",
+      "temple": {
+        "country": "jp",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.5048,
+          "lng": 139.6703,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-taizoin",
+      "type": "temple",
+      "title": "退藏院",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-taizoin.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-tenryuji",
+      "type": "temple",
+      "title": "天龍寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-tenryuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 35.0156,
+          "lng": 135.6737,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-tiannan",
+      "type": "temple",
+      "title": "天南寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-tiannan.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 24.89,
+          "lng": 121.39,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-tofukuji",
+      "type": "temple",
+      "title": "東福寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-tofukuji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 34.9763,
+          "lng": 135.7738,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-xiangguang",
+      "type": "temple",
+      "title": "香光寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-xiangguang.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 23.5,
+          "lng": 120.56,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-yunlai",
+      "type": "temple",
+      "title": "雲來寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-yunlai.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 25.13,
+          "lng": 121.5,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-zhaiming",
+      "type": "temple",
+      "title": "齋明寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-zhaiming.json",
+      "temple": {
+        "country": "tw",
+        "region": null,
+        "city": null,
+        "school": null,
+        "coordinates": {
+          "lat": 24.8876,
+          "lng": 121.277,
+          "precision": "approximate",
+          "verified": false,
+          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+        },
+        "stories": 0
+      }
+    },
+    {
+      "id": "temple-zuihoin",
+      "type": "temple",
+      "title": "瑞峯院",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-zuihoin.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      }
+    },
+    {
+      "id": "garden-daisenin-shoin",
+      "type": "garden",
+      "title": "大仙院書院庭園",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-daisenin-shoin.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-ginkakuji-ginshadan",
+      "type": "garden",
+      "title": "銀閣寺銀沙灘與向月台",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-ginkakuji-ginshadan.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-kenninji-daioen",
+      "type": "garden",
+      "title": "建仁寺大雄苑",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-kenninji-daioen.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-nanzenji-hojo",
+      "type": "garden",
+      "title": "南禪寺方丈庭園",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-nanzenji-hojo.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-ryoanji-hojo",
+      "type": "garden",
+      "title": "龍安寺方丈庭園（石庭）",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-ryoanji-hojo.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-ryogenin-totekiko",
+      "type": "garden",
+      "title": "龍源院東滴壺",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-ryogenin-totekiko.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-saihoji-karesansui",
+      "type": "garden",
+      "title": "西芳寺上段枯山水石組",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-saihoji-karesansui.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-taizoin-motonobu",
+      "type": "garden",
+      "title": "退藏院元信之庭",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-taizoin-motonobu.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-tofukuji-hojo",
+      "type": "garden",
+      "title": "東福寺本坊庭園（方丈）",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-tofukuji-hojo.json",
+      "garden": {
+        "style": "karesansui"
+      }
+    },
+    {
+      "id": "garden-zuihoin-dokuzatei",
+      "type": "garden",
+      "title": "瑞峯院獨坐庭",
+      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-zuihoin-dokuzatei.json",
+      "garden": {
+        "style": "karesansui"
+      }
     }
   ],
   "edges": [
@@ -381,25 +1099,25 @@
     },
     {
       "from": "buddhanature",
-      "type": "associated_with",
+      "type": "in_tension_with",
       "to": "no-self",
       "origin": "seed"
     },
     {
       "from": "buddhanature",
-      "type": "associated_with",
+      "type": "questioned_in",
       "to": "koan-mu",
       "origin": "seed"
     },
     {
       "from": "chan",
-      "type": "associated_with",
+      "type": "has_theme",
       "to": "awakening",
       "origin": "seed"
     },
     {
       "from": "chan",
-      "type": "associated_with",
+      "type": "has_theme",
       "to": "words",
       "origin": "seed"
     },
@@ -411,7 +1129,7 @@
     },
     {
       "from": "compassion",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "practice",
       "origin": "seed"
     },
@@ -434,7 +1152,7 @@
     },
     {
       "from": "dependent",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "emptiness",
       "origin": "seed"
     },
@@ -452,7 +1170,7 @@
     },
     {
       "from": "emptiness",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "dependent",
       "origin": "seed"
     },
@@ -482,37 +1200,37 @@
     },
     {
       "from": "impermanence",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "poem-cloud",
       "origin": "seed"
     },
     {
       "from": "no-abiding",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-thought",
       "origin": "seed"
     },
     {
       "from": "no-abiding",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-form",
       "origin": "seed"
     },
     {
       "from": "no-abiding",
-      "type": "associated_with",
+      "type": "appears_in",
       "to": "diamond",
       "origin": "seed"
     },
     {
       "from": "no-form",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-thought",
       "origin": "seed"
     },
     {
       "from": "no-form",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-abiding",
       "origin": "seed"
     },
@@ -536,31 +1254,31 @@
     },
     {
       "from": "no-self",
-      "type": "associated_with",
+      "type": "in_tension_with",
       "to": "buddhanature",
       "origin": "seed"
     },
     {
       "from": "no-thought",
-      "type": "associated_with",
+      "type": "taught_by",
       "to": "huineng",
       "origin": "seed"
     },
     {
       "from": "no-thought",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-form",
       "origin": "seed"
     },
     {
       "from": "no-thought",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "no-abiding",
       "origin": "seed"
     },
     {
       "from": "samadhi-wisdom",
-      "type": "associated_with",
+      "type": "taught_by",
       "to": "huineng",
       "origin": "seed"
     },
@@ -590,25 +1308,25 @@
     },
     {
       "from": "words",
-      "type": "associated_with",
+      "type": "exemplified_by",
       "to": "koan-mu",
       "origin": "seed"
     },
     {
       "from": "diamond",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "no-abiding",
       "origin": "seed"
     },
     {
       "from": "diamond",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "emptiness",
       "origin": "seed"
     },
     {
       "from": "diamond",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "compassion",
       "origin": "seed"
     },
@@ -626,19 +1344,19 @@
     },
     {
       "from": "bodhidharma",
-      "type": "associated_with",
+      "type": "lineage_related_to",
       "to": "huineng",
       "origin": "seed"
     },
     {
       "from": "dahui",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "huatou",
       "origin": "seed"
     },
     {
       "from": "dahui",
-      "type": "associated_with",
+      "type": "contrasts_with",
       "to": "hongzhi",
       "origin": "seed"
     },
@@ -650,7 +1368,7 @@
     },
     {
       "from": "hongzhi",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "silent",
       "origin": "seed"
     },
@@ -662,31 +1380,31 @@
     },
     {
       "from": "hongzhi",
-      "type": "associated_with",
+      "type": "contrasts_with",
       "to": "dahui",
       "origin": "seed"
     },
     {
       "from": "huineng",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "no-thought",
       "origin": "seed"
     },
     {
       "from": "huineng",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "no-form",
       "origin": "seed"
     },
     {
       "from": "huineng",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "no-abiding",
       "origin": "seed"
     },
     {
       "from": "huineng",
-      "type": "associated_with",
+      "type": "teaches",
       "to": "samadhi-wisdom",
       "origin": "seed"
     },
@@ -707,13 +1425,13 @@
     },
     {
       "from": "zhaozhou",
-      "type": "associated_with",
+      "type": "featured_in",
       "to": "koan-mu",
       "origin": "seed"
     },
     {
       "from": "zhaozhou",
-      "type": "associated_with",
+      "type": "featured_in",
       "to": "koan-tree",
       "origin": "seed"
     },
@@ -725,7 +1443,7 @@
     },
     {
       "from": "koan-flower",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "words",
       "origin": "seed"
     },
@@ -737,7 +1455,7 @@
     },
     {
       "from": "koan-flower",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "awakening",
       "origin": "seed"
     },
@@ -749,19 +1467,19 @@
     },
     {
       "from": "koan-mu",
-      "type": "associated_with",
+      "type": "questions",
       "to": "buddhanature",
       "origin": "seed"
     },
     {
       "from": "koan-mu",
-      "type": "associated_with",
+      "type": "features",
       "to": "zhaozhou",
       "origin": "seed"
     },
     {
       "from": "koan-mu",
-      "type": "associated_with",
+      "type": "practice_basis_for",
       "to": "huatou",
       "origin": "seed"
     },
@@ -797,13 +1515,13 @@
     },
     {
       "from": "koan-tree",
-      "type": "associated_with",
+      "type": "features",
       "to": "zhaozhou",
       "origin": "seed"
     },
     {
       "from": "koan-tree",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "words",
       "origin": "seed"
     },
@@ -847,13 +1565,13 @@
     },
     {
       "from": "poem-cloud",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "impermanence",
       "origin": "seed"
     },
     {
       "from": "poem-cloud",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "no-abiding",
       "origin": "seed"
     },
@@ -891,13 +1609,13 @@
     },
     {
       "from": "poem-snow",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "silent",
       "origin": "seed"
     },
     {
       "from": "poem-snow",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "poem-cloud",
       "origin": "seed"
     },
@@ -914,13 +1632,13 @@
     },
     {
       "from": "enso",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "emptiness",
       "origin": "seed"
     },
     {
       "from": "enso",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "words",
       "origin": "seed"
     },
@@ -932,13 +1650,13 @@
     },
     {
       "from": "ox",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "practice",
       "origin": "seed"
     },
     {
       "from": "ox",
-      "type": "associated_with",
+      "type": "illustrates",
       "to": "awakening",
       "origin": "seed"
     },
@@ -955,31 +1673,31 @@
     },
     {
       "from": "wabi",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "impermanence",
       "origin": "seed"
     },
     {
       "from": "wabi",
-      "type": "associated_with",
+      "type": "curated_with",
       "to": "enso",
       "origin": "seed"
     },
     {
       "from": "huatou",
-      "type": "associated_with",
+      "type": "taught_by",
       "to": "dahui",
       "origin": "seed"
     },
     {
       "from": "huatou",
-      "type": "associated_with",
+      "type": "based_on",
       "to": "koan-mu",
       "origin": "seed"
     },
     {
       "from": "huatou",
-      "type": "associated_with",
+      "type": "contrasts_with",
       "to": "silent",
       "origin": "seed"
     },
@@ -991,7 +1709,7 @@
     },
     {
       "from": "practice",
-      "type": "associated_with",
+      "type": "complementary_to",
       "to": "compassion",
       "origin": "seed"
     },
@@ -1003,7 +1721,7 @@
     },
     {
       "from": "silent",
-      "type": "associated_with",
+      "type": "taught_by",
       "to": "hongzhi",
       "origin": "seed"
     },
@@ -1018,6 +1736,96 @@
       "type": "associated_with",
       "to": "practice",
       "origin": "seed"
+    },
+    {
+      "from": "temple-daisenin",
+      "type": "subtemple_of",
+      "to": "temple-daitokuji",
+      "origin": "issue-3"
+    },
+    {
+      "from": "temple-kotoin",
+      "type": "subtemple_of",
+      "to": "temple-daitokuji",
+      "origin": "issue-3"
+    },
+    {
+      "from": "temple-ryogenin",
+      "type": "subtemple_of",
+      "to": "temple-daitokuji",
+      "origin": "issue-3"
+    },
+    {
+      "from": "temple-taizoin",
+      "type": "subtemple_of",
+      "to": "temple-myoshinji",
+      "origin": "issue-3"
+    },
+    {
+      "from": "temple-zuihoin",
+      "type": "subtemple_of",
+      "to": "temple-daitokuji",
+      "origin": "issue-3"
+    },
+    {
+      "from": "garden-daisenin-shoin",
+      "type": "garden_of",
+      "to": "temple-daisenin",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-ginkakuji-ginshadan",
+      "type": "garden_of",
+      "to": "temple-ginkakuji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-kenninji-daioen",
+      "type": "garden_of",
+      "to": "temple-kenninji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-nanzenji-hojo",
+      "type": "garden_of",
+      "to": "temple-nanzenji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-ryoanji-hojo",
+      "type": "garden_of",
+      "to": "temple-ryoanji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-ryogenin-totekiko",
+      "type": "garden_of",
+      "to": "temple-ryogenin",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-saihoji-karesansui",
+      "type": "garden_of",
+      "to": "temple-saihoji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-taizoin-motonobu",
+      "type": "garden_of",
+      "to": "temple-taizoin",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-tofukuji-hojo",
+      "type": "garden_of",
+      "to": "temple-tofukuji",
+      "origin": "claude"
+    },
+    {
+      "from": "garden-zuihoin-dokuzatei",
+      "type": "garden_of",
+      "to": "temple-zuihoin",
+      "origin": "claude"
     }
   ],
   "aliases": {
@@ -1193,7 +2001,15 @@
         "practice"
       ],
       "reviewStatus": "draft",
-      "seedId": "stone"
+      "seedId": "stone",
+      "quoteStatus": "traditional_quote_locator_pending",
+      "quoteSource": {
+        "work": "無門關",
+        "edition": "大正藏 T48n2005",
+        "locator": "第19則 平常是道；頁欄待核",
+        "url": "https://cbetaonline.dila.edu.tw/zh/T2005"
+      },
+      "quoteNote": "傳統公案語句；待核對原文及頁欄，暫不標為已查核引文。"
     },
     {
       "id": "hero-13-autumn",
@@ -1203,6 +2019,7 @@
       "quote": "無常",
       "attribution": "參參策展主題・非原典引句",
       "quoteStatus": "editorial_theme_not_verified_quote",
+      "quoteNote": "參參策展主題，非特定原典引句。",
       "inquiry": "今天有何事物與昨天不同？",
       "primaryNode": "impermanence",
       "related": [
@@ -1211,7 +2028,7 @@
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     },
     {
@@ -1222,6 +2039,7 @@
       "quote": "不急著抵達",
       "attribution": "參參策展主題・非原典引句",
       "quoteStatus": "editorial_theme_not_verified_quote",
+      "quoteNote": "參參策展主題，非特定原典引句。",
       "inquiry": "此刻心停留在哪裡？",
       "primaryNode": "no-abiding",
       "related": [
@@ -1230,7 +2048,7 @@
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     }
   ],
@@ -1238,33 +2056,33 @@
     {
       "id": "letting-go",
       "title": "放不下",
-      "question": null,
-      "summary": null,
+      "question": "我想放下的，究竟是事情，還是對事情的要求？",
+      "summary": "從無住到空性，再回到日用；不要求你放棄責任，只邀請你辨識哪些執取正在增加苦。",
       "steps": [
         {
           "node": "no-abiding",
-          "note": null
+          "note": "先辨識心正在住於哪個經驗。"
         },
         {
           "node": "diamond",
-          "note": null
+          "note": "讀無住生心的脈絡：放下與行動可以並存。"
         },
         {
           "node": "no-form",
-          "note": null
+          "note": "試著分開眼前的形相與你加上的定義。"
         },
         {
           "node": "emptiness",
-          "note": null
+          "note": "看見此事依賴哪些條件，而非固定不變。"
         },
         {
           "node": "practice",
-          "note": null
+          "note": "選一件小事，觀察不執著是否改變你的回應。"
         }
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     },
     {
@@ -1306,97 +2124,97 @@
     {
       "id": "quiet",
       "title": "動與靜",
-      "question": null,
-      "summary": null,
+      "question": "安靜時的清明，能否在活動中仍然存在？",
+      "summary": "從定慧關係、宏智默照進到日用和慈悲，觀察靜並不是修行的唯一條件。",
       "steps": [
         {
           "node": "samadhi-wisdom",
-          "note": null
+          "note": "以燈與光的譬喻思考定慧如何相應。"
         },
         {
           "node": "hongzhi",
-          "note": null
+          "note": "認識宏智的時代與曹洞脈絡。"
         },
         {
           "node": "silent",
-          "note": null
+          "note": "辨別清楚的覺照與昏沉、壓抑的不同。"
         },
         {
           "node": "practice",
-          "note": null
+          "note": "在一項平常活動中注意自己的反應。"
         },
         {
           "node": "compassion",
-          "note": null
+          "note": "回看這份安定是否也讓你更能照顧他人。"
         }
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     },
     {
       "id": "who",
       "title": "我是誰",
-      "question": null,
-      "summary": null,
+      "question": "如果不靠身分、記憶或評價，我會如何理解自己？",
+      "summary": "並讀無我、佛性與見性，不急著把它們統一成永恆真我，也不否認日常人格與責任。",
       "steps": [
         {
           "node": "no-self",
-          "note": null
+          "note": "列出平常用來定義自己的條件，看看哪些在變。"
         },
         {
           "node": "buddhanature",
-          "note": null
+          "note": "辨析成佛可能性與固定自我是否必然相同。"
         },
         {
           "node": "awakening",
-          "note": null
+          "note": "區分知道一個道理與實際體會。"
         },
         {
           "node": "huineng",
-          "note": null
+          "note": "從壇經的版本脈絡理解慧能所說的心性。"
         },
         {
           "node": "no-thought",
-          "note": null
+          "note": "念起時先看見，不必消滅它，也不必追隨。"
         }
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     },
     {
       "id": "words",
       "title": "言與默",
-      "question": null,
-      "summary": null,
+      "question": "當語言不能完整表達體會時，我們如何學習？",
+      "summary": "從不立文字到公案與看話禪，區分歷史敘事、閱讀理解與正式參究。",
       "steps": [
         {
           "node": "words",
-          "note": null
+          "note": "想想文字何時是指引，何時變成固定答案。"
         },
         {
           "node": "koan-flower",
-          "note": null
+          "note": "將拈花微笑視為傳法敘事，分開象徵與史實。"
         },
         {
           "node": "koan-tree",
-          "note": null
+          "note": "讀趙州的回應，暫不急著替柏樹指定象徵。"
         },
         {
           "node": "zhaozhou",
-          "note": null
+          "note": "回到趙州語錄與後代公案集的脈絡。"
         },
         {
           "node": "huatou",
-          "note": null
+          "note": "認識話頭與解謎的差別；正式修習宜有老師指導。"
         }
       ],
       "reviewStatus": "draft_pending_primary_check",
       "provenance": [
-        "diandian-seed-0.1"
+        "diandian-seed-0.2"
       ]
     }
   ],

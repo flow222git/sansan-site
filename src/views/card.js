@@ -1,6 +1,7 @@
 // 一參一卡：同一份資料逐層展開（30 秒／3 分鐘／15 分鐘），不是三篇文章。
-import { EDGE_TYPES, NODE_TYPES } from '../data/schema.js';
+import { NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
+import { accountsSection, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 
 const DEPTHS = [
@@ -11,11 +12,22 @@ const DEPTHS = [
 
 const PROVENANCE_LABEL = {
   'diandian-seed-0.1': '點點種子資料 0.1',
+  'diandian-seed-0.2': '點點種子資料 0.2',
+  'curation-candidate': '策展候選名單（點點列名，Claude Code 建立骨架）',
+  'claude-candidate': 'Claude Code 提出的候選（尚未經點點確認）',
   'claude-demo': 'Claude Code 示範內容',
 };
 
 /** 以空行分段。 */
 const paragraphs = (text) => text.split(/\n{2,}/).map((p) => h('p', null, p));
+
+// 有限範圍的查核要說清楚範圍，不能只寫「已查核」。
+function checkLine(s) {
+  const scope = VERIFICATION_SCOPES[s.verificationScope];
+  if (s.checkedAt && scope) return `有限查核 ${s.checkedAt}：${scope}`;
+  if (s.checkedAt) return `查核於 ${s.checkedAt}`;
+  return scope ?? '尚未查核';
+}
 
 function sourceLine(s) {
   // 純中文書名才加書名號；已含書名號或為西文、複合來源時原樣顯示。
@@ -28,7 +40,7 @@ function sourceLine(s) {
     ' ',
     h('span', { class: 'badge badge--quiet' }, s.citationType === 'quote' ? '引文' : '轉述'),
     ' ',
-    h('span', { class: 'small muted' }, s.checkedAt ? `查核於 ${s.checkedAt}` : '尚未查核'),
+    h('span', { class: 'small muted' }, checkLine(s)),
   );
 }
 
@@ -63,7 +75,7 @@ export async function card(ctx, route) {
           h('footer', null, node.attribution ?? (node.sources[0] ? `《${node.sources[0].work}》${node.sources[0].locator ?? ''}` : '')),
         ),
       node.reading.short !== node.summary && h('p', { class: 'reading-short prose' }, node.reading.short),
-      h('p', { class: 'inquiry' }, h('small', null, '參'), node.inquiry),
+      node.inquiry && h('p', { class: 'inquiry' }, h('small', null, '參'), node.inquiry),
     ),
     medium: h(
       'section',
@@ -106,7 +118,7 @@ export async function card(ctx, route) {
         h(
           'p',
           { class: 'small muted', style: 'margin-top:1.4rem' },
-          `內容出處：${node.provenance.map((p) => PROVENANCE_LABEL[p] ?? p).join(' ＋ ')}。皆未經原典查核。`,
+          `內容出處：${node.provenance.map((p) => PROVENANCE_LABEL[p] ?? p).join(' ＋ ')}。尚未完成原典查核；來源旁若有日期，只代表所註明範圍內的有限查核。`,
         ),
     ),
   };
@@ -134,7 +146,7 @@ export async function card(ctx, route) {
         'p',
         { class: 'card-page__back btn-row' },
         h('button', { class: 'btn btn--plain', type: 'button', onClick: () => history.back() }, '← 返回'),
-        h('a', { class: 'btn btn--plain', href: href('wander', { type: node.type }) }, NODE_TYPES[node.type].hall),
+        h('a', { class: 'btn btn--plain', href: node.type === 'temple' ? href('temples') : node.type === 'garden' ? href('temples/gardens') : href('wander', { type: node.type }) }, NODE_TYPES[node.type].hall),
       ),
       await pathBar(ctx, node, route.query),
       h(
@@ -150,6 +162,10 @@ export async function card(ctx, route) {
       layers.short,
       layers.medium,
       layers.deep,
+      node.type === 'temple' && templeFacts(node),
+      node.type === 'garden' && gardenFacts(node, related.find((r) => r.type === 'garden_of' && r.direction === 'out')?.node ?? null),
+      accountsSection(node),
+      node.type === 'temple' && (await footprintControl(ctx, node)),
       h('h2', { class: 'section-title' }, '相關節點'),
       related.length
         ? h(
@@ -159,7 +175,7 @@ export async function card(ctx, route) {
               h(
                 'li',
                 null,
-                h('span', { class: 'relations__edge' }, EDGE_TYPES[r.type][r.direction === 'out' ? 'label' : 'inverse']),
+                h('span', { class: 'relations__edge' }, r.label),
                 h('a', { href: href(`card/${r.node.id}`) }, r.node.title),
                 h('span', { class: 'small muted' }, typeLabel(r.node.type)),
               ),

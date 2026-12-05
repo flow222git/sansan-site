@@ -14,7 +14,8 @@
       "edition": null,
       "locator": null,
       "url": "https://plato.stanford.edu/entries/buddhism-chan/",
-      "checkedAt": null,
+      "checkedAt": "2026-12-05",
+      "verificationScope": "secondary_context_only",
       "citationType": "paraphrase",
       "seedTitle": "SEP Chan Buddhism"
     }
@@ -39,12 +40,12 @@
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "in_tension_with",
       "target": "no-self",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "questioned_in",
       "target": "koan-mu",
       "origin": "seed"
     }
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

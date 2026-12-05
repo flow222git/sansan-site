@@ -20,6 +20,7 @@
       "locator": null,
       "url": "https://zh.wikisource.org/wiki/終南別業",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "王維《終南別業》"
     },
@@ -58,12 +59,12 @@
   "inquiry": "當預期的路走完，還能看見什麼？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "impermanence",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "no-abiding",
       "origin": "seed"
     },
@@ -81,7 +82,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1",
+    "diandian-seed-0.2",
     "claude-demo"
   ],
   "aliases": [

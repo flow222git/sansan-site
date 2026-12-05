@@ -14,7 +14,8 @@
       "edition": null,
       "locator": null,
       "url": "https://plato.stanford.edu/entries/buddhism-chan/",
-      "checkedAt": null,
+      "checkedAt": "2026-12-05",
+      "verificationScope": "secondary_context_only",
       "citationType": "paraphrase",
       "seedTitle": "SEP Chan Buddhism"
     }
@@ -34,7 +35,7 @@
   "inquiry": "今天的心情依賴哪些條件？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "emptiness",
       "origin": "seed"
     },
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

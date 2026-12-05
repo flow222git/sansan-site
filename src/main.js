@@ -1,7 +1,7 @@
 import { config } from './config.js';
 import { createRepository } from './data/repository.js';
 import { createPersonalStore, LocalStorageAdapter, MemoryAdapter } from './personal/store.js';
-import { createFavorites, createHistory, createPrefs } from './personal/collections.js';
+import { createFavorites, createFootprints, createHistory, createPrefs } from './personal/collections.js';
 import { createEngine } from './zen/engine.js';
 import { parseHash } from './router.js';
 import { h, notFound, view } from './ui/dom.js';
@@ -11,6 +11,7 @@ import { card } from './views/card.js';
 import { paths, path } from './views/paths.js';
 import { master } from './views/master.js';
 import { hut } from './views/hut.js';
+import { temples } from './views/temples.js';
 
 async function fetchJson(url) {
   const res = await fetch(url);
@@ -34,13 +35,14 @@ const ctx = {
   store,
   favorites: createFavorites(store),
   history: createHistory(store),
+  footprints: createFootprints(store),
   prefs: createPrefs(store),
   engine: createEngine(config.zen),
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, paths, path, master, hut };
-const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut' };
+const VIEWS = { home, wander, card, paths, path, master, hut, temples };
+const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', temples: 'temples' };
 const main = document.getElementById('main');
 let firstRender = true;
 let renderToken = 0;

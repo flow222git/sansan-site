@@ -1,0 +1,53 @@
+{
+  "id": "temple-zuihoin",
+  "type": "temple",
+  "title": "瑞峯院",
+  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [],
+  "reading": {
+    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": null,
+  "interpretations": [],
+  "inquiry": null,
+  "temple": {
+    "country": "jp",
+    "region": "京都",
+    "city": null,
+    "school": null,
+    "lineage": null,
+    "mountainName": null,
+    "founded": null,
+    "coordinates": null,
+    "officialUrl": null,
+    "officialUrlCheckedAt": null,
+    "visit": {
+      "hours": null,
+      "reservation": null,
+      "note": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    "features": []
+  },
+  "accounts": [],
+  "relations": [
+    {
+      "type": "subtemple_of",
+      "target": "temple-daitokuji",
+      "origin": "issue-3"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "curation-candidate"
+  ],
+  "aliases": []
+}

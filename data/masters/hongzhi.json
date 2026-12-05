@@ -15,6 +15,7 @@
       "locator": "T48n2001",
       "url": "https://cbetaonline.dila.edu.tw/zh/T2001",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "宏智禪師廣錄，T48n2001"
     }
@@ -34,7 +35,7 @@
   "inquiry": "安靜是否等於昏沉？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "teaches",
       "target": "silent",
       "origin": "seed"
     },
@@ -44,7 +45,7 @@
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "contrasts_with",
       "target": "dahui",
       "origin": "seed"
     }
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

@@ -20,6 +20,7 @@
       "locator": null,
       "url": "https://zh.wikisource.org/wiki/江雪",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "柳宗元《江雪》"
     },
@@ -53,12 +54,12 @@
   "inquiry": "孤獨與寂靜有何差異？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "silent",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "curated_with",
       "target": "poem-cloud",
       "origin": "seed"
     },
@@ -71,7 +72,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1",
+    "diandian-seed-0.2",
     "claude-demo"
   ],
   "aliases": [

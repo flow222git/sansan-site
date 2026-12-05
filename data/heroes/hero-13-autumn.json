@@ -6,6 +6,7 @@
   "quote": "無常",
   "attribution": "參參策展主題・非原典引句",
   "quoteStatus": "editorial_theme_not_verified_quote",
+  "quoteNote": "參參策展主題，非特定原典引句。",
   "inquiry": "今天有何事物與昨天不同？",
   "primaryNode": "impermanence",
   "related": [
@@ -14,6 +15,6 @@
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

@@ -15,6 +15,7 @@
       "locator": "鳩摩羅什譯，T08n0235",
       "url": "https://cbetaonline.dila.edu.tw/zh/T0235",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "金剛般若波羅蜜經，鳩摩羅什譯，T08n0235"
     }
@@ -34,17 +35,17 @@
   "inquiry": "不執著是否仍能行動？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "no-abiding",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "emptiness",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "compassion",
       "origin": "seed"
     }
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

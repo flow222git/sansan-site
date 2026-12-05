@@ -82,7 +82,7 @@ export async function home(ctx) {
         h(
           'p',
           { class: 'encounter__attr' },
-          hero.quote ? hero.attribution : '此圖無語',
+          hero.quote ? hero.attribution + (hero.quoteStatus === 'traditional_quote_locator_pending' ? '（出處待核）' : '') : '此圖無語',
           ' ',
           hero.reviewStatus !== 'verified' && statusBadge(hero.reviewStatus),
         ),

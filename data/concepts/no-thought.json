@@ -15,8 +15,19 @@
       "locator": "T48n2008",
       "url": "https://cbetaonline.dila.edu.tw/zh/T2008",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "六祖大師法寶壇經，T48n2008"
+    },
+    {
+      "work": "法鼓文理學院 DEDU 六祖壇經版本對讀",
+      "edition": null,
+      "locator": "定慧品，定-07 至定-08（頓漸、三無）；定慧段另見同品",
+      "url": "https://dedu.dila.edu.tw/view/67465ea7e1700",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "selected_passages_parallel_text",
+      "citationType": "paraphrase",
+      "seedTitle": "法鼓文理學院 DEDU 六祖壇經版本對讀"
     }
   ],
   "reading": {
@@ -34,17 +45,17 @@
   "inquiry": "念頭出現時，你如何回應？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "taught_by",
       "target": "huineng",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "no-form",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "no-abiding",
       "origin": "seed"
     }
@@ -52,7 +63,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

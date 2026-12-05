@@ -1,6 +1,6 @@
 // 公開內容的讀取層。畫面只透過這裡取資料，不直接碰檔案路徑；
 // 日後改成 API 或分片索引時，只需要換這一層。
-import { EDGE_TYPES } from './schema.js';
+import { EDGE_TYPES, edgeLabel } from './schema.js';
 
 export function createRepository({ fetchJson, base = 'data/' }) {
   let indexPromise;
@@ -36,6 +36,56 @@ export function createRepository({ fetchJson, base = 'data/' }) {
       );
     },
 
+    /**
+     * 寺院清單。country、region、school 為篩選條件（school 傳 '' 代表「宗派待補」）；
+     * query 比對名稱、摘要、地區、城市與宗派。塔頭可用 parentOf 取得所屬本山。
+     */
+    async listTemples({ country, region, school, query } = {}) {
+      const { nodes } = await load();
+      const q = query?.trim().toLowerCase();
+      return nodes.filter((n) => {
+        const t = n.temple;
+        if (!t) return false;
+        if (country && t.country !== country) return false;
+        if (region && t.region !== region) return false;
+        if (school != null && (t.school ?? '') !== school) return false;
+        return !q || [n.title, n.summary, t.region, t.city, t.school].filter(Boolean).join(' ').toLowerCase().includes(q);
+      });
+    },
+
+    /** 寺院的篩選選項：實際出現過的國家、地區、宗派，以及各自的數量。 */
+    async templeFacets() {
+      const { nodes } = await load();
+      const count = (pick) => {
+        const m = new Map();
+        for (const n of nodes) if (n.temple) m.set(pick(n.temple), (m.get(pick(n.temple)) ?? 0) + 1);
+        return [...m].map(([value, n]) => ({ value, count: n }));
+      };
+      return {
+        countries: count((t) => t.country),
+        regions: count((t) => t.region ?? '').filter((r) => r.value),
+        schools: count((t) => t.school ?? ''),
+      };
+    },
+
+    /** 庭園清單，附所在寺院（索引層資料）。style 為篩選條件，例如 'karesansui'。 */
+    async listGardens({ style } = {}) {
+      const { nodes, out, byId } = await load();
+      return nodes
+        .filter((n) => n.garden && (!style || n.garden.style === style))
+        .map((n) => {
+          const e = (out.get(n.id) ?? []).find((x) => x.type === 'garden_of');
+          return { ...n, at: e ? byId.get(e.to) ?? null : null };
+        });
+    },
+
+    /** 塔頭所屬的本山（索引層資料）；不是塔頭則為 null。 */
+    async parentOf(id) {
+      const { out, byId } = await load();
+      const e = (out.get(id) ?? []).find((x) => x.type === 'subtemple_of');
+      return e ? byId.get(e.to) ?? null : null;
+    },
+
     /** 索引層的輕量資料（標題、摘要、類型）；找不到的 id 會被略過。 */
     async entries(ids) {
       const { resolve } = await load();
@@ -52,18 +102,20 @@ export function createRepository({ fetchJson, base = 'data/' }) {
 
     /**
      * 雙向關聯：direction 為 out（由此出發）或 in（指向此處）。
-     * 對稱類型兩端互指時只列一次；同一對節點已有具體語義時，不再重複列出一般的「相關」。
+     * 同一對節點兩個方向說的是同一件事時只列一次（語義不同則都保留）；
+     * 已有具體語義時，不再重複列出一般的「相關」。
      */
     async getRelated(id) {
       const { byId, out, inc } = await load();
       const seen = new Set();
       const result = [];
       const add = (direction, type, otherId) => {
-        const key = EDGE_TYPES[type]?.symmetric ? `${type}:${otherId}` : `${type}:${otherId}:${direction}`;
+        // 以「畫面上會顯示的那句話」去重：對稱類型互指、或 A teaches B 與 B taught_by A，都只列一次。
+        const key = `${edgeLabel(type, direction)}:${otherId}`;
         const other = byId.get(otherId);
         if (!other || otherId === id || seen.has(key)) return;
         seen.add(key);
-        result.push({ direction, type, node: other });
+        result.push({ direction, type, label: edgeLabel(type, direction), node: other });
       };
       for (const e of out.get(id) ?? []) add('out', e.type, e.to);
       for (const e of inc.get(id) ?? []) add('in', e.type, e.from);

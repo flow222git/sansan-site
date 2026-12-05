@@ -1,32 +1,32 @@
 {
   "id": "who",
   "title": "我是誰",
-  "question": null,
-  "summary": null,
+  "question": "如果不靠身分、記憶或評價，我會如何理解自己？",
+  "summary": "並讀無我、佛性與見性，不急著把它們統一成永恆真我，也不否認日常人格與責任。",
   "steps": [
     {
       "node": "no-self",
-      "note": null
+      "note": "列出平常用來定義自己的條件，看看哪些在變。"
     },
     {
       "node": "buddhanature",
-      "note": null
+      "note": "辨析成佛可能性與固定自我是否必然相同。"
     },
     {
       "node": "awakening",
-      "note": null
+      "note": "區分知道一個道理與實際體會。"
     },
     {
       "node": "huineng",
-      "note": null
+      "note": "從壇經的版本脈絡理解慧能所說的心性。"
     },
     {
       "node": "no-thought",
-      "note": null
+      "note": "念起時先看見，不必消滅它，也不必追隨。"
     }
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

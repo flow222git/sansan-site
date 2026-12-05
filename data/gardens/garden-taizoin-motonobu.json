@@ -1,0 +1,38 @@
+{
+  "id": "garden-taizoin-motonobu",
+  "type": "garden",
+  "title": "退藏院元信之庭",
+  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [],
+  "reading": {
+    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": null,
+  "interpretations": [],
+  "inquiry": null,
+  "garden": {
+    "style": "karesansui",
+    "designer": null,
+    "period": null
+  },
+  "accounts": [],
+  "relations": [
+    {
+      "type": "garden_of",
+      "target": "temple-taizoin",
+      "origin": "claude"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-candidate"
+  ],
+  "aliases": []
+}

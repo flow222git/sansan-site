@@ -15,6 +15,7 @@
       "locator": "版本待核",
       "url": "https://cbetaonline.dila.edu.tw/",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "廓庵十牛圖頌，版本待核"
     }
@@ -34,12 +35,12 @@
   "inquiry": "圖像能否呈現語言難以說明的經驗？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "practice",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "awakening",
       "origin": "seed"
     },
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

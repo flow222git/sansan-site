@@ -20,8 +20,19 @@
       "locator": "T48n2005，第37則",
       "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "無門關，T48n2005，第37則"
+    },
+    {
+      "work": "無門關（維基文庫全文轉錄）",
+      "edition": null,
+      "locator": "第1、6、37則及目錄（依卡片主題）",
+      "url": "https://zh.wikisource.org/zh-hant/無門關",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "collection_and_case_locator_only",
+      "citationType": "paraphrase",
+      "seedTitle": "無門關（維基文庫全文轉錄）"
     },
     {
       "work": "無門關",
@@ -58,12 +69,12 @@
   "inquiry": "回答一定要符合問題的形式嗎？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "features",
       "target": "zhaozhou",
       "origin": "seed"
     },
     {
-      "type": "associated_with",
+      "type": "illustrates",
       "target": "words",
       "origin": "seed"
     },
@@ -86,7 +97,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1",
+    "diandian-seed-0.2",
     "claude-demo"
   ],
   "aliases": [

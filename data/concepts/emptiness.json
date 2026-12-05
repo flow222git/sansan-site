@@ -15,6 +15,7 @@
       "locator": "T30n1564",
       "url": "https://cbetaonline.dila.edu.tw/zh/T1564",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "中論，T30n1564"
     }
@@ -34,7 +35,7 @@
   "inquiry": "什麼條件使眼前事物成立？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "complementary_to",
       "target": "dependent",
       "origin": "seed"
     },
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }

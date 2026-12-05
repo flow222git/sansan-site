@@ -1,32 +1,32 @@
 {
   "id": "words",
   "title": "言與默",
-  "question": null,
-  "summary": null,
+  "question": "當語言不能完整表達體會時，我們如何學習？",
+  "summary": "從不立文字到公案與看話禪，區分歷史敘事、閱讀理解與正式參究。",
   "steps": [
     {
       "node": "words",
-      "note": null
+      "note": "想想文字何時是指引，何時變成固定答案。"
     },
     {
       "node": "koan-flower",
-      "note": null
+      "note": "將拈花微笑視為傳法敘事，分開象徵與史實。"
     },
     {
       "node": "koan-tree",
-      "note": null
+      "note": "讀趙州的回應，暫不急著替柏樹指定象徵。"
     },
     {
       "node": "zhaozhou",
-      "note": null
+      "note": "回到趙州語錄與後代公案集的脈絡。"
     },
     {
       "node": "huatou",
-      "note": null
+      "note": "認識話頭與解謎的差別；正式修習宜有老師指導。"
     }
   ],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ]
 }

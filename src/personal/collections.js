@@ -41,3 +41,35 @@ export function createPrefs(store) {
     set: (name, value) => store.set(key(name), value),
   };
 }
+
+/**
+ * 我的足跡（拾禪的私人紀錄）：去過哪些寺院、哪一天、自己的幾句話。
+ * 只存在使用者的裝置上，不進 repo、不上傳；和其他個人資料一樣可匯出、可清除。
+ */
+export function createFootprints(store, { now = () => new Date().toISOString() } = {}) {
+  const KEY = 'footprints';
+  const list = () => store.get(KEY, []);
+  return {
+    list,
+    async get(id) {
+      return (await list()).find((f) => f.id === id) ?? null;
+    },
+    /** 新增或更新一筆。visitedOn 為 YYYY-MM-DD 或 null（只記得去過、不記得日期）。 */
+    async save(id, { visitedOn = null, note = '' } = {}) {
+      const items = await list();
+      const previous = items.find((f) => f.id === id);
+      const entry = {
+        id,
+        visitedOn: /^\d{4}-\d{2}-\d{2}$/.test(visitedOn ?? '') ? visitedOn : null,
+        note: String(note ?? '').trim().slice(0, 2000),
+        addedAt: previous?.addedAt ?? now(),
+        updatedAt: now(),
+      };
+      await store.set(KEY, [entry, ...items.filter((f) => f.id !== id)]);
+      return entry;
+    },
+    async remove(id) {
+      await store.set(KEY, (await list()).filter((f) => f.id !== id));
+    },
+  };
+}

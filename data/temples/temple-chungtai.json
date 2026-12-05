@@ -1,0 +1,53 @@
+{
+  "id": "temple-chungtai",
+  "type": "temple",
+  "title": "中台禪寺",
+  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [],
+  "reading": {
+    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": null,
+  "interpretations": [],
+  "inquiry": null,
+  "temple": {
+    "country": "tw",
+    "region": null,
+    "city": null,
+    "school": null,
+    "lineage": null,
+    "mountainName": null,
+    "founded": null,
+    "coordinates": {
+      "lat": 24.006,
+      "lng": 120.938,
+      "precision": "approximate",
+      "verified": false,
+      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+    },
+    "officialUrl": null,
+    "officialUrlCheckedAt": null,
+    "visit": {
+      "hours": null,
+      "reservation": null,
+      "note": null,
+      "sourceUrl": null,
+      "checkedAt": null
+    },
+    "features": []
+  },
+  "accounts": [],
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "curation-candidate"
+  ],
+  "aliases": []
+}

@@ -15,6 +15,7 @@
       "locator": "T48n2001",
       "url": "https://cbetaonline.dila.edu.tw/zh/T2001",
       "checkedAt": null,
+      "verificationScope": null,
       "citationType": "paraphrase",
       "seedTitle": "宏智禪師廣錄，T48n2001"
     }
@@ -34,7 +35,7 @@
   "inquiry": "安靜時仍能清楚知道什麼？",
   "relations": [
     {
-      "type": "associated_with",
+      "type": "taught_by",
       "target": "hongzhi",
       "origin": "seed"
     },
@@ -52,7 +53,7 @@
   "assets": [],
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.1"
+    "diandian-seed-0.2"
   ],
   "aliases": []
 }
