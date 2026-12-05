@@ -19,7 +19,10 @@
   "garden": {
     "style": "karesansui",
     "designer": null,
-    "period": null
+    "period": null,
+    "elements": [],
+    "layout": null,
+    "viewing": null
   },
   "accounts": [],
   "relations": [

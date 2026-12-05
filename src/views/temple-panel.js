@@ -1,5 +1,5 @@
 // 寺院卡片的專屬區塊：基本資料、參訪資訊、特色、不同性質的敘述、我的足跡。
-import { ACCOUNT_KINDS, COORDINATE_PRECISION, COUNTRIES, FEATURE_KINDS, GARDEN_STYLES } from '../data/schema.js';
+import { ACCOUNT_KINDS, COORDINATE_PRECISION, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
 import { externalMapUrl } from '../temples/projection.js';
 import { h } from '../ui/dom.js';
@@ -82,6 +82,9 @@ export function gardenFacts(node, at) {
       row('所在', at ? h('a', { href: href(`card/${at.id}`) }, at.title) : null),
       row('作庭', g.designer),
       row('年代', g.period),
+      row('構成元素', g.elements?.length ? g.elements.map((e) => GARDEN_ELEMENTS[e] ?? e).join('、') : null),
+      row('平面構成', g.layout),
+      row('觀看引導', g.viewing && [h('span', { class: 'badge badge--quiet' }, '策展引導'), ' ', g.viewing]),
     ),
     h('p', { class: 'notice' }, '能不能參觀、開放時間與預約條件，請看所在寺院的頁面，並以寺方公告為準。'),
   );

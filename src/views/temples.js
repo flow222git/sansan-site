@@ -171,12 +171,30 @@ async function gardens(ctx) {
     const key = g.at?.temple?.region ?? '其他';
     groups.set(key, [...(groups.get(key) ?? []), g]);
   }
+  // 專題的說明文字由點點撰寫成一張概念卡（id：concept-karesansui）；有了才顯示，沒有就不放空白段落。
+  const [topic] = await ctx.repo.entries(['concept-karesansui']);
   return [
     h('p', { class: 'lede' }, '以石、砂與少量植栽構成的庭園。每一座都連到它所在的寺院。'),
+    topic &&
+      h(
+        'p',
+        { class: 'prose' },
+        topic.summary,
+        ' ',
+        h('a', { href: href(`card/${topic.id}`) }, `讀「${topic.title}」`),
+        ' ',
+        topic.reviewStatus !== 'verified' && statusBadge(topic.reviewStatus),
+      ),
     h(
       'p',
       { class: 'notice' },
-      '目前是候選名單，由 Claude Code 提出、尚未經點點確認：只有名稱與所在寺院，作庭者、年代、石組的解讀都還沒有經過研究與查核。',
+      '目前是候選名單：只有名稱與所在寺院，作庭者、年代、平面構成與各種解讀都還沒有經過研究與查核。並非所有日本庭園都是枯山水；石組的寓意屬於詮釋，補上時會標明是誰的說法。',
+    ),
+    h(
+      'p',
+      { class: 'btn-row' },
+      h('a', { class: 'btn', href: href('garden') }, '入庭（黑白枯山水原型）'),
+      h('a', { class: 'btn', href: href('my-garden') }, '擺一方自己的庭'),
     ),
     items.length
       ? [...groups].map(([region, list]) => [

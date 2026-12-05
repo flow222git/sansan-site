@@ -66,6 +66,16 @@ export const PROVENANCE = ['diandian-seed-0.1', 'diandian-seed-0.2', 'claude-dem
 
 // ---- 庭園（type: garden）的專屬欄位，放在 node.garden ----
 export const GARDEN_STYLES = { karesansui: '枯山水', pond: '池泉庭園', other: '其他' };
+/** 庭園的構成元素（描述看得到的東西，不是寓意）。需要新的元素時先加在這裡。 */
+export const GARDEN_ELEMENTS = {
+  stones: '石組',
+  sand: '砂紋',
+  moss: '苔',
+  void: '餘白',
+  'dry-waterfall': '枯瀧',
+  'dry-stream': '枯流',
+  'borrowed-scenery': '借景',
+};
 
 // ---- 寺院（type: temple）的專屬欄位，放在 node.temple ----
 export const COUNTRIES = { tw: '台灣', jp: '日本' };
@@ -186,8 +196,16 @@ export function validateGarden(g, where, errors) {
   if (g == null || typeof g !== 'object') return errors.push(`${where}: 庭園節點需要 garden 欄位`);
   if (!GARDEN_STYLES[g.style]) errors.push(`${where}: garden.style 不合法 ${g.style}`);
   // 作庭者與年代常有爭議：只放文字，是寺方說法、研究還是傳說，寫在 accounts 裡標明性質。
-  for (const key of ['designer', 'period']) {
+  // 平面構成（layout）描述看得到的配置；觀看引導（viewing）是參參的策展文字，畫面上會標明。
+  for (const key of ['designer', 'period', 'layout', 'viewing']) {
     if (!optionalText(g[key])) errors.push(`${where}: garden.${key} 需為文字或 null`);
+  }
+  if (g.elements != null) {
+    if (!Array.isArray(g.elements)) errors.push(`${where}: garden.elements 必須是陣列`);
+    else {
+      for (const e of g.elements) if (!GARDEN_ELEMENTS[e]) errors.push(`${where}: garden.elements 不合法 ${e}`);
+      if (new Set(g.elements).size !== g.elements.length) errors.push(`${where}: garden.elements 有重複`);
+    }
   }
 }
 

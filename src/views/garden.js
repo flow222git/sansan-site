@@ -70,6 +70,8 @@ export async function garden(ctx) {
     'p',
     { class: 'small muted garden__others' },
     '也可以：',
+    h('a', { href: href('my-garden') }, '擺一方自己的庭'),
+    '、',
     h('a', { href: href('wander') }, '隨意逛逛'),
     '、',
     h('a', { href: href('paths') }, '走一條禪徑'),

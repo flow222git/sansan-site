@@ -77,6 +77,8 @@ export async function hut(ctx) {
       h('a', { href: href('pick') }, momentCount ? '去看看，或再拾一則' : '去拾一則'),
     ),
 
+    h('p', { class: 'muted' }, h('a', { href: href('my-garden') }, '我的一方庭'), '：自己擺的石與砂紋也存在這裡。'),
+
     h('h2', { class: 'section-title' }, '走過的'),
     historyItems.length
       ? h('ul', { class: 'node-list' }, historyItems)

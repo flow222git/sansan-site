@@ -1,0 +1,286 @@
+// 我的一方庭：自己擺石、選砂紋、添苔。可選的互動原型（Issue #4）。
+// 沒有分數、沒有境界判定，也不是正式的禪修。配置只存在這台裝置上（和收藏放在一起，可匯出、可刪除）。
+// 石形沿用入庭的程式占位素材（src/garden/shapes.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
+import { href } from '../router.js';
+import { h, view } from '../ui/dom.js';
+import { CANVAS } from '../garden/compose.js';
+import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize } from '../garden/own.js';
+import { STONE_SHAPES } from '../garden/shapes.js';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const INK = '#111';
+const PAPER = '#fff';
+const KEY = 'myGarden';
+
+function s(tag, attrs, ...children) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs ?? {})) if (value != null && value !== false) el.setAttribute(key, value);
+  el.append(...children.flat(Infinity).filter(Boolean));
+  return el;
+}
+
+const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
+
+/** 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。 */
+function drawGarden(state, { interactive = true } = {}) {
+  const stones = state.stones.map((st, i) => {
+    const shape = STONE_SHAPES[st.shape];
+    const on = interactive && st.id === state.selected;
+    // 可點範圍至少 132 個畫布單位（畫面寬 350px 時約 46px）。
+    const hit = Math.max(110, (132 * 100) / st.size);
+    return s(
+      'g',
+      {
+        transform: stoneTransform(st),
+        'data-stone': interactive && st.id,
+        role: interactive && 'button',
+        tabindex: interactive && 0,
+        'aria-pressed': interactive && String(on),
+        'aria-label': interactive && `第 ${i + 1} 組石：${describeStone(st)}`,
+        style: interactive && 'touch-action:none;cursor:grab',
+      },
+      s('rect', {
+        x: 50 - hit / 2, y: 50 - hit / 2, width: hit, height: hit, fill: 'transparent',
+        stroke: on ? INK : 'none', 'stroke-width': 150 / st.size, 'stroke-dasharray': on ? `${600 / st.size} ${700 / st.size}` : null,
+      }),
+      st.moss && s('ellipse', { cx: 50, cy: 89, rx: 54, ry: 13, fill: 'url(#own-moss)' }),
+      shape.rocks.map((d) => s('path', { d, fill: INK, stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'miter' })),
+      shape.cuts.map((d) => s('path', { d, fill: 'none', stroke: PAPER, 'stroke-width': 1.6, 'stroke-linecap': 'square' })),
+    );
+  });
+  return [
+    s(
+      'defs',
+      null,
+      // 苔：墨點。只有黑與白。
+      s(
+        'pattern',
+        { id: 'own-moss', width: 7, height: 7, patternUnits: 'userSpaceOnUse' },
+        s('circle', { cx: 1.6, cy: 1.8, r: 1.1, fill: INK }),
+        s('circle', { cx: 5.2, cy: 4.9, r: 0.9, fill: INK }),
+        s('circle', { cx: 4.4, cy: 1.2, r: 0.5, fill: INK }),
+      ),
+    ),
+    s('rect', { width: CANVAS.w, height: CANVAS.h, fill: PAPER }),
+    s('g', { fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-linecap': 'round' }, ownSandPaths(state).map((d) => s('path', { d }))),
+    // 石在砂紋上面：先墊一塊紙色，砂紋不會穿過石頭。
+    state.stones.map((st) => {
+      const shape = STONE_SHAPES[st.shape];
+      return s('g', { transform: stoneTransform(st) }, shape.rocks.map((d) => s('path', { d, fill: PAPER, stroke: PAPER, 'stroke-width': 9, 'stroke-linejoin': 'round' })));
+    }),
+    stones,
+  ];
+}
+
+/** 把目前的庭轉成一張圖（給拾禪）。 */
+async function snapshot(state) {
+  const svg = s('svg', { xmlns: SVG_NS, viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, width: CANVAS.w, height: CANVAS.h }, drawGarden({ ...state, selected: null }, { interactive: false }));
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = url;
+    });
+    const canvas = h('canvas', { width: 1600, height: Math.round((1600 * CANVAS.h) / CANVAS.w) });
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    if (!blob) throw new Error('encode failed');
+    return blob;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+const today = () => {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+
+export async function myGarden(ctx) {
+  let state = sanitize(await ctx.store.get(KEY, null));
+  state = { ...state, selected: null };
+
+  const svg = s('svg', { class: 'own__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': '我的一方庭' });
+  const status = h('p', { class: 'small own__status', role: 'status' });
+  const say = (text) => (status.textContent = text);
+
+  const btn = (label, onClick, extra = {}) => h('button', { class: 'btn', type: 'button', onClick, ...extra }, label);
+  const addBtns = Object.entries(STONE_SHAPES).map(([shape, def]) => btn(def.label, () => act({ type: 'add', shape }, `放了一組${def.label}。`)));
+  const stoneBtns = [
+    btn('放大', () => act({ type: 'resize', by: SIZE.step })),
+    btn('縮小', () => act({ type: 'resize', by: -SIZE.step })),
+    btn('左轉', () => act({ type: 'rotate', by: -ANGLE_STEP })),
+    btn('右轉', () => act({ type: 'rotate', by: ANGLE_STEP })),
+    btn('←', () => act({ type: 'move', dx: -MOVE.big }), { 'aria-label': '往左移' }),
+    btn('↑', () => act({ type: 'move', dy: -MOVE.big }), { 'aria-label': '往上移' }),
+    btn('↓', () => act({ type: 'move', dy: MOVE.big }), { 'aria-label': '往下移' }),
+    btn('→', () => act({ type: 'move', dx: MOVE.big }), { 'aria-label': '往右移' }),
+  ];
+  const mossBtn = btn('添苔', () => act({ type: 'moss' }), { 'aria-pressed': 'false' });
+  const removeBtn = btn('移走', () => act({ type: 'remove' }, '移走了一組石。'));
+  const sandBtns = Object.entries(SANDS).map(([sand, label]) => {
+    const b = btn(label, () => act({ type: 'sand', sand }, `砂紋：${label}。`));
+    b.dataset.sand = sand;
+    return b;
+  });
+  const clearBtn = btn('清空', () => {
+    if (!window.confirm('要把這一方庭的石全部移走嗎？')) return;
+    act({ type: 'clear' }, '清空了。');
+  });
+  const pickBtn = btn('把這一方庭拾起來', async () => {
+    pickBtn.disabled = true;
+    try {
+      await ctx.moments.add({ photo: await snapshot(state), text: '我的一方庭', pickedOn: today() });
+      status.replaceChildren('拾起來了，放在', h('a', { href: href('pick') }, '拾禪'), '裡（私人，只在這台裝置）。');
+    } catch {
+      say('拾不起來：這個瀏覽器可能不允許儲存，或不支援把圖存下來。');
+    }
+    pickBtn.disabled = state.stones.length === 0;
+  });
+  const count = h('span', { class: 'small muted' });
+  const selectedLabel = h('span', { class: 'small muted' });
+
+  function draw({ refocus = false } = {}) {
+    svg.replaceChildren(...drawGarden(state).flat(Infinity).filter(Boolean));
+    const sel = state.stones.find((st) => st.id === state.selected);
+    for (const b of [...stoneBtns, mossBtn, removeBtn]) b.disabled = !sel;
+    mossBtn.setAttribute('aria-pressed', String(Boolean(sel?.moss)));
+    for (const b of addBtns) b.disabled = state.stones.length >= MAX_STONES;
+    for (const b of sandBtns) b.setAttribute('aria-pressed', String(b.dataset.sand === state.sand));
+    clearBtn.disabled = state.stones.length === 0;
+    pickBtn.disabled = state.stones.length === 0;
+    count.textContent = `${state.stones.length}／${MAX_STONES} 組`;
+    selectedLabel.textContent = sel ? describeStone(sel) : '先選一組石（點它，或用 Tab 鍵）。';
+    if (refocus) (sel ? svg.querySelector(`[data-stone="${sel.id}"]`) : addBtns.find((b) => !b.disabled) ?? clearBtn)?.focus({ preventScroll: true });
+  }
+
+  async function act(action, message) {
+    const next = reduce(state, action);
+    if (next === state) return false;
+    const inStage = svg.contains(document.activeElement);
+    const wasDisabledSoon = document.activeElement;
+    state = next;
+    draw({ refocus: inStage });
+    // 按鈕按完變成不能按（例如移走之後）：焦點不要掉到頁首。
+    if (!inStage && wasDisabledSoon?.disabled) (addBtns.find((b) => !b.disabled) ?? sandBtns[0]).focus({ preventScroll: true });
+    if (message) say(message);
+    if (action.type !== 'select') {
+      try {
+        await ctx.store.set(KEY, { sand: state.sand, stones: state.stones });
+      } catch {
+        say('存不進去：這個瀏覽器可能不允許儲存。');
+      }
+    }
+    return true;
+  }
+
+  // ---- 鍵盤：聚焦的石就是選中的石
+  svg.addEventListener('focusin', (e) => {
+    const id = e.target.closest?.('[data-stone]')?.dataset.stone;
+    if (id && id !== state.selected) act({ type: 'select', id });
+  });
+  svg.addEventListener('keydown', (e) => {
+    if (!e.target.closest?.('[data-stone]')) return;
+    const stepSize = e.shiftKey ? MOVE.big : MOVE.step;
+    const action = {
+      ArrowLeft: { type: 'move', dx: -stepSize },
+      ArrowRight: { type: 'move', dx: stepSize },
+      ArrowUp: { type: 'move', dy: -stepSize },
+      ArrowDown: { type: 'move', dy: stepSize },
+      '+': { type: 'resize', by: SIZE.step },
+      '=': { type: 'resize', by: SIZE.step },
+      '-': { type: 'resize', by: -SIZE.step },
+      '[': { type: 'rotate', by: -ANGLE_STEP },
+      ']': { type: 'rotate', by: ANGLE_STEP },
+      m: { type: 'moss' },
+      M: { type: 'moss' },
+      Delete: { type: 'remove' },
+      Backspace: { type: 'remove' },
+    }[e.key];
+    if (!action) return;
+    e.preventDefault();
+    act(action);
+  });
+
+  // ---- 拖曳（滑鼠與觸控）
+  let drag = null;
+  const toCanvas = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  svg.addEventListener('pointerdown', (e) => {
+    const id = e.target.closest?.('[data-stone]')?.dataset.stone;
+    if (!id) {
+      act({ type: 'select', id: null });
+      return;
+    }
+    if (id !== state.selected) {
+      state = reduce(state, { type: 'select', id });
+      draw();
+    }
+    const stone = state.stones.find((st) => st.id === id);
+    const p = toCanvas(e);
+    drag = { id, dx: stone.x - p.x, dy: stone.y - p.y, x: stone.x, y: stone.y, moved: false };
+    svg.setPointerCapture?.(e.pointerId);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const p = toCanvas(e);
+    drag.x = p.x + drag.dx;
+    drag.y = p.y + drag.dy;
+    drag.moved = true;
+    // 拖曳途中只動這組石的位置，放開才整個重畫與存檔。
+    const preview = reduce(state, { type: 'moveTo', id: drag.id, x: drag.x, y: drag.y }).stones.find((st) => st.id === drag.id);
+    svg.querySelector(`[data-stone="${drag.id}"]`)?.setAttribute('transform', stoneTransform(preview));
+  });
+  const drop = () => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (d.moved) act({ type: 'moveTo', id: d.id, x: d.x, y: d.y });
+  };
+  svg.addEventListener('pointerup', drop);
+  svg.addEventListener('pointercancel', drop);
+  // 拖石頭的時候不要連頁面一起捲。
+  svg.addEventListener('touchmove', (e) => drag && e.preventDefault(), { passive: false });
+
+  const group = (label, ...children) => h('div', { class: 'own__group', role: 'group', 'aria-label': label }, h('p', { class: 'own__label' }, label), h('div', { class: 'btn-row' }, ...children));
+  draw();
+  return view(
+    'own',
+    '我的一方庭',
+    h('p', { class: 'eyebrow' }, '我的一方庭'),
+    h('h1', { class: 'page-title' }, '擺一方自己的庭'),
+    h('p', { class: 'lede' }, '放幾組石，選砂紋，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
+    h(
+      'p',
+      { class: 'pick__private' },
+      h('span', { class: 'badge' }, '私人・只在這台裝置'),
+      h('span', { class: 'badge' }, '程序化占位素材・非正式美術'),
+      !ctx.store.persistent && h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。'),
+    ),
+    h('div', { class: 'own__stage' }, svg),
+    status,
+    group('放一組石', ...addBtns, count),
+    group('這組石', ...stoneBtns, mossBtn, removeBtn),
+    h('p', { class: 'own__selected' }, selectedLabel),
+    group('砂紋', ...sandBtns),
+    group('整座庭', clearBtn, pickBtn),
+    h(
+      'p',
+      { class: 'small muted prose own__help' },
+      '拖曳石頭可以移動。鍵盤：Tab 選石，方向鍵移動（加 Shift 走大步），＋／－ 放大縮小，[ ] 旋轉，M 添苔，Delete 移走。每動一下都會存在這台裝置上。',
+    ),
+    h(
+      'p',
+      { class: 'small muted own__others' },
+      '也可以：',
+      h('a', { href: href('garden') }, '入庭'),
+      '、',
+      h('a', { href: href('temples/gardens') }, '看收錄的枯山水'),
+      '、',
+      h('a', { href: href('pick') }, '拾禪'),
+      '。',
+    ),
+  );
+}

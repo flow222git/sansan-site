@@ -490,3 +490,23 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .pick__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; margin-top: 0.5rem; }
 .pick__meta .btn { margin-left: auto; }
 .pick__note { margin-top: var(--space-4); }
+
+/* ---- 我的一方庭（Issue #4）。庭內只用黑與白，顏色寫在 SVG 屬性上。 */
+.own__stage { margin-top: var(--space-3); border: 1px solid #111; background: #fff; max-width: 52rem; }
+.own__svg { display: block; width: 100%; height: auto; }
+.own__svg [data-stone]:focus { outline: none; }
+.own__status { min-height: 1.7em; margin-top: 0.4rem; color: var(--text-link); }
+.own__group { margin-top: var(--space-2); }
+.own__label { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.3rem; }
+.view--own .btn { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; }
+.view--own .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.own__selected { margin-top: 0.3rem; }
+.own__help { margin-top: var(--space-3); }
+.own__others { margin-top: var(--space-3); }
+.own__others a { display: inline-block; padding-block: 0.65rem; }
+@media (min-width: 960px) {
+  .view--own { display: grid; grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); column-gap: var(--space-4); align-items: start; }
+  .view--own > * { grid-column: 2; }
+  .view--own > :is(.eyebrow, .page-title, .lede, .pick__private, .own__help, .own__others) { grid-column: 1 / -1; }
+  .view--own > .own__stage { grid-column: 1; grid-row: 5 / span 6; margin-top: var(--space-2); }
+}

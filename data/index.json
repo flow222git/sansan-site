@@ -750,6 +750,23 @@
       "stub": true
     },
     {
+      "id": "temple-ryoginan",
+      "type": "temple",
+      "title": "龍吟庵",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-ryoginan.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
+        "stories": 0
+      },
+      "stub": true
+    },
+    {
       "id": "temple-saihoji",
       "type": "temple",
       "title": "西芳寺",
@@ -768,6 +785,23 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
+        "stories": 0
+      },
+      "stub": true
+    },
+    {
+      "id": "temple-shodenji",
+      "type": "temple",
+      "title": "正傳寺",
+      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "reviewStatus": "draft",
+      "file": "temples/temple-shodenji.json",
+      "temple": {
+        "country": "jp",
+        "region": "京都",
+        "city": null,
+        "school": null,
+        "coordinates": null,
         "stories": 0
       },
       "stub": true
@@ -1063,12 +1097,36 @@
       "stub": true
     },
     {
+      "id": "garden-ryoginan",
+      "type": "garden",
+      "title": "龍吟庵庭園",
+      "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-ryoginan.json",
+      "garden": {
+        "style": "karesansui"
+      },
+      "stub": true
+    },
+    {
       "id": "garden-saihoji-karesansui",
       "type": "garden",
       "title": "西芳寺上段枯山水石組",
       "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
       "reviewStatus": "draft",
       "file": "gardens/garden-saihoji-karesansui.json",
+      "garden": {
+        "style": "karesansui"
+      },
+      "stub": true
+    },
+    {
+      "id": "garden-shodenji",
+      "type": "garden",
+      "title": "正傳寺庭園",
+      "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+      "reviewStatus": "draft",
+      "file": "gardens/garden-shodenji.json",
       "garden": {
         "style": "karesansui"
       },
@@ -1795,6 +1853,12 @@
       "origin": "issue-3"
     },
     {
+      "from": "temple-ryoginan",
+      "type": "subtemple_of",
+      "to": "temple-tofukuji",
+      "origin": "issue-4"
+    },
+    {
       "from": "temple-taizoin",
       "type": "subtemple_of",
       "to": "temple-myoshinji",
@@ -1843,10 +1907,22 @@
       "origin": "claude"
     },
     {
+      "from": "garden-ryoginan",
+      "type": "garden_of",
+      "to": "temple-ryoginan",
+      "origin": "issue-4"
+    },
+    {
       "from": "garden-saihoji-karesansui",
       "type": "garden_of",
       "to": "temple-saihoji",
       "origin": "claude"
+    },
+    {
+      "from": "garden-shodenji",
+      "type": "garden_of",
+      "to": "temple-shodenji",
+      "origin": "issue-4"
     },
     {
       "from": "garden-taizoin-motonobu",
