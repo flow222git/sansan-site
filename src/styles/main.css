@@ -418,3 +418,58 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   .meet-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .meet, .meet:nth-child(n) { grid-column: auto; margin-top: 0; }
 }
+
+/* ---- 入庭：黑白枯山水（Issue #6）。庭內只用黑與白，兩種風格下都一樣。 */
+.view--garden { --garden-ink: #111; --garden-paper: #fff; }
+.view--garden [hidden] { display: none; }
+.garden__figure { margin: var(--space-3) 0 var(--space-1); }
+.garden__stage { background: var(--garden-paper); border: 1px solid var(--garden-ink); overflow: hidden; perspective: 900px; }
+.garden__svg { display: block; width: 100%; height: auto; transform-origin: 50% 62%; transition: transform 0.7s ease; }
+.garden__world { transition: transform 0.7s ease; }
+.garden__ink { fill: var(--garden-ink); }
+.garden__carve { fill: none; stroke: var(--garden-paper); stroke-width: 0.9; }
+.garden__sand path { fill: none; stroke: var(--garden-ink); stroke-width: 1.4; stroke-linecap: round; }
+.garden__stone { cursor: pointer; }
+.garden__stone:focus { outline: none; }
+.garden__hit { fill: transparent; stroke: none; }
+.garden__stone:focus-visible .garden__hit { stroke: var(--garden-ink); stroke-width: 1.5; stroke-dasharray: 5 6; }
+/* 遠觀：只有線 */
+.garden__rock { fill: var(--garden-paper); stroke: var(--garden-ink); stroke-width: 2.2; stroke-linejoin: miter; }
+.garden__cut { fill: none; stroke: var(--garden-ink); stroke-width: 1; stroke-linecap: square; }
+.garden__tex { display: none; stroke: none; }
+.garden__stone:hover .garden__rock { stroke-width: 3.2; }
+/* 漸近：選中的石填上墨色，刻線留白 */
+.garden__stone.is-chosen .garden__rock { fill: var(--garden-ink); }
+.garden__stone.is-chosen .garden__cut { stroke: var(--garden-paper); stroke-width: 1.6; }
+/* 近觀：版畫肌理與斜視 */
+[data-depth="near"] .garden__stone.is-chosen .garden__tex { display: inline; }
+[data-depth="near"] .garden__svg { transform: rotateX(34deg) scale(1.1); }
+.garden__caption { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin-top: 0.5rem; color: var(--text-soft); }
+.garden__hint { margin: 0.2rem 0 0; color: var(--text-soft); letter-spacing: 0.1em; }
+.garden__depths { display: flex; gap: 0.4rem; align-items: center; margin: var(--space-2) 0; color: var(--text-soft); letter-spacing: 0.16em; }
+.garden__depths li + li::before { content: "→"; margin-right: 0.4rem; }
+.garden__depths [aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.4em; }
+.garden__panel { max-width: var(--measure); min-height: 6.5rem; }
+.garden__title { font-size: var(--step-2); letter-spacing: 0.12em; margin: 0.3rem 0; }
+.garden__title a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.garden__title a:hover { color: var(--text-link); }
+.garden__summary { margin: 0.3rem 0; line-height: 1.9; }
+.garden__prompt { color: var(--text-soft); }
+.garden__open, .garden__controls { margin-top: var(--space-2); }
+.view--garden .btn { min-height: 2.75rem; }
+.garden__others { margin-top: var(--space-4); }
+.garden__others a { display: inline-block; padding-block: 0.65rem; }
+@media (prefers-reduced-motion: reduce) {
+  .garden__svg, .garden__world { transition: none; }
+}
+/* 寬螢幕：庭在左、文字與控制在右，整座庭和「再近一些」同時看得到 */
+@media (min-width: 960px) {
+  .view--garden { display: grid; grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr); column-gap: var(--space-4); grid-template-rows: repeat(6, auto) 1fr auto; }
+  .view--garden > * { grid-column: 1 / -1; }
+  .view--garden > .garden__figure { grid-column: 1; grid-row: 4 / span 4; margin-top: var(--space-3); }
+  .view--garden > :is(.garden__hint, .garden__depths, .garden__panel, .garden__controls) { grid-column: 2; }
+  .view--garden > .garden__hint { grid-row: 4; margin-top: var(--space-3); }
+  .view--garden > .garden__depths { grid-row: 5; }
+  .view--garden > .garden__panel { grid-row: 6; }
+  .view--garden > .garden__controls { grid-row: 7; align-self: start; }
+}

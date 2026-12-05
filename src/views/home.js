@@ -112,6 +112,7 @@ export async function home(ctx) {
     h(
       'p',
       { class: 'beyond' },
+      h('a', { href: href('garden') }, '入庭：黑白枯山水（原型）'),
       h('a', { href: href('temples') }, '尋禪：寺院與枯山水'),
       h('a', { href: href('wander', { find: 1 }) }, '全部知識與搜尋'),
       h('span', null, '禪學總圖譜（籌備中）'),

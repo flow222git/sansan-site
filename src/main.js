@@ -12,6 +12,7 @@ import { paths, path } from './views/paths.js';
 import { master } from './views/master.js';
 import { hut } from './views/hut.js';
 import { temples } from './views/temples.js';
+import { garden } from './views/garden.js';
 
 async function fetchJson(url) {
   const res = await fetch(url);
@@ -41,7 +42,7 @@ const ctx = {
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, paths, path, master, hut, temples };
+const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden };
 const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', temples: 'temples' };
 const main = document.getElementById('main');
 let firstRender = true;

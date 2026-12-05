@@ -220,6 +220,8 @@ export async function wander(ctx, route) {
       'p',
       { class: 'small muted', style: 'margin-top:2.4rem' },
       '另有：',
+      h('a', { href: href('garden') }, '入庭'),
+      '、',
       h('a', { href: href('temples') }, '尋禪'),
       '、',
       h('a', { href: href('master') }, '問禪室'),
