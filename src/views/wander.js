@@ -3,6 +3,8 @@
 import { NODE_TYPES } from '../data/schema.js';
 import { href } from '../router.js';
 import { favoriteButton, h, nodeItem, statusBadge, typeLabel, view } from '../ui/dom.js';
+import { fromMark, svg } from '../ui/svg.js';
+import { visualForNode } from '../visual/for-node.js';
 import { assignLayouts, pickBatch } from '../wander/encounters.js';
 
 const BATCH_SIZE = 10;
@@ -23,16 +25,37 @@ function writeSession(patch) {
   }
 }
 
-/** 一則相遇。版型不同，但 DOM 順序一律是：類型 → 標題 → 內容 → 動作。 */
-async function meeting(ctx, { entry, node, layout, asset, trail }) {
-  const body = {
-    image: () =>
-      h(
+/** 一張圖：程式畫的用 SVG；檔案素材用 img（延後載入、依焦點裁切）。 */
+function artNode(visual) {
+  if (visual.picture) {
+    return svg('svg', { viewBox: `0 0 ${visual.picture.box.w} ${visual.picture.box.h}`, role: 'img', 'aria-label': visual.alt }, visual.picture.marks.map(fromMark));
+  }
+  const { source, focus } = visual.asset;
+  return h('img', { src: source.path, alt: visual.alt, loading: 'lazy', decoding: 'async', style: `object-position:${focus.x}% ${focus.y}%` });
+}
+
+/**
+ * 一則相遇。每一則都有圖：image 版型是大圖，其他版型是標題旁的小圖。
+ * 版型不同，但 DOM 順序一律是：類型 → 標題 → 圖 → 內容 → 動作。
+ */
+async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
+  const big = layout === 'image';
+  // 大圖：這張卡有主圖就用主圖，否則用它的意象圖。
+  const figure = big && asset?.file
+    ? h(
         'figure',
         { class: 'meet__figure' },
-        h('img', { src: asset.file, alt: asset.alt, loading: 'lazy', style: `object-position:${asset.focus?.x ?? 50}% ${asset.focus?.y ?? 50}%` }),
+        h('img', { src: asset.file, alt: asset.alt, loading: 'lazy', decoding: 'async', style: `object-position:${asset.focus?.x ?? 50}% ${asset.focus?.y ?? 50}%` }),
         asset.placeholder && h('figcaption', null, h('span', { class: 'badge' }, '占位圖・非正式插畫')),
-      ),
+      )
+    : h(
+        'figure',
+        { class: big ? 'meet__figure meet__figure--art' : 'meet__art' },
+        artNode(visual),
+        big && visual.placeholder && h('figcaption', null, h('span', { class: 'badge' }, '示意圖・暫用')),
+      );
+  const body = {
+    image: () => null,
     quote: () =>
       h(
         'blockquote',
@@ -55,6 +78,7 @@ async function meeting(ctx, { entry, node, layout, asset, trail }) {
       entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
     ),
     h('h2', { class: 'meet__title' }, h('a', { href: href(`card/${entry.id}`) }, entry.title)),
+    figure,
     body,
     (layout === 'plain' || layout === 'image') && h('p', { class: 'meet__summary' }, entry.summary),
     h(
@@ -85,6 +109,7 @@ export async function wander(ctx, route) {
   const all = await ctx.repo.listNodes();
   const byId = new Map(all.map((n) => [n.id, n]));
   const heroes = await ctx.repo.heroes();
+  const visuals = await ctx.visuals();
 
   // ---- 相遇
   const meetList = h('ul', { class: 'meet-list' });
@@ -100,12 +125,13 @@ export async function wander(ctx, route) {
       }),
     );
     const layouts = assignLayouts(
-      nodes.map((n, i) => ({ image: Boolean(assets[i]?.file), quote: Boolean(n.original?.text), inquiry: Boolean(n.inquiry) })),
+      // 每一則都有圖。有主圖的、以及每四則的第一則可以當大圖（張數由 assignLayouts 限制），其餘是標題旁的小圖。
+      nodes.map((n, i) => ({ image: Boolean(assets[i]?.file) || i % 4 === 0, quote: Boolean(n.original?.text), inquiry: Boolean(n.inquiry) })),
     );
     const trails = await Promise.all(entries.map(async (e) => (await ctx.repo.getRelated(e.id)).filter((r) => !r.node.stub).slice(0, 2)));
     meetList.replaceChildren(
       ...(await Promise.all(
-        entries.map((entry, i) => meeting(ctx, { entry, node: nodes[i], layout: layouts[i], asset: assets[i], trail: trails[i] })),
+        entries.map((entry, i) => meeting(ctx, { entry, node: nodes[i], layout: layouts[i], asset: assets[i], visual: visualForNode(visuals, entry), trail: trails[i] })),
       )),
     );
     meetStatus.textContent = entries.length ? '' : '這裡暫時沒有可以遇見的東西。';
@@ -161,7 +187,13 @@ export async function wander(ctx, route) {
   });
   await refresh();
 
-  const meetPanel = h('section', { id: 'wander-meet', 'aria-label': '此刻遇見的' }, meetStatus, meetList);
+  const meetPanel = h(
+    'section',
+    { id: 'wander-meet', 'aria-label': '此刻遇見的' },
+    meetStatus,
+    meetList,
+    h('p', { class: 'small muted meet__note' }, '這裡的圖目前都是暫用的示意圖（黑白的是依每張卡的意象畫的），不是正式插畫，也不是人物或寺院的實際樣子。'),
+  );
   const findPanel = h(
     'section',
     { id: 'wander-find', 'aria-label': '依主題探索' },

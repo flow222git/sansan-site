@@ -1,27 +1,22 @@
 // 禪室。先是一個可以靜下來的地方，再是對談：直接說，不必先選一位禪師。
-// - 畫面只透過 ctx.engine 對談；目前是示範引擎，未接任何 AI，畫面上明標。
-// - 對話只存在這個頁面的記憶體中，離開即消失，不寫入儲存，也不送往任何伺服器。
+// - 畫面只透過 ctx.engine 對談與收束；沒有接 AI 時是示範引擎，畫面上明標。
+// - 對話只存在這個頁面的記憶體中，離開即消失，不寫入儲存。示範引擎不送出任何東西；
+//   接上後端時（HTTP 引擎）第一次送出前會告知並取得同意，只問一次。
 // - 景由使用者自己換（只記住選了哪一景）；程式不依對談內容換景，不自動輪播，沒有聲音，不要求等待或呼吸。
 // - 「靜觀」把介面收起來只留景，隨時可以回來，對談還在。
-// - 談過之後可以自願「化境」（src/views/transform.js）；那一塊也不讀、不存、不送對話。
+// - 「今日至此」（Issue #13）：一個動作收束這一次對談——一句話，加上一件作品，由收束的一方決定是詩、畫還是庭。
+//   沒有表單。可以留下、再談一會，或就此別過；不留下也可以結束。照護回覆之後不做成作品。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
+import { fromMark, svg } from '../ui/svg.js';
 import { SCENES, SCENE_BOX, nextScene, sceneMarks, sceneOrDefault } from '../zen/scenes.js';
-import { transformPanel } from './transform.js';
-
-const SVG_NS = 'http://www.w3.org/2000/svg';
-function svg(tag, attrs, ...children) {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [key, value] of Object.entries(attrs ?? {})) if (value != null && value !== false) el.setAttribute(key, value);
-  el.append(...children.flat(Infinity).filter(Boolean));
-  return el;
-}
-const fromMark = (mark) => svg(mark.tag, mark.attrs, (mark.children ?? []).flat(Infinity).map(fromMark));
+import { closingPanel, closingWorks } from './closing-view.js';
 
 export async function master(ctx) {
   const { masters } = await ctx.fetchJson('prompts/zen-masters/roster.json');
   const messages = [];
   const demo = ctx.engine.isDemo;
+  const remote = ctx.engine.id === 'http';
   const kind = demo ? '示範回覆，非原話' : 'AI 模擬，不是真人';
 
   // ---- 景
@@ -86,41 +81,113 @@ export async function master(ctx) {
   const status = h('p', { class: 'small zen__status', role: 'status' });
   const input = h('textarea', { id: 'master-say', rows: '3', required: true });
   const send = h('button', { class: 'btn btn--primary', type: 'submit' }, '說');
+  // 使用者表示想告一段落時，邀請一次（只一次）；不強迫，也不替他結束。
+  const invite = h('p', { class: 'zen__invite', hidden: true }, '這一念，不妨留在這裡。');
+  let invited = false;
 
-  // ---- 化境：至少談過一來一回才出現；照護回覆之後不出現（先顧人，不把難受變成功課）。
-  const artSlot = h('div', { class: 'art__slot' });
-  const artBtn = h('button', { class: 'btn', type: 'button', 'aria-expanded': 'false' }, '化境：化作一詩、一畫、一庭');
-  const closeArt = () => {
-    artSlot.replaceChildren();
-    artBtn.setAttribute('aria-expanded', 'false');
-  };
-  artBtn.addEventListener('click', () => {
-    if (artSlot.childElementCount) {
-      closeArt();
-      return;
-    }
-    const panel = transformPanel(ctx, {
-      getRole: () => nameOf(select.value),
-      // 帶過去的只有使用者自己選的景，不是從對談裡讀出來的東西。
-      initialMotifs: SCENES[scene].motif ? [SCENES[scene].motif] : null,
-      onClose: () => {
-        closeArt();
-        artBtn.focus({ preventScroll: true });
-      },
-    });
-    artSlot.replaceChildren(panel);
-    artBtn.setAttribute('aria-expanded', 'true');
-    panel.querySelector('input')?.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: 'start' });
-  });
-  function canTransform() {
-    const lastReply = [...messages].reverse().find((m) => m.role === 'master');
-    return messages.some((m) => m.role === 'user') && Boolean(lastReply) && !lastReply.failed && lastReply.notice !== 'care';
+  // ---- 接上後端時的告知與同意：只問一次，記在這台裝置。
+  let consented = !remote || (await ctx.prefs.get('zenAiConsent', false)) === true;
+  const consent = h(
+    'div',
+    { class: 'notice zen__consent', hidden: true, role: 'group', 'aria-label': '送出前請先知道' },
+    h(
+      'p',
+      null,
+      demo
+        ? '接下來你說的話會送到本機的測試服務（不是 AI）處理後回覆。'
+        : '接下來這一次對談的內容會送到參參的後端，再交給 AI 模型處理，才能回應與收束。',
+      '只處理當次必要的對談，不會自動保存原始對話；只有你按「留下」的作品會存在這台裝置。',
+    ),
+    h(
+      'div',
+      { class: 'btn-row' },
+      h(
+        'button',
+        {
+          class: 'btn btn--primary',
+          type: 'button',
+          onClick: async () => {
+            consented = true;
+            consent.hidden = true;
+            try {
+              await ctx.prefs.set('zenAiConsent', true);
+            } catch {
+              /* 存不進去時，下次會再問一次 */
+            }
+            form.requestSubmit();
+          },
+        },
+        '我知道了，送出',
+      ),
+      h(
+        'button',
+        {
+          class: 'btn btn--plain',
+          type: 'button',
+          onClick: () => {
+            consent.hidden = true;
+            input.focus({ preventScroll: true });
+          },
+        },
+        '先不送',
+      ),
+    ),
+  );
+
+  // ---- 今日至此：一個動作收束。等待時可以取消；失敗不動對談。
+  const closeBtn = h('button', { class: 'btn', type: 'button' }, '今日至此');
+  const cancelBtn = h('button', { class: 'btn btn--plain', type: 'button', hidden: true }, '取消');
+  const closingSlot = h('div', { class: 'zen__closing-slot' });
+  let pending = null;
+  cancelBtn.addEventListener('click', () => pending?.abort());
+  const canClose = () => messages.some((m) => m.role === 'user') && messages.some((m) => m.role === 'master' && !m.failed);
+
+  function showDialogue(message = '') {
+    delete root.dataset.closing;
+    closingSlot.replaceChildren();
+    status.textContent = message;
+    draw();
+    input.focus({ preventScroll: true });
   }
+  closeBtn.addEventListener('click', async () => {
+    if (pending) return;
+    pending = new AbortController();
+    closeBtn.disabled = true;
+    send.disabled = true;
+    cancelBtn.hidden = false;
+    status.textContent = '正在收束……';
+    try {
+      const { closing } = await ctx.engine.close({ masterId: select.value || null, messages, signal: pending.signal });
+      const works = await closingWorks(ctx.artEngine, closing);
+      const panel = closingPanel(ctx, {
+        closing,
+        works,
+        isDemo: demo,
+        getRole: () => nameOf(select.value),
+        onBack: () => showDialogue('對談還在，可以接著說。'),
+        onLeave: () => {
+          messages.length = 0;
+          invited = false;
+          invite.hidden = true;
+          showDialogue('今日至此。這一次的對談放下了。');
+        },
+      });
+      closingSlot.replaceChildren(panel);
+      root.dataset.closing = 'on';
+      status.textContent = '';
+      root.scrollIntoView({ block: 'start' });
+      panel.querySelector('.zen__closing-line').focus({ preventScroll: true });
+    } catch (error) {
+      status.textContent = error.message === '已取消' ? '取消了。對談還在。' : `這一次沒有收束成（${error.message}）。對談還在，可以再試一次，或接著說。`;
+    }
+    pending = null;
+    closeBtn.disabled = false;
+    send.disabled = false;
+    cancelBtn.hidden = true;
+  });
 
   function draw() {
-    artBtn.hidden = !canTransform();
-    if (artBtn.hidden) closeArt();
+    closeBtn.hidden = !canClose();
     clearBtn.hidden = messages.length === 0;
     if (!messages.length) {
       log.replaceChildren(h('p', { class: 'zen__empty' }, '這裡很安靜。想說什麼，就說；不說也可以。'));
@@ -141,10 +208,16 @@ export async function master(ctx) {
   async function onSubmit(e) {
     e.preventDefault();
     const content = input.value.trim();
-    if (!content) return;
+    if (!content || pending) return;
+    if (!consented) {
+      consent.hidden = false;
+      consent.querySelector('button').focus({ preventScroll: true });
+      return;
+    }
     const masterId = select.value || null;
     messages.push({ role: 'user', content });
     input.value = '';
+    invite.hidden = true;
     draw();
     send.disabled = true;
     status.textContent = '正在回應……';
@@ -152,6 +225,10 @@ export async function master(ctx) {
       const reply = await ctx.engine.reply({ masterId, messages });
       messages.push({ role: 'master', masterId, content: reply.content, notice: reply.notice ?? null });
       status.textContent = reply.notice === 'care' || !demo ? '' : '這是示範回覆：固定的幾句現代擬寫，沒有接 AI。';
+      if (reply.invite && !invited && reply.notice !== 'care') {
+        invited = true;
+        invite.hidden = false;
+      }
     } catch (error) {
       messages.push({ role: 'master', masterId, content: `（禪室暫時無法回應：${error.message}）`, failed: true });
       status.textContent = '這一次沒有得到回應。你說的話還在，可以再說一次。';
@@ -169,12 +246,30 @@ export async function master(ctx) {
       type: 'button',
       onClick: () => {
         messages.length = 0;
+        invited = false;
+        invite.hidden = true;
         status.textContent = '對談清空了。';
         draw();
         input.focus({ preventScroll: true });
       },
     },
     '清空對談',
+  );
+
+  const form = h(
+    'form',
+    { class: 'zen__form', onSubmit },
+    h('div', { class: 'field', style: 'max-width:none' }, h('label', { for: 'master-say' }, '你想說的'), input),
+    consent,
+    status,
+    h('div', { class: 'btn-row' }, send, closeBtn, cancelBtn, clearBtn),
+    h(
+      'details',
+      { class: 'zen__who' },
+      h('summary', null, '想從某一位禪師的視角談（選用）'),
+      h('div', { class: 'field' }, h('label', { for: 'master-who' }, '視角'), select),
+      about,
+    ),
   );
 
   const root = view(
@@ -202,25 +297,14 @@ export async function master(ctx) {
         demo
           ? '這是示範對談：尚未接上 AI，回覆是固定的幾句現代擬寫提問，不是任何禪師的原話，也不代表其思想。'
           : '回應由 AI 模擬，不是真人，也不是宗門老師。',
-        ' 對談不會被保存，離開此頁即消失。若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
+        remote ? ' 對談不會被自動保存，離開此頁即消失。' : ' 對談不會被保存，也不會送出，離開此頁即消失。',
+        '若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
       ),
       log,
-      h(
-        'form',
-        { class: 'zen__form', onSubmit },
-        h('div', { class: 'field', style: 'max-width:none' }, h('label', { for: 'master-say' }, '你想說的'), input),
-        status,
-        h('div', { class: 'btn-row' }, send, clearBtn, artBtn),
-        h(
-          'details',
-          { class: 'zen__who' },
-          h('summary', null, '想從某一位禪師的視角談（選用）'),
-          h('div', { class: 'field' }, h('label', { for: 'master-who' }, '視角'), select),
-          about,
-        ),
-      ),
-      artSlot,
+      invite,
+      form,
     ),
+    closingSlot,
   );
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.dataset.still) setStill(false);

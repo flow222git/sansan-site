@@ -399,6 +399,13 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .meet__figure { margin: 0.4rem 0 0.8rem; position: relative; }
 .meet__figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
 .meet__figure figcaption { margin-top: 0.4rem; }
+/* 一遇一象（Issue #11）：每一則都有圖。大圖滿版；小圖在標題旁，左右交錯。圖裡只有黑與白。 */
+.meet__figure--art svg, .meet__art svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line-soft); }
+.meet__art { margin: 0.2rem 0 0.6rem var(--space-2); float: right; width: min(42%, 9.5rem); }
+.meet:nth-child(even) .meet__art { float: left; margin: 0.2rem var(--space-2) 0.6rem 0; }
+.meet__art img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.meet__actions, .meet__trail { clear: both; }
+.meet__note { margin-top: var(--space-3); max-width: var(--measure); }
 .meet__quote { margin: 0.6rem 0; padding: var(--space-3) 0 var(--space-3) var(--space-2); border-left: 2px solid var(--clay); font-size: var(--step-1); line-height: 2.1; white-space: pre-line; color: var(--ink); }
 .meet__quote footer { margin-top: 0.6rem; font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-soft); }
 .meet__inquiry { margin: 0.6rem 0; padding: var(--space-2) 0 var(--space-2) var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); font-size: var(--step-1); line-height: 2; }
@@ -578,3 +585,15 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
   .view--master:not([data-still]) > .zen__scene { grid-column: 1; position: sticky; top: 1rem; }
   .view--master:not([data-still]) > .zen__body { grid-column: 2; margin-top: var(--space-3); }
 }
+
+/* ---- 今日至此（Issue #13）：收束時只留景、一句話、一件作品。 */
+.zen__invite { margin: 0 0 var(--space-3); padding-left: 1rem; border-left: 1px solid var(--ink); color: var(--text-soft); letter-spacing: 0.1em; }
+.zen__consent { margin: 0; }
+.zen__consent .btn-row { margin-top: 0.6rem; }
+.zen__closing { max-width: 40rem; margin-top: var(--space-4); display: grid; gap: var(--space-3); justify-items: start; }
+.zen__closing-line { font-size: var(--step-2); line-height: 2; letter-spacing: 0.1em; color: var(--ink); max-width: 22em; }
+.zen__closing-line:focus { outline: none; }
+.zen__closing-work { width: 100%; }
+.zen__closing .art__frame--print { max-width: 20rem; }
+.view--master[data-closing] .zen__head, .view--master[data-closing] .zen__body, .view--master[data-closing] .zen__scene { display: none; }
+.view--master[data-closing] { display: block; }

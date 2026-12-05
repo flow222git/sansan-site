@@ -18,7 +18,7 @@ export const MAX_LINE = 40;
 export const MAX_ITEMS = 40;
 
 // ---- 詩：現代擬寫的示範短句（Claude Code 寫的占位文字，等點點的創作規則）。不是任何禪師的話。
-const MOTIF_LINES = {
+export const MOTIF_LINES = {
   stone: ['石不說話', '一塊石，坐在那裡'],
   circle: ['一筆畫圓，留一個口', '圓還沒合上'],
   water: ['水往低處去', '水紋過了，砂還在'],
@@ -27,8 +27,11 @@ const MOTIF_LINES = {
   cloud: ['雲來了，又散了', '雲沒有要去哪裡'],
   bamboo: ['風過竹林，竹不留聲', '一節一節，都是空的'],
   empty: ['留一塊白，不填', '什麼都沒有的地方，最寬'],
+  leaf: ['一片葉子，落下來了', '葉落的時候，沒有聲音'],
+  tea: ['茶還是熱的', '一碗茶，端起來，放下'],
+  window: ['窗開著，外面有一枝', '從窗裡看出去，還是那一枝'],
 };
-const CLOSERS = {
+export const CLOSERS = {
   still: ['坐一會兒', '此刻，就這樣'],
   flow: ['讓它過去', '走到哪裡，算哪裡'],
   turn: ['轉個身，再看一次', '回頭，原來在這裡'],
@@ -48,6 +51,7 @@ function makePoem(brief, random) {
 }
 
 // ---- 畫：黑白抽象版畫的構圖參數。畫法在 src/art/print.js。
+export const EMBLEM_MOTIFS = ['leaf', 'tea', 'window'];
 const COUNT = { open: 1, balanced: 2, dense: 3 };
 
 function makePrint(brief, random) {
@@ -93,6 +97,12 @@ function makePrint(brief, random) {
       }
     }
   }
+  // 葉、茶、窗：用全站共用的意象畫法（src/visual/motifs.js），一個意象一個。
+  const emblems = brief.motifs.filter((m) => EMBLEM_MOTIFS.includes(m));
+  emblems.forEach((motif, i) => {
+    const p = anchor(i, emblems.length);
+    items.push({ kind: 'emblem', motif, x: round(p.x), y: round(Math.min(p.y, 520)), size: round(between(random, 380, 480)) });
+  });
   // 只選「空」或什麼都沒選：只留一條短短的地平線。
   if (items.length === 0) {
     const x = round(between(random, 180, 300));
@@ -151,6 +161,7 @@ const ITEM_FIELDS = {
   cloud: { x: [0, 600], y: [40, 760], w: [60, 520], count: [1, 5] },
   bamboo: { x: [20, 580], y: [20, 700], h: [80, 760], width: [2, 16] },
   line: { x1: [0, 600], y1: [0, 800], x2: [0, 600], y2: [0, 800] },
+  emblem: { x: [0, 600], y: [0, 800], size: [120, 600] },
 };
 
 function sanitizeItem(raw) {
@@ -159,6 +170,10 @@ function sanitizeItem(raw) {
   if (raw.kind === 'stone') {
     if (!STONE_KEYS.includes(raw.shape)) return null;
     item.shape = raw.shape;
+  }
+  if (raw.kind === 'emblem') {
+    if (!EMBLEM_MOTIFS.includes(raw.motif)) return null;
+    item.motif = raw.motif;
   }
   for (const [field, [lo, hi]] of Object.entries(ITEM_FIELDS[raw.kind])) {
     const value = num(raw[field], lo, hi);

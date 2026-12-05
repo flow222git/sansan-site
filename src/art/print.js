@@ -2,6 +2,7 @@
 // 輸入必須是 sanitizeWork('print', …) 整理過的資料；輸出是 { tag, attrs, children? } 的樹，
 // 由頁面用 DOM 建出來（不經過任何字串標記）。純函式，瀏覽器與測試共用。
 import { stoneArt } from '../garden/atlas.js';
+import { VISUAL_BOX, motifMarks } from '../visual/motifs.js';
 import { PRINT } from './engine.js';
 
 const INK = '#111';
@@ -59,6 +60,11 @@ function drawItem(item, { texture, weight }) {
       const part = item.h / 4;
       const d = Array.from({ length: 4 }, (_, i) => `M${item.x} ${n(item.y + i * part + 5)}V${n(item.y + (i + 1) * part - 5)}`).join('');
       return [line(d, item.width)];
+    }
+    case 'emblem': {
+      // 共用意象的標準樣子，去掉它自己的紙。
+      const [, ...marks] = motifMarks(item.motif, { style: 'woodcut' });
+      return [el('g', { transform: `translate(${item.x} ${item.y}) scale(${n(item.size / VISUAL_BOX.w)}) translate(${-VISUAL_BOX.w / 2} ${-VISUAL_BOX.h / 2})` }, marks)];
     }
     case 'line':
       return [line(`M${item.x1} ${item.y1}L${item.x2} ${item.y2}`, 3)];

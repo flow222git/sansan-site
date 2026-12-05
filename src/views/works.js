@@ -3,6 +3,7 @@ import { describeBrief } from '../art/brief.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { modeLabel, openInMyGarden, workNode } from './art-view.js';
+import { transformPanel } from './transform.js';
 
 export async function works(ctx) {
   const all = await ctx.artworks.list();
@@ -67,8 +68,15 @@ export async function works(ctx) {
     h('p', { class: 'small muted prose' }, '這裡只有作品和你選的意象，沒有對談內容；對談離開禪室就消失了，回不來。'),
     items.length
       ? h('ul', { class: 'art__list' }, items)
-      : h('p', { class: 'muted', style: 'margin-top:1.4rem' }, '還沒有收下什麼。', h('a', { href: href('master') }, '去禪室坐一會兒'), '，談過之後可以選「化境」。'),
+      : h('p', { class: 'muted', style: 'margin-top:1.4rem' }, '還沒有收下什麼。', h('a', { href: href('master') }, '去禪室坐一會兒'), '，談過之後按「今日至此」，可以留下一件。'),
     status,
+    // 進階：自己選意象排一件。不是主要的路；主要的路是禪室的「今日至此」。
+    h(
+      'details',
+      { class: 'zen__who', style: 'margin-top:1.6rem' },
+      h('summary', null, '自己選意象排一件（進階）'),
+      h('div', { class: 'art__slot' }, transformPanel(ctx, { getRole: () => '', onClose: () => ctx.rerender() })),
+    ),
     h(
       'div',
       { class: 'btn-row', style: 'margin-top:1.6rem' },

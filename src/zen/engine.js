@@ -1,17 +1,19 @@
 // 禪室 AI 引擎介面。
 //
-// 畫面只呼叫 engine.reply()，不知道背後是示範腳本還是真正的模型。
+// 畫面只呼叫 engine.reply() 與 engine.close()，不知道背後是示範規則還是真正的模型。
 // 正式串接時由「後端」持有 API key 並呼叫模型；前端只打自家端點，
 // 因此這個檔案與整個 src/ 都不得出現任何金鑰。契約見 docs/AI_ZEN_MASTER.md。
 //
-// reply({ masterId, messages }) → { content, citations, isSimulation, notice }
+// reply({ masterId, messages, signal? }) → { content, citations, isSimulation, notice, invite }
 //   masterId: 指定某一位禪師的視角；null 表示不指定（預設，不扮演任何人）
 //   messages: [{ role: 'user' | 'master', content }]
+//   invite: 使用者表示想告一段落時為 true，畫面可以（只一次）邀請「今日至此」
+// close({ masterId, messages, signal? }) → { closing }
+//   closing: 一句收束語與一件作品的參數（格式與檢查見 src/zen/closing.js）
 // 回應原則（先理解、照見、適時參究、回到日用、適可而止；不捏造引文、不評定證悟）見 docs/AI_ZEN_MASTER.md。
+import { CARE_PATTERN, localClosing, sanitizeClosing, validMessages, wantsToStop } from './closing.js';
 
-const CARE_PATTERN = /想死|自殺|輕生|活不下去|傷害自己|自殘|撐不下去|崩潰/;
-
-const CARE_NOTICE =
+export const CARE_NOTICE =
   '你提到的狀況聽起來很不容易。這裡只是示範對談，無法取代實際的陪伴與照護。' +
   '若你正處在危險或難以承受的狀態，請先聯絡身邊信任的人，或尋求專業協助' +
   '（臺灣可撥 1925 安心專線，或 119）。禪語不能取代必要的照護。';
@@ -31,7 +33,7 @@ export function createMockEngine() {
     async reply({ messages }) {
       const last = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
       if (CARE_PATTERN.test(last)) {
-        return { content: CARE_NOTICE, citations: [], isSimulation: true, notice: 'care' };
+        return { content: CARE_NOTICE, citations: [], isSimulation: true, notice: 'care', invite: false };
       }
       const turn = messages.filter((m) => m.role === 'user').length;
       return {
@@ -39,35 +41,98 @@ export function createMockEngine() {
         citations: [],
         isSimulation: true,
         notice: 'demo',
+        invite: wantsToStop(last),
       };
+    },
+    /** 本機示範的收束：只做字詞比對，不是 AI 的理解。對談不離開這個頁面。 */
+    async close({ messages }) {
+      const closing = localClosing(messages);
+      if (!closing) throw new Error('還沒有可以收束的對談');
+      return { closing };
     },
   };
 }
 
-/** 正式串接用：只送到自家後端端點，金鑰由後端處理。Phase 1 未啟用。 */
-export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch }) {
+const RETRY_STATUS = new Set([502, 503, 504]);
+
+/**
+ * 正式串接用：只送到自家後端端點，金鑰由後端處理。
+ * 逾時（timeoutMs）會中止；網路錯誤、逾時與 502／503／504 會再試 retries 次；
+ * 呼叫端可以用 signal 取消，取消後不再重試。任何失敗都只丟出錯誤，不動呼叫端的對談。
+ * isDemo：後端接的是測試服務（不是真的模型）時為 true，畫面仍然標成示範。
+ */
+export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch, timeoutMs = 30000, retries = 1, isDemo = false }) {
+  const base = endpoint.replace(/\/chat$/, '');
+
+  async function post(url, { masterId, messages }, signal) {
+    if (!validMessages(messages)) throw new Error('對談的格式不對，沒有送出');
+    const body = JSON.stringify({ masterId: masterId ?? null, messages: messages.map(({ role, content }) => ({ role, content })) });
+    for (let attempt = 0; ; attempt += 1) {
+      if (signal?.aborted) throw new Error('已取消');
+      const controller = new AbortController();
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs);
+      const onAbort = () => controller.abort();
+      signal?.addEventListener('abort', onAbort, { once: true });
+      try {
+        const res = await fetchImpl(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal });
+        if (res.ok) return await res.json();
+        if (!(RETRY_STATUS.has(res.status) && attempt < retries)) throw new Error(`禪室服務回應 ${res.status}`);
+      } catch (error) {
+        if (signal?.aborted) throw new Error('已取消');
+        if (/^禪室服務回應/.test(error.message)) throw error;
+        if (attempt >= retries) throw new Error(timedOut ? '禪室服務沒有在時間內回應' : '連不上禪室服務');
+      } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', onAbort);
+      }
+    }
+  }
+
   return {
     id: 'http',
-    isDemo: false,
-    async reply({ masterId, messages }) {
-      const res = await fetchImpl(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ masterId: masterId ?? null, messages }),
-      });
-      if (!res.ok) throw new Error(`禪室服務回應 ${res.status}`);
-      const { reply } = await res.json();
+    isDemo,
+    async reply({ masterId, messages, signal }) {
+      const { reply } = await post(endpoint, { masterId, messages }, signal);
+      if (typeof reply?.content !== 'string' || !reply.content.trim()) throw new Error('禪室服務的回應格式不對');
       return {
         content: reply.content,
         citations: reply.citations ?? [],
         isSimulation: true,
         notice: reply.notice ?? null,
+        invite: reply.invite === true,
       };
+    },
+    async close({ masterId, messages, signal }) {
+      const data = await post(`${base}/close`, { masterId, messages }, signal);
+      // 後端回來的收束在這裡再檢查一次：格式不對、或「引用」在對談裡找不到，都不用。
+      const closing = sanitizeClosing(data?.closing, messages);
+      if (!closing) throw new Error('禪室服務的收束格式不對');
+      return { closing };
     },
   };
 }
 
 export function createEngine(config = {}) {
-  if (config.engine === 'http') return createHttpEngine({ endpoint: config.endpoint });
+  if (config.engine === 'http') return createHttpEngine({ endpoint: config.endpoint, timeoutMs: config.timeoutMs, retries: config.retries });
+  return createMockEngine();
+}
+
+/**
+ * 本機開發用：問後端「在不在」。在就用 HTTP 引擎（後端說自己是測試服務時仍標成示範），不在就用示範引擎。
+ * 公開的靜態網站沒有後端，不會呼叫這個函式。
+ */
+export async function probeEngine(config = {}, fetchImpl = globalThis.fetch) {
+  if (config.engine === 'http') return createEngine(config);
+  try {
+    const res = await fetchImpl(`${config.endpoint.replace(/\/chat$/, '')}/status`);
+    const status = res.ok ? await res.json() : null;
+    if (status?.available === true) return createHttpEngine({ endpoint: config.endpoint, fetchImpl, timeoutMs: config.timeoutMs, retries: config.retries, isDemo: status.isDemo !== false });
+  } catch {
+    /* 沒有後端：用示範引擎 */
+  }
   return createMockEngine();
 }

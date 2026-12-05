@@ -4,6 +4,8 @@ export const config = {
   allowDraftContent: true,
   zen: {
     engine: 'mock', // 'mock'：示範對談；'http'：經由自家後端端點
-    endpoint: '/api/zen-master/chat',
+    endpoint: '/api/zen-master/chat', // 收束是同一個位置的 /close，狀態是 /status
+    timeoutMs: 30000, // 一次請求最多等多久
+    retries: 1, // 逾時、連不上、502／503／504 時再試幾次
   },
 };

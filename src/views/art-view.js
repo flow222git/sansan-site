@@ -5,16 +5,8 @@ import { PRINT } from '../art/engine.js';
 import { printMarks } from '../art/print.js';
 import { CANVAS } from '../garden/compose.js';
 import { h } from '../ui/dom.js';
+import { fromMark, svg } from '../ui/svg.js';
 import { drawGarden } from './my-garden.js';
-
-const SVG_NS = 'http://www.w3.org/2000/svg';
-function svg(tag, attrs, ...children) {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [key, value] of Object.entries(attrs ?? {})) if (value != null && value !== false) el.setAttribute(key, value);
-  el.append(...children.flat(Infinity).filter(Boolean));
-  return el;
-}
-const fromMark = (mark) => svg(mark.tag, mark.attrs, (mark.children ?? []).flat(Infinity).map(fromMark));
 
 /** 一件作品的畫面。mode 與 work 必須是整理過的資料。 */
 export function workNode(mode, work) {

@@ -2,7 +2,7 @@ import { config } from './config.js';
 import { createRepository } from './data/repository.js';
 import { createPersonalStore, LocalStorageAdapter, MemoryAdapter } from './personal/store.js';
 import { createFavorites, createFootprints, createHistory, createPrefs } from './personal/collections.js';
-import { createEngine } from './zen/engine.js';
+import { createEngine, probeEngine } from './zen/engine.js';
 import { parseHash } from './router.js';
 import { h, notFound, view } from './ui/dom.js';
 import { home } from './views/home.js';
@@ -18,7 +18,18 @@ import { myGarden } from './views/my-garden.js';
 import { works } from './views/works.js';
 import { createArtEngine } from './art/engine.js';
 import { createArtworks } from './personal/artworks.js';
+import { buildVisuals } from './visual/for-node.js';
 import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
+
+// 圖像的登錄表與節點對應表：第一次用到時才讀；讀不到就只用內建的素材，頁面照常。
+let visualsPromise = null;
+function loadVisuals() {
+  const optional = (url) => fetchJson(url).catch(() => null);
+  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json')]).then(
+    ([heroes, delivered, nodeMap]) => buildVisuals({ heroes, delivered, nodeMap }),
+  );
+  return visualsPromise;
+}
 
 async function fetchJson(url) {
   const res = await fetch(url);
@@ -54,9 +65,11 @@ const ctx = {
   footprints: createFootprints(store),
   moments: createMoments(await pickMomentAdapter()),
   prefs: createPrefs(store),
-  engine: createEngine(config.zen),
+  // 只有在本機開發時才問後端在不在（npm start 帶 ZEN_PROVIDER 才有）；公開的靜態網站一律是示範引擎，不發任何請求。
+  engine: ['localhost', '127.0.0.1'].includes(window.location.hostname) ? await probeEngine(config.zen) : createEngine(config.zen),
   artEngine: createArtEngine(),
   artworks: createArtworks(store),
+  visuals: loadVisuals,
   rerender: () => render(),
 };
 
