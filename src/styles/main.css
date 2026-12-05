@@ -121,6 +121,17 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .node-item:hover .node-item__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .node-item__meta { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.12em; color: var(--text-moss); }
 .node-item__summary { color: var(--text-soft); font-size: 0.95rem; }
+/* 圖文並列的清單（尋禪）：手機上圖在上、字在下；寬一點時圖在左。 */
+.node-item--art { grid-template-columns: 1fr; gap: 0.2rem var(--space-3); padding: var(--space-3) 0; }
+.node-item__art { display: grid; gap: 0.2rem; margin-bottom: 0.5rem; }
+.node-item__art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line-soft); background: #fff; }
+.node-item__art-note { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--text-soft); }
+.node-list__note { max-width: 46rem; margin: var(--space-2) 0 0; }
+@media (min-width: 640px) {
+  .node-item--art { grid-template-columns: 15rem 1fr; align-items: start; }
+  .node-item--art .node-item__art { grid-row: 1 / span 3; margin-bottom: 0; }
+  .node-item--art > :not(.node-item__art) { grid-column: 2; }
+}
 
 /* ── 首頁：一入一境 ───────────────────────── */
 .encounter {

@@ -1,9 +1,12 @@
 // 尋禪／禪的足跡：寺院圖鑑、故事、地圖、我的足跡。
 // 寺院是知識圖譜裡的節點（type: temple），這裡只是它們的四個入口。
+// 寺院圖鑑與枯山水是圖文並列的：每一座配上它自己的版畫（經登錄表與節點對應，和卡片頁、隨意逛逛同一幅）。
+// 這些圖是依卡片文字做的策展示意，不是實景，每一張圖旁與清單上方都標明。
 import { ACCOUNT_KINDS, COUNTRIES, COORDINATE_PRECISION, GARDEN_STYLES, STORY_KINDS } from '../data/schema.js';
 import { href } from '../router.js';
 import { placeLabels, project } from '../temples/projection.js';
 import { h, statusBadge, view } from '../ui/dom.js';
+import { ownArt } from '../visual/related-works.js';
 
 const TABS = [
   { key: null, label: '寺院圖鑑' },
@@ -22,14 +25,28 @@ const s = (tag, attrs, ...children) => {
 
 const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).join('・');
 
-function templeItem(entry, { parent, visited, extra } = {}) {
+const ART_NOTE = '圖是參參原創的黑白版畫（AI 協作繪製，審查中），依卡片文字做的策展示意，不是寺院或庭園的實景。';
+
+/** 清單裡的一張圖。替代文字留空：旁邊就是這一座的名稱與解說，圖的性質由「策展示意」標明。讀不出來時整塊拿掉。 */
+function itemArt(visual) {
+  if (!visual) return null;
+  const box = h('span', { class: 'node-item__art' });
+  box.append(
+    h('img', { src: visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async', onError: () => box.remove() }),
+    h('span', { class: 'node-item__art-note' }, '策展示意'),
+  );
+  return box;
+}
+
+function templeItem(entry, { parent, visited, extra, art } = {}) {
   const t = entry.temple;
   return h(
     'li',
     null,
     h(
       'a',
-      { class: 'node-item', href: href(`card/${entry.id}`) },
+      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${entry.id}`) },
+      itemArt(art),
       h(
         'span',
         { class: 'node-item__head' },
@@ -47,6 +64,7 @@ function templeItem(entry, { parent, visited, extra } = {}) {
 async function catalog(ctx, route) {
   const facets = await ctx.repo.templeFacets();
   const visited = new Set((await ctx.footprints.list()).map((f) => f.id));
+  const visuals = await ctx.visuals();
   const state = {
     country: COUNTRIES[route.query.country] ? route.query.country : null,
     region: route.query.region || null,
@@ -93,7 +111,7 @@ async function catalog(ctx, route) {
   async function refresh() {
     const items = await ctx.repo.listTemples(state);
     const parents = await Promise.all(items.map((n) => ctx.repo.parentOf(n.id)));
-    list.replaceChildren(...items.map((n, i) => templeItem(n, { parent: parents[i], visited: visited.has(n.id) })));
+    list.replaceChildren(...items.map((n, i) => templeItem(n, { parent: parents[i], visited: visited.has(n.id), art: ownArt(visuals, n) })));
     count.textContent = items.length ? `${items.length} 座` : '沒有符合的寺院。';
     groups.forEach((g) => g.sync());
   }
@@ -129,6 +147,7 @@ async function catalog(ctx, route) {
       ),
       count,
     ),
+    h('p', { class: 'small muted node-list__note' }, ART_NOTE),
     list,
   ];
 }
@@ -164,8 +183,29 @@ async function stories(ctx) {
   ];
 }
 
+function gardenItem(g, art) {
+  return h(
+    'li',
+    null,
+    h(
+      'a',
+      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${g.id}`) },
+      itemArt(art),
+      h(
+        'span',
+        { class: 'node-item__head' },
+        h('span', { class: 'node-item__title' }, g.title),
+        h('span', { class: 'node-item__meta' }, [GARDEN_STYLES[g.garden.style], g.at?.title].filter(Boolean).join('　')),
+        g.reviewStatus !== 'verified' && statusBadge(g.reviewStatus),
+      ),
+      h('span', { class: 'node-item__summary' }, g.summary),
+    ),
+  );
+}
+
 async function gardens(ctx) {
   const items = await ctx.repo.listGardens({ style: 'karesansui' });
+  const visuals = await ctx.visuals();
   const groups = new Map();
   for (const g of items) {
     const key = g.at?.temple?.region ?? '其他';
@@ -196,30 +236,14 @@ async function gardens(ctx) {
       h('a', { class: 'btn', href: href('garden') }, '入庭（黑白枯山水原型）'),
       h('a', { class: 'btn', href: href('my-garden') }, '擺一方自己的庭'),
     ),
+    items.length > 0 && h('p', { class: 'small muted node-list__note' }, ART_NOTE),
     items.length
       ? [...groups].map(([region, list]) => [
           h('h2', { class: 'section-title' }, `${region}（${list.length} 座）`),
           h(
             'ul',
             { class: 'node-list' },
-            list.map((g) =>
-              h(
-                'li',
-                null,
-                h(
-                  'a',
-                  { class: 'node-item', href: href(`card/${g.id}`) },
-                  h(
-                    'span',
-                    { class: 'node-item__head' },
-                    h('span', { class: 'node-item__title' }, g.title),
-                    h('span', { class: 'node-item__meta' }, [GARDEN_STYLES[g.garden.style], g.at?.title].filter(Boolean).join('　')),
-                    g.reviewStatus !== 'verified' && statusBadge(g.reviewStatus),
-                  ),
-                  h('span', { class: 'node-item__summary' }, g.summary),
-                ),
-              ),
-            ),
+            list.map((g) => gardenItem(g, ownArt(visuals, g))),
           ),
         ])
       : h('p', { class: 'muted' }, '還沒有收錄枯山水。'),
