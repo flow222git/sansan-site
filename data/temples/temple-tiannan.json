@@ -2,25 +2,25 @@
   "id": "temple-tiannan",
   "type": "temple",
   "title": "天南寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "法鼓山在新北三峽的禪修道場。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "法鼓山在新北三峽的禪修道場。",
+    "medium": "天南寺位於新北市三峽區，是法鼓山體系裡以禪修為主的分支道場，由信眾捐地興建。建築延續法鼓山素樸的風格，設有禪堂，定期舉辦禪修活動。創建經過與年代待補。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "新北",
+    "city": "新北市三峽區",
+    "school": "中華禪法鼓宗",
     "lineage": null,
     "mountainName": null,
     "founded": null,
@@ -40,14 +40,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "practice",
+        "text": "法鼓山的禪修道場"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

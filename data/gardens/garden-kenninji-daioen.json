@@ -2,27 +2,32 @@
   "id": "garden-kenninji-daioen",
   "type": "garden",
   "title": "建仁寺大雄苑",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "建仁寺方丈前的枯山水：大片白砂，石與苔靠在一邊。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "建仁寺方丈前的枯山水：大片白砂，石與苔靠在一邊。",
+    "medium": "大雄苑是建仁寺方丈南側的前庭。寬闊的白砂上，巨石與苔地集中在西南一側，其餘留白；方丈的大屋頂與遠處的法堂一起入景。現在的庭是近代整備的結果。作庭者與確切年代待查。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
     "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "period": "近代整備",
+    "elements": [
+      "stones",
+      "sand",
+      "moss",
+      "void"
+    ],
+    "layout": "方丈南面的長方形白砂庭，石組與苔地偏在一側，砂紋平行於方丈。",
+    "viewing": "坐在方丈的廣緣，讓視線越過白砂，看到對面的法堂屋頂。這座庭的「空」比石頭多。"
   },
   "accounts": [],
   "relations": [
@@ -35,7 +40,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,28 +2,31 @@
   "id": "temple-sojiji",
   "type": "temple",
   "title": "總持寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "曹洞宗的另一座大本山，瑩山紹瑾開創於能登，明治末年遷到橫濱鶴見。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "曹洞宗的另一座大本山，瑩山紹瑾開創於能登，明治末年遷到橫濱鶴見。",
+    "medium": "總持寺一般記為元亨元年（1321）由瑩山紹瑾在能登（今石川縣輪島市）開創。瑩山與他的弟子把曹洞宗推廣到各地。1898 年能登的伽藍毀於大火，1911 年遷到橫濱鶴見；能登的舊地現在稱為總持寺祖院。曹洞宗以永平寺、總持寺為兩大本山。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "神奈川",
+    "city": "神奈川縣橫濱市鶴見區",
+    "school": "曹洞宗",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "諸嶽山",
+    "founded": {
+      "text": "一般記為 1321 年，瑩山紹瑾開創於能登；1911 年遷至橫濱鶴見",
+      "year": 1321
+    },
     "coordinates": {
       "lat": 35.5048,
       "lng": 139.6703,
@@ -40,14 +43,24 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "大祖堂等近代伽藍"
+      },
+      {
+        "kind": "practice",
+        "text": "曹洞宗的修行道場"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

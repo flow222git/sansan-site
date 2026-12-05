@@ -2,28 +2,31 @@
   "id": "temple-kotoin",
   "type": "temple",
   "title": "高桐院",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "大德寺的塔頭，細川忠興所建；長長的石板參道與楓樹最為人知。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "大德寺的塔頭，細川忠興所建；長長的石板參道與楓樹最為人知。",
+    "medium": "高桐院由戰國武將、茶人細川忠興（三齋）於慶長年間（1601 年前後）創建，開山玉甫紹琮是他的叔父。寺內有細川家的墓所與茶室。客殿前的庭園很簡單：一片苔地、幾株楓樹、一座石燈籠。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "臨濟宗大德寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "1601 年前後，細川忠興創建，玉甫紹琮開山",
+      "year": 1601
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,7 +37,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "客殿前的楓與苔庭"
+      },
+      {
+        "kind": "architecture",
+        "text": "石板參道"
+      },
+      {
+        "kind": "art",
+        "text": "茶室"
+      }
+    ]
   },
   "accounts": [],
   "relations": [
@@ -47,7 +63,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

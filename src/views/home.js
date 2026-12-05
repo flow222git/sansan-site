@@ -6,7 +6,7 @@ import { favoriteButton, h, statusBadge, view } from '../ui/dom.js';
 const ENTRANCES = [
   { to: 'wander', title: '隨意逛逛', text: '禪機處處，隨處可參。' },
   { to: 'paths', title: '走一條禪徑', text: '帶著一個問題，走過幾個節點。' },
-  { to: 'master', title: '問問禪師', text: '在禪室裡，把話說出來。' },
+  { to: 'master', title: '進禪室', text: '坐一會兒；想說話，就說。' },
   { to: 'hut', title: '回我的山房', text: '收著的，和走過的。' },
 ];
 

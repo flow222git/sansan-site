@@ -2,27 +2,32 @@
   "id": "garden-taizoin-motonobu",
   "type": "garden",
   "title": "退藏院元信之庭",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "相傳是畫家做的庭：用石頭和常綠樹，畫一幅不會隨季節改變的山水。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "相傳是畫家做的庭：用石頭和常綠樹，畫一幅不會隨季節改變的山水。",
+    "medium": "退藏院方丈西側的枯山水，相傳是室町時代畫家狩野元信所作，所以叫「元信之庭」。庭不大，有枯瀧、蓬萊島、龜島與石橋，背後以常綠樹為主，一年四季的樣子變化不大。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "傳狩野元信",
+    "period": "室町後期（十六世紀）",
+    "elements": [
+      "stones",
+      "sand",
+      "moss",
+      "dry-waterfall"
+    ],
+    "layout": "方丈西側的小庭。後方是枯瀧石組，中央是蓬萊島與龜島，以石橋相連，前方鋪白砂；背景是常綠的樹籬。",
+    "viewing": "從方丈內坐著看，把門框當成畫框。它是照著「一幅畫」來安排的。"
   },
   "accounts": [],
   "relations": [
@@ -35,7 +40,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

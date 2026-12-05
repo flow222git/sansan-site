@@ -2,28 +2,31 @@
   "id": "temple-kenninji",
   "type": "temple",
   "title": "建仁寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "京都最早的禪寺，榮西開山；藏有〈風神雷神圖〉。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "京都最早的禪寺，榮西開山；藏有〈風神雷神圖〉。",
+    "medium": "建仁寺位於京都東山，建仁二年（1202）由榮西開山、將軍源賴家開基。榮西從宋朝帶回臨濟禪，也帶回茶種，所以這裡常被說成日本茶的起點之一。寺藏俵屋宗達的〈風神雷神圖屏風〉（國寶）。方丈前的枯山水「大雄苑」之外，還有潮音庭與「○△□乃庭」。法堂天井的雙龍圖是 2002 年小泉淳作所畫。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市東山區",
+    "school": "臨濟宗建仁寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "東山",
+    "founded": {
+      "text": "1202 年，榮西開山，源賴家開基",
+      "year": 1202
+    },
     "coordinates": {
       "lat": 35.0001,
       "lng": 135.7737,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "art",
+        "text": "〈風神雷神圖屏風〉（俵屋宗達，國寶）"
+      },
+      {
+        "kind": "art",
+        "text": "法堂雙龍圖（小泉淳作，2002）"
+      },
+      {
+        "kind": "garden",
+        "text": "大雄苑、潮音庭、○△□乃庭"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

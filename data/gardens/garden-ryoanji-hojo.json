@@ -2,29 +2,45 @@
   "id": "garden-ryoanji-hojo",
   "type": "garden",
   "title": "龍安寺方丈庭園（石庭）",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
+    "medium": "龍安寺方丈南側的庭，東西約二十五公尺、南北約十公尺，三面圍著油土塀。地面鋪白砂，十五塊石分成五組，由東向西是五、二、三、二、三；石的周圍有一點苔，此外沒有任何植栽。誰做的、什麼時候做的，有好幾種說法，都沒有確證。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
     "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "period": "年代不明；室町後期到江戶初期都有人主張",
+    "elements": [
+      "stones",
+      "sand",
+      "moss",
+      "void"
+    ],
+    "layout": "長方形的白砂庭，三面土牆。十五石分五組（由東向西 5・2・3・2・3），大致排成一條有起伏的橫線；砂紋與方丈平行，只在石的周圍繞圈。",
+    "viewing": "坐在方丈的緣側看。先不數石頭，看石與石之間空著的地方；再慢慢從東看到西。換個位置坐，石的遠近關係會跟著變。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "虎負子渡河",
+      "text": "這座庭有個通稱叫「虎子渡」：把石組看成母虎帶著小虎過河。這是後人給的讀法之一，另有把石看成海上的島、雲海上的山峰、「心」字等說法。庭本身沒有留下任何說明。"
+    },
+    {
+      "kind": "curatorial",
+      "title": "沒有答案的庭",
+      "text": "策展上，我們把這座庭放在「沒有說明」這件事上：它被解釋了幾百年，仍然沒有一個說法能蓋過其他說法。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +51,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

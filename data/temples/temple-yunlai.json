@@ -2,25 +2,25 @@
   "id": "temple-yunlai",
   "type": "temple",
   "title": "雲來寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
+    "medium": "候選名單只寫「雲來寺」，這裡暫時理解為台北市北投區的法鼓山雲來寺，請點點確認。雲來寺是法鼓山各事業體辦公與共修的地方，建築是一棟都市裡的大樓，與山上的道場很不一樣。創建年代與細節待補。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "台北",
+    "city": "台北市北投區",
+    "school": "中華禪法鼓宗",
     "lineage": null,
     "mountainName": null,
     "founded": null,
@@ -40,14 +40,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "practice",
+        "text": "法鼓山的共修道場與行政中心"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,29 +2,38 @@
   "id": "garden-ryogenin-totekiko",
   "type": "garden",
   "title": "龍源院東滴壺",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "夾在兩棟建築之間的一小條白砂、五塊石。常被說是日本最小的石庭之一。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "夾在兩棟建築之間的一小條白砂、五塊石。常被說是日本最小的石庭之一。",
+    "medium": "東滴壺是龍源院方丈與庫裏之間的壺庭，寬只有一兩公尺。白砂上放了五塊石，分成兩組，石的周圍耙出同心圓。光只在一天裡的某些時候照得進來。一般記為 1960 年鍋島岳生所作。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "鍋島岳生",
+    "period": "1960 年",
+    "elements": [
+      "stones",
+      "sand"
+    ],
+    "layout": "兩棟建築之間的狹長壺庭。五石分兩組（三與二），各自被同心圓的砂紋包住，其間是直線的砂紋。",
+    "viewing": "站在廊下往下看。地方很小，一眼就看完了；可以多留一會兒，看光怎麼移動。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "一滴水",
+      "text": "名字裡的「滴」常被解釋成：一滴水落下，匯成河，流到大海。這是常見的讀法，屬於詮釋。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +44,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

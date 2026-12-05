@@ -2,29 +2,37 @@
   "id": "garden-ginkakuji-ginshadan",
   "type": "garden",
   "title": "銀閣寺銀沙灘與向月台",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "一片耙出波紋的白砂平台，旁邊一座削平了頂的砂錐。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "一片耙出波紋的白砂平台，旁邊一座削平了頂的砂錐。",
+    "medium": "銀閣寺方丈前的銀沙灘是一片堆高的白砂，表面耙出直條的波紋；旁邊的向月台是圓錐形的砂堆，頂部削平。銀閣寺的庭園主體是池泉庭園，這兩處砂的造形嚴格說不是一座獨立的枯山水，但常被放在一起談。一般認為現在的形狀是江戶時代才定下來的，不是足利義政時代的原貌。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
     "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "period": "現在的形狀一般認為成於江戶時代",
+    "elements": [
+      "sand"
+    ],
+    "layout": "方丈與觀音殿之間，一片高約數十公分的白砂平台（銀沙灘），表面是平行的條紋；其旁是圓錐台形的向月台。",
+    "viewing": "先從方丈一側平視，再走上後山的小路往下看：砂的幾何形狀從高處才看得完整。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "為了賞月",
+      "text": "常聽到的說法是：銀沙灘用來反射月光，向月台是坐著等月亮升上東山的地方。這是後世的說法，沒有當時的記載可以證實。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +43,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,29 +2,39 @@
   "id": "garden-shodenji",
   "type": "garden",
   "title": "正傳寺庭園",
-  "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+  "summary": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
-    "medium": "",
+    "short": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
+    "medium": "正傳寺方丈東側的庭，相傳是江戶初期小堀遠州所作。白砂上不放石，改用杜鵑的刈込，由右而左分成七、五、三三組。白牆很低，牆外的樹林之上，可以看見遠處的比叡山。名稱暫定為「正傳寺庭園」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "傳小堀遠州",
+    "period": "江戶初期（十七世紀）",
+    "elements": [
+      "sand",
+      "void",
+      "borrowed-scenery"
+    ],
+    "layout": "長方形白砂庭，靠牆一側是三組杜鵑刈込（七・五・三）；低矮的白牆之外借比叡山為景。",
+    "viewing": "坐在方丈的廣緣，視線放平。近處的刈込、中間的牆與樹、遠處的山，是三層。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "獅子兒渡",
+      "text": "這座庭有「獅子兒渡」的通稱，把三組刈込看成獅子帶著孩子渡河。這是通稱之一。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +45,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,28 +2,31 @@
   "id": "temple-ryogenin",
   "type": "temple",
   "title": "龍源院",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "大德寺的塔頭，一座院裡有好幾個風格不同的枯山水，包括很小的「東滴壺」。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "大德寺的塔頭，一座院裡有好幾個風格不同的枯山水，包括很小的「東滴壺」。",
+    "medium": "龍源院是大德寺南派的本庵，一般記為文龜二年（1502）創建，開山東溪宗牧。方丈是室町時代的建築。院內的庭園各有名字：北側的龍吟庭、南側的一枝坦、方丈與庫裏之間的東滴壺，以及滹沱底。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "臨濟宗大德寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "一般記為 1502 年，東溪宗牧開山",
+      "year": 1502
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,7 +37,16 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "龍吟庭、一枝坦、東滴壺、滹沱底"
+      },
+      {
+        "kind": "architecture",
+        "text": "室町時代的方丈"
+      }
+    ]
   },
   "accounts": [],
   "relations": [
@@ -47,7 +59,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

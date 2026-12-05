@@ -2,28 +2,31 @@
   "id": "temple-ginkakuji",
   "type": "temple",
   "title": "銀閣寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "正式名稱是慈照寺，原是足利義政的山莊；東山文化的代表。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "正式名稱是慈照寺，原是足利義政的山莊；東山文化的代表。",
+    "medium": "足利義政自文明十四年（1482）起營造東山殿，死後依遺命改為禪寺，稱慈照寺，屬臨濟宗相國寺派，以夢窗疏石為勸請開山。觀音殿（通稱銀閣）與東求堂是當時留下的建築，都是國寶；東求堂裡的「同仁齋」常被視為書院造與四疊半茶室的源頭。庭中有白砂鋪成的銀沙灘與圓錐形的向月台。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市左京區",
+    "school": "臨濟宗相國寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "東山",
+    "founded": {
+      "text": "1482 年起足利義政營造東山殿；1490 年他死後改為寺",
+      "year": 1490
+    },
     "coordinates": {
       "lat": 35.027,
       "lng": 135.7982,
@@ -40,14 +43,38 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "觀音殿（銀閣，國寶）"
+      },
+      {
+        "kind": "architecture",
+        "text": "東求堂（國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "銀沙灘與向月台"
+      },
+      {
+        "kind": "garden",
+        "text": "池泉回遊式庭園"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "銀閣沒有貼銀",
+      "text": "常有人說銀閣原本打算貼銀箔，只是沒有完成。這是後世流傳的說法；「銀閣」這個稱呼本身也是江戶時代才出現的。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

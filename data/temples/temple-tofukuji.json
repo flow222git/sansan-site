@@ -2,28 +2,31 @@
   "id": "temple-tofukuji",
   "type": "temple",
   "title": "東福寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "臨濟宗東福寺派的大本山；有現存最古的禪宗三門，和重森三玲的方丈庭園。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "臨濟宗東福寺派的大本山；有現存最古的禪宗三門，和重森三玲的方丈庭園。",
+    "medium": "東福寺由攝政九條道家於嘉禎二年（1236）發願興建，寺名取自奈良的東大寺與興福寺，開山圓爾（聖一國師）。三門是國寶，一般認為是現存最古的禪宗三門。本坊方丈四周的庭園是重森三玲 1939 年的作品。溪谷上的通天橋以紅葉聞名。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市東山區",
+    "school": "臨濟宗東福寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "慧日山",
+    "founded": {
+      "text": "1236 年，九條道家發願，圓爾（聖一國師）開山",
+      "year": 1236
+    },
     "coordinates": {
       "lat": 34.9763,
       "lng": 135.7738,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "三門（國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "本坊庭園（重森三玲，1939）"
+      },
+      {
+        "kind": "architecture",
+        "text": "通天橋"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

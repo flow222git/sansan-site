@@ -62,7 +62,7 @@ export const EDGE_TYPES = {
 export const FACETS = ['禪理', '禪語', '禪文', '禪象', '禪境', '禪行', '禪身', '禪觀'];
 export const DEPTHS = ['short', 'medium', 'deep'];
 export const CITATION_TYPES = ['quote', 'paraphrase'];
-export const PROVENANCE = ['diandian-seed-0.1', 'diandian-seed-0.2', 'claude-demo', 'curation-candidate', 'claude-candidate'];
+export const PROVENANCE = ['diandian-seed-0.1', 'diandian-seed-0.2', 'claude-demo', 'curation-candidate', 'claude-candidate', 'claude-draft'];
 
 // ---- 庭園（type: garden）的專屬欄位，放在 node.garden ----
 export const GARDEN_STYLES = { karesansui: '枯山水', pond: '池泉庭園', other: '其他' };

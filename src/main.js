@@ -15,6 +15,9 @@ import { temples } from './views/temples.js';
 import { garden } from './views/garden.js';
 import { pick } from './views/pick.js';
 import { myGarden } from './views/my-garden.js';
+import { works } from './views/works.js';
+import { createArtEngine } from './art/engine.js';
+import { createArtworks } from './personal/artworks.js';
 import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
 
 async function fetchJson(url) {
@@ -52,11 +55,13 @@ const ctx = {
   moments: createMoments(await pickMomentAdapter()),
   prefs: createPrefs(store),
   engine: createEngine(config.zen),
+  artEngine: createArtEngine(),
+  artworks: createArtworks(store),
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden, pick, myGarden };
-const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', myGarden: 'temples', temples: 'temples' };
+const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden, pick, myGarden, works };
+const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'temples', temples: 'temples' };
 const main = document.getElementById('main');
 let firstRender = true;
 let renderToken = 0;

@@ -5,7 +5,9 @@
 // 因此這個檔案與整個 src/ 都不得出現任何金鑰。契約見 docs/AI_ZEN_MASTER.md。
 //
 // reply({ masterId, messages }) → { content, citations, isSimulation, notice }
+//   masterId: 指定某一位禪師的視角；null 表示不指定（預設，不扮演任何人）
 //   messages: [{ role: 'user' | 'master', content }]
+// 回應原則（先理解、照見、適時參究、回到日用、適可而止；不捏造引文、不評定證悟）見 docs/AI_ZEN_MASTER.md。
 
 const CARE_PATTERN = /想死|自殺|輕生|活不下去|傷害自己|自殘|撐不下去|崩潰/;
 
@@ -51,7 +53,7 @@ export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch }) {
       const res = await fetchImpl(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ masterId, messages }),
+        body: JSON.stringify({ masterId: masterId ?? null, messages }),
       });
       if (!res.ok) throw new Error(`禪室服務回應 ${res.status}`);
       const { reply } = await res.json();

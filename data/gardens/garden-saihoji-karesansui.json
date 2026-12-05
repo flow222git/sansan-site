@@ -2,29 +2,39 @@
   "id": "garden-saihoji-karesansui",
   "type": "garden",
   "title": "西芳寺上段枯山水石組",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "山坡上三段的石組，沒有水，卻像瀑布。常被當作枯山水的源頭之一。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "山坡上三段的石組，沒有水，卻像瀑布。常被當作枯山水的源頭之一。",
+    "medium": "西芳寺庭園的上段，在指東庵旁的山坡上，有一組分成三段的大石組，一般稱為枯瀧石組（也有人叫它洪隱山石組）。相傳是十四世紀夢窗疏石中興西芳寺時所作。後來以白砂、石組構成的枯山水，常被追溯到這裡；不過它是山林裡的石組，沒有白砂，和龍安寺那樣的平庭很不一樣。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "傳夢窗疏石",
+    "period": "十四世紀（南北朝時代）",
+    "elements": [
+      "stones",
+      "moss",
+      "dry-waterfall"
+    ],
+    "layout": "山坡上的三段石組，由上而下像瀑布逐級落下；石上與周圍長滿苔，上方是樹林。",
+    "viewing": "由下往上看。試著聽：這裡沒有水聲。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "是不是「最早的枯山水」",
+      "text": "把它稱為最早的枯山水是常見的說法，但「枯山水」一詞的用法古今不同，石組的原貌與年代也有討論的空間。我們把它當作一個起點來看，而不是定論。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +45,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

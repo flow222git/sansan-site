@@ -2,29 +2,40 @@
   "id": "garden-daisenin-shoin",
   "type": "garden",
   "title": "大仙院書院庭園",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "在很窄的地方，用石與砂畫出一條從深山流到大海的河。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "在很窄的地方，用石與砂畫出一條從深山流到大海的河。",
+    "medium": "大仙院書院東北側的庭，是曲尺形的狹長空間。東北角立著高石表現遠山與瀑布，白砂是水，往下經過石橋、堰，中途有一塊形狀像船的石；水最後繞到方丈南側，成為一片只有兩堆砂的白砂庭。一般認為成於十六世紀初創建之時，作者有開山古岳宗亘、畫家相阿彌等說法。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "傳古岳宗亘（另有相阿彌之說）",
+    "period": "室町後期（十六世紀初）",
+    "elements": [
+      "stones",
+      "sand",
+      "dry-waterfall",
+      "dry-stream"
+    ],
+    "layout": "曲尺形的狹長庭園。東北角是枯瀧石組，白砂的「水流」分向兩側，途中有石橋、堰與舟石；南庭是整片白砂，只有一對砂堆。",
+    "viewing": "從枯瀧開始，順著「水」往下游走著看：山、瀑、溪、河、海。走到南庭時，回頭想一下剛才那些石頭。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "像一幅山水畫",
+      "text": "這座庭常被拿來和同時代的水墨山水畫相比：把立軸裡的遠山近水，搬到地上。這是常見的讀法，屬於詮釋。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +46,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

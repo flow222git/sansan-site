@@ -2,28 +2,31 @@
   "id": "temple-kenchoji",
   "type": "temple",
   "title": "建長寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "鎌倉五山第一。宋僧蘭溪道隆開山，是日本最早專修禪的道場之一。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "鎌倉五山第一。宋僧蘭溪道隆開山，是日本最早專修禪的道場之一。",
+    "medium": "建長寺位於鎌倉，建長五年（1253）由執權北條時賴開基，請來自南宋的蘭溪道隆開山。在此之前的禪寺多兼修其他宗派，建長寺則依宋朝禪院的規矩專修禪。總門、三門、佛殿、法堂、方丈排成一直線。寺藏的梵鐘是國寶。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "鎌倉",
+    "city": "神奈川縣鎌倉市",
+    "school": "臨濟宗建長寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "巨福山",
+    "founded": {
+      "text": "1253 年，北條時賴開基，蘭溪道隆開山",
+      "year": 1253
+    },
     "coordinates": {
       "lat": 35.3317,
       "lng": 139.555,
@@ -40,14 +43,34 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "一直線排列的伽藍"
+      },
+      {
+        "kind": "art",
+        "text": "梵鐘（國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "方丈庭園"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "建長汁",
+      "text": "相傳日本家常的蔬菜湯「けんちん汁」名字來自「建長汁」，是建長寺的僧人把弄碎的豆腐與菜一起煮成的湯。這是常見的說法之一，另有其他語源說。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

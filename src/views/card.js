@@ -17,6 +17,7 @@ const PROVENANCE_LABEL = {
   'curation-candidate': '策展候選名單（點點列名，Claude Code 建立骨架）',
   'claude-candidate': 'Claude Code 提出的候選（尚未經點點確認）',
   'claude-demo': 'Claude Code 示範內容',
+  'claude-draft': 'Claude Code 依一般知識撰寫的草稿（未查核）',
 };
 
 /** 以空行分段。 */

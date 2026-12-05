@@ -2,28 +2,31 @@
   "id": "temple-ryoanji",
   "type": "temple",
   "title": "龍安寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "以方丈前的石庭聞名的臨濟宗寺院：一片白砂、十五塊石，沒有說明。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "以方丈前的石庭聞名的臨濟宗寺院：一片白砂、十五塊石，沒有說明。",
+    "medium": "龍安寺屬臨濟宗妙心寺派，一般記為寶德二年（1450）由室町幕府管領細川勝元創建，請妙心寺的義天玄承開山。應仁之亂中燒毀，其後重建。方丈南側的石庭是日本最知名的枯山水之一，作者與年代至今沒有定論。寺內另有鏡容池，以及刻著「吾唯知足」的蹲踞。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市右京區",
+    "school": "臨濟宗妙心寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "大雲山",
+    "founded": {
+      "text": "一般記為 1450 年，細川勝元創建，義天玄承開山",
+      "year": 1450
+    },
     "coordinates": {
       "lat": 35.0345,
       "lng": 135.7183,
@@ -40,14 +43,34 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "方丈石庭（枯山水）"
+      },
+      {
+        "kind": "garden",
+        "text": "鏡容池"
+      },
+      {
+        "kind": "art",
+        "text": "「吾唯知足」蹲踞"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "十五塊石",
+      "text": "常聽到的說法是：庭中有十五塊石，但從方丈的任何一個位置看，總有一塊被擋住。這是流傳很廣的說法，不是寺方或研究的定論。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,28 +2,31 @@
   "id": "temple-chungtai",
   "type": "temple",
   "title": "中台禪寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
+    "medium": "中台禪寺位於南投縣埔里鎮，由惟覺和尚創辦，2001 年落成啟用，建築由李祖原設計，融合了中國寺院與現代高層建築的形式。惟覺和尚出自靈源和尚門下，屬虛雲和尚一系的禪宗法脈。道場以舉辦禪七、設立各地精舍推廣禪修著稱。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "南投",
+    "city": "南投縣埔里鎮",
+    "school": "禪宗（臨濟法脈）",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "2001 年落成啟用，惟覺和尚創辦",
+      "year": 2001
+    },
     "coordinates": {
       "lat": 24.006,
       "lng": 120.938,
@@ -40,14 +43,24 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "李祖原設計的主體建築"
+      },
+      {
+        "kind": "practice",
+        "text": "禪七與各地精舍的禪修課程"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

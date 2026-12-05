@@ -507,3 +507,74 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   .view--own > :is(.eyebrow, .page-title, .lede, .pick__private, .own__help, .own__others) { grid-column: 1 / -1; }
   .view--own > .own__stage { grid-column: 1; grid-row: 5 / span 6; margin-top: var(--space-2); }
 }
+
+/* ---- 化境：禪室裡的創作面板與化境集（Issue #8） */
+.view--master [hidden] { display: none; }
+.art__slot { max-width: 40rem; }
+.art { margin-top: var(--space-4); }
+.art .btn, .view--works .btn { min-height: 2.75rem; }
+.art__brief { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.art__brief .field { max-width: none; }
+.art__set { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; align-items: center; }
+.art__set legend { float: left; width: 100%; font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.2rem; }
+.art__choice { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.7rem 0 0.3rem; cursor: pointer; }
+.art__choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--ink); }
+.art__choice:has(input:disabled) { color: var(--text-soft); cursor: default; }
+.art__summary { margin-top: var(--space-2); }
+.art__make { margin-top: var(--space-2); }
+.art__status { min-height: 1.7em; margin-top: 0.5rem; color: var(--text-link); }
+.art__results { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+.art__heading { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; font-size: var(--step-1); letter-spacing: 0.12em; margin-bottom: 0.6rem; }
+.art__frame { border: 1px solid #111; background: #fff; }
+.art__frame--print { max-width: 22rem; }
+.art__frame--garden { max-width: 40rem; }
+.art__frame--poem { border: 0; background: transparent; }
+.art__print, .art__garden { display: block; width: 100%; height: auto; }
+.art__poem p { font-size: var(--step-1); line-height: 2.2; letter-spacing: 0.14em; }
+.art__poem-edit { width: 100%; max-width: 26rem; font: inherit; font-size: var(--step-1); line-height: 2.1; letter-spacing: 0.12em; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.art__keep { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; margin-top: 0.7rem; }
+.art__keep input[type="text"] { min-height: 2.75rem; padding: 0 0.7rem; font: inherit; background: var(--surface); border: 1px solid var(--line); color: var(--ink); width: min(100%, 16rem); }
+.art__card .btn-row, .art__item .btn-row { margin-top: 0.6rem; }
+.art__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5) var(--space-4); align-items: start; margin-top: var(--space-4); list-style: none; padding: 0; }
+.art__note { margin-top: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.art__meta { margin-top: 0.4rem; }
+
+/* ---- 禪室改版（Issue #9）：黑白的景、大片留白、一段一段的文字。景裡只有黑與白。 */
+.zen__scene { margin: var(--space-3) 0 0; max-width: 40rem; }
+.zen__frame { background: #fff; border: 1px solid #111; }
+.zen__picture { display: block; width: 100%; height: auto; animation: zen-in 0.6s ease; }
+@keyframes zen-in { from { opacity: 0; } to { opacity: 1; } }
+.zen__scene-bar { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: center; margin-top: 0.4rem; color: var(--text-soft); letter-spacing: 0.12em; }
+.zen__scene-name { margin-right: auto; }
+.view--master .btn { min-height: 2.75rem; }
+.zen__back { display: none; }
+.zen__body { max-width: 40rem; margin-top: var(--space-4); }
+.zen__log { display: grid; gap: var(--space-3); margin: var(--space-4) 0; min-height: 4rem; }
+.zen__turn small { display: block; font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.2rem; }
+.zen__turn p { line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }
+.zen__turn--user p { color: var(--text-soft); }
+.zen__turn--master { padding-left: 1rem; border-left: 1px solid var(--ink); }
+.zen__turn--master p { font-size: var(--step-1); letter-spacing: 0.06em; }
+.zen__empty { color: var(--text-soft); }
+.zen__form { display: grid; gap: var(--space-2); }
+.zen__status { min-height: 1.7em; color: var(--text-soft); }
+.zen__who { margin-top: var(--space-2); }
+.zen__who summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; color: var(--text-soft); font-size: var(--step--1); letter-spacing: 0.08em; }
+.zen__who summary::before { content: "＋"; margin-right: 0.5rem; }
+.zen__who[open] summary::before { content: "－"; }
+.zen__who summary::-webkit-details-marker { display: none; }
+/* 靜觀：只留景與「回到對談」。對談還在，只是收起來。 */
+.view--master[data-still] .zen__head, .view--master[data-still] .zen__body, .view--master[data-still] .zen__scene-bar > :not(.zen__back) { display: none; }
+.view--master[data-still] .zen__back { display: inline-flex; margin-left: auto; }
+.view--master[data-still] .zen__scene { max-width: 56rem; margin-inline: auto; }
+body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-still]) .site-footer { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .zen__picture { animation: none; }
+}
+/* 桌機：景在左邊留著，對談在右邊，不必捲過整張景才能說話。 */
+@media (min-width: 62rem) {
+  .view--master:not([data-still]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
+  .view--master:not([data-still]) > * { grid-column: 1 / -1; }
+  .view--master:not([data-still]) > .zen__scene { grid-column: 1; position: sticky; top: 1rem; }
+  .view--master:not([data-still]) > .zen__body { grid-column: 2; margin-top: var(--space-3); }
+}

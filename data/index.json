@@ -34,6 +34,14 @@
       "file": "concepts/compassion.json"
     },
     {
+      "id": "concept-karesansui",
+      "type": "concept",
+      "title": "枯山水",
+      "summary": "不用水，用石與砂表現山水的庭。不是所有日本庭園都是枯山水，石與砂的寓意也多半是後人的讀法。",
+      "reviewStatus": "draft",
+      "file": "concepts/concept-karesansui.json"
+    },
+    {
       "id": "concept-ordinary-mind",
       "type": "concept",
       "title": "平常心",
@@ -357,14 +365,14 @@
       "id": "temple-chungtai",
       "type": "temple",
       "title": "中台禪寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
       "reviewStatus": "draft",
       "file": "temples/temple-chungtai.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "南投",
+        "city": "南投縣埔里鎮",
+        "school": "禪宗（臨濟法脈）",
         "coordinates": {
           "lat": 24.006,
           "lng": 120.938,
@@ -373,38 +381,36 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-daisenin",
       "type": "temple",
       "title": "大仙院",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "大德寺的塔頭，書院旁的枯山水把一條「河」從山裡一路畫到海。",
       "reviewStatus": "draft",
       "file": "temples/temple-daisenin.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗大德寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-daitokuji",
       "type": "temple",
       "title": "大德寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗大德寺派的大本山，塔頭林立，與一休宗純、茶道的淵源很深。",
       "reviewStatus": "draft",
       "file": "temples/temple-daitokuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗大德寺派",
         "coordinates": {
           "lat": 35.0437,
           "lng": 135.746,
@@ -412,22 +418,21 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-ddm-jinshan",
       "type": "temple",
       "title": "法鼓山金山",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
       "reviewStatus": "draft",
       "file": "temples/temple-ddm-jinshan.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "新北",
+        "city": "新北市金山區",
+        "school": "中華禪法鼓宗",
         "coordinates": {
           "lat": 25.2413,
           "lng": 121.615,
@@ -436,21 +441,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-eiheiji",
       "type": "temple",
       "title": "永平寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "曹洞宗的大本山，道元在深山裡開的修行道場，至今仍有雲水在此修行。",
       "reviewStatus": "draft",
       "file": "temples/temple-eiheiji.json",
       "temple": {
         "country": "jp",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "福井",
+        "city": "福井縣吉田郡永平寺町",
+        "school": "曹洞宗",
         "coordinates": {
           "lat": 36.0553,
           "lng": 136.3556,
@@ -459,21 +463,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-engakuji",
       "type": "temple",
       "title": "圓覺寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "鎌倉五山第二。北條時宗為悼念蒙古來襲的雙方死者而建，無學祖元開山。",
       "reviewStatus": "draft",
       "file": "temples/temple-engakuji.json",
       "temple": {
         "country": "jp",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "鎌倉",
+        "city": "神奈川縣鎌倉市",
+        "school": "臨濟宗圓覺寺派",
         "coordinates": {
           "lat": 35.3373,
           "lng": 139.5475,
@@ -482,21 +485,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-genkoan",
       "type": "temple",
       "title": "源光庵",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "京都鷹峯的曹洞宗寺院，本堂有一圓一方兩扇窗：「悟之窗」與「迷之窗」。",
       "reviewStatus": "draft",
       "file": "temples/temple-genkoan.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "曹洞宗",
         "coordinates": {
           "lat": 35.0544,
           "lng": 135.731,
@@ -505,21 +507,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-ginkakuji",
       "type": "temple",
       "title": "銀閣寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "正式名稱是慈照寺，原是足利義政的山莊；東山文化的代表。",
       "reviewStatus": "draft",
       "file": "temples/temple-ginkakuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市左京區",
+        "school": "臨濟宗相國寺派",
         "coordinates": {
           "lat": 35.027,
           "lng": 135.7982,
@@ -527,22 +528,21 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-kenchoji",
       "type": "temple",
       "title": "建長寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "鎌倉五山第一。宋僧蘭溪道隆開山，是日本最早專修禪的道場之一。",
       "reviewStatus": "draft",
       "file": "temples/temple-kenchoji.json",
       "temple": {
         "country": "jp",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "鎌倉",
+        "city": "神奈川縣鎌倉市",
+        "school": "臨濟宗建長寺派",
         "coordinates": {
           "lat": 35.3317,
           "lng": 139.555,
@@ -550,22 +550,21 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-kenninji",
       "type": "temple",
       "title": "建仁寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "京都最早的禪寺，榮西開山；藏有〈風神雷神圖〉。",
       "reviewStatus": "draft",
       "file": "temples/temple-kenninji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市東山區",
+        "school": "臨濟宗建仁寺派",
         "coordinates": {
           "lat": 35.0001,
           "lng": 135.7737,
@@ -574,38 +573,36 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-kotoin",
       "type": "temple",
       "title": "高桐院",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "大德寺的塔頭，細川忠興所建；長長的石板參道與楓樹最為人知。",
       "reviewStatus": "draft",
       "file": "temples/temple-kotoin.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗大德寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-lingquan",
       "type": "temple",
       "title": "靈泉禪寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
       "reviewStatus": "draft",
       "file": "temples/temple-lingquan.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "基隆",
+        "city": "基隆市信義區",
+        "school": "曹洞宗",
         "coordinates": {
           "lat": 25.118,
           "lng": 121.76,
@@ -614,21 +611,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-manpukuji",
       "type": "temple",
       "title": "萬福寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "黃檗宗的大本山，明朝僧人隱元隆琦所建；伽藍、誦經、飲食都保留中國的樣式。",
       "reviewStatus": "draft",
       "file": "temples/temple-manpukuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": "宇治",
-        "school": null,
+        "city": "京都府宇治市",
+        "school": "黃檗宗",
         "coordinates": {
           "lat": 34.9143,
           "lng": 135.8062,
@@ -637,21 +633,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-myoshinji",
       "type": "temple",
       "title": "妙心寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗妙心寺派的大本山，日本臨濟宗最大的一派；境內塔頭四十多座。",
       "reviewStatus": "draft",
       "file": "temples/temple-myoshinji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市右京區",
+        "school": "臨濟宗妙心寺派",
         "coordinates": {
           "lat": 35.0233,
           "lng": 135.7202,
@@ -660,21 +655,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-nanzenji",
       "type": "temple",
       "title": "南禪寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗南禪寺派的大本山，地位曾列在京都、鎌倉五山之上。",
       "reviewStatus": "draft",
       "file": "temples/temple-nanzenji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市左京區",
+        "school": "臨濟宗南禪寺派",
         "coordinates": {
           "lat": 35.0113,
           "lng": 135.7937,
@@ -682,22 +676,21 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-nongchan",
       "type": "temple",
       "title": "農禪寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "法鼓山的發源地。原是東初老人帶弟子耕作的農舍，如今有一座映在水面上的大殿。",
       "reviewStatus": "draft",
       "file": "temples/temple-nongchan.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "台北",
+        "city": "台北市北投區",
+        "school": "中華禪法鼓宗",
         "coordinates": {
           "lat": 25.1259,
           "lng": 121.4983,
@@ -706,21 +699,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-ryoanji",
       "type": "temple",
       "title": "龍安寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "以方丈前的石庭聞名的臨濟宗寺院：一片白砂、十五塊石，沒有說明。",
       "reviewStatus": "draft",
       "file": "temples/temple-ryoanji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市右京區",
+        "school": "臨濟宗妙心寺派",
         "coordinates": {
           "lat": 35.0345,
           "lng": 135.7183,
@@ -728,56 +720,53 @@
           "verified": false,
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-ryogenin",
       "type": "temple",
       "title": "龍源院",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "大德寺的塔頭，一座院裡有好幾個風格不同的枯山水，包括很小的「東滴壺」。",
       "reviewStatus": "draft",
       "file": "temples/temple-ryogenin.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗大德寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-ryoginan",
       "type": "temple",
       "title": "龍吟庵",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "東福寺的塔頭，方丈是現存最古的方丈建築；三面的庭是重森三玲晚年的作品。",
       "reviewStatus": "draft",
       "file": "temples/temple-ryoginan.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市東山區",
+        "school": "臨濟宗東福寺派",
         "coordinates": null,
-        "stories": 0
-      },
-      "stub": true
+        "stories": 1
+      }
     },
     {
       "id": "temple-saihoji",
       "type": "temple",
       "title": "西芳寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "通稱苔寺。夢窗疏石重整的庭園分上下兩段，上段的石組常被視為枯山水的早期實例。",
       "reviewStatus": "draft",
       "file": "temples/temple-saihoji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市西京區",
+        "school": "臨濟宗（單立）",
         "coordinates": {
           "lat": 34.992,
           "lng": 135.6832,
@@ -786,38 +775,36 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-shodenji",
       "type": "temple",
       "title": "正傳寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "京都西賀茂的小寺。方丈前的庭只有白砂與修剪的杜鵑，遠處借比叡山為景。",
       "reviewStatus": "draft",
       "file": "temples/temple-shodenji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗南禪寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-shokokuji",
       "type": "temple",
       "title": "相國寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗相國寺派的大本山；金閣寺與銀閣寺都是它的山外塔頭。",
       "reviewStatus": "draft",
       "file": "temples/temple-shokokuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市上京區",
+        "school": "臨濟宗相國寺派",
         "coordinates": {
           "lat": 35.033,
           "lng": 135.762,
@@ -826,21 +813,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-sojiji",
       "type": "temple",
       "title": "總持寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "曹洞宗的另一座大本山，瑩山紹瑾開創於能登，明治末年遷到橫濱鶴見。",
       "reviewStatus": "draft",
       "file": "temples/temple-sojiji.json",
       "temple": {
         "country": "jp",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "神奈川",
+        "city": "神奈川縣橫濱市鶴見區",
+        "school": "曹洞宗",
         "coordinates": {
           "lat": 35.5048,
           "lng": 139.6703,
@@ -849,38 +835,36 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-taizoin",
       "type": "temple",
       "title": "退藏院",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "妙心寺的塔頭，藏有禪畫名作〈瓢鮎圖〉，並有傳為畫家狩野元信所作的枯山水。",
       "reviewStatus": "draft",
       "file": "temples/temple-taizoin.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市右京區",
+        "school": "臨濟宗妙心寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-tenryuji",
       "type": "temple",
       "title": "天龍寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗天龍寺派的大本山，夢窗疏石開山；曹源池庭園借嵐山為景。",
       "reviewStatus": "draft",
       "file": "temples/temple-tenryuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市右京區",
+        "school": "臨濟宗天龍寺派",
         "coordinates": {
           "lat": 35.0156,
           "lng": 135.6737,
@@ -889,21 +873,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-tiannan",
       "type": "temple",
       "title": "天南寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "法鼓山在新北三峽的禪修道場。",
       "reviewStatus": "draft",
       "file": "temples/temple-tiannan.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "新北",
+        "city": "新北市三峽區",
+        "school": "中華禪法鼓宗",
         "coordinates": {
           "lat": 24.89,
           "lng": 121.39,
@@ -912,21 +895,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-tofukuji",
       "type": "temple",
       "title": "東福寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "臨濟宗東福寺派的大本山；有現存最古的禪宗三門，和重森三玲的方丈庭園。",
       "reviewStatus": "draft",
       "file": "temples/temple-tofukuji.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市東山區",
+        "school": "臨濟宗東福寺派",
         "coordinates": {
           "lat": 34.9763,
           "lng": 135.7738,
@@ -935,20 +917,19 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-xiangguang",
       "type": "temple",
       "title": "香光寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
       "reviewStatus": "draft",
       "file": "temples/temple-xiangguang.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
+        "region": "嘉義",
+        "city": "嘉義縣竹崎鄉",
         "school": null,
         "coordinates": {
           "lat": 23.5,
@@ -958,21 +939,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-yunlai",
       "type": "temple",
       "title": "雲來寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
       "reviewStatus": "draft",
       "file": "temples/temple-yunlai.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "台北",
+        "city": "台北市北投區",
+        "school": "中華禪法鼓宗",
         "coordinates": {
           "lat": 25.13,
           "lng": 121.5,
@@ -981,21 +961,20 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-zhaiming",
       "type": "temple",
       "title": "齋明寺",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
       "reviewStatus": "draft",
       "file": "temples/temple-zhaiming.json",
       "temple": {
         "country": "tw",
-        "region": null,
-        "city": null,
-        "school": null,
+        "region": "桃園",
+        "city": "桃園市大溪區",
+        "school": "中華禪法鼓宗",
         "coordinates": {
           "lat": 24.8876,
           "lng": 121.277,
@@ -1004,169 +983,155 @@
           "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
         },
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "temple-zuihoin",
       "type": "temple",
       "title": "瑞峯院",
-      "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+      "summary": "大德寺的塔頭，由信奉天主教的大名大友宗麟所建；方丈前後是重森三玲的庭。",
       "reviewStatus": "draft",
       "file": "temples/temple-zuihoin.json",
       "temple": {
         "country": "jp",
         "region": "京都",
-        "city": null,
-        "school": null,
+        "city": "京都市北區",
+        "school": "臨濟宗大德寺派",
         "coordinates": null,
         "stories": 0
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-daisenin-shoin",
       "type": "garden",
       "title": "大仙院書院庭園",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "在很窄的地方，用石與砂畫出一條從深山流到大海的河。",
       "reviewStatus": "draft",
       "file": "gardens/garden-daisenin-shoin.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-ginkakuji-ginshadan",
       "type": "garden",
       "title": "銀閣寺銀沙灘與向月台",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "一片耙出波紋的白砂平台，旁邊一座削平了頂的砂錐。",
       "reviewStatus": "draft",
       "file": "gardens/garden-ginkakuji-ginshadan.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-kenninji-daioen",
       "type": "garden",
       "title": "建仁寺大雄苑",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "建仁寺方丈前的枯山水：大片白砂，石與苔靠在一邊。",
       "reviewStatus": "draft",
       "file": "gardens/garden-kenninji-daioen.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-nanzenji-hojo",
       "type": "garden",
       "title": "南禪寺方丈庭園",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "石與樹都靠在牆邊，大半個庭留給白砂。通稱「虎子渡」。",
       "reviewStatus": "draft",
       "file": "gardens/garden-nanzenji-hojo.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-ryoanji-hojo",
       "type": "garden",
       "title": "龍安寺方丈庭園（石庭）",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
       "reviewStatus": "draft",
       "file": "gardens/garden-ryoanji-hojo.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-ryogenin-totekiko",
       "type": "garden",
       "title": "龍源院東滴壺",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "夾在兩棟建築之間的一小條白砂、五塊石。常被說是日本最小的石庭之一。",
       "reviewStatus": "draft",
       "file": "gardens/garden-ryogenin-totekiko.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-ryoginan",
       "type": "garden",
       "title": "龍吟庵庭園",
-      "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+      "summary": "方丈三面三座庭：只有白砂的、畫龍的、說一個故事的。重森三玲晚年的作品。",
       "reviewStatus": "draft",
       "file": "gardens/garden-ryoginan.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-saihoji-karesansui",
       "type": "garden",
       "title": "西芳寺上段枯山水石組",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "山坡上三段的石組，沒有水，卻像瀑布。常被當作枯山水的源頭之一。",
       "reviewStatus": "draft",
       "file": "gardens/garden-saihoji-karesansui.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-shodenji",
       "type": "garden",
       "title": "正傳寺庭園",
-      "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+      "summary": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
       "reviewStatus": "draft",
       "file": "gardens/garden-shodenji.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-taizoin-motonobu",
       "type": "garden",
       "title": "退藏院元信之庭",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "相傳是畫家做的庭：用石頭和常綠樹，畫一幅不會隨季節改變的山水。",
       "reviewStatus": "draft",
       "file": "gardens/garden-taizoin-motonobu.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-tofukuji-hojo",
       "type": "garden",
       "title": "東福寺本坊庭園（方丈）",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "方丈四面四座庭，用傳統的石與砂做出棋盤格和北斗七星。重森三玲 1939 年的作品。",
       "reviewStatus": "draft",
       "file": "gardens/garden-tofukuji-hojo.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     },
     {
       "id": "garden-zuihoin-dokuzatei",
       "type": "garden",
       "title": "瑞峯院獨坐庭",
-      "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+      "summary": "砂紋耙得又深又粗，像浪打向一座石島。重森三玲 1961 年的作品。",
       "reviewStatus": "draft",
       "file": "gardens/garden-zuihoin-dokuzatei.json",
       "garden": {
         "style": "karesansui"
-      },
-      "stub": true
+      }
     }
   ],
   "edges": [
@@ -1241,6 +1206,12 @@
       "type": "associated_with",
       "to": "diamond",
       "origin": "seed"
+    },
+    {
+      "from": "concept-karesansui",
+      "type": "associated_with",
+      "to": "wabi",
+      "origin": "claude"
     },
     {
       "from": "concept-ordinary-mind",

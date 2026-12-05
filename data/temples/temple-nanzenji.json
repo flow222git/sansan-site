@@ -2,28 +2,31 @@
   "id": "temple-nanzenji",
   "type": "temple",
   "title": "南禪寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "臨濟宗南禪寺派的大本山，地位曾列在京都、鎌倉五山之上。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "臨濟宗南禪寺派的大本山，地位曾列在京都、鎌倉五山之上。",
+    "medium": "南禪寺原是龜山法皇的離宮，正應四年（1291）施捨為禪寺，開山無關普門（大明國師）。室町時代被定為「五山之上」。現存的三門、方丈（國寶）多是江戶初期重建。方丈前的枯山水通稱「虎子渡」，相傳為小堀遠州所作。境內還有明治時期的紅磚水道橋「水路閣」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市左京區",
+    "school": "臨濟宗南禪寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "瑞龍山",
+    "founded": {
+      "text": "1291 年，龜山法皇以離宮改寺，無關普門開山",
+      "year": 1291
+    },
     "coordinates": {
       "lat": 35.0113,
       "lng": 135.7937,
@@ -40,14 +43,38 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "三門"
+      },
+      {
+        "kind": "architecture",
+        "text": "方丈（國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "方丈庭園（枯山水，通稱「虎子渡」）"
+      },
+      {
+        "kind": "architecture",
+        "text": "水路閣（明治時期的水道橋）"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "絕景",
+      "text": "歌舞伎〈樓門五三桐〉裡，大盜石川五右衛門在南禪寺三門上讚嘆「絕景啊，絕景」。這是戲劇的情節；現在的三門建於他死後。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

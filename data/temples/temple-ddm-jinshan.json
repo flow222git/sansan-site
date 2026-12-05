@@ -2,28 +2,31 @@
   "id": "temple-ddm-jinshan",
   "type": "temple",
   "title": "法鼓山金山",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
+    "medium": "法鼓山世界佛教教育園區位於新北市金山區，聖嚴法師於 1989 年覓得此地，2005 年落成開山。聖嚴法師同時承接臨濟與曹洞兩系的法脈，並在晚年立「中華禪法鼓宗」。園區的建築以灰、白、木色為主，刻意不用鮮豔的彩繪。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
-    "lineage": null,
+    "region": "新北",
+    "city": "新北市金山區",
+    "school": "中華禪法鼓宗",
+    "lineage": "承臨濟、曹洞兩系法脈",
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "1989 年覓地，2005 年落成開山，聖嚴法師創辦",
+      "year": 2005
+    },
     "coordinates": {
       "lat": 25.2413,
       "lng": 121.615,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "依山勢配置、素樸的建築群"
+      },
+      {
+        "kind": "practice",
+        "text": "禪修教育"
+      },
+      {
+        "kind": "art",
+        "text": "法華鐘"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

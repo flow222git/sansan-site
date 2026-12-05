@@ -6,6 +6,7 @@ export async function hut(ctx) {
   const favorites = await ctx.favorites.list();
   const history = await ctx.history.list();
   const momentCount = await ctx.moments.count();
+  const artworkCount = await ctx.artworks.count();
   const heroes = new Map((await ctx.repo.heroes()).map((x) => [x.id, x]));
   const entries = new Map(
     (await ctx.repo.entries([...favorites, ...history].map((x) => x.id))).map((e) => [e.id, e]),
@@ -50,7 +51,7 @@ export async function hut(ctx) {
     URL.revokeObjectURL(url);
   }
   async function clearData() {
-    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄與拾得的片刻（含照片）嗎？這個動作無法復原。')) return;
+    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄、拾得的片刻（含照片）、化境集與一方庭嗎？這個動作無法復原。')) return;
     await ctx.store.clearAll();
     await ctx.moments.clearAll();
     ctx.rerender();
@@ -77,6 +78,14 @@ export async function hut(ctx) {
       h('a', { href: href('pick') }, momentCount ? '去看看，或再拾一則' : '去拾一則'),
     ),
 
+    h('h2', { class: 'section-title' }, '化境集'),
+    h(
+      'p',
+      { class: 'muted' },
+      artworkCount ? `收下了 ${artworkCount} 件詩、畫或庭。` : '還沒有收下什麼。在禪室談過之後，可以選「化境」。',
+      h('a', { href: href(artworkCount ? 'works' : 'master') }, artworkCount ? '去看看' : '去禪室'),
+    ),
+
     h('p', { class: 'muted' }, h('a', { href: href('my-garden') }, '我的一方庭'), '：自己擺的石與砂紋也存在這裡。'),
 
     h('h2', { class: 'section-title' }, '走過的'),
@@ -88,7 +97,7 @@ export async function hut(ctx) {
     h(
       'p',
       { class: 'small muted prose' },
-      '收藏、紀錄與拾得的片刻（含照片）只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
+      '收藏、紀錄、拾得的片刻（含照片）與化境集只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
     ),
     h(
       'div',

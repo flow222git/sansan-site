@@ -2,28 +2,31 @@
   "id": "temple-saihoji",
   "type": "temple",
   "title": "西芳寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "通稱苔寺。夢窗疏石重整的庭園分上下兩段，上段的石組常被視為枯山水的早期實例。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "通稱苔寺。夢窗疏石重整的庭園分上下兩段，上段的石組常被視為枯山水的早期實例。",
+    "medium": "西芳寺位於京都西郊，寺傳由奈良時代的行基開創，曆應二年（1339）夢窗疏石受請中興，改為禪寺。庭園分兩段：下段是環繞黃金池的池泉庭園，後來長滿了苔；上段是山坡上的枯瀧石組。夢窗的這座庭影響了後來的金閣寺與銀閣寺。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市西京區",
+    "school": "臨濟宗（單立）",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "洪隱山",
+    "founded": {
+      "text": "寺傳行基開創；1339 年夢窗疏石中興",
+      "year": 1339
+    },
     "coordinates": {
       "lat": 34.992,
       "lng": 135.6832,
@@ -40,14 +43,30 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "下段：黃金池與苔庭"
+      },
+      {
+        "kind": "garden",
+        "text": "上段：枯瀧石組"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "苔不是原本的設計",
+      "text": "現在最出名的苔，一般認為不是夢窗時代的樣子，而是寺院荒廢的幾百年間自己長出來的。把苔當成這座庭的本意來讀，是後來的眼光。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

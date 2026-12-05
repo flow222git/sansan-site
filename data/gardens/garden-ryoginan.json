@@ -2,27 +2,31 @@
   "id": "garden-ryoginan",
   "type": "garden",
   "title": "龍吟庵庭園",
-  "summary": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
+  "summary": "方丈三面三座庭：只有白砂的、畫龍的、說一個故事的。重森三玲晚年的作品。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：點點在 Issue #4 列出，內容待研究補入，尚未逐園查核。",
-    "medium": "",
+    "short": "方丈三面三座庭：只有白砂的、畫龍的、說一個故事的。重森三玲晚年的作品。",
+    "medium": "龍吟庵方丈的南、西、東三面各有一座枯山水，是重森三玲在 1964 年所作。南邊的「無之庭」只有一片白砂。西邊的「龍之庭」用石表現龍頭與龍身，白砂與黑砂是海與雲。東邊的「不離之庭」鋪赤砂，石組說的是兩隻狗保護幼年的大明國師的故事。目前名稱暫定為「龍吟庵庭園」，三座庭要不要分開成三筆，待點點決定。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "重森三玲",
+    "period": "1964 年",
+    "elements": [
+      "stones",
+      "sand",
+      "void"
+    ],
+    "layout": "南庭：整片白砂，沒有石。西庭：石組排成盤旋的龍，白砂與黑砂以曲線分界，背後是竹垣。東庭：赤砂上一塊橫臥的長石，前後各有石組。",
+    "viewing": "照著南、西、東的順序繞方丈一圈。先看什麼都沒有的，再看有形象的。"
   },
   "accounts": [],
   "relations": [
@@ -35,7 +39,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

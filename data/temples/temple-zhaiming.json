@@ -2,28 +2,31 @@
   "id": "temple-zhaiming",
   "type": "temple",
   "title": "齋明寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
+    "medium": "齋明寺位於桃園市大溪區，一般記為清道光年間創建，原是一座奉祀觀音的草庵，後來屢次改建、改名，日治時期歸入曹洞宗。寺院本體是傳統閩南式建築，被指定為古蹟。1999 年起由法鼓山承接，聖嚴法師任住持；其後增建了素色的禪堂與迴廊，與古寺並立。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
-    "lineage": null,
+    "region": "桃園",
+    "city": "桃園市大溪區",
+    "school": "中華禪法鼓宗",
+    "lineage": "日治時期屬曹洞宗",
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "一般記為清道光年間（十九世紀中葉）創建；1999 年起由法鼓山承接",
+      "year": null
+    },
     "coordinates": {
       "lat": 24.8876,
       "lng": 121.277,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "閩南式的古寺本體（古蹟）"
+      },
+      {
+        "kind": "architecture",
+        "text": "增建的禪堂與迴廊"
+      },
+      {
+        "kind": "practice",
+        "text": "法鼓山的禪修活動"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

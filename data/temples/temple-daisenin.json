@@ -2,28 +2,31 @@
   "id": "temple-daisenin",
   "type": "temple",
   "title": "大仙院",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "大德寺的塔頭，書院旁的枯山水把一條「河」從山裡一路畫到海。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "大德寺的塔頭，書院旁的枯山水把一條「河」從山裡一路畫到海。",
+    "medium": "大仙院是大德寺北派的本庵，永正六年（1509）前後由古岳宗亘創建。本堂（方丈）是現存很早的方丈建築，被指定為國寶。書院東北角的庭園以石組表現瀑布、溪流、石橋與舟，最後流進方丈南側一片白砂的「大海」，是室町時代枯山水的代表作之一。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "臨濟宗大德寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "1509 年前後，古岳宗亘創建",
+      "year": 1509
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,7 +37,16 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "書院庭園（枯山水）"
+      },
+      {
+        "kind": "architecture",
+        "text": "本堂（方丈），國寶"
+      }
+    ]
   },
   "accounts": [],
   "relations": [
@@ -47,7 +59,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -2,28 +2,31 @@
   "id": "temple-shokokuji",
   "type": "temple",
   "title": "相國寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "臨濟宗相國寺派的大本山；金閣寺與銀閣寺都是它的山外塔頭。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "臨濟宗相國寺派的大本山；金閣寺與銀閣寺都是它的山外塔頭。",
+    "medium": "相國寺位於京都御所北側，永德二年（1382）足利義滿發願興建，以夢窗疏石為勸請開山，列京都五山第二，也是五山文學與水墨畫的中心之一（周文、雪舟都與此有關）。現存法堂是桃山時代的建築，天井有狩野光信畫的蟠龍圖。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市上京區",
+    "school": "臨濟宗相國寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "萬年山",
+    "founded": {
+      "text": "1382 年，足利義滿發願，夢窗疏石為勸請開山",
+      "year": 1382
+    },
     "coordinates": {
       "lat": 35.033,
       "lng": 135.762,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "法堂（桃山時代）"
+      },
+      {
+        "kind": "art",
+        "text": "法堂蟠龍圖（狩野光信）"
+      },
+      {
+        "kind": "art",
+        "text": "五山文學與水墨畫的中心之一"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

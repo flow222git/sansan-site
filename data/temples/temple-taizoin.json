@@ -2,28 +2,31 @@
   "id": "temple-taizoin",
   "type": "temple",
   "title": "退藏院",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "妙心寺的塔頭，藏有禪畫名作〈瓢鮎圖〉，並有傳為畫家狩野元信所作的枯山水。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "妙心寺的塔頭，藏有禪畫名作〈瓢鮎圖〉，並有傳為畫家狩野元信所作的枯山水。",
+    "medium": "退藏院一般記為應永十一年（1404）創建，開山無因宗因，後來遷入妙心寺山內。寺藏如拙的〈瓢鮎圖〉（國寶）畫的是「用葫蘆怎麼按住鯰魚」這個問題。方丈西側的「元信之庭」相傳出自畫家狩野元信；另有昭和年間由中根金作設計的池泉庭園「余香苑」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市右京區",
+    "school": "臨濟宗妙心寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "一般記為 1404 年，無因宗因開山",
+      "year": 1404
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,7 +37,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "art",
+        "text": "〈瓢鮎圖〉（如拙，國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "元信之庭（枯山水）"
+      },
+      {
+        "kind": "garden",
+        "text": "余香苑（中根金作，昭和年間）"
+      }
+    ]
   },
   "accounts": [],
   "relations": [
@@ -47,7 +63,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

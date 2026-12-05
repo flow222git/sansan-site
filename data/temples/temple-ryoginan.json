@@ -2,28 +2,31 @@
   "id": "temple-ryoginan",
   "type": "temple",
   "title": "龍吟庵",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "東福寺的塔頭，方丈是現存最古的方丈建築；三面的庭是重森三玲晚年的作品。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "東福寺的塔頭，方丈是現存最古的方丈建築；三面的庭是重森三玲晚年的作品。",
+    "medium": "龍吟庵是東福寺第三世無關普門（大明國師）的住處舊址。方丈被指定為國寶。方丈三面的枯山水是重森三玲在 1964 年所作：南邊只有白砂的「無之庭」、西邊的「龍之庭」、東邊鋪赤砂的「不離之庭」。平時不開放，只在特定期間公開。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市東山區",
+    "school": "臨濟宗東福寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "十三世紀末，無關普門（大明國師）的住處",
+      "year": null
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,9 +37,24 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "方丈（國寶）"
+      },
+      {
+        "kind": "garden",
+        "text": "無之庭、龍之庭、不離之庭（重森三玲，1964）"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "不離之庭",
+      "text": "相傳大明國師幼年生病被棄於山中時，有兩隻狗守在身邊，替他趕走狼群。東庭的石組畫的就是這個故事。"
+    }
+  ],
   "relations": [
     {
       "type": "subtemple_of",
@@ -47,7 +65,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

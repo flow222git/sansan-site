@@ -2,28 +2,31 @@
   "id": "temple-genkoan",
   "type": "temple",
   "title": "源光庵",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "京都鷹峯的曹洞宗寺院，本堂有一圓一方兩扇窗：「悟之窗」與「迷之窗」。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "京都鷹峯的曹洞宗寺院，本堂有一圓一方兩扇窗：「悟之窗」與「迷之窗」。",
+    "medium": "源光庵一般記為貞和二年（1346）由大德寺的徹翁義亨創建，原屬臨濟宗；元祿七年（1694）卍山道白入寺，改為曹洞宗。本堂並排著圓窗與方窗，寺方稱為「悟之窗」與「迷之窗」。本堂的天井使用了伏見城的舊地板，通稱「血天井」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "曹洞宗",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "鷹峰山",
+    "founded": {
+      "text": "一般記為 1346 年徹翁義亨創建；1694 年卍山道白改為曹洞宗",
+      "year": 1346
+    },
     "coordinates": {
       "lat": 35.0544,
       "lng": 135.731,
@@ -40,14 +43,30 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "悟之窗（圓窗）與迷之窗（方窗）"
+      },
+      {
+        "kind": "architecture",
+        "text": "本堂血天井"
+      }
+    ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "圓窗與方窗",
+      "text": "寺方的解釋是：圓表示禪的圓通與大宇宙，方表示人的生老病死、四苦八苦。這是寺院給這兩扇窗的說法；窗本身沒有寫字。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

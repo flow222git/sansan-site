@@ -2,29 +2,39 @@
   "id": "garden-tofukuji-hojo",
   "type": "garden",
   "title": "東福寺本坊庭園（方丈）",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "方丈四面四座庭，用傳統的石與砂做出棋盤格和北斗七星。重森三玲 1939 年的作品。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "方丈四面四座庭，用傳統的石與砂做出棋盤格和北斗七星。重森三玲 1939 年的作品。",
+    "medium": "東福寺本坊方丈的東、西、南、北各有一座庭，是重森三玲 1939 年的作品，也是他的成名作。南庭以巨石表現蓬萊等四座仙島，西端是五座苔的築山。西庭把杜鵑修成方塊，與白砂排成大格子。北庭把舊的方形鋪石嵌進苔裡，成為由密而疏的小棋盤格。東庭用七根圓柱形的舊礎石排成北斗七星。四庭合稱「八相之庭」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "重森三玲",
+    "period": "1939 年",
+    "elements": [
+      "stones",
+      "sand",
+      "moss"
+    ],
+    "layout": "南庭：白砂上四組巨石（橫臥的長石與立石），西端五座苔丘。西庭：方形刈込與白砂的大市松。北庭：方石與苔的小市松，向東漸疏。東庭：七根圓柱石排成北斗七星。",
+    "viewing": "繞方丈走一圈。留意他用的材料：很多是寺裡原本就有的舊石料。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "curatorial",
+      "title": "不浪費",
+      "text": "據說寺方當時的條件是：寺裡的舊材料不可以丟。北庭的鋪石與東庭的礎石因此而來。這個說法常見於介紹文字，原始出處待查。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +45,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

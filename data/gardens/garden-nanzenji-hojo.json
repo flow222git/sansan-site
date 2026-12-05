@@ -2,29 +2,40 @@
   "id": "garden-nanzenji-hojo",
   "type": "garden",
   "title": "南禪寺方丈庭園",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "石與樹都靠在牆邊，大半個庭留給白砂。通稱「虎子渡」。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "石與樹都靠在牆邊，大半個庭留給白砂。通稱「虎子渡」。",
+    "medium": "南禪寺大方丈南側的枯山水，相傳是江戶初期小堀遠州所作。長方形的庭裡，石組與修剪過的樹木集中在東南的土牆前，由大而小橫向排開，西側與前方是大片白砂。牆外可以看見寺後的山與其他堂宇的屋頂。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "傳小堀遠州",
+    "period": "江戶初期（十七世紀初）",
+    "elements": [
+      "stones",
+      "sand",
+      "moss",
+      "borrowed-scenery"
+    ],
+    "layout": "長方形白砂庭。六塊石由東向西、由大而小，沿著東南的築地塀橫列，配上苔與刈込；其餘是白砂。",
+    "viewing": "坐在方丈的緣側。比較一下它和龍安寺石庭：同樣叫「虎子渡」，這裡的石全靠在一邊。"
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "虎子渡",
+      "text": "和龍安寺一樣，這座庭也被叫作「虎子渡」，把橫列的石看成母虎帶小虎渡河。這是通稱，不是作庭者留下的題名。"
+    }
+  ],
   "relations": [
     {
       "type": "garden_of",
@@ -35,7 +46,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

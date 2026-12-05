@@ -2,28 +2,31 @@
   "id": "temple-tenryuji",
   "type": "temple",
   "title": "天龍寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "臨濟宗天龍寺派的大本山，夢窗疏石開山；曹源池庭園借嵐山為景。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "臨濟宗天龍寺派的大本山，夢窗疏石開山；曹源池庭園借嵐山為景。",
+    "medium": "天龍寺位於京都嵯峨，曆應二年（1339）足利尊氏為追悼後醍醐天皇而建，請夢窗疏石開山，列京都五山第一。伽藍多次遭火，現存建築多是明治以後重建；方丈西側的曹源池庭園則大致保留了夢窗時代的樣子，是池泉庭園，池對岸有枯瀧石組（龍門瀑）。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市右京區",
+    "school": "臨濟宗天龍寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "靈龜山",
+    "founded": {
+      "text": "1339 年，足利尊氏創建，夢窗疏石開山",
+      "year": 1339
+    },
     "coordinates": {
       "lat": 35.0156,
       "lng": 135.6737,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "曹源池庭園（池泉庭園，借景嵐山與龜山）"
+      },
+      {
+        "kind": "garden",
+        "text": "龍門瀑（枯瀧石組）"
+      },
+      {
+        "kind": "art",
+        "text": "法堂雲龍圖"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

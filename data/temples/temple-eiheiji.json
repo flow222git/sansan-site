@@ -2,28 +2,31 @@
   "id": "temple-eiheiji",
   "type": "temple",
   "title": "永平寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "曹洞宗的大本山，道元在深山裡開的修行道場，至今仍有雲水在此修行。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "曹洞宗的大本山，道元在深山裡開的修行道場，至今仍有雲水在此修行。",
+    "medium": "永平寺位於福井縣的山中。道元從宋朝回國後，於寬元二年（1244）受波多野義重之請來此開山，初名大佛寺，兩年後改稱永平寺。山門、佛殿、法堂、僧堂、庫院、浴室、東司七座主要建築以迴廊相連。坐禪、作務、飲食、洗面都依道元留下的規矩進行。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "福井",
+    "city": "福井縣吉田郡永平寺町",
+    "school": "曹洞宗",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "吉祥山",
+    "founded": {
+      "text": "1244 年，道元開山（初名大佛寺，1246 年改稱永平寺），波多野義重開基",
+      "year": 1244
+    },
     "coordinates": {
       "lat": 36.0553,
       "lng": 136.3556,
@@ -40,14 +43,24 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "以迴廊相連的七堂伽藍"
+      },
+      {
+        "kind": "practice",
+        "text": "曹洞宗的修行道場"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

@@ -22,7 +22,7 @@ const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
 const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。 */
-function drawGarden(state, { interactive = true } = {}) {
+export function drawGarden(state, { interactive = true } = {}) {
   const { paper, ink, sand } = STYLES[state.style];
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const stones = state.stones.map((st, i) => {

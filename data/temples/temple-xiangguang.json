@@ -2,24 +2,24 @@
   "id": "temple-xiangguang",
   "type": "temple",
   "title": "香光寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
+    "medium": "候選名單只寫「香光寺」，這裡暫時理解為嘉義縣竹崎鄉的香光寺，請點點確認是不是這一座。香光寺是香光尼僧團的本山，1980 年代起由悟因法師主持，創辦香光尼眾佛學院，以培養比丘尼與推廣佛學教育為主。它是否適合放在以禪宗為主的尋禪名單裡，也請一併確認。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
+    "region": "嘉義",
+    "city": "嘉義縣竹崎鄉",
     "school": null,
     "lineage": null,
     "mountainName": null,
@@ -40,14 +40,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "practice",
+        "text": "尼眾僧伽教育"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

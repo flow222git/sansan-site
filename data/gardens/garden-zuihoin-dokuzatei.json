@@ -2,27 +2,31 @@
   "id": "garden-zuihoin-dokuzatei",
   "type": "garden",
   "title": "瑞峯院獨坐庭",
-  "summary": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
+  "summary": "砂紋耙得又深又粗，像浪打向一座石島。重森三玲 1961 年的作品。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "候選：由 Claude Code 提出，尚未經點點確認；內容待研究補入。",
-    "medium": "",
+    "short": "砂紋耙得又深又粗，像浪打向一座石島。重森三玲 1961 年的作品。",
+    "medium": "瑞峯院方丈南側的獨坐庭，是重森三玲 1961 年所作。西側以立石與苔堆出蓬萊山，一列石向東伸進白砂裡，像半島伸進海中；砂紋耙得很深，是大浪的樣子。庭名取自「獨坐大雄峰」這句禪語。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": null,
-    "period": null,
-    "elements": [],
-    "layout": null,
-    "viewing": null
+    "designer": "重森三玲",
+    "period": "1961 年",
+    "elements": [
+      "stones",
+      "sand",
+      "moss"
+    ],
+    "layout": "長方形的庭。西側是立石與苔的蓬萊山，石列向東延伸；其餘是白砂，砂紋粗而深，繞著石起伏。",
+    "viewing": "坐在方丈的緣側，從石的那一頭看向砂的那一頭。這裡的砂不是平靜的。"
   },
   "accounts": [],
   "relations": [
@@ -35,7 +39,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "claude-candidate"
+    "claude-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

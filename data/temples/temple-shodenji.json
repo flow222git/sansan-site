@@ -2,28 +2,31 @@
   "id": "temple-shodenji",
   "type": "temple",
   "title": "正傳寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "京都西賀茂的小寺。方丈前的庭只有白砂與修剪的杜鵑，遠處借比叡山為景。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "京都西賀茂的小寺。方丈前的庭只有白砂與修剪的杜鵑，遠處借比叡山為景。",
+    "medium": "正傳寺屬臨濟宗南禪寺派，一般記為十三世紀後半創建，後遷到現在的西賀茂。方丈相傳是從伏見城移來的建築，廣緣的天井也是「血天井」。方丈東側的枯山水沒有石頭，以杜鵑的刈込代替石組，白牆之外可以看見比叡山。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "臨濟宗南禪寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "吉祥山",
+    "founded": {
+      "text": "十三世紀後半創建，其後遷至西賀茂",
+      "year": null
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,14 +37,24 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "方丈庭園（枯山水，借景比叡山）"
+      },
+      {
+        "kind": "architecture",
+        "text": "方丈（相傳移自伏見城）"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

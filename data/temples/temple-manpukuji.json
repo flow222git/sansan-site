@@ -2,28 +2,31 @@
   "id": "temple-manpukuji",
   "type": "temple",
   "title": "萬福寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "黃檗宗的大本山，明朝僧人隱元隆琦所建；伽藍、誦經、飲食都保留中國的樣式。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "黃檗宗的大本山，明朝僧人隱元隆琦所建；伽藍、誦經、飲食都保留中國的樣式。",
+    "medium": "萬福寺位於京都府宇治市。福建黃檗山的隱元隆琦於 1654 年渡日，寬文元年（1661）在宇治開創此寺，山號、寺名都沿用故鄉的舊稱。伽藍是明末清初的樣式，在日本的禪寺裡很特別。齋堂前懸著報時用的大木魚「開梆」。隱元帶來的還有普茶料理，以及相傳以他為名的「隱元豆」。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": "宇治",
-    "school": null,
+    "city": "京都府宇治市",
+    "school": "黃檗宗",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "黃檗山",
+    "founded": {
+      "text": "1661 年，隱元隆琦開創",
+      "year": 1661
+    },
     "coordinates": {
       "lat": 34.9143,
       "lng": 135.8062,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "明末清初樣式的伽藍"
+      },
+      {
+        "kind": "art",
+        "text": "開梆（魚形的木梆）"
+      },
+      {
+        "kind": "practice",
+        "text": "普茶料理的傳統"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

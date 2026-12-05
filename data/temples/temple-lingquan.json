@@ -2,28 +2,31 @@
   "id": "temple-lingquan",
   "type": "temple",
   "title": "靈泉禪寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
+    "medium": "靈泉禪寺位於基隆月眉山，二十世紀初由善慧法師等人開創。善慧法師出自福州鼓山湧泉寺一系，後來也與日本曹洞宗往來。日治時期，月眉山靈泉禪寺與觀音山凌雲禪寺、大湖法雲寺、大崗山超峰寺並稱臺灣佛教的四大法脈。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "基隆",
+    "city": "基隆市信義區",
+    "school": "曹洞宗",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "月眉山",
+    "founded": {
+      "text": "二十世紀初，善慧法師等人開創",
+      "year": null
+    },
     "coordinates": {
       "lat": 25.118,
       "lng": 121.76,
@@ -40,14 +43,20 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "日治時期以來的伽藍與開山堂"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

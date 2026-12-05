@@ -2,28 +2,31 @@
   "id": "temple-engakuji",
   "type": "temple",
   "title": "圓覺寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "鎌倉五山第二。北條時宗為悼念蒙古來襲的雙方死者而建，無學祖元開山。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "鎌倉五山第二。北條時宗為悼念蒙古來襲的雙方死者而建，無學祖元開山。",
+    "medium": "圓覺寺位於北鎌倉，弘安五年（1282）由執權北條時宗開基，請宋僧無學祖元開山。舍利殿是日本禪宗樣建築的代表，與洪鐘同為國寶。明治時代的住持今北洪川、釋宗演向在家人開放參禪，鈴木大拙就是在這裡參禪的；夏目漱石也來過，寫進了小說《門》。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
-    "region": null,
-    "city": null,
-    "school": null,
+    "region": "鎌倉",
+    "city": "神奈川縣鎌倉市",
+    "school": "臨濟宗圓覺寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "瑞鹿山",
+    "founded": {
+      "text": "1282 年，北條時宗開基，無學祖元開山",
+      "year": 1282
+    },
     "coordinates": {
       "lat": 35.3373,
       "lng": 139.5475,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "舍利殿（國寶）"
+      },
+      {
+        "kind": "art",
+        "text": "洪鐘（國寶）"
+      },
+      {
+        "kind": "practice",
+        "text": "明治以來向在家人開放參禪的傳統"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

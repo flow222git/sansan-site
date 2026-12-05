@@ -2,28 +2,31 @@
   "id": "temple-myoshinji",
   "type": "temple",
   "title": "妙心寺",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "臨濟宗妙心寺派的大本山，日本臨濟宗最大的一派；境內塔頭四十多座。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "臨濟宗妙心寺派的大本山，日本臨濟宗最大的一派；境內塔頭四十多座。",
+    "medium": "妙心寺位於京都花園，原是花園法皇的離宮，建武四年（1337）改為禪寺，請關山慧玄開山。伽藍自南而北排成一線：三門、佛殿、法堂。法堂天井有狩野探幽畫的雲龍圖，寺內還藏有日本現存最古的紀年銘梵鐘。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市右京區",
+    "school": "臨濟宗妙心寺派",
     "lineage": null,
-    "mountainName": null,
-    "founded": null,
+    "mountainName": "正法山",
+    "founded": {
+      "text": "1337 年，花園法皇以離宮改寺，關山慧玄開山",
+      "year": 1337
+    },
     "coordinates": {
       "lat": 35.0233,
       "lng": 135.7202,
@@ -40,14 +43,28 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "architecture",
+        "text": "三門、佛殿、法堂一線排列的伽藍"
+      },
+      {
+        "kind": "art",
+        "text": "法堂雲龍圖（狩野探幽）"
+      },
+      {
+        "kind": "art",
+        "text": "日本現存最古的紀年銘梵鐘"
+      }
+    ]
   },
   "accounts": [],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }

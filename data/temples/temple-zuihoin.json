@@ -2,28 +2,31 @@
   "id": "temple-zuihoin",
   "type": "temple",
   "title": "瑞峯院",
-  "summary": "策展候選：內容待點點研究補入，尚未逐寺查核。",
+  "summary": "大德寺的塔頭，由信奉天主教的大名大友宗麟所建；方丈前後是重森三玲的庭。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
   "sources": [],
   "reading": {
-    "short": "策展候選：內容待點點研究補入，尚未逐寺查核。",
-    "medium": "",
+    "short": "大德寺的塔頭，由信奉天主教的大名大友宗麟所建；方丈前後是重森三玲的庭。",
+    "medium": "瑞峯院一般記為天文年間（1535 年前後）由九州的大名大友宗麟創建，開山徹岫宗九。方丈南側的「獨坐庭」與北側的「閑眠庭」是造園家重森三玲在 1961 年所作；閑眠庭的石排成十字，呼應宗麟的天主教信仰。",
     "deep": ""
   },
-  "readingNote": null,
+  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "jp",
     "region": "京都",
-    "city": null,
-    "school": null,
+    "city": "京都市北區",
+    "school": "臨濟宗大德寺派",
     "lineage": null,
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "1535 年前後，大友宗麟創建，徹岫宗九開山",
+      "year": 1535
+    },
     "coordinates": null,
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -34,7 +37,16 @@
       "sourceUrl": null,
       "checkedAt": null
     },
-    "features": []
+    "features": [
+      {
+        "kind": "garden",
+        "text": "獨坐庭（重森三玲，1961）"
+      },
+      {
+        "kind": "garden",
+        "text": "閑眠庭（石組排成十字）"
+      }
+    ]
   },
   "accounts": [],
   "relations": [
@@ -47,7 +59,8 @@
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
-    "curation-candidate"
+    "curation-candidate",
+    "claude-draft"
   ],
   "aliases": []
 }
