@@ -13,6 +13,8 @@ import { master } from './views/master.js';
 import { hut } from './views/hut.js';
 import { temples } from './views/temples.js';
 import { garden } from './views/garden.js';
+import { pick } from './views/pick.js';
+import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
 
 async function fetchJson(url) {
   const res = await fetch(url);
@@ -28,6 +30,15 @@ function pickAdapter() {
   }
 }
 
+// 拾禪的照片放 IndexedDB；瀏覽器不允許時，本次瀏覽仍可使用，但不會留存。
+async function pickMomentAdapter() {
+  try {
+    return await IndexedDbMomentAdapter.open(window.indexedDB);
+  } catch {
+    return new MemoryMomentAdapter();
+  }
+}
+
 const store = createPersonalStore(pickAdapter());
 const ctx = {
   config,
@@ -37,13 +48,14 @@ const ctx = {
   favorites: createFavorites(store),
   history: createHistory(store),
   footprints: createFootprints(store),
+  moments: createMoments(await pickMomentAdapter()),
   prefs: createPrefs(store),
   engine: createEngine(config.zen),
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden };
-const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', temples: 'temples' };
+const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden, pick };
+const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', temples: 'temples' };
 const main = document.getElementById('main');
 let firstRender = true;
 let renderToken = 0;

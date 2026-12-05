@@ -473,3 +473,20 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   .view--garden > .garden__panel { grid-row: 6; }
   .view--garden > .garden__controls { grid-row: 7; align-self: start; }
 }
+
+/* ---- 拾禪：照片與文字的私人收藏 */
+.view--pick [hidden] { display: none; }
+.pick__private { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; margin-top: var(--space-2); }
+.pick__form { display: grid; gap: var(--space-2); margin-top: var(--space-3); max-width: 28rem; }
+.pick__form .field { max-width: none; }
+.pick__form input[type="file"] { padding: 0.5rem 0; border: 0; background: transparent; min-height: 2.75rem; max-width: 100%; }
+.pick__preview { width: 100%; max-height: 16rem; object-fit: contain; background: var(--surface); margin-top: 0.4rem; }
+.pick__form .btn, .pick__item .btn { min-height: 2.75rem; }
+.pick__form .field .btn { justify-self: start; margin-top: 0.4rem; }
+.pick__status { min-height: 1.6em; color: var(--text-link); }
+.pick__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4) var(--space-3); align-items: start; }
+.pick__photo { width: 100%; height: auto; background: var(--surface); }
+.pick__text { margin-top: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; }
+.pick__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; margin-top: 0.5rem; }
+.pick__meta .btn { margin-left: auto; }
+.pick__note { margin-top: var(--space-4); }

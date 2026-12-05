@@ -5,6 +5,7 @@ import { h, nodeItem, view } from '../ui/dom.js';
 export async function hut(ctx) {
   const favorites = await ctx.favorites.list();
   const history = await ctx.history.list();
+  const momentCount = await ctx.moments.count();
   const heroes = new Map((await ctx.repo.heroes()).map((x) => [x.id, x]));
   const entries = new Map(
     (await ctx.repo.entries([...favorites, ...history].map((x) => x.id))).map((e) => [e.id, e]),
@@ -34,14 +35,24 @@ export async function hut(ctx) {
     .map((x) => nodeItem(entries.get(x.id), { extra: x.visits > 1 && h('span', { class: 'small muted' }, `重逢 ${x.visits} 次`) }));
 
   async function exportData() {
-    const blob = new Blob([JSON.stringify(await ctx.store.exportAll(), null, 2)], { type: 'application/json' });
+    // 拾禪的照片轉成文字一起放進同一個檔，所以照片多的時候檔案會很大。
+    const encodePhoto = (photo) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(photo);
+      });
+    const all = { ...(await ctx.store.exportAll()), moments: await ctx.moments.exportAll({ encodePhoto }) };
+    const blob = new Blob([JSON.stringify(all, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     h('a', { href: url, download: 'sansan-my-hut.json' }).click();
     URL.revokeObjectURL(url);
   }
   async function clearData() {
-    if (!window.confirm('要刪除這台裝置上所有的收藏與紀錄嗎？這個動作無法復原。')) return;
+    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄與拾得的片刻（含照片）嗎？這個動作無法復原。')) return;
     await ctx.store.clearAll();
+    await ctx.moments.clearAll();
     ctx.rerender();
   }
 
@@ -58,6 +69,14 @@ export async function hut(ctx) {
       ? h('ul', { class: 'node-list' }, favoriteItems)
       : h('p', { class: 'muted' }, '還沒有收藏。遇到想留下的，按「收藏」。'),
 
+    h('h2', { class: 'section-title' }, '拾得的'),
+    h(
+      'p',
+      { class: 'muted' },
+      momentCount ? `拾起了 ${momentCount} 則。` : '還沒有拾起什麼。',
+      h('a', { href: href('pick') }, momentCount ? '去看看，或再拾一則' : '去拾一則'),
+    ),
+
     h('h2', { class: 'section-title' }, '走過的'),
     historyItems.length
       ? h('ul', { class: 'node-list' }, historyItems)
@@ -67,7 +86,7 @@ export async function hut(ctx) {
     h(
       'p',
       { class: 'small muted prose' },
-      '收藏與紀錄只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
+      '收藏、紀錄與拾得的片刻（含照片）只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
     ),
     h(
       'div',

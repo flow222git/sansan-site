@@ -159,7 +159,14 @@ export async function card(ctx, route) {
       ),
       h('h1', { class: 'page-title' }, node.title),
       h('p', { class: 'lede' }, node.summary),
-      h('div', { class: 'btn-row' }, switcher, await favoriteButton(ctx, node.id)),
+      h(
+        'div',
+        { class: 'btn-row' },
+        switcher,
+        await favoriteButton(ctx, node.id),
+        // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。
+        (node.type === 'temple' || node.type === 'garden') && h('a', { class: 'btn', href: href('pick', { at: node.id }) }, '在這裡拾一則'),
+      ),
       layers.short,
       layers.medium,
       layers.deep,

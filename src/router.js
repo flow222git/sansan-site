@@ -8,6 +8,7 @@ const ROUTES = [
   { name: 'path', pattern: /^path\/([a-z0-9-]+)$/, keys: ['id'] },
   { name: 'temples', pattern: /^temples(?:\/(gardens|stories|map|footprints))?$/, keys: ['tab'] },
   { name: 'garden', pattern: /^garden$/ },
+  { name: 'pick', pattern: /^pick$/ },
   { name: 'master', pattern: /^master$/ },
   { name: 'hut', pattern: /^hut$/ },
 ];
