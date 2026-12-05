@@ -1,5 +1,6 @@
 // 我的一方庭：自己擺石、選砂紋與苔。純邏輯（狀態與動作），瀏覽器與測試共用。
 // 沒有分數、沒有完成度、沒有對錯的判定；這只是擺石頭。
+import { DEFAULT_STYLE, STYLES, sandStroke } from './atlas.js';
 import { CANVAS } from './compose.js';
 import { STONE_SHAPES, linePaths, ringPaths, wavePaths } from './shapes.js';
 
@@ -10,7 +11,8 @@ export const MOVE = { step: 10, big: 40 };
 export const MARGIN = 40;
 export const SANDS = { plain: '素砂', lines: '直紋', waves: '波紋', rings: '繞石' };
 
-export const emptyGarden = () => ({ sand: 'lines', stones: [], selected: null });
+export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', stones: [], selected: null });
+const knownStyle = (style) => typeof style === 'string' && Object.hasOwn(STYLES, style);
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const place = (x, y) => ({ x: clamp(Math.round(x), MARGIN, CANVAS.w - MARGIN), y: clamp(Math.round(y), MARGIN, CANVAS.h - MARGIN) });
@@ -26,7 +28,7 @@ function freeSpot(stones) {
   return free ?? SPOTS[stones.length % SPOTS.length];
 }
 
-/** 把存起來的資料整理成合法的狀態；壞掉或不認得的部分直接丟掉。 */
+/** 把存起來的資料整理成合法的狀態；壞掉或不認得的部分直接丟掉。沒有風格的舊存檔用木版刻白。 */
 export function sanitize(raw) {
   const base = emptyGarden();
   if (!raw || typeof raw !== 'object') return base;
@@ -39,7 +41,7 @@ export function sanitize(raw) {
     seen.add(s.id);
     stones.push({ id: s.id, shape: s.shape, ...place(s.x, s.y), size: clamp(Math.round(s.size), SIZE.min, SIZE.max), angle: turn(s.angle), moss: Boolean(s.moss) });
   }
-  return { sand: SANDS[raw.sand] ? raw.sand : base.sand, stones, selected: seen.has(raw.selected) ? raw.selected : null };
+  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: SANDS[raw.sand] ? raw.sand : base.sand, stones, selected: seen.has(raw.selected) ? raw.selected : null };
 }
 
 function nextId(stones) {
@@ -49,7 +51,8 @@ function nextId(stones) {
 
 /**
  * 動作：
- * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}。
+ * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、style{style}。
+ * style 只換畫法與顏色，石的位置、大小、角度、苔與砂紋都不動。
  * move／moveTo／resize／rotate／moss／remove 都作用在選中的那組石；可帶 id 指定另一組。
  * 不合法的動作回傳原本的狀態（同一個物件），呼叫端可以用這個判斷有沒有變。
  */
@@ -83,18 +86,21 @@ export function reduce(state, action) {
       return state.stones.length ? { ...state, stones: [], selected: null } : state;
     case 'sand':
       return SANDS[action.sand] && action.sand !== state.sand ? { ...state, sand: action.sand } : state;
+    case 'style':
+      return knownStyle(action.style) && action.style !== state.style ? { ...state, style: action.style } : state;
     default:
       return state;
   }
 }
 
-/** 這一方庭的砂紋路徑。直紋與波紋鋪滿整片；繞石則每組石外圍三圈。 */
+/** 這一方庭的砂紋路徑。直紋與波紋鋪滿整片（剪紙與淡墨的線比較疏）；繞石則每組石外圍三圈。 */
 export function ownSandPaths(state) {
-  const span = { x1: MARGIN, x2: CANVAS.w - MARGIN, y: 50, gap: 31, count: 21 };
+  const count = Math.round((20 * sandStroke(state.style ?? DEFAULT_STYLE).count) / 8) + 1;
+  const span = { x1: MARGIN, x2: CANVAS.w - MARGIN, y: 50, gap: 620 / (count - 1), count };
   if (state.sand === 'lines') return linePaths(span);
   if (state.sand === 'waves') return wavePaths({ ...span, amp: 7, period: 92 });
   if (state.sand === 'rings') {
-    return state.stones.flatMap((s) => ringPaths({ cx: s.x, cy: s.y + s.size * 0.36, rx: s.size * 0.95, count: 3, gap: Math.max(10, s.size * 0.12) }));
+    return state.stones.flatMap((s) => ringPaths({ cx: s.x, cy: s.y, rx: s.size * 0.8, count: 3, gap: Math.max(10, s.size * 0.14) }));
   }
   return [];
 }

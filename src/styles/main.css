@@ -426,23 +426,20 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .garden__stage { background: var(--garden-paper); border: 1px solid var(--garden-ink); overflow: hidden; perspective: 900px; }
 .garden__svg { display: block; width: 100%; height: auto; transform-origin: 50% 62%; transition: transform 0.7s ease; }
 .garden__world { transition: transform 0.7s ease; }
-.garden__ink { fill: var(--garden-ink); }
-.garden__carve { fill: none; stroke: var(--garden-paper); stroke-width: 0.9; }
-.garden__sand path { fill: none; stroke: var(--garden-ink); stroke-width: 1.4; stroke-linecap: round; }
+.garden__sand, .garden__frame { pointer-events: none; }
 .garden__stone { cursor: pointer; }
 .garden__stone:focus { outline: none; }
 .garden__hit { fill: transparent; stroke: none; }
 .garden__stone:focus-visible .garden__hit { stroke: var(--garden-ink); stroke-width: 1.5; stroke-dasharray: 5 6; }
-/* 遠觀：只有線 */
-.garden__rock { fill: var(--garden-paper); stroke: var(--garden-ink); stroke-width: 2.2; stroke-linejoin: miter; }
-.garden__cut { fill: none; stroke: var(--garden-ink); stroke-width: 1; stroke-linecap: square; }
-.garden__tex { display: none; stroke: none; }
-.garden__stone:hover .garden__rock { stroke-width: 3.2; }
-/* 漸近：選中的石填上墨色，刻線留白 */
-.garden__stone.is-chosen .garden__rock { fill: var(--garden-ink); }
-.garden__stone.is-chosen .garden__cut { stroke: var(--garden-paper); stroke-width: 1.6; }
-/* 近觀：版畫肌理與斜視 */
-[data-depth="near"] .garden__stone.is-chosen .garden__tex { display: inline; }
+/* 石的四層（顏色與線寬寫在素材的屬性上）。遠觀：只有輪廓 */
+.garden__rock, .garden__cut, .garden__grain, .garden__sandgrain { display: none; }
+.garden__stone:hover .garden__outline { stroke-width: 10; }
+/* 漸近：選中的石顯出石面與刻面 */
+.garden__stone.is-chosen .garden__outline { display: none; }
+.garden__stone.is-chosen .garden__rock, .garden__stone.is-chosen .garden__cut { display: inline; }
+[data-depth="mid"] .garden__sandgrain, [data-depth="near"] .garden__sandgrain { display: inline; }
+/* 近觀：細刻與斜視 */
+[data-depth="near"] .garden__stone.is-chosen .garden__grain { display: inline; }
 [data-depth="near"] .garden__svg { transform: rotateX(34deg) scale(1.1); }
 .garden__caption { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin-top: 0.5rem; color: var(--text-soft); }
 .garden__hint { margin: 0.2rem 0 0; color: var(--text-soft); letter-spacing: 0.1em; }

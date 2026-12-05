@@ -1,11 +1,11 @@
 // 入庭：一方黑白枯山水。每組石是一張有內容的知識卡。
-// 遠觀只有線條 → 走近一組石，填上墨色 → 再近，看到版畫肌理與斜視 → 進原本的知識卡。
-// 石形與砂紋都是程式畫的占位素材（src/garden/shapes.js），不是正式美術。
+// 遠觀只有輪廓 → 走近一組石，顯出石面與刻面 → 再近，看到細刻與斜視 → 進原本的知識卡。
+// 石形與砂紋是點點的原創素材（src/garden/atlas.js）：橫用線刻、斜用木版刻白、環用剪紙，都只有黑與白。
 // 不自動輪播：構圖只在「入庭」時輪替，這次瀏覽之內固定。
 import { href } from '../router.js';
 import { favoriteButton, h, statusBadge, typeLabel, view } from '../ui/dom.js';
-import { CANVAS, COMPOSITIONS, DEPTHS, DEPTH_LABELS, camera, enterGarden, findComposition, hitBox, sandPaths, step } from '../garden/compose.js';
-import { STONE_SHAPES } from '../garden/shapes.js';
+import { DEFAULT_STYLE, ENTRY_STYLES, STYLES, frameArt, sandArt, stoneArt } from '../garden/atlas.js';
+import { CANVAS, COMPOSITIONS, DEPTHS, DEPTH_LABELS, camera, enterGarden, findComposition, hitBox, sandLayers, step } from '../garden/compose.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 function s(tag, attrs, ...children) {
@@ -32,27 +32,8 @@ function writeSession(patch) {
   }
 }
 
-/** 版畫肌理：斜向的刻線，以及墨色裡的飛白。只有黑與白，不用灰階。 */
-function defs() {
-  return s(
-    'defs',
-    null,
-    s(
-      'pattern',
-      { id: 'garden-hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-28)' },
-      s('rect', { width: 6, height: 6, class: 'garden__ink' }),
-      s('path', { d: 'M0 1.5 H6 M0 4.4 H3.6', class: 'garden__carve' }),
-    ),
-    s(
-      'filter',
-      { id: 'garden-grain', x: '-5%', y: '-5%', width: '110%', height: '110%' },
-      s('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.5', numOctaves: 2, seed: 7, result: 'noise' }),
-      s('feColorMatrix', { in: 'noise', type: 'matrix', values: '0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 14 -8.4', result: 'specks' }),
-      s('feComposite', { in: 'specks', in2: 'SourceAlpha', operator: 'in', result: 'cut' }),
-      s('feMerge', null, s('feMergeNode', { in: 'SourceGraphic' }), s('feMergeNode', { in: 'cut' })),
-    ),
-  );
-}
+/** 素材的一個元素（path 或 circle）；顏色與線寬都寫在屬性上。 */
+const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
 
 export async function garden(ctx) {
   const saved = readSession();
@@ -96,15 +77,23 @@ export async function garden(ctx) {
 
   // ---- 庭（SVG）
   const hint = h('p', { class: 'small garden__hint', 'aria-hidden': 'true' }, ' ');
+  const style = ENTRY_STYLES[composition.id] ?? DEFAULT_STYLE;
   const stones = slots.map((slot, i) => {
-    const shape = STONE_SHAPES[slot.shape];
     const box = hitBox(slot);
+    // 每塊石四層：遠觀的輪廓、石面、刻面、細刻。哪一層看得到由視角決定（見 CSS）。
     const art = s(
       'g',
       { transform: `translate(${slot.x - slot.size / 2} ${slot.y - slot.size / 2}) scale(${slot.size / 100})` },
-      shape.rocks.map((d) => s('path', { class: 'garden__rock', d })),
-      shape.rocks.map((d) => s('path', { class: 'garden__tex', d, fill: 'url(#garden-hatch)' })),
-      shape.cuts.map((d) => s('path', { class: 'garden__cut', d })),
+      stoneArt(style, slot.shape).map((body) =>
+        s(
+          'g',
+          { transform: body.transform },
+          mark(body.outline, { class: 'garden__outline' }),
+          s('g', { class: 'garden__rock' }, mark(body.rock)),
+          s('g', { class: 'garden__cut' }, body.cut.map((m) => mark(m))),
+          s('g', { class: 'garden__grain' }, body.grain.map((m) => mark(m))),
+        ),
+      ),
     );
     const label = `${typeLabel(entries[i].type)}・${entries[i].title}`;
     const g = s(
@@ -131,19 +120,31 @@ export async function garden(ctx) {
     const show = () => (hint.textContent = label);
     const clear = () => (hint.textContent = ' ');
     for (const [name, fn] of [['focus', show], ['pointerenter', show], ['blur', clear], ['pointerleave', clear]]) g.addEventListener(name, fn);
-    return { g, art };
+    return { g };
   });
   const world = s(
     'g',
     { class: 'garden__world' },
-    s('g', { class: 'garden__sand' }, sandPaths(composition).map((d) => s('path', { d }))),
+    s(
+      'g',
+      { class: 'garden__sand' },
+      sandLayers(composition).map((layer) => {
+        const sand = sandArt(style, layer.kind);
+        return s(
+          'g',
+          { transform: layer.transform },
+          (layer.count ? sand.rake.slice(0, layer.count) : sand.rake).map((m) => mark(m)),
+          !layer.count && s('g', { class: 'garden__sandgrain' }, sand.grain.map((m) => mark(m))),
+        );
+      }),
+    ),
     stones.map((st) => st.g),
   );
   const svg = s(
     'svg',
     { class: 'garden__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': `枯山水，${entries.length} 組石` },
-    defs(),
     world,
+    s('g', { class: 'garden__frame' }, frameArt(style).map((m) => mark(m))),
   );
 
   // ---- 文字與控制
@@ -169,7 +170,7 @@ export async function garden(ctx) {
       entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
     );
     if (state.depth === 'mid') {
-      return [meta, h('h2', { class: 'garden__title' }, entry.title), h('p', { class: 'garden__prompt' }, '再近一些，看它的肌理。')];
+      return [meta, h('h2', { class: 'garden__title' }, entry.title), h('p', { class: 'garden__prompt' }, '再近一些，看它的細刻。')];
     }
     return [
       meta,
@@ -193,8 +194,6 @@ export async function garden(ctx) {
       const on = state.depth !== 'far' && state.chosen === i;
       st.g.classList.toggle('is-chosen', on);
       st.g.setAttribute('aria-pressed', String(on));
-      if (on && state.depth === 'near') st.art.setAttribute('filter', 'url(#garden-grain)');
-      else st.art.removeAttribute('filter');
     });
     for (const li of depths.children) {
       if (li.dataset.depth === state.depth) li.setAttribute('aria-current', 'step');
@@ -229,8 +228,8 @@ export async function garden(ctx) {
       h(
         'figcaption',
         { class: 'garden__caption small' },
-        h('span', null, `構圖「${composition.name}」（${COMPOSITIONS.length} 種之一，下次入庭輪替）`),
-        h('span', { class: 'badge' }, '程序化占位素材・非正式美術'),
+        h('span', null, `構圖「${composition.name}」・${STYLES[style].label}（${COMPOSITIONS.length} 種之一，下次入庭輪替）`),
+        h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
       ),
     ),
     hint,

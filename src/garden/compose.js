@@ -71,11 +71,11 @@ export function hitBox(slot) {
   return { x: slot.x - s / 2, y: slot.y - s / 2, w: s, h: s };
 }
 
-/** 砂紋的中心：繞著某組石（落在石的底邊附近），或畫布上的一個點。 */
+/** 砂紋的中心：繞著某組石（石是俯視的，中心就是石的中心），或畫布上的一個點。 */
 function sandCentre(composition, sand) {
   if (typeof sand.at === 'number') {
     const slot = composition.slots[sand.at];
-    return { cx: slot.x, cy: slot.y + slot.size * 0.36 };
+    return { cx: slot.x, cy: slot.y };
   }
   return { cx: sand.at.x, cy: sand.at.y };
 }
@@ -85,6 +85,25 @@ export function sandPaths(composition) {
   return composition.sand.flatMap((sand) =>
     SAND_KINDS[sand.kind](sand.kind === 'rings' ? { ...sand, ...sandCentre(composition, sand) } : sand),
   );
+}
+
+/**
+ * 砂紋模組要放在哪裡：把 200×110 的模組（中心 100,55）搬到構圖指定的位置。
+ * 繞石的以最外圈對齊 rx；直紋與波紋等比放大到指定的寬度，只取前 count 條線。
+ * 回傳 [{ kind, transform, count }]；count 為 null 表示整個模組都畫。
+ */
+export function sandLayers(composition) {
+  return composition.sand.map((sand) => {
+    if (sand.kind === 'rings') {
+      const { cx, cy } = sandCentre(composition, sand);
+      const k = Math.round((sand.rx / 92) * 1000) / 1000;
+      return { kind: sand.kind, transform: `translate(${cx} ${cy}) scale(${k}) translate(-100 -55)`, count: null };
+    }
+    const k = Math.round(((sand.x2 - sand.x1) / 188) * 1000) / 1000;
+    const midY = sand.y + ((sand.count - 1) * sand.gap) / 2;
+    const moduleMid = 24 + ((sand.count - 1) * 8.5) / 2;
+    return { kind: sand.kind, transform: `translate(${(sand.x1 + sand.x2) / 2} ${midY}) scale(${k}) translate(-100 -${moduleMid})`, count: sand.count };
+  });
 }
 
 /** 有東西的範圍占畫布的比例（石組以外框計、砂紋以範圍計，偏保守）。留白 = 1 − 這個值。 */

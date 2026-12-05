@@ -1,15 +1,14 @@
 // 我的一方庭：自己擺石、選砂紋、添苔。可選的互動原型（Issue #4）。
 // 沒有分數、沒有境界判定，也不是正式的禪修。配置只存在這台裝置上（和收藏放在一起，可匯出、可刪除）。
-// 石形沿用入庭的程式占位素材（src/garden/shapes.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
+// 石形是點點的原創素材，有六種風格可選（src/garden/atlas.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
+import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
 import { CANVAS } from '../garden/compose.js';
 import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const INK = '#111';
-const PAPER = '#fff';
 const KEY = 'myGarden';
 
 function s(tag, attrs, ...children) {
@@ -19,12 +18,14 @@ function s(tag, attrs, ...children) {
   return el;
 }
 
+const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
 const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。 */
 function drawGarden(state, { interactive = true } = {}) {
+  const { paper, ink, sand } = STYLES[state.style];
+  const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const stones = state.stones.map((st, i) => {
-    const shape = STONE_SHAPES[st.shape];
     const on = interactive && st.id === state.selected;
     // 可點範圍至少 132 個畫布單位（畫面寬 350px 時約 46px）。
     const hit = Math.max(110, (132 * 100) / st.size);
@@ -41,33 +42,37 @@ function drawGarden(state, { interactive = true } = {}) {
       },
       s('rect', {
         x: 50 - hit / 2, y: 50 - hit / 2, width: hit, height: hit, fill: 'transparent',
-        stroke: on ? INK : 'none', 'stroke-width': 150 / st.size, 'stroke-dasharray': on ? `${600 / st.size} ${700 / st.size}` : null,
+        stroke: on ? ink : 'none', 'stroke-width': 150 / st.size, 'stroke-dasharray': on ? `${600 / st.size} ${700 / st.size}` : null,
       }),
-      st.moss && s('ellipse', { cx: 50, cy: 89, rx: 54, ry: 13, fill: 'url(#own-moss)' }),
-      shape.rocks.map((d) => s('path', { d, fill: INK, stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'miter' })),
-      shape.cuts.map((d) => s('path', { d, fill: 'none', stroke: PAPER, 'stroke-width': 1.6, 'stroke-linecap': 'square' })),
+      st.moss && s('ellipse', { cx: 50, cy: 60, rx: 56, ry: 40, fill: 'url(#own-moss)' }),
+      // 石在砂紋與苔上面：先墊一圈紙色，耙線不會穿過石頭。
+      stoneArt(state.style, st.shape).map((body) =>
+        s(
+          'g',
+          { transform: body.transform },
+          mark(body.outline, { fill: paper, stroke: paper, 'stroke-width': 22 }),
+          mark(body.rock),
+          body.cut.map((m) => mark(m)),
+          body.grain.map((m) => mark(m)),
+        ),
+      ),
     );
   });
   return [
     s(
       'defs',
       null,
-      // 苔：墨點。只有黑與白。
+      // 苔：點。黑白風格是墨點，有色的風格是苔青。
       s(
         'pattern',
         { id: 'own-moss', width: 7, height: 7, patternUnits: 'userSpaceOnUse' },
-        s('circle', { cx: 1.6, cy: 1.8, r: 1.1, fill: INK }),
-        s('circle', { cx: 5.2, cy: 4.9, r: 0.9, fill: INK }),
-        s('circle', { cx: 4.4, cy: 1.2, r: 0.5, fill: INK }),
+        s('circle', { cx: 1.6, cy: 1.8, r: 1.1, fill: mossInk }),
+        s('circle', { cx: 5.2, cy: 4.9, r: 0.9, fill: mossInk }),
+        s('circle', { cx: 4.4, cy: 1.2, r: 0.5, fill: mossInk }),
       ),
     ),
-    s('rect', { width: CANVAS.w, height: CANVAS.h, fill: PAPER }),
-    s('g', { fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-linecap': 'round' }, ownSandPaths(state).map((d) => s('path', { d }))),
-    // 石在砂紋上面：先墊一塊紙色，砂紋不會穿過石頭。
-    state.stones.map((st) => {
-      const shape = STONE_SHAPES[st.shape];
-      return s('g', { transform: stoneTransform(st) }, shape.rocks.map((d) => s('path', { d, fill: PAPER, stroke: PAPER, 'stroke-width': 9, 'stroke-linejoin': 'round' })));
-    }),
+    s('rect', { width: CANVAS.w, height: CANVAS.h, fill: paper }),
+    s('g', { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round' }, ownSandPaths(state).map((d) => s('path', { d }))),
     stones,
   ];
 }
@@ -103,6 +108,7 @@ export async function myGarden(ctx) {
   let state = sanitize(await ctx.store.get(KEY, null));
   state = { ...state, selected: null };
 
+  const stage = h('div', { class: 'own__stage' });
   const svg = s('svg', { class: 'own__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': '我的一方庭' });
   const status = h('p', { class: 'small own__status', role: 'status' });
   const say = (text) => (status.textContent = text);
@@ -124,6 +130,11 @@ export async function myGarden(ctx) {
   const sandBtns = Object.entries(SANDS).map(([sand, label]) => {
     const b = btn(label, () => act({ type: 'sand', sand }, `砂紋：${label}。`));
     b.dataset.sand = sand;
+    return b;
+  });
+  const styleBtns = Object.entries(STYLES).map(([style, def]) => {
+    const b = btn(def.label, () => act({ type: 'style', style }, `風格：${def.label}。`));
+    b.dataset.style = style;
     return b;
   });
   const clearBtn = btn('清空', () => {
@@ -150,6 +161,8 @@ export async function myGarden(ctx) {
     mossBtn.setAttribute('aria-pressed', String(Boolean(sel?.moss)));
     for (const b of addBtns) b.disabled = state.stones.length >= MAX_STONES;
     for (const b of sandBtns) b.setAttribute('aria-pressed', String(b.dataset.sand === state.sand));
+    for (const b of styleBtns) b.setAttribute('aria-pressed', String(b.dataset.style === state.style));
+    stage.style.background = STYLES[state.style].paper;
     clearBtn.disabled = state.stones.length === 0;
     pickBtn.disabled = state.stones.length === 0;
     count.textContent = `${state.stones.length}／${MAX_STONES} 組`;
@@ -169,7 +182,7 @@ export async function myGarden(ctx) {
     if (message) say(message);
     if (action.type !== 'select') {
       try {
-        await ctx.store.set(KEY, { sand: state.sand, stones: state.stones });
+        await ctx.store.set(KEY, { style: state.style, sand: state.sand, stones: state.stones });
       } catch {
         say('存不進去：這個瀏覽器可能不允許儲存。');
       }
@@ -245,26 +258,28 @@ export async function myGarden(ctx) {
   svg.addEventListener('touchmove', (e) => drag && e.preventDefault(), { passive: false });
 
   const group = (label, ...children) => h('div', { class: 'own__group', role: 'group', 'aria-label': label }, h('p', { class: 'own__label' }, label), h('div', { class: 'btn-row' }, ...children));
+  stage.append(svg);
   draw();
   return view(
     'own',
     '我的一方庭',
     h('p', { class: 'eyebrow' }, '我的一方庭'),
     h('h1', { class: 'page-title' }, '擺一方自己的庭'),
-    h('p', { class: 'lede' }, '放幾組石，選砂紋，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
+    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     h(
       'p',
       { class: 'pick__private' },
       h('span', { class: 'badge' }, '私人・只在這台裝置'),
-      h('span', { class: 'badge' }, '程序化占位素材・非正式美術'),
+      h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
       !ctx.store.persistent && h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。'),
     ),
-    h('div', { class: 'own__stage' }, svg),
+    stage,
     status,
     group('放一組石', ...addBtns, count),
     group('這組石', ...stoneBtns, mossBtn, removeBtn),
     h('p', { class: 'own__selected' }, selectedLabel),
     group('砂紋', ...sandBtns),
+    group('風格', ...styleBtns),
     group('整座庭', clearBtn, pickBtn),
     h(
       'p',
