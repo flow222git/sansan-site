@@ -4,7 +4,8 @@
 // 正式串接時由「後端」持有 API key 並呼叫模型；前端只打自家端點，
 // 因此這個檔案與整個 src/ 都不得出現任何金鑰。契約見 docs/AI_ZEN_MASTER.md。
 //
-// reply({ masterId, messages, signal? }) → { content, citations, isSimulation, notice, invite }
+// reply({ masterId, messages, signal?, variant? }) → { content, citations, isSimulation, notice, invite }
+//   variant: 一問多參時第幾位（1 起）。只有示範引擎用它換一句固定回覆，免得幾位回同一句；後端不收這個值。
 //   masterId: 指定某一位禪師的視角；null 表示不指定（預設，不扮演任何人）
 //   messages: [{ role: 'user' | 'master', content }]
 //   invite: 使用者表示想告一段落時為 true，畫面可以（只一次）邀請「今日至此」
@@ -30,14 +31,14 @@ export function createMockEngine() {
   return {
     id: 'mock',
     isDemo: true,
-    async reply({ messages }) {
+    async reply({ messages, variant = 0 }) {
       const last = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
       if (CARE_PATTERN.test(last)) {
         return { content: CARE_NOTICE, citations: [], isSimulation: true, notice: 'care', invite: false };
       }
       const turn = messages.filter((m) => m.role === 'user').length;
       return {
-        content: DEMO_REPLIES[(turn - 1 + DEMO_REPLIES.length) % DEMO_REPLIES.length],
+        content: DEMO_REPLIES[(turn - 1 + (Number.isInteger(variant) && variant > 0 ? variant : 0) + DEMO_REPLIES.length) % DEMO_REPLIES.length],
         citations: [],
         isSimulation: true,
         notice: 'demo',

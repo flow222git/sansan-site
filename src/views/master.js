@@ -8,11 +8,15 @@
 //   沒有表單。可以留下、再談一會，或就此別過；不留下也可以結束。照護回覆之後不做成作品。
 // - 帶著一問進來（Issue #14，?from=<名單上的節點 ID>）：景旁顯示那張卡的參參提問；可以靜觀，也可以什麼都不說就別過，
 //   別過回到那張卡，不產生作品、不收藏。問題只顯示，不預填、不送出。一般入口不顯示。
+//   那張卡若是在入庭時走近石組讀到的，另有「回到庭中」直接回原本那座庭（Issue #15）。
+// - 一問多參（Issue #15，選用）：得到回應之後，可以請另外幾位的視角就同一句話各回一句。
+//   這些回應只並列在旁邊，不進對談、不影響收束；照護情境不提供。示範引擎回的是固定擬寫，畫面明標。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { SCENES, SCENE_BOX, nextScene, sceneMarks, sceneOrDefault } from '../zen/scenes.js';
-import { arrivedFromCard, markReturning, sitSource } from '../zen/sit.js';
+import { needsCare } from '../zen/closing.js';
+import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
 
 export async function master(ctx, route = { query: {} }) {
@@ -20,6 +24,7 @@ export async function master(ctx, route = { query: {} }) {
   const fromNode = fromId ? await ctx.repo.getNode(fromId) : null;
   const carried = fromNode?.inquiry ? fromNode : null;
   const cameFromCard = carried ? arrivedFromCard(carried.id) : false;
+  const fromGarden = carried ? gardenOrigin(carried.id) : false;
   const { masters } = await ctx.fetchJson('prompts/zen-masters/roster.json');
   const messages = [];
   const demo = ctx.engine.isDemo;
@@ -71,7 +76,22 @@ export async function master(ctx, route = { query: {} }) {
           else location.replace(href(`card/${carried.id}`));
         },
       },
-      '就此別過',
+      fromGarden ? '別過，回公案' : '就此別過',
+    );
+  // 從庭裡來的：可以不經過卡片，直接回原本那座庭（入庭自己記得構圖、石組與視角）。
+  const gardenBtn =
+    fromGarden &&
+    h(
+      'button',
+      {
+        class: 'btn',
+        type: 'button',
+        onClick: () => {
+          messages.length = 0;
+          location.replace(href('garden'));
+        },
+      },
+      '回到庭中',
     );
   const question =
     carried &&
@@ -80,7 +100,7 @@ export async function master(ctx, route = { query: {} }) {
       { class: 'zen__question' },
       h('p', { class: 'zen__question-text' }, carried.inquiry),
       h('p', { class: 'small muted zen__question-from' }, '參參提問・', h('a', { href: href(`card/${carried.id}`) }, carried.title)),
-      h('div', { class: 'btn-row zen__question-actions' }, stillBtn, leaveBtn),
+      h('div', { class: 'btn-row zen__question-actions' }, stillBtn, gardenBtn, leaveBtn),
     );
   function setStill(on) {
     if (on) root.dataset.still = 'on';
@@ -108,6 +128,74 @@ export async function master(ctx, route = { query: {} }) {
   }
   select.addEventListener('change', describe);
   describe();
+
+  // ---- 一問多參（選用）：同一句話，另外幾位的視角各回一句。不進對談，不影響收束。
+  // 不是表單：一位一個按鈕，按了就請那一位回一句，最多 MAX_MULTI 位。
+  const MAX_MULTI = 3;
+  const multiOut = h('div', { class: 'zen__multi-out', 'aria-live': 'polite' });
+  const multiStatus = h('p', { class: 'small', role: 'status' });
+  let multiFor = null; // 這一批是針對哪一則使用者的話
+  let multiCount = 0;
+  let multiBusy = false;
+  const multiBtns = masters.map((m) => h('button', { class: 'btn', type: 'button', 'aria-label': `請${m.name}的視角也回一句`, onClick: () => askAlso(m.id) }, m.name));
+  function syncMulti() {
+    for (const [i, btn] of multiBtns.entries()) btn.disabled = multiBusy || multiCount >= MAX_MULTI || btn.dataset.asked === '1' || masters[i].id === select.value;
+  }
+  function resetMulti() {
+    multiFor = null;
+    multiCount = 0;
+    for (const btn of multiBtns) delete btn.dataset.asked;
+    multiOut.replaceChildren();
+    multiStatus.textContent = '';
+    syncMulti();
+  }
+  async function askAlso(masterId) {
+    const upto = messages.map((m) => m.role).lastIndexOf('user');
+    if (upto < 0 || pending || multiBusy || multiCount >= MAX_MULTI || needsCare(messages)) return;
+    const said = messages[upto];
+    if (multiFor !== said) {
+      resetMulti();
+      multiFor = said;
+      multiOut.append(h('p', { class: 'small muted' }, '同一句話：「', said.content.slice(0, 60), said.content.length > 60 ? '……' : '', '」'));
+    }
+    multiBusy = true;
+    multiCount += 1;
+    multiBtns[masters.findIndex((m) => m.id === masterId)].dataset.asked = '1';
+    syncMulti();
+    multiStatus.textContent = `正在請${nameOf(masterId)}的視角回應……`;
+    let turn;
+    // 這一位沒有回應不影響其他幾位，也不動原本的對談。
+    try {
+      const reply = await ctx.engine.reply({ masterId, messages: messages.slice(0, upto + 1), variant: multiCount });
+      turn = reply.notice === 'care' ? null : reply.content;
+    } catch (error) {
+      turn = `（這一位暫時沒有回應：${error.message}）`;
+    }
+    multiBusy = false;
+    // 對談在等待時已經往下走或清空了：這一則不再顯示。
+    if (multiFor !== said) return syncMulti();
+    multiStatus.textContent = multiCount >= MAX_MULTI ? `這一句話已經請了 ${MAX_MULTI} 位。` : '';
+    const shown = turn && h('div', { class: 'zen__turn zen__turn--master', tabindex: '-1' }, h('small', null, `${nameOf(masterId)}的視角・${kind}`), h('p', null, turn));
+    if (shown) multiOut.append(shown);
+    syncMulti();
+    // 剛按的按鈕停用了：把焦點交給這一則回應，鍵盤不會掉回頁首。
+    if (shown && (document.activeElement === document.body || document.activeElement?.disabled)) shown.focus({ preventScroll: true });
+  }
+  select.addEventListener('change', syncMulti);
+  const multi = h(
+    'details',
+    { class: 'zen__multi', hidden: true },
+    h('summary', null, '同一問，多參幾位（選用）'),
+    h(
+      'p',
+      { class: 'small muted' },
+      `就你剛才那一句話，另外請幾位的視角各回一句，最多 ${MAX_MULTI} 位。這些回應只並列在這裡，不算進對談，也不影響收束。`,
+      demo ? '目前是示範：回的是固定的現代擬寫提問，並沒有依各位禪師的思想回應。' : '都是 AI 依研究設定模擬的視角，不是禪師本人。',
+    ),
+    h('div', { class: 'btn-row zen__multi-who' }, multiBtns),
+    multiStatus,
+    multiOut,
+  );
 
   // ---- 對談：一段一段的文字，不是泡泡，也沒有頭像
   const log = h('div', { class: 'zen__log', role: 'log', 'aria-live': 'polite', 'aria-label': '這一次的對談' });
@@ -222,6 +310,9 @@ export async function master(ctx, route = { query: {} }) {
   function draw() {
     closeBtn.hidden = !canClose();
     clearBtn.hidden = messages.length === 0;
+    // 一問多參：有了一則正常的回應才出現；照護情境不提供。
+    multi.hidden = !canClose() || needsCare(messages);
+    if (multi.hidden) resetMulti();
     if (!messages.length) {
       log.replaceChildren(h('p', { class: 'zen__empty' }, '這裡很安靜。想說什麼，就說；不說也可以。'));
       return;
@@ -249,6 +340,7 @@ export async function master(ctx, route = { query: {} }) {
     }
     const masterId = select.value || null;
     messages.push({ role: 'user', content });
+    resetMulti();
     input.value = '';
     invite.hidden = true;
     draw();
@@ -303,6 +395,7 @@ export async function master(ctx, route = { query: {} }) {
       h('div', { class: 'field' }, h('label', { for: 'master-who' }, '視角'), select),
       about,
     ),
+    multi,
   );
 
   const root = view(

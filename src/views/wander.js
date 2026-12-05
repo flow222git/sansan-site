@@ -52,7 +52,8 @@ async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
     : h(
         'figure',
         { class: big ? 'meet__figure meet__figure--art' : 'meet__art' },
-        artNode(visual),
+        // 有專屬版畫的大圖可以點進去單獨看（賞畫）；小圖與示意圖不設連結，免得一則裡有太多入口。
+        big && own ? h('a', { class: 'meet__gaze', href: href(`art/${entry.id}`), 'aria-label': `賞畫：${entry.title}` }, artNode(visual)) : artNode(visual),
         // 大圖下標明圖的性質；小圖只在寺院與庭園標（那不是實景），其餘的說明在清單底下。
         big ? visual.label && h('figcaption', null, h('span', { class: 'badge' }, visual.label)) : visual.site && h('figcaption', { class: 'meet__art-note' }, '策展示意'),
       );
@@ -266,7 +267,7 @@ export async function wander(ctx, route) {
   );
   // 點進卡片前記下捲動位置；回來時（上一頁或再點「逛逛」）回到同一批、同一個位置。
   root.addEventListener('click', (e) => {
-    if (e.target.closest?.('a[href^="#/card/"]')) writeSession({ scrollY: window.scrollY, returning: true });
+    if (e.target.closest?.('a[href^="#/card/"], a[href^="#/art/"]')) writeSession({ scrollY: window.scrollY, returning: true });
   });
   if (saved.returning && !deepType && !route.query.find) {
     root.dataset.scrollY = String(saved.scrollY ?? 0);

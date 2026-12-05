@@ -220,7 +220,26 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   border: 1px solid var(--line);
   background: #fff;
 }
-.card-page__art figcaption { margin-top: 0.4rem; }
+.card-page__art figcaption { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: space-between; }
+.meet__gaze { display: block; }
+.view--gaze { max-width: 46rem; margin-inline: auto; }
+.gaze__figure { margin: var(--space-2) 0 var(--space-3); }
+.gaze__figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.gaze__figure figcaption { margin-top: 0.4rem; }
+.gaze__meta { margin-bottom: 0.2rem; }
+.gaze__title { margin: 0; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.12em; }
+.gaze__actions { margin-top: var(--space-3); }
+.gaze__actions .btn { min-height: 2.75rem; }
+.gaze__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.gaze__list li { display: grid; gap: 0.2rem; align-content: start; }
+.gaze__list a { display: grid; gap: 0.35rem; text-decoration: none; }
+.gaze__list img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.gaze__list-title { letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 0.25em; }
+.gaze__related > p.small { margin-top: var(--space-2); }
+.gaze__onward { margin-top: var(--space-4); }
+.zen__multi { margin-top: var(--space-2); }
+.zen__multi-who { margin: var(--space-1) 0; }
+.zen__multi-out { margin-top: var(--space-2); }
 .depth-switch { display: inline-flex; margin-block: var(--space-3); border: 1px solid var(--line); border-radius: var(--torn); overflow: hidden; }
 .depth-switch .btn { border: 0; border-radius: 0; letter-spacing: 0.1em; }
 .depth-switch .btn + .btn { border-left: 1px solid var(--line); }
@@ -584,10 +603,10 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .zen__form { display: grid; gap: var(--space-2); }
 .zen__status { min-height: 1.7em; color: var(--text-soft); }
 .zen__who { margin-top: var(--space-2); }
-.zen__who summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; color: var(--text-soft); font-size: var(--step--1); letter-spacing: 0.08em; }
-.zen__who summary::before { content: "＋"; margin-right: 0.5rem; }
-.zen__who[open] summary::before { content: "－"; }
-.zen__who summary::-webkit-details-marker { display: none; }
+.zen__who summary, .zen__multi summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; color: var(--text-soft); font-size: var(--step--1); letter-spacing: 0.08em; }
+.zen__who summary::before, .zen__multi summary::before { content: "＋"; margin-right: 0.5rem; }
+.zen__who[open] summary::before, .zen__multi[open] summary::before { content: "－"; }
+.zen__who summary::-webkit-details-marker, .zen__multi summary::-webkit-details-marker { display: none; }
 /* 靜觀：只留景與「回到對談」。對談還在，只是收起來。 */
 .view--master[data-still] .zen__head, .view--master[data-still] .zen__body, .view--master[data-still] .zen__scene-bar > :not(.zen__back) { display: none; }
 .view--master[data-still] .zen__back { display: inline-flex; margin-left: auto; }

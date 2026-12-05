@@ -13,6 +13,7 @@ import { master } from './views/master.js';
 import { hut } from './views/hut.js';
 import { temples } from './views/temples.js';
 import { garden } from './views/garden.js';
+import { gaze } from './views/gaze.js';
 import { pick } from './views/pick.js';
 import { myGarden } from './views/my-garden.js';
 import { works } from './views/works.js';
@@ -79,8 +80,8 @@ const ctx = {
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, paths, path, master, hut, temples, garden, pick, myGarden, works };
-const NAV = { wander: 'wander', card: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'temples', temples: 'temples' };
+const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, works };
+const NAV = { wander: 'wander', card: 'wander', art: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'temples', temples: 'temples' };
 let firstRender = true;
 let renderToken = 0;
 

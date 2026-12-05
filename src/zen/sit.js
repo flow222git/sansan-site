@@ -44,3 +44,16 @@ export function returnedFromSit(id, storage = tab()) {
   write(storage, null);
   return true;
 }
+
+// 這張卡是不是從「入庭」走近那組石讀到的（Issue #15）。只讀入庭自己留在分頁裡的紀錄
+// （構圖、石組對應的節點 ID、選了哪一組、是不是正要回來），不另外存東西。
+// 是的話，禪室多一個「回到庭中」：回去時是同一座庭、同一組石、同一個視角。
+const GARDEN_KEY = 'sansan:garden';
+export function gardenOrigin(id, storage = tab()) {
+  try {
+    const g = JSON.parse(storage.getItem(GARDEN_KEY)) ?? {};
+    return g.returning === true && Array.isArray(g.ids) && Number.isInteger(g.chosen) && g.ids[g.chosen] === id;
+  } catch {
+    return false;
+  }
+}

@@ -78,7 +78,10 @@ async function cardArt(ctx, node) {
       onError: () => figure.remove(),
     }),
   );
-  if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, visual.label));
+  // 圖說：圖的性質，加上單獨看這幅畫的入口（選用）。
+  figure.append(
+    h('figcaption', { class: 'small muted' }, visual.label && h('span', null, visual.label), h('a', { href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` }, '單獨看這幅畫')),
+  );
   return figure;
 }
 
