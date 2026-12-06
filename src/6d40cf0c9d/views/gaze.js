@@ -68,6 +68,6 @@ export async function gaze(ctx, route) {
           ]
         : h('p', { class: 'muted' }, '這幅畫目前沒有資料上有據的相關作品。'),
     ),
-    h('p', { class: 'small muted gaze__onward' }, '也可以就停在這裡，或', h('a', { href: href('wander') }, '回到逛逛'), '。'),
+    h('p', { class: 'small muted gaze__onward' }, '也可以就停在這裡，或', h('a', { href: href('wander') }, '再遇見別的'), '。'),
   );
 }

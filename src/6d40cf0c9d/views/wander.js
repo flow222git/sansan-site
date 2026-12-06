@@ -178,8 +178,8 @@ export async function wander(ctx, route) {
   );
   const findPanel = h(
     'section',
-    { id: 'wander-find', 'aria-label': '依主題探索' },
-    h('h2', { class: 'section-title' }, '依主題探索'),
+    { id: 'wander-find', 'aria-label': '找一張卡' },
+    h('h2', { class: 'section-title' }, '找一張卡'),
     h('div', { class: 'toolbar' }, chips, h('div', { class: 'field' }, h('label', { for: 'wander-q' }, '找一個字'), search), count),
     list,
   );
@@ -197,38 +197,43 @@ export async function wander(ctx, route) {
     },
     '再遇見一些',
   );
+  // 找卡不是這一頁的主角：收在頁尾的一行小字；打開之後，上方有一顆回到相遇。
   const findBtn = h(
     'button',
     {
-      class: 'btn',
+      class: 'btn btn--plain wander__find',
       type: 'button',
       'aria-controls': 'wander-find',
       onClick: () => {
-        setFinding(!state.finding);
-        if (state.finding) search.focus();
+        setFinding(true);
+        window.scrollTo(0, 0);
+        search.focus();
       },
     },
-    '找一找',
+    '想找某一張卡',
   );
+  const backBtn = h('button', { class: 'btn btn--plain', type: 'button', onClick: () => setFinding(false) }, '← 回到相遇');
   // 只有使用者自己切換時才記住；從深連結進來的不記，下次直接點「逛逛」仍然先看到相遇。
   function setFinding(on, remember = true) {
     state.finding = on;
     findPanel.hidden = !on;
     meetPanel.hidden = on;
     findBtn.setAttribute('aria-expanded', String(on));
-    findBtn.textContent = on ? '回到相遇' : '找一找';
+    foot.hidden = on;
     if (remember) writeSession({ finding: on });
   }
+  const foot = h('div', { class: 'wander__foot' }, againBtn, findBtn);
+  findPanel.prepend(h('p', { class: 'btn-row' }, backBtn));
   setFinding(state.finding, false);
 
   const root = view(
     'wander',
-    '逛逛',
-    h('h1', { class: 'page-title' }, '逛逛'),
+    '遇',
+    h('h1', { class: 'page-title' }, '遇'),
     h('p', { class: 'lede' }, '不必先知道要找什麼，隨意走走。'),
-    h('div', { class: 'btn-row wander__actions' }, againBtn, findBtn),
     meetPanel,
     findPanel,
+    foot,
   );
   // 點進卡片前記下捲動位置；回來時（上一頁或再點「逛逛」）回到同一批、同一個位置。
   root.addEventListener('click', (e) => {

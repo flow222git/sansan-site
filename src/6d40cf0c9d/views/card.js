@@ -55,7 +55,7 @@ async function pathBar(ctx, node, query) {
   const p = query.path && (await ctx.repo.getPath(query.path));
   const i = p ? p.steps.findIndex((s) => s.node === node.id) : -1;
   if (i < 0) return null;
-  if (p.exhibit) return h('nav', { class: 'path-bar', 'aria-label': '策展' }, h('span', null, '策展　', h('a', { href: href(`path/${p.id}`) }, `回到「${p.title}」`)));
+  if (p.exhibit) return null;
   const link = (step, text) => h('a', { href: href(`card/${step.node}`, { path: p.id }) }, text);
   return h(
     'nav',
@@ -95,6 +95,9 @@ export async function card(ctx, route) {
   if (!node) return notFound();
   await ctx.history.record(node.id);
   const related = await ctx.repo.getRelated(node.id);
+  // 從哪一展進來的（網址帶 path，而且這張卡真的在那一展裡）。
+  const from = route.query.path ? await ctx.repo.getPath(route.query.path) : null;
+  const exhibit = from?.exhibit && from.steps.some((s) => s.node === node.id) ? from : null;
 
   // 帶這一問，坐一會（Issue #14）：只有名單上的卡有；網址只帶這張卡的固定 ID。
   const sit =
@@ -198,12 +201,12 @@ export async function card(ctx, route) {
       node.type === 'garden' && gardenFacts(node, related.find((r) => r.type === 'garden_of' && r.direction === 'out')?.node ?? null),
       accountsSection(node),
       node.type === 'temple' && (await footprintControl(ctx, node)),
-      // 相關的卡：資料裡寫明關聯的卡，只列卡名與類型（是哪一種關聯，進那張卡再看）。
+      // 相關的卡：收著，想看再展開。只列卡名與類型（是哪一種關聯，進那張卡再看）。
       // 完全沒有關聯時，列同類型的幾張，標題就說清楚那只是同類型，不冒充關聯。
       h(
-        'section',
-        { class: 'onward', 'aria-label': related.length ? '相關的卡' : `其他${typeLabel(node.type)}` },
-        h('h2', { class: 'section-title' }, related.length ? '相關的卡' : `其他${typeLabel(node.type)}`),
+        'details',
+        { class: 'onward fold' },
+        h('summary', null, related.length ? '相關的卡' : `其他${typeLabel(node.type)}`),
         h(
           'ul',
           { class: 'relations' },
@@ -212,14 +215,11 @@ export async function card(ctx, route) {
             : nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) => n.node)
           ).map((n) => h('li', null, h('a', { href: href(`card/${n.id}`) }, n.title), h('span', { class: 'small muted' }, typeLabel(n.type)))),
         ),
+        // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。和相關的卡一起收著。
+        (node.type === 'temple' || node.type === 'garden') && h('p', { class: 'small' }, h('a', { href: href('pick', { at: node.id }) }, '在這裡拾一則')),
       ),
-      h(
-        'p',
-        { class: 'small muted onward__back' },
-        h('a', { href: href('wander') }, '回到逛逛'),
-        // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。
-        (node.type === 'temple' || node.type === 'garden') && ['　', h('a', { href: href('pick', { at: node.id }) }, '在這裡拾一則')],
-      ),
+      // 頁尾只有一個去處：從一展進來的，回到那一展；其餘的，再遇見別的。
+      h('p', { class: 'onward__back' }, exhibit ? h('a', { href: href(`path/${exhibit.id}`) }, `回到「${exhibit.title}」`) : h('a', { href: href('wander') }, '再遇見別的')),
     ),
   );
 }

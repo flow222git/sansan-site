@@ -1,4 +1,5 @@
-// 寺院與庭園：寺院圖鑑與枯山水兩個分頁。
+// 訪：寺院與枯山水在同一頁，打開就是清單；找寺院的篩選與搜尋收著。
+// 舊網址 #/temples/gardens 仍然可用：同一頁，焦點落在「枯山水」那一段。
 // 寺院是知識圖譜裡的卡（type: temple）。各寺院的故事在它自己的卡片上；去過的紀錄在山房。
 // 寺院圖鑑與枯山水是圖文並列的：每一座配上它自己的版畫（經登錄表與節點對應，和卡片頁、隨意逛逛同一幅）。
 // 這些圖是依卡片文字做的策展示意，不是實景，每一張圖旁與清單上方都標明。
@@ -7,10 +8,6 @@ import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
 
-const TABS = [
-  { key: null, label: '寺院' },
-  { key: 'gardens', label: '枯山水' },
-];
 const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).join('・');
 
 // 清單上方說一次：介紹是草稿、圖是示意。各列與各圖不再各自掛標示。
@@ -104,24 +101,15 @@ async function catalog(ctx, route) {
 
   const labelled = (text, el) => h('div', { class: 'filter-row' }, h('span', { class: 'filter-row__label' }, text), el);
   return [
-    h('p', { class: 'lede' }, '以台灣與日本為主，京都優先。每一座都連著站上的人物與公案，可以從卡片走過去。'),
-    h('p', { class: 'small muted node-list__note' }, LIST_NOTE),
+    // 篩選與搜尋收成一個，預設收著：打開這一頁就是清單。
     h(
-      'div',
-      { class: 'toolbar' },
-      // 12. 三排篩選收成一個，預設收著；找寺院的輸入框留在外面。
-      h(
-        'details',
-        { class: 'fold' },
-        h('summary', null, '篩選'),
-        labelled('國家', groups[0]),
-        facets.regions.length > 0 && labelled('地區', groups[1]),
-        labelled('宗派', groups[2]),
-      ),
+      'details',
+      { class: 'fold toolbar' },
+      h('summary', null, '找一座寺院'),
       h(
         'div',
         { class: 'field' },
-        h('label', { for: 'temple-q' }, '找寺院（名稱、地區、宗派）'),
+        h('label', { for: 'temple-q' }, '名稱、地區或宗派'),
         h('input', {
           id: 'temple-q',
           type: 'search',
@@ -132,6 +120,9 @@ async function catalog(ctx, route) {
           },
         }),
       ),
+      labelled('國家', groups[0]),
+      facets.regions.length > 0 && labelled('地區', groups[1]),
+      labelled('宗派', groups[2]),
       count,
     ),
     list,
@@ -168,21 +159,7 @@ async function gardens(ctx) {
   // 專題的說明文字由點點撰寫成一張概念卡（id：concept-karesansui）；有了才顯示，沒有就不放空白段落。
   const [topic] = await ctx.repo.entries(['concept-karesansui']);
   return [
-    h('p', { class: 'lede' }, '以石、砂與少量植栽構成的庭園。每一座都連到它所在的寺院。'),
-    topic &&
-      h(
-        'p',
-        { class: 'prose' },
-        topic.summary,
-        ' ',
-        h('a', { href: href(`card/${topic.id}`) }, `讀「${topic.title}」`),
-      ),
-    h('p', { class: 'small muted node-list__note' }, LIST_NOTE, '石組的寓意屬於詮釋，卡片上會標成「傳說」或「策展詮釋」。'),
-    h(
-      'p',
-      { class: 'btn-row' },
-      h('a', { class: 'btn', href: href('garden') }, '入庭'),
-    ),
+    topic && h('p', { class: 'prose' }, topic.summary, ' ', h('a', { href: href(`card/${topic.id}`) }, `讀「${topic.title}」`)),
     items.length
       ? [...groups].map(([region, list]) => [
           h('h2', { class: 'section-title' }, `${region}（${list.length} 座）`),
@@ -196,23 +173,17 @@ async function gardens(ctx) {
   ];
 }
 
-const PANELS = { gardens };
-
 export async function temples(ctx, route) {
-  const tab = route.params.tab ?? null;
-  const current = TABS.find((t) => t.key === tab);
-  const body = await (PANELS[tab] ?? catalog)(ctx, route);
+  const atGardens = route.params.tab === 'gardens';
   return view(
     'temples',
-    tab ? `${current.label}・寺院與庭園` : '寺院與庭園',
-    h('h1', { class: 'page-title' }, '寺院與庭園'),
-    h(
-      'nav',
-      { class: 'tabs', 'aria-label': '寺院與庭園的分頁' },
-      TABS.map((t) =>
-        h('a', { href: href(t.key ? `temples/${t.key}` : 'temples'), 'aria-current': t.key === tab ? 'page' : null }, t.label),
-      ),
-    ),
-    body,
+    atGardens ? '枯山水・訪' : '訪',
+    h('h1', { class: 'page-title' }, '訪'),
+    h('p', { class: 'lede' }, '禪宗的寺院與枯山水，以台灣與日本為主。', h('a', { class: 'small', href: href('temples/gardens') }, '先看枯山水')),
+    await catalog(ctx, route),
+    h('h2', { class: 'section-title', id: 'temples-gardens', tabindex: '-1', 'data-return-focus': atGardens ? '' : null }, '枯山水'),
+    await gardens(ctx),
+    // 整頁說一次：介紹是草稿、圖是示意。
+    h('p', { class: 'small muted node-list__note' }, LIST_NOTE, '石組的寓意屬於詮釋，卡片上會標成「傳說」或「策展詮釋」。'),
   );
 }

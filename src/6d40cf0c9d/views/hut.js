@@ -109,7 +109,7 @@ export async function hut(ctx, route = {}) {
     h('h2', { class: 'section-title' }, '走過的'),
     historyItems.length
       ? h('ul', { class: 'node-list' }, historyItems)
-      : h('p', { class: 'muted' }, '還沒有走過哪裡。', h('a', { href: href('wander') }, '去逛逛')),
+      : h('p', { class: 'muted' }, '還沒有走過哪裡。', h('a', { href: href('wander') }, '去走走')),
 
     h('h2', { class: 'section-title' }, '我的資料'),
     h(

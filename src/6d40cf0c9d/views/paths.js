@@ -15,8 +15,8 @@ export async function paths(ctx) {
   const covers = await Promise.all(exhibits.map((p) => ctx.repo.asset(p.exhibit.cover)));
   return view(
     'paths',
-    '策展',
-    h('h1', { class: 'page-title' }, '策展'),
+    '參',
+    h('h1', { class: 'page-title' }, '參'),
     h('p', { class: 'lede' }, '幾件放在一起看的東西。可以只看一件，也可以隨時離開。'),
     h(
       'ul',
@@ -38,7 +38,7 @@ export async function paths(ctx) {
         h('h2', { class: 'section-title' }, '其他'),
         h('ul', null, others.map((p) => h('li', null, h('a', { href: href(`path/${p.id}`) }, p.title)))),
       ),
-    h('p', { class: 'small muted node-list__note' }, '策展的文字都是參參自撰的草稿，不是古人的話；圖是原創的示意。'),
+    h('p', { class: 'small muted node-list__note' }, '這裡的導讀都是參參自撰的草稿，不是古人的話；圖是原創的示意。'),
   );
 }
 
@@ -60,7 +60,7 @@ async function exhibitPage(ctx, p) {
   return view(
     'path',
     p.title,
-    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 策展')),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
     h('h1', { class: 'page-title' }, p.title),
     cover && h('figure', { class: 'exhibit__cover' }, h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` })),
     h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
@@ -99,7 +99,7 @@ async function trailPage(ctx, p) {
   return view(
     'path',
     p.title,
-    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 策展')),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
     h('p', { class: 'eyebrow' }, '禪徑 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true })),
     h('h1', { class: 'page-title' }, p.title),
     p.question && h('p', { class: 'inquiry', style: 'margin-top:0' }, p.question),
