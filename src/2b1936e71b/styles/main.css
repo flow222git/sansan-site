@@ -665,7 +665,6 @@ main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line,
 main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 
 /* ── 參／息／訪（決策 E60） ───────────────────────── */
-.exhibits-wander { margin-top: var(--space-4); }
 .rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .rest__item { position: relative; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: 3px 12px 4px 14px / 10px 4px 12px 3px; }
 .rest__item h2 { margin: 0 0 0.3rem; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.18em; }
@@ -690,7 +689,12 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 /* 觀：只留這座庭。 */
 .own__watchbar { margin: 0 0 var(--space-2); }
 /* 觀庭鋪滿整個視窗（決策 E70）。進得了全螢幕就是全螢幕；進不了，這幾行也讓庭佔滿看得到的地方。 */
-.view--own.is-watching { display: block; position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0; max-width: none; width: 100%; height: 100%; background: var(--bg, #f2eee4); overflow: hidden; }
+.view--own.is-watching { display: block; position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0; max-width: none; width: 100%; height: 100%; background: var(--watch-bg, var(--bg, #f2eee4)); overflow: hidden; }
+/* 滿螢幕（決策 E73）：庭沒有邊框，砂鋪到螢幕邊；「回來」過幾秒收起來，碰螢幕或按鍵再出來。 */
+.view--own.is-watching .own__stage { border: 0; background: none; }
+.view--own.is-watching .own__svg { overflow: visible; }
+@keyframes watchbar-rest { from, 80% { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+.view--own.is-watching .own__watchbar { animation: watchbar-rest 4s linear 1 both; }
 .view--own.is-watching .own__watchbar { position: absolute; z-index: 2; top: max(0.6rem, env(safe-area-inset-top)); left: max(0.6rem, env(safe-area-inset-left)); margin: 0; }
 .view--own.is-watching .own__watchbar button { background: var(--bg, #f2eee4); }
 .view--own.is-watching > :not(.own__stage):not(.own__watchbar) { display: none; }
@@ -701,3 +705,20 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 }
 .view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
 body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }
+
+/* ---- 景裡的小動靜（決策 E75）：每一景多一樣很小的東西，動一陣（約三分鐘）就靜下來。
+   只動位置與淡入淡出；次數有限；「減少動態」時整組不出現（平常的樣子就是看不見）。 */
+.zen__ambient .amb { opacity: 0; }
+@keyframes amb-bird { from { transform: translate(-30px, 108px); opacity: 0; } 8%, 90% { opacity: 1; } to { transform: translate(640px, 62px); opacity: 0; } }
+@keyframes amb-drift { from { transform: translate(30px, 70px) rotate(0deg); opacity: 0; } 10%, 88% { opacity: 1; } to { transform: translate(570px, 330px) rotate(320deg); opacity: 0; } }
+@keyframes amb-cloud { from { transform: translate(240px, 138px); opacity: 0; } 10%, 90% { opacity: 1; } to { transform: translate(470px, 158px); opacity: 0; } }
+@keyframes amb-steam { from { transform: translate(258px, 150px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(266px, 74px); opacity: 0; } }
+@keyframes amb-steam-late { from { transform: translate(284px, 152px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(276px, 84px); opacity: 0; } }
+@keyframes amb-fall { from { transform: translate(296px, 104px) rotate(0deg); opacity: 1; } to { transform: translate(372px, 306px) rotate(200deg); opacity: 1; } }
+.zen__ambient .amb--bird { animation: amb-bird 38s linear 5 both; }
+.zen__ambient .amb--drift { animation: amb-drift 30s linear 6 both; }
+.zen__ambient .amb--cloud { animation: amb-cloud 46s linear 4 both; }
+.zen__ambient .amb--steam { animation: amb-steam 9s ease-out 20 both; }
+.zen__ambient .amb--steam.amb--late { animation: amb-steam-late 9s ease-out 4.5s 20 both; }
+.zen__ambient .amb--fall { animation: amb-fall 26s linear 7 both; }
+@media (prefers-reduced-motion: reduce) { .zen__ambient { display: none; } }

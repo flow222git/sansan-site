@@ -54,8 +54,9 @@ export function visualForNode({ registry, nodeMap }, entry, { dedicatedOnly = fa
   // 示意圖的替代文字說的是意象，不是這張卡的人物或寺院：不把示意當成史實。
   // 寺院與庭園的圖一律標「策展示意」（素材自己的說明沒寫就補上）。
   const described = site && !isMotifArt && !asset.alt.includes('策展示意') ? `${asset.alt}（策展示意）` : asset.alt;
-  const alt = isMotifArt ? `${MOTIFS[motif].label}（示意圖，暫用）` : `${described}${placeholder ? (asset.category === 'illustration' ? '（審查中）' : '（暫用）') : ''}`;
-  const label = isMotifArt ? '示意圖・暫用' : site ? '策展示意・不是實景' : placeholder ? (asset.category === 'illustration' ? '參參原創版畫・審查中' : '暫用') : null;
+  // 「暫用」「審查中」的字樣依決策 E74 收起來了；placeholder 仍然回傳，資料沒有變。
+  const alt = isMotifArt ? `${MOTIFS[motif].label}（示意圖）` : described;
+  const label = site && !isMotifArt ? '策展示意・不是實景' : null;
   return { asset, picture, alt, placeholder, motif, seed, site, label };
 }
 

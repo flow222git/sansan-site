@@ -1,6 +1,7 @@
 // 第一次來：給沒接觸過禪學的人的一頁短導引（設計見 docs/superpowers/specs/2026-12-06-newcomer-entrance-design.md）。
 // 不替禪下定義：只說這是什麼地方，再指三張現有的卡當起點。沒有表單，沒有必經的下一步，不記錄誰看過。
 // 內容在 data/guide/start.json，點點可以直接改；這裡只管排版。
+import { config } from '../config.js';
 import { href } from '../router.js';
 import { h, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
@@ -62,12 +63,13 @@ export async function start(ctx, route) {
       heading('words', '這裡的幾個詞'),
       h('dl', { class: 'start__words' }, guide.words.map((w) => [h('dt', null, w.term), h('dd', null, w.text)])),
     ),
-    h(
-      'section',
-      { class: 'start__section', 'aria-labelledby': 'start-draft' },
-      heading('draft', '關於「草稿」'),
-      guide.draft.map((line) => h('p', null, line)),
-    ),
+    config.showReviewMarks &&
+      h(
+        'section',
+        { class: 'start__section', 'aria-labelledby': 'start-draft' },
+        heading('draft', '關於「草稿」'),
+        guide.draft.map((line) => h('p', null, line)),
+      ),
     onward,
   );
 

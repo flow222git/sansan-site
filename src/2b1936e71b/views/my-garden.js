@@ -7,7 +7,7 @@ import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atla
 import { SCENES, atmosphere } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
 import { FRAMES, frameLayer } from '../garden/frames.js';
-import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, ownSandAround, ownSandPaths, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
+import { ANGLE_STEP, BLEED, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, ownSandAround, ownSandPaths, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -24,12 +24,14 @@ const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
 const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 境的圖層是純資料（src/garden/atmosphere.js），在這裡變成 SVG。{ stone } 是「把那組石再畫一次」。 */
-function atmo(node, state) {
+function atmo(node, state, spread = null) {
   if (node.stone) {
     const st = state.stones.find((x) => x.id === node.stone);
     return st ? s('g', { transform: stoneTransform(st) }, stoneBodies(state.style, st)) : null;
   }
-  return s(node.tag, node.attrs, (node.children ?? []).map((c) => atmo(c, state)));
+  // 滿螢幕時，蓋住整張畫布的那幾層（晨光的暖色、雨天的暗）也跟著鋪出去
+  const whole = spread && node.tag === 'rect' && node.attrs.width === CANVAS.w && node.attrs.height === CANVAS.h && !node.attrs.x && !node.attrs.y;
+  return s(node.tag, whole ? { ...node.attrs, ...spread } : node.attrs, (node.children ?? []).map((c) => atmo(c, state, spread)));
 }
 
 /** 一組石的每一塊：先墊一圈紙色（耙線不會穿過石頭），再畫石面、刻面、細刻。 */
@@ -45,13 +47,15 @@ function stoneBodies(style, st) {
  * moving 為真才畫雨絲（靜止的細雨只有濕石與水圈）；雪片靜止時也在。
  * framed 為真畫完整的框（觀庭、拾起來的圖）；否則只畫一圈虛線，石頭照樣拿得到。
  */
-export function drawGarden(state, { interactive = true, moving = false, framed = !interactive } = {}) {
+export function drawGarden(state, { interactive = true, moving = false, framed = !interactive, bleed = false } = {}) {
+  // bleed：觀庭滿螢幕時，紙與砂一直鋪到畫布外面（決策 E73）
+  const sheet = bleed ? { x: -BLEED, y: -BLEED, width: CANVAS.w + BLEED * 2, height: CANVAS.h + BLEED * 2 } : { width: CANVAS.w, height: CANVAS.h };
   const { paper, ink, sand } = STYLES[state.style];
   const around = ownSandAround(state);
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const air = atmosphere(state);
   const sandLine = { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round', ...air.sand };
-  const layer = (nodes) => nodes.length > 0 && s('g', { class: 'atmo', 'pointer-events': 'none' }, nodes.map((node) => atmo(node, state)));
+  const layer = (nodes) => nodes.length > 0 && s('g', { class: 'atmo', 'pointer-events': 'none' }, nodes.map((node) => atmo(node, state, bleed ? sheet : null)));
   const stones = state.stones.map((st, i) => {
     const on = interactive && st.id === state.selected;
     // 可點範圍至少 132 個畫布單位（畫面寬 350px 時約 46px）。
@@ -90,14 +94,14 @@ export function drawGarden(state, { interactive = true, moving = false, framed =
       air.defs.map((node) => atmo(node, state)),
       // 遇石繞開：直紋在每組石的外圍讓出一塊（遮罩裡黑的地方不畫）
       around.holes.length
-        ? s('mask', { id: 'own-sand-clear', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: CANVAS.w, height: CANVAS.h },
-          s('rect', { width: CANVAS.w, height: CANVAS.h, fill: '#fff' }),
+        ? s('mask', { id: 'own-sand-clear', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: CANVAS.w, height: CANVAS.h, ...sheet },
+          s('rect', { ...sheet, fill: '#fff' }),
           around.holes.map((hole) => s('ellipse', { ...hole, fill: '#000' })))
         : null,
     ),
-    s('rect', { width: CANVAS.w, height: CANVAS.h, fill: paper }),
+    s('rect', { ...sheet, fill: paper }),
     s('g', { mask: around.holes.length ? 'url(#own-sand-clear)' : null },
-      s('g', { ...sandLine, transform: ownSandTransform(state) }, ownSandPaths(state).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) })))),
+      s('g', { ...sandLine, transform: ownSandTransform(state) }, ownSandPaths(state, { bleed }).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) })))),
     s('g', sandLine, around.rings.map((d) => s('path', { d }))),
     layer(air.under),
     stones,
@@ -208,6 +212,13 @@ export async function myGarden(ctx) {
   const watchBtn = btn('觀', () => setWatching(true));
   const backBtn = btn('回來', () => setWatching(false));
   const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn);
+  // 滿螢幕（決策 E73）：觀庭時「回來」過幾秒自己收起來（樣式裡的一段動畫，不用計時器）；
+  // 碰一下螢幕或按任何鍵，它再出來一下。Esc 隨時可以回來。
+  function wake() {
+    watchBar.style.animation = 'none';
+    void watchBar.offsetWidth; // 讓動畫從頭再播一次
+    watchBar.style.animation = '';
+  }
   function setWatching(on) {
     if (on && state.selected) {
       state = reduce(state, { type: 'select', id: null });
@@ -216,6 +227,7 @@ export async function myGarden(ctx) {
     root.classList.toggle('is-watching', on);
     draw(); // 觀庭才畫完整的框
     watchBar.hidden = !on;
+    if (on) wake();
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
     if (on) window.scrollTo(0, 0);
     // 全螢幕（決策 E70）：瀏覽器肯給就進全螢幕；不肯（例如 iPhone 的 Safari）也沒關係，樣式已經讓庭鋪滿整個視窗。
@@ -237,7 +249,10 @@ export async function myGarden(ctx) {
   for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, onFullscreen);
   const onKey = (e) => {
     if (!root?.isConnected) return document.removeEventListener('keydown', onKey);
-    if (e.key === 'Escape' && root.classList.contains('is-watching')) setWatching(false);
+    if (!root.classList.contains('is-watching')) return;
+    if (e.key === 'Escape') return setWatching(false);
+    wake();
+    if (document.activeElement !== backBtn) backBtn.focus({ preventScroll: true });
   };
   document.addEventListener('keydown', onKey);
   const onHide = () => {
@@ -263,7 +278,10 @@ export async function myGarden(ctx) {
   const selectedLabel = h('span', { class: 'small muted' });
 
   function draw({ refocus = false } = {}) {
-    svg.replaceChildren(...drawGarden(state, { moving, framed: Boolean(root?.classList.contains('is-watching')) }).flat(Infinity).filter(Boolean));
+    const watching = Boolean(root?.classList.contains('is-watching'));
+    svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none' }).flat(Infinity).filter(Boolean));
+    // 庭以外的地方：有框是牆的墨色，沒有框是紙色（砂已經鋪出去了）
+    root?.style.setProperty('--watch-bg', state.frame !== 'none' ? STYLES[state.style].ink : STYLES[state.style].paper);
     for (const b of frameBtns) b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame));
     stage.classList.toggle('is-moving', moving);
     falling = moving ? svg.querySelectorAll('.atmo-rain path, .atmo-snow circle').length : 0;
@@ -389,13 +407,8 @@ export async function myGarden(ctx) {
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
     h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以換一個境、選一個框，或只是看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
-    h(
-      'p',
-      { class: 'pick__private' },
-      h('span', { class: 'badge' }, '私人・只在這台裝置'),
-      h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
-      !ctx.store.persistent && h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。'),
-    ),
+    // 兩個標籤拿掉了（決策 E72）。存在哪裡，頁尾那行「每動一下都會存在這台裝置上」有說；素材的作者與 AI 生成登錄在素材清單。
+    !ctx.store.persistent && h('p', { class: 'pick__private' }, h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。')),
     watchBar,
     stage,
     status,
@@ -426,5 +439,6 @@ export async function myGarden(ctx) {
       '。',
     ),
   );
+  root.addEventListener('pointerdown', () => { if (root.classList.contains('is-watching')) wake(); });
   return root;
 }

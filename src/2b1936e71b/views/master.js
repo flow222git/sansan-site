@@ -14,6 +14,7 @@
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
+import { ambientMarks } from '../zen/ambient.js';
 import { SCENES, SCENE_BOX, nextScene, sceneMarks, sceneOrDefault } from '../zen/scenes.js';
 import { needsCare } from '../zen/closing.js';
 import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
@@ -39,7 +40,8 @@ export async function master(ctx, route = { query: {} }) {
   const picture = svg('svg', { class: 'zen__picture', viewBox: `0 0 ${SCENE_BOX.w} ${SCENE_BOX.h}`, role: 'img' });
   const sceneName = h('span', { class: 'zen__scene-name' });
   function drawScene() {
-    picture.replaceChildren(...sceneMarks(scene).map(fromMark));
+    // 景，加上一點小動靜（一隻鳥、一片葉、一縷雲……動一陣就靜下來；決策 E75）
+    picture.replaceChildren(...[...sceneMarks(scene), ...ambientMarks(scene)].map(fromMark));
     picture.setAttribute('aria-label', `禪境：${SCENES[scene].alt}`);
     sceneName.textContent = `景：${SCENES[scene].label}`;
   }

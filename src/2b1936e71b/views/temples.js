@@ -10,8 +10,8 @@ import { ownArt } from '../visual/related-works.js';
 
 const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).join('・');
 
-// 清單上方說一次：介紹是草稿、圖是示意。各列與各圖不再各自掛標示。
-const LIST_NOTE = '介紹都是草稿，還沒有對照寺方資料或研究文獻；圖是原創的策展示意（AI 協作繪製，審查中），不是實景。開放時間請以各寺官網為準。';
+// 清單上方說一次：圖是示意、時間看官網。各列與各圖不再各自掛標示。（「草稿」的字樣依決策 E74 收起來了）
+const LIST_NOTE = '圖是策展示意，不是實景。開放時間請以各寺官網為準。';
 
 /** 清單裡的一張圖。替代文字留空：旁邊就是這一座的名稱與解說，圖的性質由「策展示意」標明。讀不出來時整塊拿掉。 */
 function itemArt(visual) {

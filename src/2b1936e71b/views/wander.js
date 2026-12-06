@@ -174,7 +174,7 @@ export async function wander(ctx, route) {
     { id: 'wander-meet', 'aria-label': '此刻遇見的' },
     meetStatus,
     meetList,
-    h('p', { class: 'small muted meet__note' }, '這裡的圖是參參原創的黑白版畫（AI 協作繪製），還在審查中。寺院與庭園的圖是依卡片文字做的策展示意，不是實際的樣子；人物的圖也不是肖像。'),
+    h('p', { class: 'small muted meet__note' }, '寺院與庭園的圖是策展示意，不是實際的樣子；人物的圖也不是肖像。'),
   );
   const findPanel = h(
     'section',

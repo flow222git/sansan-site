@@ -1,6 +1,7 @@
 // 一參一卡：同一份資料逐層展開，不是三篇文章。
 // 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
 // 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
+import { config } from '../config.js';
 import { NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
@@ -155,11 +156,12 @@ export async function card(ctx, route) {
           ]),
         ),
       ],
-      h('h2', { style: 'margin-top:1.4rem' }, '來源'),
+      (node.sources.length > 0 || config.showReviewMarks) && h('h2', { style: 'margin-top:1.4rem' }, '來源'),
       node.sources.length
         ? h('ul', { class: 'source-list prose' }, node.sources.map(sourceLine))
-        : h('p', { class: 'small muted' }, '來源尚未補入。'),
-      node.provenance?.length > 0 &&
+        : config.showReviewMarks && h('p', { class: 'small muted' }, '來源尚未補入。'),
+      config.showReviewMarks &&
+        node.provenance?.length > 0 &&
         h(
           'p',
           { class: 'small muted', style: 'margin-top:1.4rem' },

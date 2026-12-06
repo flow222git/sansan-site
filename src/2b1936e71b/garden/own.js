@@ -133,6 +133,9 @@ export function ownSandAround(state) {
   };
 }
 
+/** 觀庭滿螢幕時，砂往畫布外面多鋪多遠（畫布座標）。夠蓋住很寬或很高的螢幕。 */
+export const BLEED = 1600;
+
 /** 砂紋那一層要不要轉：橫的不轉；斜與縱繞著庭的中心轉。素砂與繞石沒有方向。 */
 export function ownSandTransform(state) {
   const deg = TURN[state.direction] ?? 0;
@@ -142,8 +145,9 @@ export function ownSandTransform(state) {
 /**
  * 這一方庭的砂紋路徑。直紋與波紋鋪滿整片（剪紙與淡墨的線比較疏）；繞石則每組石外圍幾圈。
  * 疏密改線距（繞石改圈數）。轉了方向的時候線畫得比畫布長、比畫布多，轉過去四個角才不會空。
+ * bleed 為真（觀庭滿螢幕，決策 E73）：線照同樣的間距一直鋪到畫布外面，螢幕比庭寬或高的地方也是砂。
  */
-export function ownSandPaths(state) {
+export function ownSandPaths(state, { bleed = false } = {}) {
   const density = DENSITY[state.density] ?? DENSITY.mid;
   if (state.sand === 'rings') return state.stones.flatMap((s) => ringPaths(ringsOf(s, density)));
   if (state.sand !== 'lines' && state.sand !== 'waves') return [];
@@ -152,8 +156,12 @@ export function ownSandPaths(state) {
   const gap = 620 / (count - 1);
   let span = { x1: MARGIN, x2: CANVAS.w - MARGIN, y: 50, gap, count };
   if (ownSandTransform(state)) {
-    const reach = Math.ceil(660 / gap); // 對角線的一半再多一點
-    span = { x1: -160, x2: CANVAS.w + 160, y: CANVAS.h / 2 - reach * gap, gap, count: reach * 2 + 1 };
+    const reach = Math.ceil((bleed ? BLEED + 660 : 660) / gap); // 對角線的一半再多一點
+    const side = bleed ? BLEED + 160 : 160;
+    span = { x1: -side, x2: CANVAS.w + side, y: CANVAS.h / 2 - reach * gap, gap, count: reach * 2 + 1 };
+  } else if (bleed) {
+    const more = Math.ceil(BLEED / gap);
+    span = { x1: -BLEED, x2: CANVAS.w + BLEED, y: 50 - more * gap, gap, count: count + more * 2 };
   }
   return state.sand === 'lines' ? linePaths(span) : wavePaths({ ...span, amp: 7, period: 92 });
 }

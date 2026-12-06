@@ -1,4 +1,5 @@
 // 小型 DOM 輔助。所有文字都以 textContent 寫入，不使用 innerHTML。
+import { config } from '../config.js';
 import { NODE_TYPES, REVIEW_STATUS } from '../data/schema.js';
 import { href } from '../router.js';
 
@@ -27,6 +28,7 @@ export function view(name, title, ...children) {
  * link 只能用在不在別的連結裡面的地方（清單的每一項本身是連結，那裡不能用）。
  */
 export function statusBadge(reviewStatus, { link = false } = {}) {
+  if (!config.showReviewMarks) return null;
   if (reviewStatus === 'verified') return h('span', { class: 'badge badge--quiet' }, REVIEW_STATUS.verified);
   const label = REVIEW_STATUS[reviewStatus] ?? reviewStatus;
   if (!link) return h('span', { class: 'badge' }, label);

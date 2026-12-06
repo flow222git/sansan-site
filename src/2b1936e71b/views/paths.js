@@ -17,7 +17,6 @@ export async function paths(ctx) {
     'paths',
     '參',
     h('h1', { class: 'page-title' }, '參'),
-    h('p', { class: 'lede' }, '幾件放在一起看的東西。可以只看一件，也可以隨時離開。'),
     h(
       'ul',
       { class: 'exhibits', role: 'list' },
@@ -31,8 +30,7 @@ export async function paths(ctx) {
         ),
       ),
     ),
-    // 原本的「遇」收在這裡：不想挑的時候，隨意遇見幾張；找卡也從那一頁進去。
-    h('p', { class: 'exhibits-wander' }, h('a', { href: href('wander') }, '不想挑？隨意遇見幾張卡')),
+    // 參只放展覽（決策 E71）：沒有說明文字，也不再從這裡連去「遇」。遇的網址還在。
     others.length > 0 &&
       h(
         'section',
@@ -40,7 +38,6 @@ export async function paths(ctx) {
         h('h2', { class: 'section-title' }, '其他'),
         h('ul', null, others.map((p) => h('li', null, h('a', { href: href(`path/${p.id}`) }, p.title)))),
       ),
-    h('p', { class: 'small muted node-list__note' }, '這裡的導讀都是參參自撰的草稿，不是古人的話；圖是原創的示意。'),
   );
 }
 

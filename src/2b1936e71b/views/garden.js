@@ -233,11 +233,6 @@ export async function garden(ctx) {
       'figure',
       { class: 'garden__figure' },
       h('div', { class: 'garden__stage' }, svg),
-      h(
-        'figcaption',
-        { class: 'garden__caption small' },
-        h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
-      ),
     ),
     hint,
     depths,
