@@ -1,6 +1,7 @@
 // 我的一方庭：自己擺石、選砂紋、添苔。可選的互動原型（Issue #4）。
 // 沒有分數、沒有境界判定，也不是正式的禪修。配置只存在這台裝置上（和收藏放在一起，可匯出、可刪除）。
 // 石形是點點的原創素材，有六種風格可選（src/garden/atlas.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
+import { config } from '../config.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
@@ -259,7 +260,7 @@ export async function myGarden(ctx) {
     root.classList.toggle('is-watching', on);
     if (!on) closeSolid({ leaving: true });
     draw(); // 觀庭才畫完整的框
-    if (on) openSolid();
+    if (on && config.garden3d) openSolid(); // 現在是關著的（決策 E79）：觀就是平面的庭
     watchBar.hidden = !on;
     if (on) wake();
     (on ? backBtn : watchBtn).focus({ preventScroll: true });

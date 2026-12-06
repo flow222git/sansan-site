@@ -5,6 +5,9 @@ export const config = {
   // 畫面上要不要標「草稿」「未查核」「審查中」這一類的字（決策 E74：賽門要版面乾淨，先全部收起來）。
   // 資料裡的 reviewStatus 不受影響：沒查核的仍然是 draft。改回 true 就全部回來。
   showReviewMarks: false,
+  // 觀庭要不要換成立體的庭（決策 E79：賽門 2026-12-07 看了說先沿用平面的，圖都還要調）。
+  // false：按「觀」就是平面的庭，立體的那一份（src/garden/view3d.js、three.js）不會被載入。程式都留著，改回 true 就回來。
+  garden3d: false,
   zen: {
     engine: 'mock', // 'mock'：示範對談；'http'：經由自家後端端點
     endpoint: '/api/zen-master/chat', // 收束是同一個位置的 /close，狀態是 /status
