@@ -2,25 +2,50 @@
   "id": "concept-karesansui",
   "type": "concept",
   "title": "枯山水",
-  "summary": "不用水，用石與砂表現山水的庭。不是所有日本庭園都是枯山水，石與砂的寓意也多半是後人的讀法。",
+  "summary": "以石、砂礫與有時使用的植物，不借流水而營造山水意象的庭園形式。",
   "era": null,
   "attribution": null,
   "facets": [
     "禪境"
   ],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "JAANUS（Japanese Architecture and Art Net Users System）",
+      "edition": "Columbia University 專案所收建築藝術辭典",
+      "locator": "karesansui 條",
+      "url": "https://projects.mcah.columbia.edu/jaanus/record/karesansui",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "JAANUS",
+      "edition": "Columbia University 專案",
+      "locator": "zenkishiki karesansui 條",
+      "url": "https://projects.mcah.columbia.edu/jaanus/record/zenkishikikaresansui",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "京都府觀光連盟・正傳寺",
+      "edition": "官方觀光資料",
+      "locator": "白砂及植物構成的無石枯山水實例",
+      "url": "https://www.kyoto-kankou.or.jp/info_search/9495",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "不用水，用石與砂表現山水的庭。",
-    "medium": "枯山水是不引水、以石組與白砂（有時加上苔與修剪的樹）表現山水的庭園形式。「枯山水」一詞在平安時代的造園書裡就有，原本指庭園中沒有水的一小部分；到了室町時代，禪寺的方丈、書院前開始出現整座都不用水的庭，例如大仙院與龍安寺。它通常不是讓人走進去的，而是坐在屋裡或緣側看的。",
-    "deep": "幾件值得分開看的事。第一，枯山水常和禪連在一起，但兩者的關係是歷史上慢慢形成的，也有不少是近代的詮釋；侘寂同樣是美學的方向，不等於禪宗的教義。第二，石組的寓意（龜、鶴、蓬萊、虎子渡）多半來自後人，同一座庭常有好幾種讀法。第三，現在看到的樣子不一定是原貌：砂紋每隔幾天重耙，苔與樹會長，許多名園在昭和年間經過整修或重作，重森三玲等人的近代作品也已經是這個傳統的一部分。常見的構成元素有石組、砂紋、苔、餘白、枯瀧、枯流與借景。"
+    "short": "以石、砂礫與有時使用的植物，不借流水而營造山水意象的庭園形式。",
+    "medium": "日本十一世紀的造園書《作庭記》已出現枯山水一詞；JAANUS 將早期的無水石組與後期常見的整座乾式庭園區分。室町時代禪寺方丈的庭園，與水墨山水畫的觀賞方式可以互相參照。龍安寺以石與白砂構成，正傳寺則以植栽代替石。",
+    "deep": "枯山水的形式包括石組、砂紋、枯流、枯瀑與植物等，並不是白砂與石的單一模板。某些庭園可從固定或坐姿視點觀看，但不同時代、不同庭園有自己的空間條件。近現代亦有新的作庭方式，例如 JAANUS 所舉重森三玲的東福寺方丈東庭。這些歷史、美術與空間特徵不能直接當成空性、無念等佛學概念的定義。參參的造庭是現代原創互動，不是傳統作庭技藝的完整教程。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照研究文獻查核；枯山水專題的正式說明由點點撰寫。",
+  "readingNote": "參參現代導讀；歷史分類參照JAANUS，庭園與禪義分開。",
   "interpretations": [
     {
-      "kind": "dispute",
-      "label": "枯山水與禪的關係",
-      "text": "把枯山水視為「禪的庭園」是很普遍的看法，但也有研究者指出這個連結在近代被強化了許多。兩種看法都值得知道。"
+      "kind": "interpretation",
+      "label": "山水的抽象化",
+      "text": "觀察沒有真水時，砂線、間距、石組和觀看角度如何讓人想到自然。"
     }
   ],
   "inquiry": "一片砂被看成海的時候，是砂變了，還是看的人變了？",
@@ -33,9 +58,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft",
+  "reviewStatus": "verified",
   "provenance": [
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

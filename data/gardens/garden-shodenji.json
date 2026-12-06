@@ -2,37 +2,46 @@
   "id": "garden-shodenji",
   "type": "garden",
   "title": "正傳寺庭園",
-  "summary": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
+  "summary": "方丈前庭以白砂和七、五、三的杜鵑刈込構成，遠借比叡山。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "京都府觀光連盟・正傳寺",
+      "edition": "官方觀光資料",
+      "locator": "方丈前庭、無石、白砂、杜鵑刈込7・5・3、比叡山借景",
+      "url": "https://www.kyoto-kankou.or.jp/info_search/9495",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
-    "medium": "正傳寺方丈東側的庭，相傳是江戶初期小堀遠州所作。白砂上不放石，改用杜鵑的刈込，由右而左分成七、五、三三組。白牆很低，牆外的樹林之上，可以看見遠處的比叡山。名稱暫定為「正傳寺庭園」。",
-    "deep": ""
+    "short": "方丈前庭以白砂和七、五、三的杜鵑刈込構成，遠借比叡山。",
+    "medium": "京都府觀光連盟介紹此庭為枯山水平庭，不放石，以白砂和修剪的皋月杜鵑構成三組植栽，數量為七、五、三，並取比叡山為借景。通稱獅子兒渡。",
+    "deep": "相較龍安寺的石組，正傳寺以低矮植物形成量體。庭內的砂與植栽、庭界、遠山在同一視線中構成景深。庭園的作者及確切作庭年代，本輪官方資料未明載，先不沿用小堀遠州歸屬或江戶初期的推定。庭的構成說明不等於任何禪宗義理。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "已查官方構成資料；作者、確切年代、參訪條件尚待另查。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
-    "designer": "傳小堀遠州",
-    "period": "江戶初期（十七世紀）",
+    "designer": null,
+    "period": null,
     "elements": [
       "sand",
       "void",
       "borrowed-scenery"
     ],
-    "layout": "長方形白砂庭，靠牆一側是三組杜鵑刈込（七・五・三）；低矮的白牆之外借比叡山為景。",
-    "viewing": "坐在方丈的廣緣，視線放平。近處的刈込、中間的牆與樹、遠處的山，是三層。"
+    "layout": "白砂、杜鵑刈込七・五・三、比叡山借景。",
+    "viewing": "從方丈側看，讓視線在近處植栽、庭界與遠山之間移動。"
   },
   "accounts": [
     {
       "kind": "legend",
       "title": "獅子兒渡",
-      "text": "這座庭有「獅子兒渡」的通稱，把三組刈込看成獅子帶著孩子渡河。這是通稱之一。"
+      "text": "京都府觀光資料所記庭園通稱，不推定原始作意。"
     }
   ],
   "relations": [
@@ -43,10 +52,11 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft",
+  "reviewStatus": "verified",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

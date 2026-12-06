@@ -3,31 +3,38 @@
   "type": "concept",
   "seedType": "concept",
   "title": "無住",
-  "summary": "不固著於所經歷的境。",
+  "summary": "無住：不固著於境與念，而不必消滅念頭。",
   "era": null,
   "attribution": null,
-  "facets": [],
-  "original": null,
+  "facets": [
+    "禪理",
+    "禪行",
+    "禪觀"
+  ],
+  "original": {
+    "text": "無念為宗，無相為體，無住為本。",
+    "language": "lzh"
+  },
   "sources": [
     {
       "work": "六祖大師法寶壇經",
       "edition": null,
-      "locator": "T48n2008，定慧品第四",
-      "url": "https://cbetaonline.dila.edu.tw/zh/T2008",
-      "checkedAt": null,
-      "verificationScope": null,
+      "locator": "T48 no.2008，宗寶本，定慧品第四：無念、無相、無住",
+      "url": "https://deerpark.app/cbeta/T2008",
+      "checkedAt": "2026-12-06",
+      "verificationScope": "selected_passages_parallel_text",
       "citationType": "paraphrase",
-      "seedTitle": "六祖大師法寶壇經，T48n2008，定慧品第四"
+      "seedTitle": "六祖大師法寶壇經"
     },
     {
       "work": "金剛般若波羅蜜經",
       "edition": null,
-      "locator": "T08n0235",
-      "url": "https://cbetaonline.dila.edu.tw/zh/T0235",
-      "checkedAt": null,
-      "verificationScope": null,
+      "locator": "T08 no.235，無住布施及無所住生心段",
+      "url": "https://deerpark.app/cbeta/T0235",
+      "checkedAt": "2026-12-06",
+      "verificationScope": "selected_passages_parallel_text",
       "citationType": "paraphrase",
-      "seedTitle": "金剛般若波羅蜜經，T08n0235"
+      "seedTitle": "金剛般若波羅蜜經"
     },
     {
       "work": "法鼓文理學院 DEDU 六祖壇經版本對讀",
@@ -38,21 +45,29 @@
       "verificationScope": "selected_passages_parallel_text",
       "citationType": "paraphrase",
       "seedTitle": "法鼓文理學院 DEDU 六祖壇經版本對讀"
+    },
+    {
+      "work": "六祖大師法寶壇經",
+      "edition": "宗寶本，T48 no.2008",
+      "locator": "定慧品第四",
+      "url": "https://deerpark.app/cbeta/T2008",
+      "checkedAt": "2026-12-06",
+      "citationType": "quote"
     }
   ],
   "reading": {
-    "short": "不固著於所經歷的境。",
-    "medium": "《壇經》以無住為本；與《金剛經》無住生心的思想可互相參照。",
-    "deep": ""
+    "short": "無住：不固著於境與念，而不必消滅念頭。",
+    "medium": "宗寶本《壇經》定慧品以無念為宗、無相為體、無住為本；《金剛經》則在菩薩發心與布施的脈絡說無住。兩者可互參，但不能直接等同於不在乎、壓抑情緒或逃避責任。",
+    "deep": "定慧品論念念不住，並在善惡、怨親、言語觸刺等處境中說不思酬害。這顯示無住並非只在靜坐時維持空白，而與面對關係及行動相關。本卡只依宗寶本所選段落解讀，不把它當成所有《壇經》版本一致的原文，也不把無住轉譯為否定真實痛苦或人際界線。"
   },
   "outline": {
-    "prompt": "此刻心停留在哪裡？",
-    "sourceLocator": "六祖大師法寶壇經，T48n2008；金剛經 T08n0235",
+    "prompt": "有念頭來去時，是否一定要跟著它走？",
+    "sourceLocator": "宗寶本《六祖大師法寶壇經》T48 no.2008 定慧品第四；T08 no.235 無住段",
     "status": "outline_only"
   },
-  "readingNote": "參參現代導讀，非唯一詮釋",
+  "readingNote": "參參現代導讀，非唯一詮釋；文獻查核限列明段落與研究範圍",
   "interpretations": [],
-  "inquiry": "此刻心停留在哪裡？",
+  "inquiry": "有念頭來去時，是否一定要跟著它走？",
   "relations": [
     {
       "type": "complementary_to",
@@ -71,9 +86,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft_pending_primary_check",
+  "reviewStatus": "verified",
   "provenance": [
-    "diandian-seed-0.2"
+    "diandian-seed-0.2",
+    "diandian-brief"
   ],
   "aliases": []
 }

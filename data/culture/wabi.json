@@ -3,36 +3,39 @@
   "type": "culture",
   "seedType": "culture",
   "title": "侘寂",
-  "summary": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
+  "summary": "侘與寂：日本美學中的兩個相關但不完全相同的概念。",
   "era": null,
   "attribution": null,
-  "facets": [],
+  "facets": [
+    "禪象",
+    "禪境"
+  ],
   "original": null,
   "sources": [
     {
-      "work": "文化研究待補；設計詮釋",
+      "work": "Stanford Encyclopedia of Philosophy: Japanese Aesthetics",
       "edition": null,
-      "locator": null,
+      "locator": "§§3–5，wabi、sabi 及相關美學脈絡",
       "url": "https://plato.stanford.edu/entries/japanese-aesthetics/",
-      "checkedAt": null,
-      "verificationScope": null,
+      "checkedAt": "2026-12-06",
+      "verificationScope": "secondary_context_only",
       "citationType": "paraphrase",
-      "seedTitle": "文化研究待補；設計詮釋"
+      "seedTitle": "Stanford Encyclopedia of Philosophy: Japanese Aesthetics"
     }
   ],
   "reading": {
-    "short": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
-    "medium": "參參採用其美學方向，但不把侘寂等同禪宗教義。",
-    "deep": ""
+    "short": "侘與寂：日本美學中的兩個相關但不完全相同的概念。",
+    "medium": "侘（wabi）可關聯簡素、清寂及茶文化；寂（sabi）常涉及歲月所形成的質感、古雅與寂寥。它們不能一概化約為不完美，更不等同禪宗教義。",
+    "deep": "茶文化中的簡素並非任意粗陋；歷史上對簡素的講究，也包含材料、手藝與選擇。古雅與時間痕跡不必等於破損，更不表示任何受損物件都應保存。參參借用侘、寂作為藝術與設計視角，並明確區別日本美學史、佛教思想與當代生活詮釋。"
   },
   "outline": {
-    "prompt": "時間留下的痕跡一定需要被消除嗎？",
-    "sourceLocator": "文化研究待補；設計詮釋",
+    "prompt": "一件器物經年使用後，它的價值是否只有減少？",
+    "sourceLocator": "Stanford Encyclopedia of Philosophy, Japanese Aesthetics §§3–5",
     "status": "outline_only"
   },
-  "readingNote": "參參現代導讀，非唯一詮釋",
+  "readingNote": "參參現代導讀，非唯一詮釋；文獻查核限列明段落與研究範圍",
   "interpretations": [],
-  "inquiry": "時間留下的痕跡一定需要被消除嗎？",
+  "inquiry": "一件器物經年使用後，它的價值是否只有減少？",
   "relations": [
     {
       "type": "curated_with",
@@ -46,9 +49,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft_pending_primary_check",
+  "reviewStatus": "verified",
   "provenance": [
-    "diandian-seed-0.2"
+    "diandian-seed-0.2",
+    "diandian-brief"
   ],
   "aliases": []
 }

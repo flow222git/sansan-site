@@ -2,21 +2,44 @@
   "id": "a-cup-of-tea",
   "title": "一盞茶",
   "question": null,
-  "summary": "趙州對來的人只說一句「吃茶去」。這裡把那句話、它背後的「平常心」，和一點茶的美學放在一起。可以只看一件，也可以隨時離開。",
+  "summary": "趙州的幾聲吃茶、南泉與馬祖的平常心，以及茶在日本藝術與日常生活中的位置。",
   "steps": [
-    { "node": "koan-zhaozhou-tea", "note": "到過也好，沒到過也好，都是這一句。" },
-    { "node": "koan-ordinary-mind", "note": "更早，年輕的趙州問什麼是道，南泉這樣回答。" },
-    { "node": "concept-ordinary-mind", "note": "不另外造作出一個目標的心。不是隨便，也不是習以為常。" },
-    { "node": "wabi", "note": "樸素、帶著時間痕跡的器物之美。這是美學的讀法，不等於禪的教義。" },
-    { "node": "temple-daitokuji", "note": "與茶道淵源很深的一座寺。" }
+    {
+      "node": "koan-zhaozhou-tea",
+      "note": "傳本裡，來過與沒來過的人都被請去吃茶；另一個傳本還記下院主的問答。"
+    },
+    {
+      "node": "koan-ordinary-mind",
+      "note": "趙州問道，南泉以平常心作答。"
+    },
+    {
+      "node": "concept-ordinary-mind",
+      "note": "平常心不是任意隨便，而是不另造一個可執取的道。"
+    },
+    {
+      "node": "wabi",
+      "note": "侘與寂是相關但有區別的日本美學概念，不等同禪的教義。"
+    },
+    {
+      "node": "temple-daitokuji",
+      "note": "在大德寺的歷史中，禪院、茶人與藝術有所交會。"
+    }
   ],
   "exhibit": {
     "cover": "asset-hero-02-tea",
     "line": "此刻，不妨只喝一杯茶。",
-    "experiences": [{ "to": "master", "text": "到禪室坐一會兒，看著一景。" }],
+    "experiences": [
+      {
+        "to": "master",
+        "text": "到禪室坐一會兒，看著一景。"
+      }
+    ],
     "offline": "要是方便，去泡一杯茶。也可以什麼都不做。"
   },
   "reviewStatus": "draft",
-  "provenance": ["claude-draft"],
-  "note": "策展草稿（Issue #15，參參 2.1）。line、summary、每站的 note 都是參參自撰，不是古人的話。茶器只用已登錄的素材（侘寂卡的原創版畫），沒有任何館藏圖。待點點定稿。"
+  "provenance": [
+    "claude-draft",
+    "diandian-brief"
+  ],
+  "note": "2026-12-06 點點修訂策展導讀（Issue #17）；line、summary、note 為參參自撰。封面及整體策展仍待定稿；各知識卡查核狀態獨立，不把策展比喻當原典引文。"
 }

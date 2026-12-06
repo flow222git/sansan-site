@@ -3,36 +3,51 @@
   "type": "text",
   "seedType": "text",
   "title": "金剛經",
-  "summary": "應無所住而生其心。",
-  "era": null,
-  "attribution": null,
-  "facets": [],
-  "original": null,
+  "summary": "以般若觀照布施與發心，不把施者、所施與所得功德執為固定實體。",
+  "era": "漢譯：後秦",
+  "attribution": "鳩摩羅什譯",
+  "facets": [
+    "禪理",
+    "禪語",
+    "禪文"
+  ],
+  "original": {
+    "text": "應無所住而生其心。",
+    "language": "lzh"
+  },
   "sources": [
     {
       "work": "金剛般若波羅蜜經",
       "edition": null,
-      "locator": "鳩摩羅什譯，T08n0235",
-      "url": "https://cbetaonline.dila.edu.tw/zh/T0235",
-      "checkedAt": null,
-      "verificationScope": null,
+      "locator": "T08 no.235，無住布施段、無所住生心段及卷末偈",
+      "url": "https://deerpark.app/cbeta/T0235",
+      "checkedAt": "2026-12-06",
+      "verificationScope": "selected_passages_parallel_text",
       "citationType": "paraphrase",
-      "seedTitle": "金剛般若波羅蜜經，鳩摩羅什譯，T08n0235"
+      "seedTitle": "金剛般若波羅蜜經"
+    },
+    {
+      "work": "金剛般若波羅蜜經",
+      "edition": "鳩摩羅什譯，T08 no.235",
+      "locator": "應無所住而生其心段（p.749c）",
+      "url": "https://deerpark.app/cbeta/T0235",
+      "checkedAt": "2026-12-06",
+      "citationType": "quote"
     }
   ],
   "reading": {
-    "short": "應無所住而生其心。",
-    "medium": "般若經典；無住不能簡化成漠不關心。",
-    "deep": ""
+    "short": "以般若觀照布施與發心，不把施者、所施與所得功德執為固定實體。",
+    "medium": "經文以菩薩行為脈絡：布施不住於色聲香味觸法，發心也不執著於諸相。無住不是停止行動，而是不把行動及其結果據為固定的自我。",
+    "deep": "在這部經的語境中，須菩提向佛詢問發菩提心者如何安住與降伏其心。經文對布施、不取相與發心的反覆討論，不應縮減成一句讓自己心情放鬆的技巧。「水中月」是參參的策展比喻，不是本經卷末偈的逐字引文。閱讀時可將經文與《壇經》的無住說並置，保留兩者文獻脈絡的差異。"
   },
   "outline": {
-    "prompt": "不執著是否仍能行動？",
-    "sourceLocator": "金剛般若波羅蜜經，鳩摩羅什譯，T08n0235",
+    "prompt": "當我行善時，是否也期待被肯定？",
+    "sourceLocator": "鳩摩羅什譯《金剛般若波羅蜜經》T08 no.235，無住布施段、應無所住而生其心段、卷末偈",
     "status": "outline_only"
   },
-  "readingNote": "參參現代導讀，非唯一詮釋",
+  "readingNote": "參參現代導讀，非唯一詮釋；文獻查核限列明段落與研究範圍",
   "interpretations": [],
-  "inquiry": "不執著是否仍能行動？",
+  "inquiry": "當我行善時，是否也期待被肯定？",
   "relations": [
     {
       "type": "illustrates",
@@ -51,9 +66,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft_pending_primary_check",
+  "reviewStatus": "verified",
   "provenance": [
-    "diandian-seed-0.2"
+    "diandian-seed-0.2",
+    "diandian-brief"
   ],
   "aliases": []
 }

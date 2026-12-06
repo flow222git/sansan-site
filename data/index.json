@@ -37,16 +37,16 @@
       "id": "concept-karesansui",
       "type": "concept",
       "title": "枯山水",
-      "summary": "不用水，用石與砂表現山水的庭。不是所有日本庭園都是枯山水，石與砂的寓意也多半是後人的讀法。",
-      "reviewStatus": "draft",
+      "summary": "以石、砂礫與有時使用的植物，不借流水而營造山水意象的庭園形式。",
+      "reviewStatus": "verified",
       "file": "concepts/concept-karesansui.json"
     },
     {
       "id": "concept-ordinary-mind",
       "type": "concept",
       "title": "平常心",
-      "summary": "不另外造作出一個目標的心。不是隨便，也不是習以為常。",
-      "reviewStatus": "draft",
+      "summary": "馬祖語錄中的平常心，是不以造作與取捨另求一道。",
+      "reviewStatus": "verified",
       "file": "concepts/concept-ordinary-mind.json"
     },
     {
@@ -61,24 +61,24 @@
       "id": "emptiness",
       "type": "concept",
       "title": "空性",
-      "summary": "諸法不具獨立固定的自性。",
-      "reviewStatus": "draft_pending_primary_check",
+      "summary": "空性：現象依條件而成立，並非擁有獨立不變的自性。",
+      "reviewStatus": "verified",
       "file": "concepts/emptiness.json"
     },
     {
       "id": "impermanence",
       "type": "concept",
       "title": "無常",
-      "summary": "有為現象會變化。",
-      "reviewStatus": "draft_pending_primary_check",
+      "summary": "無常：因條件而成立的現象會生起、變化、消逝。",
+      "reviewStatus": "verified",
       "file": "concepts/impermanence.json"
     },
     {
       "id": "no-abiding",
       "type": "concept",
       "title": "無住",
-      "summary": "不固著於所經歷的境。",
-      "reviewStatus": "draft_pending_primary_check",
+      "summary": "無住：不固著於境與念，而不必消滅念頭。",
+      "reviewStatus": "verified",
       "file": "concepts/no-abiding.json"
     },
     {
@@ -125,8 +125,8 @@
       "id": "diamond",
       "type": "text",
       "title": "金剛經",
-      "summary": "應無所住而生其心。",
-      "reviewStatus": "draft_pending_primary_check",
+      "summary": "以般若觀照布施與發心，不把施者、所施與所得功德執為固定實體。",
+      "reviewStatus": "verified",
       "file": "texts/diamond.json"
     },
     {
@@ -221,8 +221,8 @@
       "id": "koan-ordinary-mind",
       "type": "koan",
       "title": "平常心是道",
-      "summary": "趙州問什麼是道，南泉說：平常心是道。",
-      "reviewStatus": "draft",
+      "summary": "《無門關》第十九則記南泉答趙州：平常心是道。",
+      "reviewStatus": "verified",
       "file": "koans/koan-ordinary-mind.json"
     },
     {
@@ -254,7 +254,7 @@
       "type": "koan",
       "title": "吃茶去",
       "summary": "到過也好，沒到過也好，趙州都只說一句：吃茶去。",
-      "reviewStatus": "draft",
+      "reviewStatus": "needs_review",
       "file": "koans/koan-zhaozhou-tea.json"
     },
     {
@@ -269,8 +269,8 @@
       "id": "poem-diamond-gatha",
       "type": "poem",
       "title": "如夢幻泡影",
-      "summary": "《金剛經》結尾的四句偈：一切造作出來的，都像夢、像泡沫。",
-      "reviewStatus": "draft",
+      "summary": "《金剛經》卷末，以六種意象邀請觀照有為法。",
+      "reviewStatus": "verified",
       "file": "poems/poem-diamond-gatha.json"
     },
     {
@@ -293,8 +293,8 @@
       "id": "poem-xinxinming-circle",
       "type": "poem",
       "title": "圓同太虛",
-      "summary": "像虛空一樣圓滿，沒有缺少，也沒有多餘。",
-      "reviewStatus": "draft",
+      "summary": "《信心銘》以太虛的圓滿，比照取捨分別造成的阻隔。",
+      "reviewStatus": "verified",
       "file": "poems/poem-xinxinming-circle.json"
     },
     {
@@ -325,8 +325,8 @@
       "id": "wabi",
       "type": "culture",
       "title": "侘寂",
-      "summary": "日本美學中重視樸素、時間痕跡與不完美的相關觀念。",
-      "reviewStatus": "draft_pending_primary_check",
+      "summary": "侘與寂：日本美學中的兩個相關但不完全相同的概念。",
+      "reviewStatus": "verified",
       "file": "culture/wabi.json"
     },
     {
@@ -403,8 +403,8 @@
       "id": "temple-daitokuji",
       "type": "temple",
       "title": "大德寺",
-      "summary": "臨濟宗大德寺派的大本山，塔頭林立，與一休宗純、茶道的淵源很深。",
-      "reviewStatus": "draft",
+      "summary": "京都紫野的臨濟宗大德寺派大本山，與茶文化、書畫及庭園密切相關。",
+      "reviewStatus": "needs_review",
       "file": "temples/temple-daitokuji.json",
       "temple": {
         "country": "jp",
@@ -1049,8 +1049,8 @@
       "id": "garden-ryoanji-hojo",
       "type": "garden",
       "title": "龍安寺方丈庭園（石庭）",
-      "summary": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
-      "reviewStatus": "draft",
+      "summary": "方丈南側，白砂中五組十五石；作者與寓意不確定。",
+      "reviewStatus": "verified",
       "file": "gardens/garden-ryoanji-hojo.json",
       "garden": {
         "style": "karesansui"
@@ -1093,8 +1093,8 @@
       "id": "garden-shodenji",
       "type": "garden",
       "title": "正傳寺庭園",
-      "summary": "沒有石頭的枯山水：白砂、三叢修剪的杜鵑，牆外是比叡山。",
-      "reviewStatus": "draft",
+      "summary": "方丈前庭以白砂和七、五、三的杜鵑刈込構成，遠借比叡山。",
+      "reviewStatus": "verified",
       "file": "gardens/garden-shodenji.json",
       "garden": {
         "style": "karesansui"
@@ -2106,7 +2106,7 @@
       "attribution": "參參策展主題・非原典引句",
       "quoteStatus": "editorial_theme_not_verified_quote",
       "quoteNote": "參參策展主題，非特定原典引句。",
-      "inquiry": "今天有何事物與昨天不同？",
+      "inquiry": "今天有哪些變化，我原本沒有注意到？",
       "primaryNode": "impermanence",
       "related": [
         "dependent",
@@ -2126,7 +2126,7 @@
       "attribution": "參參策展主題・非原典引句",
       "quoteStatus": "editorial_theme_not_verified_quote",
       "quoteNote": "參參策展主題，非特定原典引句。",
-      "inquiry": "此刻心停留在哪裡？",
+      "inquiry": "有念頭來去時，是否一定要跟著它走？",
       "primaryNode": "no-abiding",
       "related": [
         "no-thought",
@@ -2143,27 +2143,27 @@
       "id": "a-cup-of-tea",
       "title": "一盞茶",
       "question": null,
-      "summary": "趙州對來的人只說一句「吃茶去」。這裡把那句話、它背後的「平常心」，和一點茶的美學放在一起。可以只看一件，也可以隨時離開。",
+      "summary": "趙州的幾聲吃茶、南泉與馬祖的平常心，以及茶在日本藝術與日常生活中的位置。",
       "steps": [
         {
           "node": "koan-zhaozhou-tea",
-          "note": "到過也好，沒到過也好，都是這一句。"
+          "note": "傳本裡，來過與沒來過的人都被請去吃茶；另一個傳本還記下院主的問答。"
         },
         {
           "node": "koan-ordinary-mind",
-          "note": "更早，年輕的趙州問什麼是道，南泉這樣回答。"
+          "note": "趙州問道，南泉以平常心作答。"
         },
         {
           "node": "concept-ordinary-mind",
-          "note": "不另外造作出一個目標的心。不是隨便，也不是習以為常。"
+          "note": "平常心不是任意隨便，而是不另造一個可執取的道。"
         },
         {
           "node": "wabi",
-          "note": "樸素、帶著時間痕跡的器物之美。這是美學的讀法，不等於禪的教義。"
+          "note": "侘與寂是相關但有區別的日本美學概念，不等同禪的教義。"
         },
         {
           "node": "temple-daitokuji",
-          "note": "與茶道淵源很深的一座寺。"
+          "note": "在大德寺的歷史中，禪院、茶人與藝術有所交會。"
         }
       ],
       "exhibit": {
@@ -2179,35 +2179,36 @@
       },
       "reviewStatus": "draft",
       "provenance": [
-        "claude-draft"
+        "claude-draft",
+        "diandian-brief"
       ],
-      "note": "策展草稿（Issue #15，參參 2.1）。line、summary、每站的 note 都是參參自撰，不是古人的話。茶器只用已登錄的素材（侘寂卡的原創版畫），沒有任何館藏圖。待點點定稿。"
+      "note": "2026-12-06 點點修訂策展導讀（Issue #17）；line、summary、note 為參參自撰。封面及整體策展仍待定稿；各知識卡查核狀態獨立，不把策展比喻當原典引文。"
     },
     {
       "id": "empty-space",
       "title": "空著的地方",
       "question": null,
-      "summary": "有些庭大半留給白砂，有些連石頭都沒有。庭園的留白是美學；佛學說的「空」是另一回事。這裡把兩者並排放著看，不拿一個去證明另一個。",
+      "summary": "十五石、白砂、杜鵑與遠山，讓視線在間隔中游移。庭園的留白是美學；佛學的空性則是另一個問題。",
       "steps": [
         {
           "node": "garden-ryoanji-hojo",
-          "note": "白砂上十五塊石，沒有說明。"
+          "note": "十五石分為五群，作者與確切作庭時間尚有不同說法。"
         },
         {
           "node": "garden-shodenji",
-          "note": "沒有石頭的枯山水：白砂、修剪的杜鵑，和牆外的山。"
+          "note": "白砂與七・五・三的杜鵑刈込，借遠處比叡山為景。"
         },
         {
           "node": "concept-karesansui",
-          "note": "不用水的山水。石與砂的寓意，多半是後人的讀法。"
+          "note": "不引水而呈現山水：石、砂、植物都能構成庭園。"
         },
         {
           "node": "emptiness",
-          "note": "佛學的空，說的是沒有獨立不變的自性，不是空白。"
+          "note": "空性與緣起、中道相連，不等於視覺空白。"
         },
         {
           "node": "poem-xinxinming-circle",
-          "note": "沒有缺少，也沒有多餘。"
+          "note": "《信心銘》以圓與太虛談取捨，和留白是策展上的並觀。"
         }
       ],
       "exhibit": {
@@ -2223,9 +2224,10 @@
       },
       "reviewStatus": "draft",
       "provenance": [
-        "claude-draft"
+        "claude-draft",
+        "diandian-brief"
       ],
-      "note": "策展草稿（Issue #15，參參 2.1）。美學的留白與佛學的空明確分開寫。line、summary、note 都是參參自撰。待點點定稿。"
+      "note": "2026-12-06 點點修訂策展導讀（Issue #17）；line、summary、note 為參參自撰。封面及整體策展仍待定稿；各知識卡查核狀態獨立，不把策展比喻當原典引文。"
     },
     {
       "id": "letting-go",
@@ -2263,23 +2265,23 @@
       "id": "moon-in-water",
       "title": "水中月",
       "question": null,
-      "summary": "水裡的月亮看得見，撈不起來。經典裡常用這類比喻說「無常」與「不住」。這裡的經文是讓人讀的，不是給誰的處方；原典還沒有逐字查核。",
+      "summary": "水裡的月亮看得見，撈不起來。借這個策展意象，並讀《金剛經》的譬喻、無住發心與有為法的變化。",
       "steps": [
         {
           "node": "poem-diamond-gatha",
-          "note": "《金剛經》結尾的四句偈：夢、幻、泡、影。"
+          "note": "《金剛經》卷末以夢、幻、泡、影、露、電譬喻有為法。"
         },
         {
           "node": "diamond",
-          "note": "應無所住而生其心。先讀它在經裡的位置，再談它說什麼。"
+          "note": "把無住生心放回菩薩發心與布施的語境。"
         },
         {
           "node": "no-abiding",
-          "note": "不固著於所經歷的境。不是不在乎，也不是逃開。"
+          "note": "無住不是漠不關心，也不是消滅念頭。"
         },
         {
           "node": "impermanence",
-          "note": "現象會變化。這是佛學的觀察，不保證帶來平靜。"
+          "note": "有為現象依條件變化；不必要求自己對失落立即平靜。"
         }
       ],
       "exhibit": {
@@ -2295,9 +2297,10 @@
       },
       "reviewStatus": "draft",
       "provenance": [
-        "claude-draft"
+        "claude-draft",
+        "diandian-brief"
       ],
-      "note": "策展草稿（Issue #15，參參 2.1）。不把《金剛經》引文當作心理處方；line、summary、note 都是參參自撰；原典未查核。待點點與奈奈審。"
+      "note": "2026-12-06 點點修訂策展導讀（Issue #17）；line、summary、note 為參參自撰。封面及整體策展仍待定稿；各知識卡查核狀態獨立，不把策展比喻當原典引文。"
     },
     {
       "id": "path-ordinary-mind",

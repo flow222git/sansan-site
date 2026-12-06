@@ -2,43 +2,63 @@
   "id": "garden-ryoanji-hojo",
   "type": "garden",
   "title": "龍安寺方丈庭園（石庭）",
-  "summary": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
+  "summary": "方丈南側，白砂中五組十五石；作者與寓意不確定。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "京都市文化市民局・龍安寺",
+      "edition": "2023-03-24更新",
+      "locator": "方丈移築、庭園位置與五群十五石",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005637.html",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "京都府觀光連盟・龍安寺",
+      "edition": "官方觀光資料",
+      "locator": "白砂十五石；作者不明、寓意諸說",
+      "url": "https://www.kyoto-kankou.or.jp/info_search/3455",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "京都府・世界文化遺產 龍安寺",
+      "edition": "官方文化遺產資料",
+      "locator": "五組石排列數量；通稱虎子渡",
+      "url": "https://www.pref.kyoto.jp/isan/ryoanji.html",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "白砂上十五塊石，分成五組。作者、年代、意思都沒有定論。",
-    "medium": "龍安寺方丈南側的庭，東西約二十五公尺、南北約十公尺，三面圍著油土塀。地面鋪白砂，十五塊石分成五組，由東向西是五、二、三、二、三；石的周圍有一點苔，此外沒有任何植栽。誰做的、什麼時候做的，有好幾種說法，都沒有確證。",
-    "deep": ""
+    "short": "方丈南側，白砂中五組十五石；作者與寓意不確定。",
+    "medium": "京都市記錄方丈南側為矩形庭，東、南、西面有牆，白砂內配置五群十五塊石。京都府列出五、二、三、二、三的組數。官方資料對長度有不同數字，本卡不以單一尺寸定論。",
+    "deep": "京都市推測庭園在十五世紀中期已形成，現方丈是火災後移築的建築。觀光資料另有不同年代與寓意說明；庭園現況不必等同最早的樣貌。作者未有確定認定。虎子渡是通稱與一種讀法，而非唯一答案。先觀察石群與白砂在視野中形成的節奏，再考慮象徵。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "已查京都市及府官方資料；觀賞建議為策展文字，作者和年代不確定。",
   "interpretations": [],
   "inquiry": null,
   "garden": {
     "style": "karesansui",
     "designer": null,
-    "period": "年代不明；室町後期到江戶初期都有人主張",
+    "period": "京都市推測十五世紀中期已成；精確作庭年代及後期改動待考",
     "elements": [
       "stones",
       "sand",
       "moss",
       "void"
     ],
-    "layout": "長方形的白砂庭，三面土牆。十五石分五組（由東向西 5・2・3・2・3），大致排成一條有起伏的橫線；砂紋與方丈平行，只在石的周圍繞圈。",
-    "viewing": "坐在方丈的緣側看。先不數石頭，看石與石之間空著的地方；再慢慢從東看到西。換個位置坐，石的遠近關係會跟著變。"
+    "layout": "白砂矩形庭，三面牆，五群十五石；京都府列 5・2・3・2・3。",
+    "viewing": "從方丈側觀看不同石群及間隔；不要求數齊或解出唯一寓意。"
   },
   "accounts": [
     {
       "kind": "legend",
-      "title": "虎負子渡河",
-      "text": "這座庭有個通稱叫「虎子渡」：把石組看成母虎帶著小虎過河。這是後人給的讀法之一，另有把石看成海上的島、雲海上的山峰、「心」字等說法。庭本身沒有留下任何說明。"
-    },
-    {
-      "kind": "curatorial",
-      "title": "沒有答案的庭",
-      "text": "策展上，我們把這座庭放在「沒有說明」這件事上：它被解釋了幾百年，仍然沒有一個說法能蓋過其他說法。"
+      "title": "虎子渡",
+      "text": "京都府資料列此通稱；屬流傳的解讀之一。"
     }
   ],
   "relations": [
@@ -49,10 +69,11 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft",
+  "reviewStatus": "verified",
   "provenance": [
     "claude-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

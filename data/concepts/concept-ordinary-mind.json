@@ -2,36 +2,44 @@
   "id": "concept-ordinary-mind",
   "type": "concept",
   "title": "平常心",
-  "summary": "不另外造作出一個目標的心。不是隨便，也不是習以為常。",
+  "summary": "馬祖語錄中的平常心，是不以造作與取捨另求一道。",
   "era": "唐",
   "attribution": null,
   "facets": [
     "禪理"
   ],
   "original": {
-    "text": "平常心是道。何謂平常心？無造作，無是非，無取捨，無斷常，無凡無聖。",
+    "text": "若欲直會其道，平常心是道。謂平常心無造作無是非無取捨無斷常無凡無聖。",
     "language": "lzh"
   },
   "sources": [
     {
       "work": "景德傳燈錄",
-      "edition": null,
-      "locator": "卷二十八・江西大寂道一禪師語",
-      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
-      "checkedAt": null,
+      "edition": "大正藏 T51 no.2076，CBETA 漢文（Deerpark）",
+      "locator": "卷二十八〈江西大寂道一禪師語〉，p.440a",
+      "url": "https://deerpark.app/cbeta/T2076/28",
+      "checkedAt": "2026-12-06",
       "citationType": "quote"
+    },
+    {
+      "work": "景德傳燈錄",
+      "edition": "四部叢刊本，維基文庫轉錄",
+      "locator": "卷第二十八・江西大寂道一禪師示眾",
+      "url": "https://zh.wikisource.org/zh-hant/景德傳燈錄_(四部叢刊本)/卷第二十八",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
     }
   ],
   "reading": {
-    "short": "不造作、不挑揀時的那個心。",
-    "medium": "馬祖道一說平常心就是道，並用一連串的「無」來說明：沒有刻意造作，沒有是非取捨，也不分凡聖。重點不在於壓抑這些念頭，而在於不再以它們為依據去追求一個別的狀態。",
-    "deep": "現代中文裡「保持平常心」多指情緒上的鎮定，這與禪門原意有距離。此概念與「無事」「無修之修」等說法的關係，以及後世對洪州宗「作用即性」的批評，待點點補入研究與出處。"
+    "short": "在平常的行住坐臥中，不另立一個可執取的境界。",
+    "medium": "《景德傳燈錄》所載馬祖示眾，先談造作趣向的污染，再以平常心說道，最後把應機接物等日常活動納入其中。這並非今天常說的保持鎮定；也不等於任由習氣支配行動。",
+    "deep": "讀這段語錄時，應連同前後句，而非單摘「平常心是道」。此處的無是非、無取捨、無凡聖是宗門語境中的不執取，不可作為忽略倫理、責任或戒行的理由。馬祖說法在後世燈錄中保存，與《無門關》第十九則的南泉、趙州對話並讀，可看見禪門如何追問「道」與刻意追求的關係。"
   },
   "interpretations": [
     {
-      "kind": "dispute",
-      "label": "是否流於放任",
-      "text": "禪門內外都有人質疑「平常即道」可能被誤用為不必修行的藉口。"
+      "kind": "interpretation",
+      "label": "不把平常變成境界",
+      "text": "平常心不是一種永不焦躁的情緒表現；也不能用來免除倫理責任。"
     }
   ],
   "inquiry": "「不刻意」是可以刻意做到的嗎？",
@@ -42,8 +50,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft",
+  "reviewStatus": "verified",
   "provenance": [
-    "claude-demo"
-  ]
+    "claude-demo",
+    "diandian-brief"
+  ],
+  "readingNote": "參參現代導讀；引文標點為編輯整理。"
 }

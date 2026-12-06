@@ -3,36 +3,49 @@
   "type": "concept",
   "seedType": "concept",
   "title": "無常",
-  "summary": "有為現象會變化。",
+  "summary": "無常：因條件而成立的現象會生起、變化、消逝。",
   "era": null,
   "attribution": null,
-  "facets": [],
+  "facets": [
+    "禪理",
+    "禪觀"
+  ],
   "original": null,
   "sources": [
     {
-      "work": "佛教基礎義理；SEP Chan Buddhism",
+      "work": "法句經",
       "edition": null,
-      "locator": null,
-      "url": "https://plato.stanford.edu/entries/buddhism-chan/",
-      "checkedAt": "2026-12-05",
+      "locator": "T04 no.0210，卷上，無常品第一",
+      "url": "https://deerpark.app/cbeta/T0210/1",
+      "checkedAt": "2026-12-06",
+      "verificationScope": "selected_passages_parallel_text",
+      "citationType": "paraphrase",
+      "seedTitle": "法句經"
+    },
+    {
+      "work": "Stanford Encyclopedia of Philosophy: Abhidharma",
+      "edition": null,
+      "locator": "§3，conditioned dharmas and impermanence",
+      "url": "https://plato.stanford.edu/archives/spr2022/entries/abhidharma/index.html",
+      "checkedAt": "2026-12-06",
       "verificationScope": "secondary_context_only",
       "citationType": "paraphrase",
-      "seedTitle": "佛教基礎義理；SEP Chan Buddhism"
+      "seedTitle": "Stanford Encyclopedia of Philosophy: Abhidharma"
     }
   ],
   "reading": {
-    "short": "有為現象會變化。",
-    "medium": "無常不等於悲觀，而是對條件性變化的理解。",
-    "deep": ""
+    "short": "無常：因條件而成立的現象會生起、變化、消逝。",
+    "medium": "《法句經》無常品以多種比喻觀照興衰，提醒人不把有為現象當作恆常不變。它不要求人對失落立即平靜，也不是宣稱一切毫無價值。",
+    "deep": "無常所觀照的是有為、條件所生的現象；不能把它粗略套成「所有一切都在變」而抹去佛教文獻中有為與無為的區別。參參以水面波動、季節和器物痕跡作為觀察入口，不將觀察變化當作消除悲傷的保證。原典與現代練習應分開標示。"
   },
   "outline": {
-    "prompt": "今天有何事物與昨天不同？",
-    "sourceLocator": "佛教基礎義理；SEP Chan Buddhism",
+    "prompt": "今天有哪些變化，我原本沒有注意到？",
+    "sourceLocator": "《法句經》T04 no.0210 卷上無常品第一；SEP Abhidharma §3",
     "status": "outline_only"
   },
-  "readingNote": "參參現代導讀，非唯一詮釋",
+  "readingNote": "參參現代導讀，非唯一詮釋；文獻查核限列明段落與研究範圍",
   "interpretations": [],
-  "inquiry": "今天有何事物與昨天不同？",
+  "inquiry": "今天有哪些變化，我原本沒有注意到？",
   "relations": [
     {
       "type": "associated_with",
@@ -51,9 +64,10 @@
     }
   ],
   "assets": [],
-  "reviewStatus": "draft_pending_primary_check",
+  "reviewStatus": "verified",
   "provenance": [
-    "diandian-seed-0.2"
+    "diandian-seed-0.2",
+    "diandian-brief"
   ],
   "aliases": []
 }

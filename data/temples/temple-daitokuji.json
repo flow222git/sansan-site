@@ -2,18 +2,35 @@
   "id": "temple-daitokuji",
   "type": "temple",
   "title": "大德寺",
-  "summary": "臨濟宗大德寺派的大本山，塔頭林立，與一休宗純、茶道的淵源很深。",
+  "summary": "京都紫野的臨濟宗大德寺派大本山，與茶文化、書畫及庭園密切相關。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "京都市官方京都觀光Navi・大德寺",
+      "edition": "京都市駒札資料",
+      "locator": "開創、宗派、塔頭、復興、典藏及茶道",
+      "url": "https://ja.kyoto.travel/komafuda/show.php?id=2250",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "京都市官方京都觀光Navi・大德寺",
+      "edition": "寺院介紹",
+      "locator": "山號、1315開創、伽藍與金毛閣敘事",
+      "url": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=410",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "臨濟宗大德寺派的大本山，塔頭林立，與一休宗純、茶道的淵源很深。",
-    "medium": "大德寺位於京都紫野，開山是宗峰妙超（大燈國師），創建年代一般記在十四世紀初（常見 1315 年或 1325 年兩種說法）。應仁之亂後由一休宗純等人復興。寺內有二十多座塔頭，不少藏有枯山水與茶室；千利休與三門「金毛閣」的故事也發生在這裡。多數塔頭平時不開放。",
-    "deep": ""
+    "short": "京都紫野的臨濟宗大德寺派大本山，與茶文化、書畫及庭園密切相關。",
+    "medium": "京都市資料記宗峰妙超（大燈國師）於1315年開創大德寺，應仁之亂後由一休宗純在商人支持下復興。寺域有多座塔頭，保存禪寺伽藍、書畫與相關文化遺產。村田珠光、千利休等茶人與此寺有歷史關聯。",
+    "deep": "大德寺並不等於一座單獨庭園或一間美術館。方丈、三門、法堂以及各塔頭的建築與藝術收藏，具有不同的歷史與開放條件。京都市把大德寺與珠光、利休的關係列在沿革中；這可作為一盞茶的文化脈絡，但不代表所有茶道都源自大德寺。金毛閣與利休自決的關聯只能作傳說敘事，不作確定因果。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "本輪核京都市資料的沿革與茶文化；寺方官網、座標、各塔頭開放與作品展出未核。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -24,8 +41,8 @@
     "lineage": null,
     "mountainName": "龍寶山",
     "founded": {
-      "text": "十四世紀初，宗峰妙超（大燈國師）開山；常見 1315 年或 1325 年兩說",
-      "year": null
+      "text": "京都市資料：1315年宗峰妙超開創",
+      "year": 1315
     },
     "coordinates": {
       "lat": 35.0437,
@@ -46,15 +63,11 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "三門（金毛閣）、佛殿、法堂沿中軸排列"
-      },
-      {
-        "kind": "garden",
-        "text": "多座塔頭有枯山水"
+        "text": "三門、佛殿、法堂、方丈等伽藍"
       },
       {
         "kind": "art",
-        "text": "與茶道的淵源（千利休）"
+        "text": "寺寶與方丈襖畫；與村田珠光、千利休等茶人的關聯"
       }
     ]
   },
@@ -62,15 +75,16 @@
     {
       "kind": "legend",
       "title": "金毛閣與千利休",
-      "text": "相傳千利休出資增建三門上層，寺方在樓上安置了他的木像；豐臣秀吉認為這是要人從利休腳下走過，成為利休被命切腹的原因之一。這是廣為流傳的說法，確切原因史家仍有不同看法。"
+      "text": "京都市介紹記錄利休像與自決原因之一的流傳說法；不以此判定確切因果。"
     }
   ],
   "relations": [],
   "assets": [],
-  "reviewStatus": "draft",
+  "reviewStatus": "needs_review",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }
