@@ -2,7 +2,7 @@
 // 一進來先遇見一批混合媒介的節點；想找特定的東西再展開「依主題探索」。所有知識皆可直接閱讀，不需解鎖。
 import { NODE_TYPES } from '../data/schema.js';
 import { href } from '../router.js';
-import { favoriteButton, h, nodeItem, statusBadge, typeLabel, view } from '../ui/dom.js';
+import { h, nodeItem, typeLabel, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { visualForNode } from '../visual/for-node.js';
 import { assignLayouts, pickBatch } from '../wander/encounters.js';
@@ -36,9 +36,9 @@ function artNode(visual) {
 
 /**
  * 一則相遇。每一則都有圖：image 版型是大圖，其他版型是標題旁的小圖。
- * 版型不同，但 DOM 順序一律是：類型 → 標題 → 圖 → 內容 → 動作。
+ * 版型不同，但 DOM 順序一律是：類型 → 標題 → 圖 → 內容。整張卡是一個連結，沒有別的按鈕。
  */
-async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
+async function meeting(ctx, { entry, node, layout, asset, visual }) {
   const big = layout === 'image';
   // 大圖：這張卡有專屬的版畫就用版畫；沒有才用主圖，再沒有就是它的意象圖。
   const own = visual.asset.category === 'illustration';
@@ -47,15 +47,12 @@ async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
         'figure',
         { class: 'meet__figure' },
         h('img', { src: asset.file, alt: asset.alt, loading: 'lazy', decoding: 'async', style: `object-position:${asset.focus?.x ?? 50}% ${asset.focus?.y ?? 50}%` }),
-        asset.placeholder && h('figcaption', null, h('span', { class: 'badge' }, '占位圖・非正式插畫')),
       )
     : h(
         'figure',
         { class: big ? 'meet__figure meet__figure--art' : 'meet__art' },
-        // 有專屬版畫的大圖可以點進去單獨看（賞畫）；小圖與示意圖不設連結，免得一則裡有太多入口。
-        big && own ? h('a', { class: 'meet__gaze', href: href(`art/${entry.id}`), 'aria-label': `賞畫：${entry.title}` }, artNode(visual)) : artNode(visual),
-        // 大圖下標明圖的性質；小圖只在寺院與庭園標（那不是實景），其餘的說明在清單底下。
-        big ? visual.label && h('figcaption', null, h('span', { class: 'badge' }, visual.label)) : visual.site && h('figcaption', { class: 'meet__art-note' }, '策展示意'),
+        // 圖不另設連結，也不各自掛標示：整張卡就是一個連結；圖的性質在清單底下說一次。
+        artNode(visual),
       );
   const body = {
     image: () => null,
@@ -67,36 +64,19 @@ async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
         (node.attribution ?? node.sources[0]?.work) && h('footer', null, node.attribution ?? `《${node.sources[0].work}》`),
       ),
     inquiry: () =>
-      h('p', { class: 'meet__inquiry' }, h('small', null, '參　', h('span', { class: 'badge badge--quiet' }, '策展提問')), node.inquiry),
+      h('p', { class: 'meet__inquiry' }, h('small', null, '參參提問'), node.inquiry),
     plain: () => null,
   }[layout]();
 
   return h(
     'li',
     { class: `meet meet--${layout}` },
-    h(
-      'p',
-      { class: 'meet__meta' },
-      h('span', null, typeLabel(entry.type)),
-      entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
-    ),
+    h('p', { class: 'meet__meta' }, h('span', null, typeLabel(entry.type))),
+    // 標題的連結蓋住整張卡（樣式裡的 ::after），所以一張卡只有一個可以點的地方。
     h('h2', { class: 'meet__title' }, h('a', { href: href(`card/${entry.id}`) }, entry.title)),
     figure,
     body,
     (layout === 'plain' || layout === 'image') && h('p', { class: 'meet__summary' }, entry.summary),
-    h(
-      'div',
-      { class: 'meet__actions btn-row' },
-      h('a', { class: 'btn', href: href(`card/${entry.id}`), 'aria-label': `看它在說什麼：${entry.title}` }, '看它在說什麼'),
-      await favoriteButton(ctx, entry.id),
-    ),
-    trail.length > 0 &&
-      h(
-        'p',
-        { class: 'meet__trail small' },
-        '由此可往　',
-        trail.map((r) => h('a', { href: href(`card/${r.node.id}`) }, `${r.label}・${r.node.title}`)),
-      ),
   );
 }
 
@@ -131,10 +111,9 @@ export async function wander(ctx, route) {
       // 每一則都有圖。有主圖的、以及每四則的第一則可以當大圖（張數由 assignLayouts 限制），其餘是標題旁的小圖。
       nodes.map((n, i) => ({ image: Boolean(assets[i]?.file) || i % 4 === 0, quote: Boolean(n.original?.text), inquiry: Boolean(n.inquiry) })),
     );
-    const trails = await Promise.all(entries.map(async (e) => (await ctx.repo.getRelated(e.id)).filter((r) => !r.node.stub).slice(0, 2)));
     meetList.replaceChildren(
       ...(await Promise.all(
-        entries.map((entry, i) => meeting(ctx, { entry, node: nodes[i], layout: layouts[i], asset: assets[i], visual: visualForNode(visuals, entry), trail: trails[i] })),
+        entries.map((entry, i) => meeting(ctx, { entry, node: nodes[i], layout: layouts[i], asset: assets[i], visual: visualForNode(visuals, entry) })),
       )),
     );
     meetStatus.textContent = entries.length ? '' : '這裡暫時沒有可以遇見的東西。';
@@ -177,7 +156,7 @@ export async function wander(ctx, route) {
     btn.dataset.type = type ?? '';
     return btn;
   };
-  chips.append(chip(null, '全部'), ...Object.entries(NODE_TYPES).map(([type, t]) => chip(type, t.hall, t.label)));
+  chips.append(chip(null, '全部'), ...Object.entries(NODE_TYPES).map(([type, t]) => chip(type, t.label)));
   const search = h('input', {
     id: 'wander-q',
     type: 'search',
@@ -245,8 +224,7 @@ export async function wander(ctx, route) {
   const root = view(
     'wander',
     '逛逛',
-    h('p', { class: 'eyebrow' }, '逛逛'),
-    h('h1', { class: 'page-title' }, '禪機處處，隨處可參'),
+    h('h1', { class: 'page-title' }, '逛逛'),
     h('p', { class: 'lede' }, '不必先知道要找什麼，隨意走走。'),
     h('div', { class: 'btn-row wander__actions' }, againBtn, findBtn),
     meetPanel,

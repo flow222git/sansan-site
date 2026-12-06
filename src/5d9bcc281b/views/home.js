@@ -1,7 +1,7 @@
 // 首頁：一入一境。每次進入遇見一組圖文，停留期間不會自動更換。
 import { eligibleHeroes, pickHero } from '../home/pick-hero.js';
 import { href } from '../router.js';
-import { favoriteButton, h, statusBadge, view } from '../ui/dom.js';
+import { h, statusBadge, view } from '../ui/dom.js';
 
 // 和導覽列是同一組、同一個叫法。個人的東西在導覽列的「山房」。
 const ENTRANCES = [
@@ -23,7 +23,6 @@ export async function home(ctx) {
 
   const asset = await ctx.repo.asset(hero.asset);
   const [primary] = await ctx.repo.entries([hero.primaryNode]);
-  const related = await ctx.repo.entries(hero.related);
 
   const wrap = h('div', { class: 'encounter__image-wrap' });
   if (asset) {
@@ -40,20 +39,12 @@ export async function home(ctx) {
   }
 
   const root = view('home', '入口');
-  const pureBtn = h(
-    'button',
-    {
-      class: 'btn',
-      type: 'button',
-      'aria-pressed': 'false',
-      onClick: () => setPure(!root.hasAttribute('data-pure')),
-    },
-    '靜靜看',
-  );
+  // 靜靜看：點圖（或在圖上按 Enter／空白鍵）就只留圖，再點一次回來。不另外佔一顆按鈕。
+  const pureBtn = h('button', { class: 'encounter__pure', type: 'button', 'aria-pressed': 'false', 'aria-label': '靜靜看：只留這幅圖', onClick: () => setPure(!root.hasAttribute('data-pure')) }, wrap);
   function setPure(on) {
     root.toggleAttribute('data-pure', on);
     pureBtn.setAttribute('aria-pressed', String(on));
-    pureBtn.textContent = on ? '回到文字' : '靜靜看';
+    pureBtn.setAttribute('aria-label', on ? '回到文字' : '靜靜看：只留這幅圖');
   }
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.hasAttribute('data-pure')) setPure(false);
@@ -67,12 +58,11 @@ export async function home(ctx) {
       h(
         'figure',
         { class: 'encounter__figure' },
-        wrap,
+        pureBtn,
         h(
           'figcaption',
           { class: 'encounter__caption' },
           h('span', null, hero.title),
-          asset?.placeholder && h('span', { class: 'badge' }, '占位圖・非正式插畫'),
         ),
       ),
       h(
@@ -94,17 +84,8 @@ export async function home(ctx) {
         'div',
         { class: 'encounter__actions btn-row' },
         primary && h('a', { class: 'btn', href: href(`card/${primary.id}`) }, '看它在說什麼'),
-        pureBtn,
         h('button', { class: 'btn btn--again', type: 'button', onClick: () => ctx.rerender() }, '再遇見一次'),
-        await favoriteButton(ctx, hero.id),
       ),
-      related.length > 0 &&
-        h(
-          'ul',
-          { class: 'encounter__related' },
-          h('li', null, '由此可往'),
-          related.map((n) => h('li', null, h('a', { href: href(`card/${n.id}`) }, n.title))),
-        ),
     ),
     // 給第一次來的人的一道門：一行說明與一個連結。不記錄誰看過，一直都在。
     h('p', { class: 'first-door' }, '參參是一座可以隨意走走的禪學園地。', h('a', { href: href('start') }, '第一次來？從這裡看起')),

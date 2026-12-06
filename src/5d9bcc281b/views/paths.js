@@ -25,7 +25,6 @@ export async function paths(ctx) {
               { class: 'node-item__head' },
               h('span', { class: 'node-item__title' }, p.title),
               h('span', { class: 'node-item__meta' }, `${p.steps.length} 站`),
-              p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus),
             ),
             h('span', { class: 'node-item__summary' }, p.question ?? p.summary ?? ''),
           ),

@@ -4,7 +4,7 @@
 // 石形與砂紋是點點的原創素材（src/garden/atlas.js）：橫用線刻、斜用木版刻白、環用剪紙，都只有黑與白。
 // 不自動輪播：構圖只在「入庭」時輪替，這次瀏覽之內固定。
 import { href } from '../router.js';
-import { favoriteButton, h, statusBadge, typeLabel, view } from '../ui/dom.js';
+import { favoriteButton, h, typeLabel, view } from '../ui/dom.js';
 import { DEFAULT_STYLE, ENTRY_STYLES, STYLES, frameArt, sandArt, stoneArt } from '../garden/atlas.js';
 import { CANVAS, COMPOSITIONS, DEPTHS, DEPTH_LABELS, FEATURED_ID, camera, enterGarden, findComposition, hitBox, sandLayers, step } from '../garden/compose.js';
 
@@ -150,7 +150,7 @@ export async function garden(ctx) {
   // ---- 文字與控制
   const depths = h(
     'ol',
-    { class: 'garden__depths small', 'aria-label': '視角' },
+    { class: 'garden__depths small visually-hidden', 'aria-label': '視角' },
     DEPTHS.map((d) => h('li', { 'data-depth': d }, DEPTH_LABELS[d])),
   );
   const panel = h('div', { class: 'garden__panel', 'aria-live': 'polite' });
@@ -175,9 +175,8 @@ export async function garden(ctx) {
       'p',
       { class: 'meet__meta' },
       h('span', null, typeLabel(entry.type)),
-      entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
     );
-    const inquiry = node?.inquiry && h('p', { class: 'meet__inquiry' }, h('small', null, '參　', h('span', { class: 'badge badge--quiet' }, '參參提問')), node.inquiry);
+    const inquiry = node?.inquiry && h('p', { class: 'meet__inquiry' }, h('small', null, '參參提問'), node.inquiry);
     const read = h('a', { class: 'btn btn--primary', href: href(`card/${entry.id}`), 'aria-label': `${readLabel(entry)}：${entry.title}` }, readLabel(entry));
     if (state.depth === 'mid') {
       // 漸近就可以讀：題目、提問、一個主要動作。再近一些是選用的。
@@ -237,7 +236,6 @@ export async function garden(ctx) {
       h(
         'figcaption',
         { class: 'garden__caption small' },
-        h('span', null, `構圖「${composition.name}」・${STYLES[style].label}（${COMPOSITIONS.length} 種之一，下次入庭輪替）`),
         h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
       ),
     ),

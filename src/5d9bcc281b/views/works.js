@@ -25,12 +25,18 @@ export async function worksSection(ctx) {
       h('h3', { class: 'art__heading' }, name, h('span', { class: 'badge badge--quiet' }, modeLabel(a.mode))),
       h('div', { class: `art__frame art__frame--${a.mode}` }, workNode(a.mode, a.work)),
       a.note && h('p', { class: 'art__note' }, h('small', null, '一念　'), a.note),
+      // 13. 作品的技術說明收起來，想看再展開。
       h(
-        'p',
-        { class: 'small muted art__meta' },
-        [a.madeOn, a.role && `模擬角色：${a.role}（不是這位禪師的作品）`, `來源：${a.source}・本機示範`].filter(Boolean).join('　'),
+        'details',
+        { class: 'fold' },
+        h('summary', null, '這件作品的資料'),
+        h(
+          'p',
+          { class: 'small muted art__meta' },
+          [a.madeOn, a.role && `模擬角色：${a.role}（不是這位禪師的作品）`, `來源：${a.source}・本機示範`].filter(Boolean).join('　'),
+        ),
+        h('p', { class: 'small muted' }, describeBrief(a.brief)),
       ),
-      h('p', { class: 'small muted' }, describeBrief(a.brief)),
       h(
         'div',
         { class: 'btn-row' },

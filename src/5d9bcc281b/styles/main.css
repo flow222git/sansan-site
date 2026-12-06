@@ -198,6 +198,17 @@ a.badge--link:hover { color: var(--text-link); }
 .entrances a:nth-child(5) { padding-top: calc(var(--space-3) + 0.6rem); }
 
 .zen__closed { max-width: var(--measure); margin-top: var(--space-3); }
+/* 通用的小摺疊：一行標題，按了才展開。 */
+.fold > summary { cursor: pointer; min-height: 2.75rem; display: inline-flex; align-items: center; list-style: none; color: var(--text-soft); font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.12em; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "＋"; margin-right: 0.5rem; }
+.fold[open] > summary::before { content: "－"; }
+.fold > summary:hover { color: var(--ink); }
+/* 首頁：圖本身就是「靜靜看」的開關。 */
+.encounter__pure { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+/* 卡片頁的圖可以點（單獨看這幅畫）。 */
+.card-page__art > a { display: block; }
+.onward__back a + a { margin-left: 0.4em; }
 .onward__back { margin-top: var(--space-2); }
 .beyond { margin-top: var(--space-3); color: var(--text-soft); font-size: 0.9rem; }
 .first-door { margin-top: var(--space-4); color: var(--text-soft); font-size: 0.95rem; }
@@ -277,9 +288,6 @@ a.badge--link:hover { color: var(--text-link); }
 .zen__multi { margin-top: var(--space-2); }
 .zen__multi-who { margin: var(--space-1) 0; }
 .zen__multi-out { margin-top: var(--space-2); }
-.depth-switch { display: inline-flex; margin-block: var(--space-3); border: 1px solid var(--line); border-radius: var(--torn); overflow: hidden; }
-.depth-switch .btn { border: 0; border-radius: 0; letter-spacing: 0.1em; }
-.depth-switch .btn + .btn { border-left: 1px solid var(--line); }
 
 .original {
   margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
@@ -290,6 +298,20 @@ a.badge--link:hover { color: var(--text-link); }
 .original footer { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-soft); white-space: normal; }
 
 .layer + .layer { margin-top: var(--space-3); }
+/* 收著的層：一行標題，按了才展開。 */
+.layer--fold { border-top: 1px solid var(--line-soft); margin-top: var(--space-3); }
+.layer--fold + .layer--fold { margin-top: 0; }
+.layer--fold:last-of-type { border-bottom: 1px solid var(--line-soft); }
+.layer--fold > summary {
+  cursor: pointer; min-height: 3rem; display: flex; align-items: center; list-style: none;
+  font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss);
+}
+.layer--fold > summary::-webkit-details-marker { display: none; }
+.layer--fold > summary::before { content: "＋"; margin-right: 0.6rem; letter-spacing: 0; }
+.layer--fold[open] > summary::before { content: "－"; }
+.layer--fold > summary:hover { color: var(--ink); }
+.layer--fold[open] { padding-bottom: var(--space-3); }
+.layer--fold h2 { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss); margin-bottom: var(--space-1); }
 .layer > h2 { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss); margin-bottom: var(--space-1); }
 .reading-short { font-size: var(--step-1); }
 .inquiry { margin-top: var(--space-3); padding-left: var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); font-size: var(--step-1); }
@@ -405,7 +427,10 @@ a.badge--link:hover { color: var(--text-link); }
 .btn--primary:hover { background: var(--clay); border-color: var(--clay); color: var(--washi); }
 .meet-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; max-width: 62rem; }
 /* 自然錯落：寬窄交替，但畫面順序就是 DOM 順序（不使用 dense 或 order）。 */
-.meet { grid-column: span 3; padding-top: var(--space-2); border-top: 1px solid var(--line-soft); min-width: 0; }
+.meet { grid-column: span 3; padding-top: var(--space-2); border-top: 1px solid var(--line-soft); min-width: 0; position: relative; }
+/* 整張相遇卡是一個連結：標題的連結蓋住整張卡。 */
+.meet__title a::after { content: ""; position: absolute; inset: 0; }
+.meet:hover .meet__title a { color: var(--text-link); }
 .meet:nth-child(5n + 1) { grid-column: span 4; }
 .meet:nth-child(5n + 2) { grid-column: span 2; margin-top: var(--space-3); }
 .meet:nth-child(5n + 5) { grid-column: 2 / span 4; }

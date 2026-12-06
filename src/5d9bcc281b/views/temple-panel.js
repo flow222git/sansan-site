@@ -1,17 +1,16 @@
 // 寺院卡片的專屬區塊：基本資料、參訪資訊、特色、不同性質的敘述、我的足跡。
 // 參訪資訊：開放時間與預約條件會變動，預設不抄錄，只引導到確認過的官網；沒有官網就整段不顯示。
-import { ACCOUNT_KINDS, COORDINATE_PRECISION, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
+import { ACCOUNT_KINDS, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
 import { externalMapUrl } from '../temples/external-map.js';
 import { h } from '../ui/dom.js';
 
 const ext = (url, text) => h('a', { href: url, rel: 'noopener noreferrer', target: '_blank' }, text);
-const pending = () => h('span', { class: 'muted' }, '待補');
 
 /** 基本資料與參訪資訊。沒有查核過的時間與預約條件一律不顯示，只引導到官網；連官網都沒有確認過，就不顯示這一段。 */
 export function templeFacts(node) {
   const t = node.temple;
-  const row = (label, value) => [h('dt', null, label), h('dd', null, value ?? pending())];
+  const row = (label, value) => (value == null || value === '' ? null : [h('dt', null, label), h('dd', null, value)]);
   const c = t.coordinates;
   const v = t.visit ?? {};
   const hasVisitInfo = Boolean(v.hours || v.reservation);
@@ -29,14 +28,11 @@ export function templeFacts(node) {
       row(
         '位置',
         c
-          ? [
-              `${COORDINATE_PRECISION[c.precision]}${c.verified ? '' : '（未查核，不能用來導航）'}　`,
-              ext(externalMapUrl(c), '在 OpenStreetMap 開啟'),
-            ]
+          ? [ext(externalMapUrl(c), '在地圖上看'), !c.verified && h('span', { class: 'small muted' }, '（位置約略）')]
           : null,
       ),
       t.officialUrl &&
-        row('官網', [ext(t.officialUrl, t.officialUrl), t.officialUrlCheckedAt && h('span', { class: 'small muted' }, `　確認於 ${t.officialUrlCheckedAt}`)]),
+        row('官網', ext(t.officialUrl, '寺方官網')),
     ),
     (hasVisitInfo || t.officialUrl) && h('h2', { class: 'section-title' }, '參訪資訊'),
     hasVisitInfo
@@ -48,7 +44,7 @@ export function templeFacts(node) {
           v.note && row('備註', v.note),
           row('資料來源', [ext(v.sourceUrl, '寺方公告'), h('span', { class: 'small muted' }, `　查核於 ${v.checkedAt}，之後可能已變動`)]),
         )
-      : t.officialUrl && h('p', { class: 'notice' }, '開放時間、拜觀費用與預約條件會變動，這裡不抄錄。出發前請看', ext(t.officialUrl, '寺方官網'), '。'),
+      : t.officialUrl && h('p', { class: 'notice' }, '開放時間、拜觀費用與預約條件會變動，這裡不抄錄。出發前請看', ext(t.officialUrl, '寺方官網'), t.officialUrlCheckedAt ? `（連結確認於 ${t.officialUrlCheckedAt}）。` : '。'),
     (t.features ?? []).length > 0 && [
       h('h2', { class: 'section-title' }, '庭園、建築、藝術與禪修'),
       h(
@@ -63,7 +59,7 @@ export function templeFacts(node) {
 /** 庭園的基本資料。at 是所在寺院的索引資料（可為 null）。參訪資訊一律看寺院那一頁。 */
 export function gardenFacts(node, at) {
   const g = node.garden;
-  const row = (label, value) => [h('dt', null, label), h('dd', null, value ?? pending())];
+  const row = (label, value) => (value == null || value === '' ? null : [h('dt', null, label), h('dd', null, value)]);
   return h(
     'section',
     { class: 'temple-facts', 'aria-label': '庭園資料' },

@@ -1,4 +1,6 @@
-// 一參一卡：同一份資料逐層展開（30 秒／3 分鐘／15 分鐘），不是三篇文章。
+// 一參一卡：同一份資料逐層展開，不是三篇文章。
+// 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
+// 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
 import { NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
@@ -7,11 +9,8 @@ import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui
 import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
 import { visualForNode } from '../visual/for-node.js';
 
-const DEPTHS = [
-  { key: 'short', label: '30 秒' },
-  { key: 'medium', label: '3 分鐘' },
-  { key: 'deep', label: '15 分鐘' },
-];
+/** 網址 ?depth= 可以指定一進來就展開到哪一層（禪徑等處帶過來的連結）。 */
+const DEPTHS = ['short', 'medium', 'deep'];
 
 const PROVENANCE_LABEL = {
   'diandian-seed-0.1': '點點種子資料 0.1',
@@ -22,6 +21,9 @@ const PROVENANCE_LABEL = {
   'claude-draft': 'Claude Code 依一般知識撰寫的草稿（未查核）',
   'diandian-brief': '點點交付的原典定位與文案',
 };
+
+/** 同一張卡只列一次（同一張卡可能有兩條關聯）。 */
+const uniqueById = (nodes) => [...new Map(nodes.map((n) => [n.id, n])).values()];
 
 /** 以空行分段。 */
 const paragraphs = (text) => text.split(/\n{2,}/).map((p) => h('p', null, p));
@@ -68,20 +70,22 @@ async function cardArt(ctx, node) {
   if (visual?.asset.category !== 'illustration' || visual.asset.source.type !== 'file') return null;
 
   const figure = h('figure', { class: 'card-page__art' });
+  // 點圖就是單獨看這幅畫；不另外放一個連結。圖說只留圖的性質。
   figure.append(
-    h('img', {
-      src: visual.asset.source.path,
-      alt: visual.alt,
-      width: '600',
-      height: '400',
-      decoding: 'async',
-      onError: () => figure.remove(),
-    }),
+    h(
+      'a',
+      { href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` },
+      h('img', {
+        src: visual.asset.source.path,
+        alt: visual.alt,
+        width: '600',
+        height: '400',
+        decoding: 'async',
+        onError: () => figure.remove(),
+      }),
+    ),
   );
-  // 圖說：圖的性質，加上單獨看這幅畫的入口（選用）。
-  figure.append(
-    h('figcaption', { class: 'small muted' }, visual.label && h('span', null, visual.label), h('a', { href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` }, '單獨看這幅畫')),
-  );
+  if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, visual.label));
   return figure;
 }
 
@@ -98,6 +102,7 @@ export async function card(ctx, route) {
       : null;
   if (sit && returnedFromSit(node.id)) sit.setAttribute('data-return-focus', '');
 
+  const openTo = Math.max(0, DEPTHS.indexOf(route.query.depth));
   const layers = {
     short: h(
       'section',
@@ -114,16 +119,16 @@ export async function card(ctx, route) {
       sit && h('p', { class: 'sit-onward' }, sit),
     ),
     medium: h(
-      'section',
-      { class: 'layer' },
-      h('h2', null, '白話與脈絡'),
+      'details',
+      { class: 'layer layer--fold', open: openTo >= 1 },
+      h('summary', null, '白話與脈絡'),
       h('div', { class: 'prose' }, node.reading.medium ? paragraphs(node.reading.medium) : h('p', null, '這一層還沒有內容。')),
       node.readingNote && h('p', { class: 'small muted', style: 'margin-top:0.8rem' }, `※ ${node.readingNote}`),
     ),
     deep: h(
-      'section',
-      { class: 'layer' },
-      h('h2', null, '原典與延伸'),
+      'details',
+      { class: 'layer layer--fold', open: openTo >= 2 },
+      h('summary', null, '原典與延伸'),
       node.outline &&
         h(
           'div',
@@ -159,19 +164,6 @@ export async function card(ctx, route) {
     ),
   };
 
-  const switcher = h('div', { class: 'depth-switch', role: 'group', 'aria-label': '閱讀深度' });
-  function setDepth(key) {
-    const level = DEPTHS.findIndex((d) => d.key === key);
-    DEPTHS.forEach((d, i) => {
-      layers[d.key].hidden = i > level;
-      switcher.children[i].setAttribute('aria-pressed', String(i === level));
-    });
-  }
-  switcher.append(
-    ...DEPTHS.map((d) => h('button', { class: 'btn', type: 'button', onClick: () => setDepth(d.key) }, d.label)),
-  );
-  setDepth(DEPTHS.some((d) => d.key === route.query.depth) ? route.query.depth : 'short');
-
   return view(
     'card',
     node.title,
@@ -182,14 +174,12 @@ export async function card(ctx, route) {
         'p',
         { class: 'card-page__back btn-row' },
         h('button', { class: 'btn btn--plain', type: 'button', onClick: () => history.back() }, '← 返回'),
-        h('a', { class: 'btn btn--plain', href: node.type === 'temple' ? href('temples') : node.type === 'garden' ? href('temples/gardens') : href('wander', { type: node.type }) }, NODE_TYPES[node.type].hall),
       ),
       await pathBar(ctx, node, route.query),
       h(
         'p',
         { class: 'card-page__meta eyebrow' },
         h('span', null, [typeLabel(node.type), node.era].filter(Boolean).join('・')),
-        node.facets.map((f) => h('span', { class: 'badge badge--quiet' }, f)),
         node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus, { link: true }),
       ),
       h('h1', { class: 'page-title' }, node.title),
@@ -197,10 +187,7 @@ export async function card(ctx, route) {
       h(
         'div',
         { class: 'btn-row' },
-        switcher,
         await favoriteButton(ctx, node.id),
-        // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。
-        (node.type === 'temple' || node.type === 'garden') && h('a', { class: 'btn', href: href('pick', { at: node.id }) }, '在這裡拾一則'),
       ),
       await cardArt(ctx, node),
       layers.short,
@@ -210,38 +197,27 @@ export async function card(ctx, route) {
       node.type === 'garden' && gardenFacts(node, related.find((r) => r.type === 'garden_of' && r.direction === 'out')?.node ?? null),
       accountsSection(node),
       node.type === 'temple' && (await footprintControl(ctx, node)),
-      // 由此可往：資料裡寫明的關聯。完全沒有關聯時，才列同類型的幾張，並標明那只是策展上的鄰近。
+      // 相關的卡：資料裡寫明關聯的卡，只列卡名與類型（是哪一種關聯，進那張卡再看）。
+      // 完全沒有關聯時，列同類型的幾張，標題就說清楚那只是同類型，不冒充關聯。
       h(
         'section',
-        { class: 'onward', 'aria-label': '由此可往' },
-        h('h2', { class: 'section-title' }, '由此可往'),
-        related.length
-          ? h(
-              'ul',
-              { class: 'relations' },
-              related.map((r) =>
-                h(
-                  'li',
-                  null,
-                  h('span', { class: 'relations__edge' }, r.label),
-                  h('a', { href: href(`card/${r.node.id}`) }, r.node.title),
-                  h('span', { class: 'small muted' }, typeLabel(r.node.type)),
-                ),
-              ),
-            )
-          : h(
-              'ul',
-              { class: 'onward__list' },
-              nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) =>
-                h(
-                  'li',
-                  null,
-                  h('a', { href: href(`card/${n.node.id}`) }, n.node.title),
-                  h('span', { class: 'small muted' }, `　同為${typeLabel(n.node.type)}（策展上的鄰近，不是語義關聯）`),
-                ),
-              ),
-            ),
-        h('p', { class: 'small muted onward__back' }, h('a', { href: href('wander') }, '回到逛逛'), '　再遇見一些'),
+        { class: 'onward', 'aria-label': related.length ? '相關的卡' : `其他${typeLabel(node.type)}` },
+        h('h2', { class: 'section-title' }, related.length ? '相關的卡' : `其他${typeLabel(node.type)}`),
+        h(
+          'ul',
+          { class: 'relations' },
+          (related.length
+            ? uniqueById(related.map((r) => r.node))
+            : nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) => n.node)
+          ).map((n) => h('li', null, h('a', { href: href(`card/${n.id}`) }, n.title), h('span', { class: 'small muted' }, typeLabel(n.type)))),
+        ),
+      ),
+      h(
+        'p',
+        { class: 'small muted onward__back' },
+        h('a', { href: href('wander') }, '回到逛逛'),
+        // 寺院與庭園：在這裡拾一則（私人，只在這台裝置）。
+        (node.type === 'temple' || node.type === 'garden') && ['　', h('a', { href: href('pick', { at: node.id }) }, '在這裡拾一則')],
       ),
     ),
   );

@@ -48,7 +48,6 @@ export function nodeItem(entry, { query, extra } = {}) {
         { class: 'node-item__head' },
         h('span', { class: 'node-item__title' }, entry.title),
         h('span', { class: 'node-item__meta' }, typeLabel(entry.type)),
-        entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
         extra,
       ),
       h('span', { class: 'node-item__summary' }, entry.summary),

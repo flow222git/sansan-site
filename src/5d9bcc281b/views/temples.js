@@ -4,7 +4,7 @@
 // 這些圖是依卡片文字做的策展示意，不是實景，每一張圖旁與清單上方都標明。
 import { COUNTRIES, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
-import { h, statusBadge, view } from '../ui/dom.js';
+import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
 
 const TABS = [
@@ -13,16 +13,14 @@ const TABS = [
 ];
 const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).join('・');
 
-const ART_NOTE = '圖是參參原創的黑白版畫（AI 協作繪製，審查中），依卡片文字做的策展示意，不是寺院或庭園的實景。';
+// 清單上方說一次：介紹是草稿、圖是示意。各列與各圖不再各自掛標示。
+const LIST_NOTE = '介紹都是草稿，還沒有對照寺方資料或研究文獻；圖是原創的策展示意（AI 協作繪製，審查中），不是實景。開放時間請以各寺官網為準。';
 
 /** 清單裡的一張圖。替代文字留空：旁邊就是這一座的名稱與解說，圖的性質由「策展示意」標明。讀不出來時整塊拿掉。 */
 function itemArt(visual) {
   if (!visual) return null;
   const box = h('span', { class: 'node-item__art' });
-  box.append(
-    h('img', { src: visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async', onError: () => box.remove() }),
-    h('span', { class: 'node-item__art-note' }, '策展示意'),
-  );
+  box.append(h('img', { src: visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async', onError: () => box.remove() }));
   return box;
 }
 
@@ -39,10 +37,9 @@ function templeItem(entry, { parent, visited, extra, art } = {}) {
         'span',
         { class: 'node-item__head' },
         h('span', { class: 'node-item__title' }, entry.title),
-        h('span', { class: 'node-item__meta' }, [place(t), t.school ?? '宗派待補'].join('　')),
+        h('span', { class: 'node-item__meta' }, [place(t), t.school].filter(Boolean).join('　')),
         parent && h('span', { class: 'badge badge--quiet' }, `${parent.title}塔頭`),
         visited && h('span', { class: 'badge badge--quiet' }, '去過'),
-        entry.reviewStatus !== 'verified' && statusBadge(entry.reviewStatus),
       ),
       extra ?? h('span', { class: 'node-item__summary' }, entry.summary),
     ),
@@ -108,17 +105,19 @@ async function catalog(ctx, route) {
   const labelled = (text, el) => h('div', { class: 'filter-row' }, h('span', { class: 'filter-row__label' }, text), el);
   return [
     h('p', { class: 'lede' }, '以台灣與日本為主，京都優先。每一座都連著站上的人物與公案，可以從卡片走過去。'),
-    h(
-      'p',
-      { class: 'notice' },
-      '目前的介紹是未查核的草稿：依一般知識寫成，宗派、年代、人名與故事都還沒有對照寺方資料或研究文獻，位置也只是約略。開放時間與預約方式這裡不提供，請一律以各寺官網為準。',
-    ),
+    h('p', { class: 'small muted node-list__note' }, LIST_NOTE),
     h(
       'div',
       { class: 'toolbar' },
-      labelled('國家', groups[0]),
-      facets.regions.length > 0 && labelled('地區', groups[1]),
-      labelled('宗派', groups[2]),
+      // 12. 三排篩選收成一個，預設收著；找寺院的輸入框留在外面。
+      h(
+        'details',
+        { class: 'fold' },
+        h('summary', null, '篩選'),
+        labelled('國家', groups[0]),
+        facets.regions.length > 0 && labelled('地區', groups[1]),
+        labelled('宗派', groups[2]),
+      ),
       h(
         'div',
         { class: 'field' },
@@ -135,7 +134,6 @@ async function catalog(ctx, route) {
       ),
       count,
     ),
-    h('p', { class: 'small muted node-list__note' }, ART_NOTE),
     list,
   ];
 }
@@ -153,7 +151,6 @@ function gardenItem(g, art) {
         { class: 'node-item__head' },
         h('span', { class: 'node-item__title' }, g.title),
         h('span', { class: 'node-item__meta' }, [GARDEN_STYLES[g.garden.style], g.at?.title].filter(Boolean).join('　')),
-        g.reviewStatus !== 'verified' && statusBadge(g.reviewStatus),
       ),
       h('span', { class: 'node-item__summary' }, g.summary),
     ),
@@ -179,20 +176,13 @@ async function gardens(ctx) {
         topic.summary,
         ' ',
         h('a', { href: href(`card/${topic.id}`) }, `讀「${topic.title}」`),
-        ' ',
-        topic.reviewStatus !== 'verified' && statusBadge(topic.reviewStatus),
       ),
-    h(
-      'p',
-      { class: 'notice' },
-      '目前的介紹是未查核的草稿：作庭者、年代與平面構成依一般知識寫成，還沒有對照研究文獻。並非所有日本庭園都是枯山水；石組的寓意屬於詮釋，頁面上會標成「傳說」或「策展詮釋」。',
-    ),
+    h('p', { class: 'small muted node-list__note' }, LIST_NOTE, '石組的寓意屬於詮釋，卡片上會標成「傳說」或「策展詮釋」。'),
     h(
       'p',
       { class: 'btn-row' },
       h('a', { class: 'btn', href: href('garden') }, '入庭'),
     ),
-    items.length > 0 && h('p', { class: 'small muted node-list__note' }, ART_NOTE),
     items.length
       ? [...groups].map(([region, list]) => [
           h('h2', { class: 'section-title' }, `${region}（${list.length} 座）`),
