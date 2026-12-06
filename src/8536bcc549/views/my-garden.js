@@ -7,7 +7,7 @@ import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atla
 import { SCENES, atmosphere } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
 import { FRAMES, frameLayer } from '../garden/frames.js';
-import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize, toSaved } from '../garden/own.js';
+import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, ownSandAround, ownSandPaths, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -47,8 +47,10 @@ function stoneBodies(style, st) {
  */
 export function drawGarden(state, { interactive = true, moving = false, framed = !interactive } = {}) {
   const { paper, ink, sand } = STYLES[state.style];
+  const around = ownSandAround(state);
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const air = atmosphere(state);
+  const sandLine = { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round', ...air.sand };
   const layer = (nodes) => nodes.length > 0 && s('g', { class: 'atmo', 'pointer-events': 'none' }, nodes.map((node) => atmo(node, state)));
   const stones = state.stones.map((st, i) => {
     const on = interactive && st.id === state.selected;
@@ -86,9 +88,17 @@ export function drawGarden(state, { interactive = true, moving = false, framed =
         s('circle', { cx: 4.4, cy: 1.2, r: 0.5, fill: mossInk }),
       ),
       air.defs.map((node) => atmo(node, state)),
+      // 遇石繞開：直紋在每組石的外圍讓出一塊（遮罩裡黑的地方不畫）
+      around.holes.length
+        ? s('mask', { id: 'own-sand-clear', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: CANVAS.w, height: CANVAS.h },
+          s('rect', { width: CANVAS.w, height: CANVAS.h, fill: '#fff' }),
+          around.holes.map((hole) => s('ellipse', { ...hole, fill: '#000' })))
+        : null,
     ),
     s('rect', { width: CANVAS.w, height: CANVAS.h, fill: paper }),
-    s('g', { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round', ...air.sand }, ownSandPaths(state).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) }))),
+    s('g', { mask: around.holes.length ? 'url(#own-sand-clear)' : null },
+      s('g', { ...sandLine, transform: ownSandTransform(state) }, ownSandPaths(state).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) })))),
+    s('g', sandLine, around.rings.map((d) => s('path', { d }))),
     layer(air.under),
     stones,
     layer(air.over),
@@ -160,6 +170,16 @@ export async function myGarden(ctx) {
   const sceneBtns = Object.entries(SCENES).map(([scene, label]) => {
     const b = btn(label, () => act({ type: 'scene', scene }, scene === 'none' ? '境：無。' : `境：${label}。石的位置沒有動。`));
     b.dataset.scene = scene;
+    return b;
+  });
+  const densityBtns = Object.entries(SAND_DENSITIES).map(([density, label]) => {
+    const b = btn(label, () => act({ type: 'density', density }, `砂紋的疏密：${label}。`));
+    b.dataset.density = density;
+    return b;
+  });
+  const directionBtns = Object.entries(SAND_DIRECTIONS).map(([direction, label]) => {
+    const b = btn(label, () => act({ type: 'direction', direction }, `砂紋的方向：${label}。`));
+    b.dataset.direction = direction;
     return b;
   });
   const frameBtns = Object.entries(FRAMES).map(([frame, label]) => {
@@ -242,6 +262,9 @@ export async function myGarden(ctx) {
     mossBtn.setAttribute('aria-pressed', String(Boolean(sel?.moss)));
     for (const b of addBtns) b.disabled = state.stones.length >= MAX_STONES;
     for (const b of sandBtns) b.setAttribute('aria-pressed', String(b.dataset.sand === state.sand));
+    // 素砂沒有線可以調；繞石的圈沒有方向
+    for (const b of densityBtns) { b.setAttribute('aria-pressed', String(b.dataset.density === state.density)); b.disabled = state.sand === 'plain'; }
+    for (const b of directionBtns) { b.setAttribute('aria-pressed', String(b.dataset.direction === state.direction)); b.disabled = state.sand !== 'lines' && state.sand !== 'waves'; }
     for (const b of styleBtns) b.setAttribute('aria-pressed', String(b.dataset.style === state.style));
     stage.style.background = STYLES[state.style].paper;
     clearBtn.disabled = state.stones.length === 0;
@@ -364,6 +387,8 @@ export async function myGarden(ctx) {
     group('這組石', ...stoneBtns, mossBtn, removeBtn),
     h('p', { class: 'own__selected' }, selectedLabel),
     group('砂紋', ...sandBtns),
+    group('砂紋的疏密', ...densityBtns),
+    group('砂紋的方向', ...directionBtns),
     group('風格', ...styleBtns),
     group('境', ...sceneBtns, moveBtn),
     group('框', ...frameBtns),

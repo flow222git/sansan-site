@@ -12,12 +12,19 @@ export const ANGLE_STEP = 15;
 export const MOVE = { step: 10, big: 40 };
 export const MARGIN = 40;
 export const SANDS = { plain: '素砂', lines: '直紋', waves: '波紋', rings: '繞石' };
+/** 砂紋的疏密（決策 E67）：線與線的距離乘上這個倍數；繞石則是圈數。 */
+export const SAND_DENSITIES = { loose: '疏', mid: '中', dense: '密' };
+const DENSITY = { loose: { gap: 1.6, rings: 2 }, mid: { gap: 1, rings: 3 }, dense: { gap: 0.6, rings: 5 } };
+/** 砂紋的方向：整片砂紋繞著庭的中心轉幾度。繞石的圈沒有方向。 */
+export const SAND_DIRECTIONS = { across: '橫', slant: '斜', down: '縱' };
+const TURN = { across: 0, slant: -24, down: 90 };
+const known = (table, key) => typeof key === 'string' && Object.hasOwn(table, key);
 
 /** 存檔的版本。1（沒有這個欄位的舊檔）：風格、砂紋、石。2：多了境，後來又多了框（選填）。舊檔照樣讀得進來，境與框都當作「無」。 */
 export const GARDEN_VERSION = 2;
-export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', scene: DEFAULT_SCENE, frame: DEFAULT_FRAME, stones: [], selected: null });
+export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', density: 'mid', direction: 'across', scene: DEFAULT_SCENE, frame: DEFAULT_FRAME, stones: [], selected: null });
 /** 要存起來的部分（選中哪一組不存）。 */
-export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, frame: state.frame, stones: state.stones });
+export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, frame: state.frame, density: state.density, direction: state.direction, stones: state.stones });
 const knownStyle = (style) => typeof style === 'string' && Object.hasOwn(STYLES, style);
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -47,7 +54,7 @@ export function sanitize(raw) {
     seen.add(s.id);
     stones.push({ id: s.id, shape: s.shape, ...place(s.x, s.y), size: clamp(Math.round(s.size), SIZE.min, SIZE.max), angle: turn(s.angle), moss: Boolean(s.moss) });
   }
-  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: SANDS[raw.sand] ? raw.sand : base.sand, scene: knownScene(raw.scene) ? raw.scene : base.scene, frame: knownFrame(raw.frame) ? raw.frame : base.frame, stones, selected: seen.has(raw.selected) ? raw.selected : null };
+  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: known(SANDS, raw.sand) ? raw.sand : base.sand, density: known(SAND_DENSITIES, raw.density) ? raw.density : base.density, direction: known(SAND_DIRECTIONS, raw.direction) ? raw.direction : base.direction, scene: knownScene(raw.scene) ? raw.scene : base.scene, frame: knownFrame(raw.frame) ? raw.frame : base.frame, stones, selected: seen.has(raw.selected) ? raw.selected : null };
 }
 
 function nextId(stones) {
@@ -57,7 +64,7 @@ function nextId(stones) {
 
 /**
  * 動作：
- * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、style{style}、scene{scene}、frame{frame}。
+ * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、density{density}、direction{direction}、style{style}、scene{scene}、frame{frame}。
  * scene 只換「境」（晨光、細雨、初雪），石、砂紋、風格都不動。
  * style 只換畫法與顏色，石的位置、大小、角度、苔與砂紋都不動。
  * move／moveTo／resize／rotate／moss／remove 都作用在選中的那組石；可帶 id 指定另一組。
@@ -93,6 +100,10 @@ export function reduce(state, action) {
       return state.stones.length ? { ...state, stones: [], selected: null } : state;
     case 'sand':
       return SANDS[action.sand] && action.sand !== state.sand ? { ...state, sand: action.sand } : state;
+    case 'density':
+      return known(SAND_DENSITIES, action.density) && action.density !== state.density ? { ...state, density: action.density } : state;
+    case 'direction':
+      return known(SAND_DIRECTIONS, action.direction) && action.direction !== state.direction ? { ...state, direction: action.direction } : state;
     case 'style':
       return knownStyle(action.style) && action.style !== state.style ? { ...state, style: action.style } : state;
     case 'frame':
@@ -104,16 +115,47 @@ export function reduce(state, action) {
   }
 }
 
-/** 這一方庭的砂紋路徑。直紋與波紋鋪滿整片（剪紙與淡墨的線比較疏）；繞石則每組石外圍三圈。 */
+const ringsOf = (s, density) => ({ cx: s.x, cy: s.y, rx: s.size * 0.8, count: density.rings, gap: Math.max(10, (s.size * 0.14) / Math.sqrt(density.rings / 3)) });
+const SQUASH = 0.6; // 和 ringPaths 的壓扁比例一樣
+
+/**
+ * 遇石繞開（決策 E68）：直紋與波紋流到石邊就停，石的外圍是幾圈同心紋。
+ * rings 是那些圈；holes 是每組石外圍要把直紋讓出來的橢圓（比最外一圈大一點，線才不會碰到圈）。
+ * 素砂沒有線、繞石本來就只有圈，這兩種回傳空的。圈不跟著砂紋的方向轉（石沒有轉）。
+ */
+export function ownSandAround(state) {
+  if (state.sand !== 'lines' && state.sand !== 'waves') return { rings: [], holes: [] };
+  const density = DENSITY[state.density] ?? DENSITY.mid;
+  const each = state.stones.map((s) => ringsOf(s, density));
+  return {
+    rings: each.flatMap((r) => ringPaths(r)),
+    holes: each.map((r) => ({ cx: r.cx, cy: r.cy, rx: Math.round(r.rx + r.gap * 0.6), ry: Math.round((r.rx + r.gap * 0.6) * SQUASH) })),
+  };
+}
+
+/** 砂紋那一層要不要轉：橫的不轉；斜與縱繞著庭的中心轉。素砂與繞石沒有方向。 */
+export function ownSandTransform(state) {
+  const deg = TURN[state.direction] ?? 0;
+  return deg && (state.sand === 'lines' || state.sand === 'waves') ? `rotate(${deg} ${CANVAS.w / 2} ${CANVAS.h / 2})` : null;
+}
+
+/**
+ * 這一方庭的砂紋路徑。直紋與波紋鋪滿整片（剪紙與淡墨的線比較疏）；繞石則每組石外圍幾圈。
+ * 疏密改線距（繞石改圈數）。轉了方向的時候線畫得比畫布長、比畫布多，轉過去四個角才不會空。
+ */
 export function ownSandPaths(state) {
-  const count = Math.round((20 * sandStroke(state.style ?? DEFAULT_STYLE).count) / 8) + 1;
-  const span = { x1: MARGIN, x2: CANVAS.w - MARGIN, y: 50, gap: 620 / (count - 1), count };
-  if (state.sand === 'lines') return linePaths(span);
-  if (state.sand === 'waves') return wavePaths({ ...span, amp: 7, period: 92 });
-  if (state.sand === 'rings') {
-    return state.stones.flatMap((s) => ringPaths({ cx: s.x, cy: s.y, rx: s.size * 0.8, count: 3, gap: Math.max(10, s.size * 0.14) }));
+  const density = DENSITY[state.density] ?? DENSITY.mid;
+  if (state.sand === 'rings') return state.stones.flatMap((s) => ringPaths(ringsOf(s, density)));
+  if (state.sand !== 'lines' && state.sand !== 'waves') return [];
+  const base = Math.round((20 * sandStroke(state.style ?? DEFAULT_STYLE).count) / 8);
+  const count = Math.max(2, Math.round(base / density.gap)) + 1;
+  const gap = 620 / (count - 1);
+  let span = { x1: MARGIN, x2: CANVAS.w - MARGIN, y: 50, gap, count };
+  if (ownSandTransform(state)) {
+    const reach = Math.ceil(660 / gap); // 對角線的一半再多一點
+    span = { x1: -160, x2: CANVAS.w + 160, y: CANVAS.h / 2 - reach * gap, gap, count: reach * 2 + 1 };
   }
-  return [];
+  return state.sand === 'lines' ? linePaths(span) : wavePaths({ ...span, amp: 7, period: 92 });
 }
 
 /** 給螢幕報讀與狀態列用的一句話。 */
