@@ -211,7 +211,39 @@ export async function myGarden(ctx) {
   let root = null;
   const watchBtn = btn('觀', () => setWatching(true));
   const backBtn = btn('回來', () => setWatching(false));
-  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn);
+  // 立體的觀（決策 E77）：按了「觀」才去載入立體的那一份（src/garden/view3d.js，連同 three.js）。
+  // 還沒載好、載不到、或這台裝置開不了，看到的就是原本平面的庭。旁邊的按鈕可以在立體與平面之間換。
+  let solid = null; // 開著的立體庭
+  let wantSolid = false;
+  const flatBtn = btn('平面', () => (solid ? closeSolid() : openSolid()), { hidden: true });
+  async function openSolid() {
+    wantSolid = true;
+    let opened = null;
+    try {
+      const { openGarden3d } = await import('../garden/view3d.js');
+      if (!wantSolid || solid) return;
+      opened = await openGarden3d(state.frame === 'none' ? root : stage, state);
+    } catch {
+      flatBtn.hidden = true; // 開不了：留在平面，不多說
+      return;
+    }
+    if (!wantSolid || solid) return opened.dispose();
+    solid = opened;
+    root.classList.add('is-3d');
+    flatBtn.hidden = false;
+    flatBtn.textContent = '平面';
+    draw();
+  }
+  function closeSolid({ leaving = false } = {}) {
+    wantSolid = false;
+    solid?.dispose();
+    solid = null;
+    root.classList.remove('is-3d');
+    if (leaving) flatBtn.hidden = true;
+    else flatBtn.textContent = '立體';
+    draw();
+  }
+  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn, flatBtn);
   // 滿螢幕（決策 E73）：觀庭時「回來」過幾秒自己收起來（樣式裡的一段動畫，不用計時器）；
   // 碰一下螢幕或按任何鍵，它再出來一下。Esc 隨時可以回來。
   function wake() {
@@ -225,7 +257,9 @@ export async function myGarden(ctx) {
       draw();
     }
     root.classList.toggle('is-watching', on);
+    if (!on) closeSolid({ leaving: true });
     draw(); // 觀庭才畫完整的框
+    if (on) openSolid();
     watchBar.hidden = !on;
     if (on) wake();
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
@@ -251,6 +285,11 @@ export async function myGarden(ctx) {
     if (!root?.isConnected) return document.removeEventListener('keydown', onKey);
     if (!root.classList.contains('is-watching')) return;
     if (e.key === 'Escape') return setWatching(false);
+    const turn = solid && { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key];
+    if (turn) {
+      e.preventDefault();
+      return solid.turn(...turn);
+    }
     wake();
     if (document.activeElement !== backBtn) backBtn.focus({ preventScroll: true });
   };
@@ -279,7 +318,9 @@ export async function myGarden(ctx) {
 
   function draw({ refocus = false } = {}) {
     const watching = Boolean(root?.classList.contains('is-watching'));
-    svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none' }).flat(Infinity).filter(Boolean));
+    // 立體的庭開著的時候，平面這一張只留框（從窗裡看出去）；沒有框就是空的
+    if (solid) svg.replaceChildren(...frameLayer(state.style, state.frame).map((node) => atmo(node, state)));
+    else svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none' }).flat(Infinity).filter(Boolean));
     // 庭以外的地方：有框是牆的墨色，沒有框是紙色（砂已經鋪出去了）
     root?.style.setProperty('--watch-bg', state.frame !== 'none' ? STYLES[state.style].ink : STYLES[state.style].paper);
     for (const b of frameBtns) b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame));
@@ -300,7 +341,7 @@ export async function myGarden(ctx) {
     for (const b of densityBtns) { b.setAttribute('aria-pressed', String(b.dataset.density === state.density)); b.disabled = state.sand === 'plain'; }
     for (const b of directionBtns) { b.setAttribute('aria-pressed', String(b.dataset.direction === state.direction)); b.disabled = state.sand !== 'lines' && state.sand !== 'waves'; }
     for (const b of styleBtns) b.setAttribute('aria-pressed', String(b.dataset.style === state.style));
-    stage.style.background = STYLES[state.style].paper;
+    stage.style.background = solid ? 'none' : STYLES[state.style].paper;
     clearBtn.disabled = state.stones.length === 0;
     pickBtn.disabled = state.stones.length === 0;
     count.textContent = `${state.stones.length}／${MAX_STONES} 組`;
