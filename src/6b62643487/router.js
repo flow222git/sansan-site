@@ -13,6 +13,7 @@ const ROUTES = [
   { name: 'pick', pattern: /^pick$/ },
   { name: 'works', pattern: /^works$/ },
   { name: 'master', pattern: /^master$/ },
+  { name: 'rest', pattern: /^rest$/ },
   { name: 'hut', pattern: /^hut$/ },
   { name: 'start', pattern: /^start$/ },
 ];

@@ -409,7 +409,7 @@ export async function master(ctx, route = { query: {} }) {
     h(
       'div',
       { class: 'zen__head' },
-      h('p', { class: 'eyebrow' }, '禪室'),
+      h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
       h('h1', { class: 'page-title' }, '坐一會兒'),
       h('p', { class: 'lede' }, talkOpen ? '可以看著這一景，什麼都不做；也可以說說話。' : '看著這一景，什麼都不做。'),
     ),

@@ -663,3 +663,18 @@ main, .site-footer { line-break: strict; }
 .ph { display: inline-block; max-width: 100%; text-wrap: balance; }
 main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line, .lede { text-wrap: balance; }
 main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
+
+/* ── 參／息／訪（決策 E60） ───────────────────────── */
+.exhibits-wander { margin-top: var(--space-4); }
+.rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.rest__item { position: relative; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: 3px 12px 4px 14px / 10px 4px 12px 3px; }
+.rest__item h2 { margin: 0 0 0.3rem; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.18em; }
+.rest__item h2 a { color: var(--ink); text-decoration: none; }
+.rest__item h2 a::after { content: ""; position: absolute; inset: 0; }
+.rest__item:hover h2 a { color: var(--text-link); }
+.rest__item p { margin: 0; color: var(--text-soft); }
+.rest__away { margin-top: var(--space-5); }
+.rest__away ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; }
+.rest__away li { padding: 0.5rem 0; border-top: 1px solid var(--line-soft); }
+.rest__away li a { margin-left: 0.6em; color: var(--text-soft); }
+@media (max-width: 40rem) { .rest__list { grid-template-columns: 1fr; } }

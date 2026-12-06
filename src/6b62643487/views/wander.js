@@ -229,6 +229,7 @@ export async function wander(ctx, route) {
   const root = view(
     'wander',
     '遇',
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
     h('h1', { class: 'page-title' }, '遇'),
     h('p', { class: 'lede' }, '不必先知道要找什麼，隨意走走。'),
     meetPanel,

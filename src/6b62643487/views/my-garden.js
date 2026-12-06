@@ -263,7 +263,7 @@ export async function myGarden(ctx) {
   return view(
     'own',
     '自己擺的庭',
-    h('p', { class: 'eyebrow' }, '山房'),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
     h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     h(

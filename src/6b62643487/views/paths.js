@@ -31,6 +31,8 @@ export async function paths(ctx) {
         ),
       ),
     ),
+    // 原本的「遇」收在這裡：不想挑的時候，隨意遇見幾張；找卡也從那一頁進去。
+    h('p', { class: 'exhibits-wander' }, h('a', { href: href('wander') }, '不想挑？隨意遇見幾張卡')),
     others.length > 0 &&
       h(
         'section',
