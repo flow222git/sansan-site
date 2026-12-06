@@ -1,15 +1,17 @@
-// 我的山房：收藏與走過的路。資料只在這台裝置上，可匯出、可全部刪除。
+// 山房：個人的東西都在這一頁。收著的、拾起的、留下的作品、去過的寺院、走過的卡。
+// 資料只在這台裝置上，可匯出、可全部刪除。沒有次數、進度或分數。
 import { href } from '../router.js';
 import { h, nodeItem, view } from '../ui/dom.js';
+import { worksSection } from './works.js';
 
-export async function hut(ctx) {
+export async function hut(ctx, route = {}) {
   const favorites = await ctx.favorites.list();
   const history = await ctx.history.list();
+  const footprints = await ctx.footprints.list();
   const momentCount = await ctx.moments.count();
-  const artworkCount = await ctx.artworks.count();
   const heroes = new Map((await ctx.repo.heroes()).map((x) => [x.id, x]));
   const entries = new Map(
-    (await ctx.repo.entries([...favorites, ...history].map((x) => x.id))).map((e) => [e.id, e]),
+    (await ctx.repo.entries([...favorites, ...history, ...footprints].map((x) => x.id))).map((e) => [e.id, e]),
   );
 
   const favoriteItems = favorites
@@ -31,12 +33,28 @@ export async function hut(ctx) {
     })
     .filter(Boolean);
 
-  const historyItems = history
-    .filter((x) => entries.has(x.id))
-    .map((x) => nodeItem(entries.get(x.id), { extra: x.visits > 1 && h('span', { class: 'small muted' }, `重逢 ${x.visits} 次`) }));
+  // 走過的卡：只列出來，不計次數。
+  const historyItems = history.filter((x) => entries.has(x.id)).map((x) => nodeItem(entries.get(x.id)));
+
+  // 去過的寺院：日期與自己留的幾句話。在各寺院的卡片上記。
+  const footprintItems = footprints
+    .filter((f) => entries.has(f.id))
+    .sort((a, b) => (b.visitedOn ?? '').localeCompare(a.visitedOn ?? ''))
+    .map((f) =>
+      h(
+        'li',
+        null,
+        h(
+          'a',
+          { class: 'node-item', href: href(`card/${f.id}`) },
+          h('span', { class: 'node-item__head' }, h('span', { class: 'node-item__title' }, entries.get(f.id).title), h('span', { class: 'node-item__meta' }, f.visitedOn ?? '日期未記')),
+          f.note && h('span', { class: 'node-item__summary' }, f.note),
+        ),
+      ),
+    );
 
   async function exportData() {
-    // 拾禪的照片轉成文字一起放進同一個檔，所以照片多的時候檔案會很大。
+    // 拾起的照片轉成文字一起放進同一個檔，所以照片多的時候檔案會很大。
     const encodePhoto = (photo) =>
       new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -51,18 +69,20 @@ export async function hut(ctx) {
     URL.revokeObjectURL(url);
   }
   async function clearData() {
-    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄、拾得的片刻（含照片）、化境集與一方庭嗎？這個動作無法復原。')) return;
+    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄、拾起的片刻（含照片）、留下的作品、去過的寺院與自己擺的庭嗎？這個動作無法復原。')) return;
     await ctx.store.clearAll();
     await ctx.moments.clearAll();
     ctx.rerender();
   }
 
+  // 從作品的連結（#/works）進來時，焦點落在「留下的作品」。
+  const atWorks = route.name === 'works';
+
   return view(
     'hut',
-    '我的山房',
-    h('p', { class: 'eyebrow' }, '我的山房'),
-    h('h1', { class: 'page-title' }, '回我的山房'),
-    h('p', { class: 'lede' }, '這裡放著你收起來的，和你走過的。沒有進度，也沒有分數。'),
+    '山房',
+    h('h1', { class: 'page-title' }, '山房'),
+    h('p', { class: 'lede' }, '你收起來的、留下的、走過的，都在這裡。沒有進度，也沒有分數。'),
     !ctx.store.persistent && h('p', { class: 'notice', style: 'margin-top:1.4rem' }, '這個瀏覽器目前不允許儲存，收藏與紀錄在關閉頁面後不會留下。'),
 
     h('h2', { class: 'section-title' }, '收著的'),
@@ -70,7 +90,7 @@ export async function hut(ctx) {
       ? h('ul', { class: 'node-list' }, favoriteItems)
       : h('p', { class: 'muted' }, '還沒有收藏。遇到想留下的，按「收藏」。'),
 
-    h('h2', { class: 'section-title' }, '拾得的'),
+    h('h2', { class: 'section-title' }, '拾起的'),
     h(
       'p',
       { class: 'muted' },
@@ -78,15 +98,13 @@ export async function hut(ctx) {
       h('a', { href: href('pick') }, momentCount ? '去看看，或再拾一則' : '去拾一則'),
     ),
 
-    h('h2', { class: 'section-title' }, '化境集'),
-    h(
-      'p',
-      { class: 'muted' },
-      artworkCount ? `收下了 ${artworkCount} 件詩、畫或庭。` : '還沒有收下什麼。在禪室談過之後，可以選「化境」。',
-      h('a', { href: href(artworkCount ? 'works' : 'master') }, artworkCount ? '去看看' : '去禪室'),
-    ),
+    h('h2', { class: 'section-title', id: 'hut-works', tabindex: '-1', 'data-return-focus': atWorks ? '' : null }, '留下的作品'),
+    await worksSection(ctx),
 
-    h('p', { class: 'muted' }, h('a', { href: href('my-garden') }, '我的一方庭'), '：自己擺的石與砂紋也存在這裡。'),
+    h('h2', { class: 'section-title' }, '去過的寺院'),
+    footprintItems.length
+      ? h('ul', { class: 'node-list' }, footprintItems)
+      : h('p', { class: 'muted' }, '還沒有記下去過哪裡。在任何一座寺院的卡片上都可以記。', h('a', { href: href('temples') }, '看寺院')),
 
     h('h2', { class: 'section-title' }, '走過的'),
     historyItems.length
@@ -97,7 +115,7 @@ export async function hut(ctx) {
     h(
       'p',
       { class: 'small muted prose' },
-      '收藏、紀錄、拾得的片刻（含照片）與化境集只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
+      '收藏、紀錄、拾起的片刻（含照片）、留下的作品與去過的寺院只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
     ),
     h(
       'div',

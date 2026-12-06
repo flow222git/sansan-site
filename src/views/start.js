@@ -22,7 +22,7 @@ function firstCard(entry, why, visual) {
 }
 
 export async function start(ctx, route) {
-  const onward = h('p', { class: 'start__onward' }, '也可以什麼都不看，直接去', h('a', { href: href('wander') }, '隨意逛逛'), '。');
+  const onward = h('p', { class: 'start__onward' }, '也可以什麼都不看，直接去', h('a', { href: href('wander') }, '逛逛'), '。');
   let guide;
   try {
     guide = await ctx.fetchJson(START_DATA);

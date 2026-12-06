@@ -197,6 +197,8 @@ a.badge--link:hover { color: var(--text-link); }
 .entrances a:nth-child(3) { padding-top: var(--space-4); }
 .entrances a:nth-child(5) { padding-top: calc(var(--space-3) + 0.6rem); }
 
+.zen__closed { max-width: var(--measure); margin-top: var(--space-3); }
+.onward__back { margin-top: var(--space-2); }
 .beyond { margin-top: var(--space-3); color: var(--text-soft); font-size: 0.9rem; }
 .first-door { margin-top: var(--space-4); color: var(--text-soft); font-size: 0.95rem; }
 .first-door a { margin-left: 0.4em; }
@@ -324,63 +326,15 @@ a.badge--link:hover { color: var(--text-link); }
 .chat__msg--master { background: var(--surface); }
 .chat__empty { color: var(--text-soft); }
 
-/* ── 風格切換 ───────────────────────────── */
-.label-scenic, .tagline { display: none; }
-.theme-switch { margin-top: var(--space-1); }
-.theme-switch .btn { min-height: 2.75rem; font-size: var(--step--1); letter-spacing: 0.1em; }
-
-/* 第二風格「山水」：參考點點概念圖的方向（暖紙、禪語橫排疊在圖上、苔綠筆觸按鈕、置中）。
-   只用 CSS 與占位圖實作，不使用概念圖本身。 */
-[data-theme="scenic"] {
-  --washi: #F3EAD8;
-  --surface: #EADFC8;
-  --line: rgba(74, 62, 44, 0.24);
-  --line-soft: rgba(74, 62, 44, 0.12);
-}
-[data-theme="scenic"] .label-plain { display: none; }
-[data-theme="scenic"] .label-scenic { display: inline; }
-[data-theme="scenic"] .tagline {
-  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
-  margin-top: var(--space-4); color: var(--text-soft); letter-spacing: 0.4em;
-}
-[data-theme="scenic"] .tagline::before, [data-theme="scenic"] .tagline::after { content: ""; width: 5rem; height: 1px; background: var(--line); }
-[data-theme="scenic"] .encounter__actions { justify-content: center; }
-[data-theme="scenic"] .btn--again {
-  order: -1; background: var(--text-moss); color: var(--washi); border-color: transparent;
-  padding-inline: 1.8rem; border-radius: 46% 54% 50% 50% / 60% 48% 52% 40%;
-}
-[data-theme="scenic"] .btn--again:hover { background: var(--ink); color: var(--washi); }
-[data-theme="scenic"] .encounter__inquiry { margin-inline: auto; border-left: 0; padding-left: 0; text-align: center; }
-[data-theme="scenic"] .encounter__related { justify-content: center; }
-[data-theme="scenic"] .entrances { text-align: center; }
-[data-theme="scenic"] .entrances a, [data-theme="scenic"] .entrances a:nth-child(n) { padding: var(--space-3) var(--space-2); }
-[data-theme="scenic"] .entrances a::before {
-  content: ""; display: block; width: 0.5rem; height: 0.5rem; margin: 0 auto var(--space-2);
-  border-radius: 50%; background: var(--clay); opacity: 0.75;
-}
-[data-theme="scenic"] .beyond { text-align: center; }
-@media (min-width: 761px) {
-  [data-theme="scenic"] .view--home:not([data-pure]) .encounter {
-    grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "inquiry" "actions" "related";
-  }
-  [data-theme="scenic"] .view--home:not([data-pure]) .encounter__words {
-    grid-area: figure; z-index: 1; place-self: center; writing-mode: horizontal-tb; max-height: none;
-    max-width: min(34em, 80%); text-align: center; padding: var(--space-4) var(--space-5); margin-bottom: 2rem;
-    /* 讓字在任何占位圖上都讀得清楚 */
-    background: radial-gradient(closest-side, rgba(243, 234, 216, 0.94) 55%, rgba(243, 234, 216, 0));
-  }
-  [data-theme="scenic"] .encounter__attr { margin: var(--space-2) 0 0; }
-  [data-theme="scenic"] .encounter__image-wrap { aspect-ratio: 2 / 1; border-radius: 4px; }
-  [data-theme="scenic"] .encounter__caption { justify-content: center; }
-}
-
 /* ── 手機 ───────────────────────────── */
 @media (max-width: 760px) {
   html { font-size: 100%; }
   .site-header { padding-top: var(--space-2); }
   .wordmark__en { display: none; }
-  .site-nav { gap: 1rem; }
-  .site-nav a { letter-spacing: 0.08em; }
+  /* 導覽有六項：手機上標誌一行、導覽自己一行，平均分開，不折行。 */
+  .site-header { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav { gap: 0.4rem; justify-content: space-between; }
+  .site-nav a { letter-spacing: 0.06em; white-space: nowrap; }
   .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "words" "inquiry" "actions" "related"; gap: var(--space-3); }
   .encounter__image-wrap { aspect-ratio: 4 / 3; }
   .encounter__words { writing-mode: horizontal-tb; max-height: none; padding-top: 0; }
@@ -402,7 +356,7 @@ a.badge--link:hover { color: var(--text-link); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---- 尋禪：寺院圖鑑、地圖、足跡 ---- */
+/* ---- 寺院與庭園 ---- */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin-block: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line-soft); }
 .tabs a {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.1rem;
@@ -430,24 +384,19 @@ a.badge--link:hover { color: var(--text-link); }
 .footprint { margin-top: var(--space-3); display: grid; gap: var(--space-2); max-width: var(--measure); }
 .footprint .field { max-width: none; }
 
-.temple-map-wrap { border: 1px solid var(--line-soft); background: var(--surface); margin-block: var(--space-2); max-width: 46rem; }
-.temple-map { display: block; width: 100%; height: auto; }
-.temple-map text { font-family: var(--font-serif); font-size: 15px; fill: var(--text); }
-.temple-map__north { font-family: var(--font-sans) !important; font-size: 12px !important; fill: var(--text-soft) !important; letter-spacing: 0.1em; }
-.temple-map__hit { fill: transparent; }
-.temple-map__dot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
-.temple-map__point.is-visited .temple-map__dot { fill: var(--text-moss); stroke: var(--text-moss); }
-.temple-map__point:hover .temple-map__dot, .temple-map__point:focus-visible .temple-map__dot { fill: var(--clay); stroke: var(--clay); }
-.temple-map__point:focus-visible { outline: none; }
-.temple-map__point:focus-visible text { text-decoration: underline; }
 
 @media (max-width: 640px) {
-  .site-nav { gap: 0.7rem; }
+  .site-nav { gap: 0.4rem; }
   .site-nav a { letter-spacing: 0.04em; }
+}
+/* 很窄的螢幕放不下六項：折成兩行，不讓字擠出去。 */
+@media (max-width: 360px) {
+  .site-nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.1rem; }
+}
+@media (max-width: 640px) {
   .filter-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .filter-row__label { padding-top: 0; }
   .facts { grid-template-columns: 4.2em minmax(0, 1fr); }
-  .temple-map text { font-size: 26px; }
 }
 
 /* ---- 隨意逛逛：相遇 ---- */
@@ -490,9 +439,6 @@ a.badge--link:hover { color: var(--text-link); }
 .onward__list { list-style: none; padding: 0; margin: 0; max-width: var(--measure); }
 .onward__list li { border-bottom: 1px solid var(--line-soft); }
 .onward__list a { display: inline-block; padding-block: 0.7rem; }
-[data-theme="scenic"] .view--wander > .eyebrow, [data-theme="scenic"] .view--wander > .page-title, [data-theme="scenic"] .view--wander > .lede { text-align: center; }
-[data-theme="scenic"] .wander__actions { justify-content: center; }
-[data-theme="scenic"] .meet-list { margin-inline: auto; }
 @media (max-width: 720px) {
   .meet-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .meet, .meet:nth-child(n) { grid-column: auto; margin-top: 0; }

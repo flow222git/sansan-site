@@ -3,12 +3,13 @@ import { eligibleHeroes, pickHero } from '../home/pick-hero.js';
 import { href } from '../router.js';
 import { favoriteButton, h, statusBadge, view } from '../ui/dom.js';
 
+// 和導覽列是同一組、同一個叫法。個人的東西在導覽列的「山房」。
 const ENTRANCES = [
-  { to: 'garden', title: '入一方庭', text: '遠看只有線條，選一組石走近。' },
-  { to: 'wander', title: '隨意逛逛', text: '禪機處處，隨處可參。' },
-  { to: 'paths', title: '走一條禪徑', text: '帶著一個問題，走過幾個節點。' },
-  { to: 'master', title: '進禪室', text: '坐一會兒；想說話，就說。' },
-  { to: 'hut', title: '回我的山房', text: '收著的，和走過的。' },
+  { to: 'wander', title: '逛逛', text: '不必先知道要找什麼。' },
+  { to: 'garden', title: '入庭', text: '一座石庭。選一組石走近。' },
+  { to: 'paths', title: '禪徑', text: '帶著一個問題，走過幾張卡。' },
+  { to: 'temples', title: '寺院與庭園', text: '禪宗的寺院與枯山水，有圖。' },
+  { to: 'master', title: '禪室', text: '坐一會兒，看著一景。' },
 ];
 
 export async function home(ctx) {
@@ -92,9 +93,9 @@ export async function home(ctx) {
       h(
         'div',
         { class: 'encounter__actions btn-row' },
-        primary && h('a', { class: 'btn', href: href(`card/${primary.id}`) }, '讀其意'),
+        primary && h('a', { class: 'btn', href: href(`card/${primary.id}`) }, '看它在說什麼'),
         pureBtn,
-        h('button', { class: 'btn btn--again', type: 'button', onClick: () => ctx.rerender() }, h('span', { class: 'label-plain' }, '再一參'), h('span', { class: 'label-scenic' }, '再遇見一次')),
+        h('button', { class: 'btn btn--again', type: 'button', onClick: () => ctx.rerender() }, '再遇見一次'),
         await favoriteButton(ctx, hero.id),
       ),
       related.length > 0 &&
@@ -116,13 +117,9 @@ export async function home(ctx) {
       'p',
       { class: 'beyond' },
       h('a', { href: href('start') }, '第一次來'),
-      h('a', { href: href('temples') }, '尋禪：寺院與枯山水'),
-      h('a', { href: href('pick') }, '拾禪：拾起此刻'),
-      h('a', { href: href('wander', { find: 1 }) }, '全部知識與搜尋'),
-      h('span', null, '禪學總圖譜（籌備中）'),
-      h('span', null, '基礎學堂（籌備中）'),
+      h('a', { href: href('pick') }, '拾起此刻'),
+      h('a', { href: href('wander', { find: 1 }) }, '找一張卡'),
     ),
-    h('p', { class: 'tagline' }, '禪機處處，隨處可參'),
   );
   return root;
 }

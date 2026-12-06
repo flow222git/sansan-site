@@ -109,7 +109,7 @@ export async function myGarden(ctx) {
   state = { ...state, selected: null };
 
   const stage = h('div', { class: 'own__stage' });
-  const svg = s('svg', { class: 'own__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': '我的一方庭' });
+  const svg = s('svg', { class: 'own__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': '自己擺的庭' });
   const status = h('p', { class: 'small own__status', role: 'status' });
   const say = (text) => (status.textContent = text);
 
@@ -138,14 +138,14 @@ export async function myGarden(ctx) {
     return b;
   });
   const clearBtn = btn('清空', () => {
-    if (!window.confirm('要把這一方庭的石全部移走嗎？')) return;
+    if (!window.confirm('要把這座庭的石全部移走嗎？')) return;
     act({ type: 'clear' }, '清空了。');
   });
-  const pickBtn = btn('把這一方庭拾起來', async () => {
+  const pickBtn = btn('把這座庭拾起來', async () => {
     pickBtn.disabled = true;
     try {
-      await ctx.moments.add({ photo: await snapshot(state), text: '我的一方庭', pickedOn: today() });
-      status.replaceChildren('拾起來了，放在', h('a', { href: href('pick') }, '拾禪'), '裡（私人，只在這台裝置）。');
+      await ctx.moments.add({ photo: await snapshot(state), text: '自己擺的庭', pickedOn: today() });
+      status.replaceChildren('拾起來了，放在', h('a', { href: href('pick') }, '拾起此刻'), '裡（私人，只在這台裝置）。');
     } catch {
       say('拾不起來：這個瀏覽器可能不允許儲存，或不支援把圖存下來。');
     }
@@ -262,9 +262,9 @@ export async function myGarden(ctx) {
   draw();
   return view(
     'own',
-    '我的一方庭',
-    h('p', { class: 'eyebrow' }, '我的一方庭'),
-    h('h1', { class: 'page-title' }, '擺一方自己的庭'),
+    '自己擺的庭',
+    h('p', { class: 'eyebrow' }, '山房'),
+    h('h1', { class: 'page-title' }, '自己擺一座庭'),
     h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     h(
       'p',
@@ -294,7 +294,7 @@ export async function myGarden(ctx) {
       '、',
       h('a', { href: href('temples/gardens') }, '看收錄的枯山水'),
       '、',
-      h('a', { href: href('pick') }, '拾禪'),
+      h('a', { href: href('pick') }, '拾起此刻'),
       '。',
     ),
   );

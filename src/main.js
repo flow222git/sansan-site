@@ -16,7 +16,6 @@ import { garden } from './views/garden.js';
 import { gaze } from './views/gaze.js';
 import { pick } from './views/pick.js';
 import { myGarden } from './views/my-garden.js';
-import { works } from './views/works.js';
 import { start } from './views/start.js';
 import { createArtEngine } from './art/engine.js';
 import { createArtworks } from './personal/artworks.js';
@@ -81,33 +80,14 @@ const ctx = {
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, works, start };
-const NAV = { wander: 'wander', card: 'wander', art: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'temples', temples: 'temples' };
+const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, works: hut, start };
+const NAV = { wander: 'wander', card: 'wander', art: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'hut', temples: 'temples', garden: 'garden' };
 let firstRender = true;
 let renderToken = 0;
-
-// 風格切換：預設「留白」（原本的設計）；「山水」是參考點點概念圖方向的第二風格。
-const THEMES = { plain: '留白', scenic: '山水' };
-const themeToggle = document.getElementById('theme-toggle');
-function applyTheme(theme) {
-  const name = THEMES[theme] ? theme : 'plain';
-  if (name === 'plain') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = name;
-  themeToggle.textContent = `風格：${THEMES[name]}（按一下切換）`;
-  themeToggle.setAttribute('aria-pressed', String(name !== 'plain'));
-  return name;
-}
-let theme = applyTheme(await ctx.prefs.get('theme', 'plain'));
-themeToggle.addEventListener('click', async () => {
-  theme = applyTheme(theme === 'plain' ? 'scenic' : 'plain');
-  await ctx.prefs.set('theme', theme);
-});
 
 async function render() {
   const token = (renderToken += 1);
   const route = parseHash(location.hash);
-  // 網址帶 ?theme=scenic 或 ?theme=plain 可直接預覽某個風格（不改變已儲存的選擇）。
-  if (THEMES[route.query.theme]) applyTheme(route.query.theme);
   let node;
   try {
     node = await (VIEWS[route.name] ?? notFound)(ctx, route);

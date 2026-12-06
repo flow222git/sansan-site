@@ -1,4 +1,4 @@
-// 隨意逛逛：禪機處處，隨處可參。
+// 逛逛：禪機處處，隨處可參。
 // 一進來先遇見一批混合媒介的節點；想找特定的東西再展開「依主題探索」。所有知識皆可直接閱讀，不需解鎖。
 import { NODE_TYPES } from '../data/schema.js';
 import { href } from '../router.js';
@@ -87,14 +87,14 @@ async function meeting(ctx, { entry, node, layout, asset, visual, trail }) {
     h(
       'div',
       { class: 'meet__actions btn-row' },
-      h('a', { class: 'btn', href: href(`card/${entry.id}`), 'aria-label': `讀其意：${entry.title}` }, '讀其意'),
+      h('a', { class: 'btn', href: href(`card/${entry.id}`), 'aria-label': `看它在說什麼：${entry.title}` }, '看它在說什麼'),
       await favoriteButton(ctx, entry.id),
     ),
     trail.length > 0 &&
       h(
         'p',
         { class: 'meet__trail small' },
-        '循跡　',
+        '由此可往　',
         trail.map((r) => h('a', { href: href(`card/${r.node.id}`) }, `${r.label}・${r.node.title}`)),
       ),
   );
@@ -177,7 +177,7 @@ export async function wander(ctx, route) {
     btn.dataset.type = type ?? '';
     return btn;
   };
-  chips.append(chip(null, '全部知識'), ...Object.entries(NODE_TYPES).map(([type, t]) => chip(type, t.hall, t.label)));
+  chips.append(chip(null, '全部'), ...Object.entries(NODE_TYPES).map(([type, t]) => chip(type, t.hall, t.label)));
   const search = h('input', {
     id: 'wander-q',
     type: 'search',
@@ -244,26 +244,13 @@ export async function wander(ctx, route) {
 
   const root = view(
     'wander',
-    '隨意逛逛',
-    h('p', { class: 'eyebrow' }, '隨意逛逛'),
+    '逛逛',
+    h('p', { class: 'eyebrow' }, '逛逛'),
     h('h1', { class: 'page-title' }, '禪機處處，隨處可參'),
     h('p', { class: 'lede' }, '不必先知道要找什麼，隨意走走。'),
     h('div', { class: 'btn-row wander__actions' }, againBtn, findBtn),
     meetPanel,
     findPanel,
-    h(
-      'p',
-      { class: 'small muted', style: 'margin-top:2.4rem' },
-      '另有：',
-      h('a', { href: href('garden') }, '入庭'),
-      '、',
-      h('a', { href: href('temples') }, '尋禪'),
-      '、',
-      h('a', { href: href('master') }, '問禪室'),
-      '、',
-      h('a', { href: href('hut') }, '我的山房'),
-      '。',
-    ),
   );
   // 點進卡片前記下捲動位置；回來時（上一頁或再點「逛逛」）回到同一批、同一個位置。
   root.addEventListener('click', (e) => {

@@ -11,9 +11,9 @@ export const NODE_TYPES = {
   culture: { dir: 'culture', label: '文化', hall: '墨境' },
   practice: { dir: 'practices', label: '修習', hall: '禪修堂' },
   // 尋禪／禪的足跡：寺院也是知識圖譜的節點，和人物、公案用同一套關聯，不另立資料庫。
-  temple: { dir: 'temples', label: '寺院', hall: '尋禪' },
+  temple: { dir: 'temples', label: '寺院', hall: '寺院與庭園' },
   // 庭園（枯山水等）也是節點，以 garden_of 連到所在的寺院。
-  garden: { dir: 'gardens', label: '庭園', hall: '尋禪' },
+  garden: { dir: 'gardens', label: '庭園', hall: '寺院與庭園' },
 };
 
 export const REVIEW_STATUS = {

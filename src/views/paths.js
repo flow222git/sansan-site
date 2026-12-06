@@ -8,8 +8,8 @@ export async function paths(ctx) {
     'paths',
     '禪徑',
     h('p', { class: 'eyebrow' }, '帶著一個問題走'),
-    h('h1', { class: 'page-title' }, '走一條禪徑'),
-    h('p', { class: 'lede' }, '每條路由一個問題串起幾個節點。中途可以岔出去，也可以不走完。'),
+    h('h1', { class: 'page-title' }, '禪徑'),
+    h('p', { class: 'lede' }, '每條路由一個問題串起幾張卡。中途可以岔出去，也可以不走完。'),
     h(
       'ul',
       { class: 'node-list', style: 'margin-top:1.4rem' },

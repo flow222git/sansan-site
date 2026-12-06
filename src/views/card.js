@@ -210,43 +210,38 @@ export async function card(ctx, route) {
       node.type === 'garden' && gardenFacts(node, related.find((r) => r.type === 'garden_of' && r.direction === 'out')?.node ?? null),
       accountsSection(node),
       node.type === 'temple' && (await footprintControl(ctx, node)),
-      h('h2', { class: 'section-title' }, '相關節點'),
-      related.length
-        ? h(
-            'ul',
-            { class: 'relations' },
-            related.map((r) =>
-              h(
-                'li',
-                null,
-                h('span', { class: 'relations__edge' }, r.label),
-                h('a', { href: href(`card/${r.node.id}`) }, r.node.title),
-                h('span', { class: 'small muted' }, typeLabel(r.node.type)),
-              ),
-            ),
-          )
-        : h('p', { class: 'muted' }, '還沒有連到別處。'),
+      // 由此可往：資料裡寫明的關聯。完全沒有關聯時，才列同類型的幾張，並標明那只是策展上的鄰近。
       h(
         'section',
-        { class: 'onward', 'aria-label': '隨處再參' },
-        h('h2', { class: 'section-title' }, '隨處再參'),
-        h(
-          'ul',
-          { class: 'onward__list' },
-          nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) =>
-            h(
-              'li',
-              null,
-              h('a', { href: href(`card/${n.node.id}`) }, n.node.title),
-              h(
-                'span',
-                { class: 'small muted' },
-                n.reason === 'edge' ? `　${n.label}` : `　同為${typeLabel(n.node.type)}（策展上的鄰近，不是語義關聯）`,
+        { class: 'onward', 'aria-label': '由此可往' },
+        h('h2', { class: 'section-title' }, '由此可往'),
+        related.length
+          ? h(
+              'ul',
+              { class: 'relations' },
+              related.map((r) =>
+                h(
+                  'li',
+                  null,
+                  h('span', { class: 'relations__edge' }, r.label),
+                  h('a', { href: href(`card/${r.node.id}`) }, r.node.title),
+                  h('span', { class: 'small muted' }, typeLabel(r.node.type)),
+                ),
+              ),
+            )
+          : h(
+              'ul',
+              { class: 'onward__list' },
+              nextEncounters({ id: node.id, related, sameType: await ctx.repo.listNodes({ type: node.type }) }).map((n) =>
+                h(
+                  'li',
+                  null,
+                  h('a', { href: href(`card/${n.node.id}`) }, n.node.title),
+                  h('span', { class: 'small muted' }, `　同為${typeLabel(n.node.type)}（策展上的鄰近，不是語義關聯）`),
+                ),
               ),
             ),
-          ),
-          h('li', null, h('a', { href: href('wander') }, '回到隨意逛逛'), h('span', { class: 'small muted' }, '　再遇見一些')),
-        ),
+        h('p', { class: 'small muted onward__back' }, h('a', { href: href('wander') }, '回到逛逛'), '　再遇見一些'),
       ),
     ),
   );

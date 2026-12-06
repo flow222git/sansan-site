@@ -52,9 +52,7 @@ export async function garden(ctx) {
     'p',
     { class: 'small muted garden__others' },
     '也可以：',
-    h('a', { href: href('my-garden') }, '擺一方自己的庭'),
-    '、',
-    h('a', { href: href('wander') }, '隨意逛逛'),
+    h('a', { href: href('wander') }, '逛逛'),
     '、',
     h('a', { href: href('paths') }, '走一條禪徑'),
     '、',
@@ -62,8 +60,7 @@ export async function garden(ctx) {
     '。',
   );
   const head = [
-    h('p', { class: 'eyebrow' }, '入庭'),
-    h('h1', { class: 'page-title' }, '入一方庭'),
+    h('h1', { class: 'page-title' }, '入庭'),
     h('p', { class: 'lede' }, '遠看只有線條。選一組石走近，就可以讀它背後的那張卡。'),
   ];
   const composition = findComposition(entered.composition);
@@ -76,7 +73,7 @@ export async function garden(ctx) {
   const slots = composition.slots.slice(0, entries.length);
   let state = { depth: entered.depth, chosen: entered.chosen };
   const featured = entries.findIndex((e) => e.id === FEATURED_ID);
-  const readLabel = (entry) => (entry.type === 'koan' ? '讀公案' : '讀其意');
+  const readLabel = (entry) => (entry.type === 'koan' ? '讀公案' : '看它在說什麼');
 
   // ---- 庭（SVG）
   const hint = h('p', { class: 'small garden__hint', 'aria-hidden': 'true' }, ' ');

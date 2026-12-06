@@ -48,7 +48,7 @@ export function closingPanel(ctx, { closing, works, isDemo, getRole, onBack, onL
       }
       keepBtn.hidden = true;
       saveNote.hidden = true;
-      status.replaceChildren(ctx.store.persistent ? '作品已留在這台裝置的' : '作品已暫存在這次瀏覽的', h('a', { href: href('works') }, '化境集'), '。');
+      status.replaceChildren(ctx.store.persistent ? '作品已留在這台裝置的' : '作品已暫存在這次瀏覽的', h('a', { href: href('works') }, '山房'), '。');
     } catch (error) {
       keepBtn.disabled = false;
       status.textContent = `沒有留下來：${error.message}`;

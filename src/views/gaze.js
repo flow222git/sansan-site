@@ -1,5 +1,5 @@
 // 賞畫：單獨看一幅版畫（Issue #15「由美入禪」）。
-// 先只有畫。想知道它說什麼，再「讀其意」進那張卡；也可以沿資料裡有據的關聯看別幅，或在這裡拾一則。
+// 先只有畫。想知道它說什麼，再「看它在說什麼」進那張卡；也可以沿資料裡有據的關聯看別幅，或在這裡拾一則。
 // 每一步都可以停：沒有必經的下一步，不要求收藏、不要求留言。
 // 圖一律經過登錄表與節點對應（src/visual/for-node.js），標示與替代文字和隨意逛逛、卡片頁共用。
 import { href } from '../router.js';
@@ -22,7 +22,7 @@ export async function gaze(ctx, route) {
       width: '600',
       height: '400',
       decoding: 'async',
-      // 圖讀不出來時不留一個破圖：說明一句，讀其意與其他出口都還在。
+      // 圖讀不出來時不留一個破圖：說明一句，看它在說什麼與其他出口都還在。
       onError: () => figure.replaceChildren(h('p', { class: 'notice' }, '這幅畫暫時讀不出來。')),
     }),
   );
@@ -38,7 +38,7 @@ export async function gaze(ctx, route) {
     h(
       'div',
       { class: 'btn-row gaze__actions' },
-      h('a', { class: 'btn btn--primary', href: href(`card/${node.id}`), 'aria-label': `讀其意：${node.title}` }, '讀其意'),
+      h('a', { class: 'btn btn--primary', href: href(`card/${node.id}`), 'aria-label': `看它在說什麼：${node.title}` }, '看它在說什麼'),
       h('a', { class: 'btn btn--plain', href: href('pick', { at: node.id }) }, '在這裡拾一則'),
     ),
     h(
@@ -68,6 +68,6 @@ export async function gaze(ctx, route) {
           ]
         : h('p', { class: 'muted' }, '這幅畫目前沒有資料上有據的相關作品。'),
     ),
-    h('p', { class: 'small muted gaze__onward' }, '也可以就停在這裡，或', h('a', { href: href('wander') }, '回到隨意逛逛'), '。'),
+    h('p', { class: 'small muted gaze__onward' }, '也可以就停在這裡，或', h('a', { href: href('wander') }, '回到逛逛'), '。'),
   );
 }

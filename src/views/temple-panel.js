@@ -2,7 +2,7 @@
 // 參訪資訊：開放時間與預約條件會變動，預設不抄錄，只引導到確認過的官網；沒有官網就整段不顯示。
 import { ACCOUNT_KINDS, COORDINATE_PRECISION, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
-import { externalMapUrl } from '../temples/projection.js';
+import { externalMapUrl } from '../temples/external-map.js';
 import { h } from '../ui/dom.js';
 
 const ext = (url, text) => h('a', { href: url, rel: 'noopener noreferrer', target: '_blank' }, text);
@@ -106,7 +106,7 @@ export function accountsSection(node) {
 
 /** 我的足跡：私人紀錄，只存在這台裝置。 */
 export async function footprintControl(ctx, node) {
-  const box = h('section', { class: 'footprint', 'aria-label': '我的足跡' });
+  const box = h('section', { class: 'footprint', 'aria-label': '我去過這裡' });
   async function draw() {
     const mine = await ctx.footprints.get(node.id);
     if (!mine) {
@@ -133,7 +133,7 @@ export async function footprintControl(ctx, node) {
     note.value = mine.note;
     const status = h('span', { class: 'small muted', role: 'status' });
     box.replaceChildren(
-      h('h2', { class: 'section-title' }, '我的足跡'),
+      h('h2', { class: 'section-title' }, '我去過這裡'),
       h('p', { class: 'small muted' }, '只存在這台裝置的瀏覽器裡，不會上傳。'),
       h('div', { class: 'field' }, h('label', { for: 'fp-date' }, '哪一天去的（可不填）'), date),
       h('div', { class: 'field' }, h('label', { for: 'fp-note' }, '留給自己的幾句話（可不填）'), note),

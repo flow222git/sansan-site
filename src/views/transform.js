@@ -91,7 +91,7 @@ export function transformPanel(ctx, { getRole, onClose, initialMotifs = null }) 
     const poemText = mode === 'poem' && h('textarea', { class: 'art__poem-edit', rows: String(draft.work.lines.length + 1), 'aria-label': '這首詩的文字，可以改' });
     if (poemText) poemText.value = draft.work.lines.join('\n');
 
-    const save = h('button', { class: 'btn btn--primary', type: 'button' }, '收進化境集');
+    const save = h('button', { class: 'btn btn--primary', type: 'button' }, '留下來');
     save.addEventListener('click', async () => {
       const work = poemText ? poemFromText(poemText.value) : draft.work;
       if (!work) {
@@ -102,7 +102,7 @@ export function transformPanel(ctx, { getRole, onClose, initialMotifs = null }) 
         await ctx.artworks.add({ mode, work, brief: { ...draft.brief, note: note.value }, seed: draft.seed, title: title.value, madeOn: today(), role: keepRole.checked ? role : '' });
         save.disabled = true;
         save.textContent = '已收下';
-        say(`${modeLabel(mode)}收下了，放在`, h('a', { href: href('works') }, '化境集'), '裡（私人，只在這台裝置）。');
+        say(`${modeLabel(mode)}收下了，放在`, h('a', { href: href('works') }, '山房'), '裡（私人，只在這台裝置）。');
       } catch (error) {
         say(error.message);
       }
@@ -166,8 +166,8 @@ export function transformPanel(ctx, { getRole, onClose, initialMotifs = null }) 
   readBrief();
   return h(
     'section',
-    { class: 'art', 'aria-label': '化境' },
-    h('h2', { class: 'section-title' }, '化境'),
+    { class: 'art', 'aria-label': '排一件作品' },
+    h('h3', { class: 'section-title' }, '排一件作品'),
     h('p', { class: 'lede' }, '一席對談，化作一詩、一畫、一庭。想做才做，不做也沒關係。'),
     h(
       'p',

@@ -52,7 +52,7 @@ export function createArtworks(store, { now = () => new Date().toISOString(), ma
       const record = sanitizeArtwork({ id: makeId(), mode, work, brief, seed, title, madeOn, role, createdAt: now() });
       if (!record) throw new Error('這件作品沒辦法收下來。');
       const all = await list();
-      if (all.length >= MAX_ARTWORKS) throw new Error(`化境集最多收 ${MAX_ARTWORKS} 件，請先放下幾件。`);
+      if (all.length >= MAX_ARTWORKS) throw new Error(`留下的作品最多 ${MAX_ARTWORKS} 件，請先放下幾件。`);
       await store.set(KEY, [record, ...all]);
       return record;
     },

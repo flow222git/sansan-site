@@ -30,6 +30,9 @@ export async function master(ctx, route = { query: {} }) {
   const demo = ctx.engine.isDemo;
   const remote = ctx.engine.id === 'http';
   const kind = demo ? '示範回覆，非原話' : 'AI 模擬，不是真人';
+  // 對談只在接上後端時開放。沒有後端的示範引擎（公開的靜態網站）只會回固定的句子，
+  // 對認真說話的人沒有用處，所以那時禪室只留靜觀（決策 E50）。本機接測試服務時仍然開放，方便開發。
+  const talkOpen = !demo || remote;
 
   // ---- 景
   let scene = sceneOrDefault(await ctx.prefs.get('zenScene', null));
@@ -311,7 +314,8 @@ export async function master(ctx, route = { query: {} }) {
     closeBtn.hidden = !canClose();
     clearBtn.hidden = messages.length === 0;
     // 一問多參：有了一則正常的回應才出現；照護情境不提供。
-    multi.hidden = !canClose() || needsCare(messages);
+    // 示範引擎不會依禪師的思想回應：選禪師與一問多參等接上真的 AI 才出現。
+    multi.hidden = demo || !canClose() || needsCare(messages);
     if (multi.hidden) resetMulti();
     if (!messages.length) {
       log.replaceChildren(h('p', { class: 'zen__empty' }, '這裡很安靜。想說什麼，就說；不說也可以。'));
@@ -388,7 +392,8 @@ export async function master(ctx, route = { query: {} }) {
     consent,
     status,
     h('div', { class: 'btn-row' }, send, closeBtn, cancelBtn, clearBtn),
-    h(
+    !demo &&
+      h(
       'details',
       { class: 'zen__who' },
       h('summary', null, '想從某一位禪師的視角談（選用）'),
@@ -406,7 +411,7 @@ export async function master(ctx, route = { query: {} }) {
       { class: 'zen__head' },
       h('p', { class: 'eyebrow' }, '禪室'),
       h('h1', { class: 'page-title' }, '坐一會兒'),
-      h('p', { class: 'lede' }, '可以看著這一景，什麼都不做；也可以說說話。'),
+      h('p', { class: 'lede' }, talkOpen ? '可以看著這一景，什麼都不做；也可以說說話。' : '看著這一景，什麼都不做。'),
     ),
     h(
       'figure',
@@ -415,7 +420,15 @@ export async function master(ctx, route = { query: {} }) {
       h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, !carried && stillBtn, backBtn),
       question,
     ),
-    h(
+    !talkOpen &&
+      h(
+        'p',
+        { class: 'small muted zen__closed' },
+        '對談還沒有開放。接上 AI 之後才會出現；到時候回應的也是 AI 的模擬，不是任何一位禪師本人。',
+        '若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
+      ),
+    talkOpen &&
+      h(
       'div',
       { class: 'zen__body' },
       h(

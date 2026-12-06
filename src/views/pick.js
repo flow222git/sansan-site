@@ -139,20 +139,20 @@ export async function pick(ctx, route) {
 
   return view(
     'pick',
-    '拾禪',
-    h('p', { class: 'eyebrow' }, '拾禪'),
+    '拾起此刻',
+    h('p', { class: 'eyebrow' }, '山房'),
     h('h1', { class: 'page-title' }, '拾起此刻'),
     h('p', { class: 'lede' }, '路上看到的、想到的，留一張照片或幾個字。'),
     h('p', { class: 'pick__private' }, h('span', { class: 'badge' }, '私人・只在這台裝置'), h('span', { class: 'small muted' }, '沒有上傳，也不會交給禪師對談。')),
     !ctx.moments.persistent && h('p', { class: 'notice' }, '這個瀏覽器目前不允許儲存，拾起的片刻在關閉頁面後不會留下。'),
     form,
-    h('h2', { class: 'section-title' }, `拾得的${moments.length ? `（${moments.length}）` : ''}`),
+    h('h2', { class: 'section-title' }, `拾起的${moments.length ? `（${moments.length}）` : ''}`),
     items.length ? h('ul', { class: 'pick__list' }, items) : h('p', { class: 'muted' }, '還沒有拾起什麼。'),
     h(
       'p',
       { class: 'small muted prose pick__note' },
       `照片存下來之前會縮小到長邊 ${MAX_EDGE} 像素並重新存檔，原檔附帶的拍攝地點等資訊不會留下。換一台裝置或清除瀏覽器資料就看不到；要帶走或全部刪除，到`,
-      h('a', { href: href('hut') }, '我的山房'),
+      h('a', { href: href('hut') }, '山房'),
       '。',
     ),
   );
