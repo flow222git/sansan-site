@@ -1,4 +1,5 @@
 // 首頁：一入一境。每次進入遇見一組圖文，停留期間不會自動更換。
+import { activeFeatured, FEATURED_DATA } from '../home/featured.js';
 import { eligibleHeroes, pickHero } from '../home/pick-hero.js';
 import { href } from '../router.js';
 import { h, statusBadge, view } from '../ui/dom.js';
@@ -12,10 +13,16 @@ const ENTRANCES = [
   { to: 'master', title: '禪室', text: '坐一會兒，看著一景。' },
 ];
 
+// 本期策展只在這次開啟網站後第一次到首頁時出現；之後（含「再遇見一次」）照舊隨機。
+let featuredSeen = false;
+
 export async function home(ctx) {
   const heroes = eligibleHeroes(await ctx.repo.heroes(), { allowDraft: ctx.config.allowDraftContent });
   const lastId = await ctx.prefs.get('lastHeroId');
-  const hero = pickHero(heroes, lastId);
+  // 本期策展（data/guide/featured.json）：讀不到、過期或主圖不在名單裡，就當作沒有。
+  const featured = featuredSeen ? null : activeFeatured(await ctx.fetchJson(FEATURED_DATA).catch(() => null), heroes);
+  featuredSeen = true;
+  const hero = featured?.hero ?? pickHero(heroes, lastId);
   if (!hero) {
     return view('home', '入口', h('h1', { class: 'page-title' }, '參參'), h('p', { class: 'lede' }, '尚無可顯示的圖文組合。'));
   }
@@ -23,6 +30,9 @@ export async function home(ctx) {
 
   const asset = await ctx.repo.asset(hero.asset);
   const [primary] = await ctx.repo.entries([hero.primaryNode]);
+  // 本期帶著一條禪徑：主卡在那條禪徑裡，「看它在說什麼」就帶著禪徑進去（卡片上會有上一站、下一站）。
+  const path = featured?.path && (await ctx.repo.getPath(featured.path));
+  const onPath = path?.steps.some((s) => s.node === hero.primaryNode);
 
   const wrap = h('div', { class: 'encounter__image-wrap' });
   if (asset) {
@@ -83,7 +93,7 @@ export async function home(ctx) {
       h(
         'div',
         { class: 'encounter__actions btn-row' },
-        primary && h('a', { class: 'btn', href: href(`card/${primary.id}`) }, '看它在說什麼'),
+        primary && h('a', { class: 'btn', href: href(`card/${primary.id}`, onPath ? { path: path.id } : undefined) }, '看它在說什麼'),
         h('button', { class: 'btn btn--again', type: 'button', onClick: () => ctx.rerender() }, '再遇見一次'),
       ),
     ),
