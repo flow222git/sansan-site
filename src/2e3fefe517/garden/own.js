@@ -2,6 +2,7 @@
 // 沒有分數、沒有完成度、沒有對錯的判定；這只是擺石頭。
 import { DEFAULT_STYLE, STYLES, sandStroke } from './atlas.js';
 import { DEFAULT_SCENE, knownScene } from './atmosphere.js';
+import { DEFAULT_FRAME, knownFrame } from './frames.js';
 import { CANVAS } from './compose.js';
 import { STONE_SHAPES, linePaths, ringPaths, wavePaths } from './shapes.js';
 
@@ -12,11 +13,11 @@ export const MOVE = { step: 10, big: 40 };
 export const MARGIN = 40;
 export const SANDS = { plain: '素砂', lines: '直紋', waves: '波紋', rings: '繞石' };
 
-/** 存檔的版本。1（沒有這個欄位的舊檔）：風格、砂紋、石。2：多了境。舊檔照樣讀得進來，境當作「無」。 */
+/** 存檔的版本。1（沒有這個欄位的舊檔）：風格、砂紋、石。2：多了境，後來又多了框（選填）。舊檔照樣讀得進來，境與框都當作「無」。 */
 export const GARDEN_VERSION = 2;
-export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', scene: DEFAULT_SCENE, stones: [], selected: null });
+export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', scene: DEFAULT_SCENE, frame: DEFAULT_FRAME, stones: [], selected: null });
 /** 要存起來的部分（選中哪一組不存）。 */
-export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, stones: state.stones });
+export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, frame: state.frame, stones: state.stones });
 const knownStyle = (style) => typeof style === 'string' && Object.hasOwn(STYLES, style);
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -46,7 +47,7 @@ export function sanitize(raw) {
     seen.add(s.id);
     stones.push({ id: s.id, shape: s.shape, ...place(s.x, s.y), size: clamp(Math.round(s.size), SIZE.min, SIZE.max), angle: turn(s.angle), moss: Boolean(s.moss) });
   }
-  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: SANDS[raw.sand] ? raw.sand : base.sand, scene: knownScene(raw.scene) ? raw.scene : base.scene, stones, selected: seen.has(raw.selected) ? raw.selected : null };
+  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: SANDS[raw.sand] ? raw.sand : base.sand, scene: knownScene(raw.scene) ? raw.scene : base.scene, frame: knownFrame(raw.frame) ? raw.frame : base.frame, stones, selected: seen.has(raw.selected) ? raw.selected : null };
 }
 
 function nextId(stones) {
@@ -56,7 +57,7 @@ function nextId(stones) {
 
 /**
  * 動作：
- * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、style{style}、scene{scene}。
+ * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、style{style}、scene{scene}、frame{frame}。
  * scene 只換「境」（晨光、細雨、初雪），石、砂紋、風格都不動。
  * style 只換畫法與顏色，石的位置、大小、角度、苔與砂紋都不動。
  * move／moveTo／resize／rotate／moss／remove 都作用在選中的那組石；可帶 id 指定另一組。
@@ -94,6 +95,8 @@ export function reduce(state, action) {
       return SANDS[action.sand] && action.sand !== state.sand ? { ...state, sand: action.sand } : state;
     case 'style':
       return knownStyle(action.style) && action.style !== state.style ? { ...state, style: action.style } : state;
+    case 'frame':
+      return knownFrame(action.frame) && action.frame !== state.frame ? { ...state, frame: action.frame } : state;
     case 'scene':
       return knownScene(action.scene) && action.scene !== state.scene ? { ...state, scene: action.scene } : state;
     default:

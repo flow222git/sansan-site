@@ -6,6 +6,7 @@ import { h, view } from '../ui/dom.js';
 import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
 import { SCENES, atmosphere } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
+import { FRAMES, frameLayer } from '../garden/frames.js';
 import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize, toSaved } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
@@ -42,8 +43,9 @@ function stoneBodies(style, st) {
 /**
  * 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。
  * moving 為真才畫雨絲（靜止的細雨只有濕石與水圈）；雪片靜止時也在。
+ * framed 為真畫完整的框（觀庭、拾起來的圖）；否則只畫一圈虛線，石頭照樣拿得到。
  */
-export function drawGarden(state, { interactive = true, moving = false } = {}) {
+export function drawGarden(state, { interactive = true, moving = false, framed = !interactive } = {}) {
   const { paper, ink, sand } = STYLES[state.style];
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const air = atmosphere(state);
@@ -91,6 +93,7 @@ export function drawGarden(state, { interactive = true, moving = false } = {}) {
     stones,
     layer(air.over),
     layer(air.front.filter((node) => moving || node.attrs.class !== 'atmo-rain')),
+    layer(frameLayer(state.style, state.frame, { mode: framed ? 'full' : 'outline' })),
   ];
 }
 
@@ -159,6 +162,11 @@ export async function myGarden(ctx) {
     b.dataset.scene = scene;
     return b;
   });
+  const frameBtns = Object.entries(FRAMES).map(([frame, label]) => {
+    const b = btn(label, () => act({ type: 'frame', frame }, frame === 'none' ? '框：無。' : `框：${label}。虛線是框的位置；按「觀」看框起來的樣子。`));
+    b.dataset.frame = frame;
+    return b;
+  });
   // 動：預設不動，按了才動；下一陣（約半分鐘）就自己停，不會一直動下去。分頁看不見時暫停。這個不存檔。
   // 不用計時器：樣式裡的動畫播完固定的次數，每一條播完會通知，全部播完就是這一陣過去了。
   let moving = false;
@@ -186,6 +194,7 @@ export async function myGarden(ctx) {
       draw();
     }
     root.classList.toggle('is-watching', on);
+    draw(); // 觀庭才畫完整的框
     watchBar.hidden = !on;
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
     if (on) window.scrollTo(0, 0);
@@ -218,7 +227,8 @@ export async function myGarden(ctx) {
   const selectedLabel = h('span', { class: 'small muted' });
 
   function draw({ refocus = false } = {}) {
-    svg.replaceChildren(...drawGarden(state, { moving }).flat(Infinity).filter(Boolean));
+    svg.replaceChildren(...drawGarden(state, { moving, framed: Boolean(root?.classList.contains('is-watching')) }).flat(Infinity).filter(Boolean));
+    for (const b of frameBtns) b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame));
     stage.classList.toggle('is-moving', moving);
     falling = moving ? svg.querySelectorAll('.atmo-rain path, .atmo-snow circle').length : 0;
     for (const b of sceneBtns) b.setAttribute('aria-pressed', String(b.dataset.scene === state.scene));
@@ -339,7 +349,7 @@ export async function myGarden(ctx) {
     '自己擺的庭',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
-    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以換一個境，或只是看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
+    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以換一個境、選一個框，或只是看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     h(
       'p',
       { class: 'pick__private' },
@@ -356,6 +366,7 @@ export async function myGarden(ctx) {
     group('砂紋', ...sandBtns),
     group('風格', ...styleBtns),
     group('境', ...sceneBtns, moveBtn),
+    group('框', ...frameBtns),
     group('整座庭', watchBtn, clearBtn, pickBtn),
     h(
       'p',
