@@ -218,7 +218,23 @@ export async function myGarden(ctx) {
     watchBar.hidden = !on;
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
     if (on) window.scrollTo(0, 0);
+    // 全螢幕（決策 E70）：瀏覽器肯給就進全螢幕；不肯（例如 iPhone 的 Safari）也沒關係，樣式已經讓庭鋪滿整個視窗。
+    const full = document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
+    try {
+      if (on && !full) (root.requestFullscreen ?? root.webkitRequestFullscreen)?.call(root)?.catch?.(() => {});
+      if (!on && full) (document.exitFullscreen ?? document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+    } catch { /* 不支援就留在鋪滿視窗的樣子 */ }
   }
+  // 用系統的方式離開全螢幕（Esc、手勢、返回鍵），也一起回到造庭
+  const onFullscreen = () => {
+    if (!root?.isConnected) {
+      for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.removeEventListener(type, onFullscreen);
+      return;
+    }
+    const full = document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
+    if (!full && root.classList.contains('is-watching')) setWatching(false);
+  };
+  for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, onFullscreen);
   const onKey = (e) => {
     if (!root?.isConnected) return document.removeEventListener('keydown', onKey);
     if (e.key === 'Escape' && root.classList.contains('is-watching')) setWatching(false);

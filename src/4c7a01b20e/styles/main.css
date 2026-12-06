@@ -689,8 +689,15 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 .own__svg[data-dragging] .atmo { display: none; }
 /* 觀：只留這座庭。 */
 .own__watchbar { margin: 0 0 var(--space-2); }
-.view--own.is-watching { display: block; }
+/* 觀庭鋪滿整個視窗（決策 E70）。進得了全螢幕就是全螢幕；進不了，這幾行也讓庭佔滿看得到的地方。 */
+.view--own.is-watching { display: block; position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0; max-width: none; width: 100%; height: 100%; background: var(--bg, #f2eee4); overflow: hidden; }
+.view--own.is-watching .own__watchbar { position: absolute; z-index: 2; top: max(0.6rem, env(safe-area-inset-top)); left: max(0.6rem, env(safe-area-inset-left)); margin: 0; }
+.view--own.is-watching .own__watchbar button { background: var(--bg, #f2eee4); }
 .view--own.is-watching > :not(.own__stage):not(.own__watchbar) { display: none; }
-.view--own.is-watching .own__stage { max-width: min(100%, calc((100vh - 9rem) * 1000 / 720)); margin-inline: auto; }
+.view--own.is-watching .own__stage { position: absolute; top: 50%; left: 50%; margin: 0; max-width: none; width: min(100vw, calc(100vh * 1000 / 720)); width: min(100vw, calc(100dvh * 1000 / 720)); transform: translate(-50%, -50%); box-sizing: border-box; }
+/* 直拿的手機：庭是橫的，轉九十度才鋪得滿；把手機橫過來看。 */
+@media (orientation: portrait) and (max-width: 48rem) {
+  .view--own.is-watching .own__stage { width: min(100vh, calc(100vw * 1000 / 720)); width: min(100dvh, calc(100vw * 1000 / 720)); transform: translate(-50%, -50%) rotate(90deg); }
+}
 .view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
 body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }
