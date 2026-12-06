@@ -1,10 +1,9 @@
 {
   "id": "guide-featured",
   "reviewStatus": "draft",
-  "note": "本期策展：首頁第一眼固定是這一組主圖；按「看它在說什麼」會進到主卡，並帶著這條禪徑（可以上一站、下一站）。「再遇見一次」照舊隨機。點點可以直接改這個檔換一期：hero 填 data/heroes 裡的 id，path 填 data/paths 裡的 id，日期用 YYYY-MM-DD（含頭含尾）。過了 until 或檔案不在，首頁自動回到每次隨機。主題用物與意象命名，不用訪客的狀態命名（見 Issue #15 的審查意見，待賽門裁定）。這一期是小實驗，選題是 Claude Code 的草稿，待點點定。",
+  "note": "本期策展：每次開啟網站後第一次到首頁，看到的是這一組。hero 是 data/heroes 裡的主圖 id；path 是 data/paths 裡帶 exhibit 的策展 id；首頁那一句用策展的 exhibit.line（參參自撰）。from／until 可省略（YYYY-MM-DD，含頭含尾），不設固定換展週期。檔案不在、過期、id 無效或讀取失敗，首頁就回到隨機的一入一境。待點點定。",
   "title": "一盞茶",
   "hero": "hero-02-tea",
-  "path": "path-ordinary-mind",
-  "from": "2026-12-06",
-  "until": "2027-01-05"
+  "path": "a-cup-of-tea",
+  "from": "2026-12-06"
 }

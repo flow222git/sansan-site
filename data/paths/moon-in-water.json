@@ -1,0 +1,21 @@
+{
+  "id": "moon-in-water",
+  "title": "水中月",
+  "question": null,
+  "summary": "水裡的月亮看得見，撈不起來。經典裡常用這類比喻說「無常」與「不住」。這裡的經文是讓人讀的，不是給誰的處方；原典還沒有逐字查核。",
+  "steps": [
+    { "node": "poem-diamond-gatha", "note": "《金剛經》結尾的四句偈：夢、幻、泡、影。" },
+    { "node": "diamond", "note": "應無所住而生其心。先讀它在經裡的位置，再談它說什麼。" },
+    { "node": "no-abiding", "note": "不固著於所經歷的境。不是不在乎，也不是逃開。" },
+    { "node": "impermanence", "note": "現象會變化。這是佛學的觀察，不保證帶來平靜。" }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-03-moon",
+    "line": "看得見，撈不起。",
+    "experiences": [{ "to": "master", "text": "到禪室坐一會兒，看著一景。" }],
+    "offline": "今晚要是有月亮，抬頭看一下。"
+  },
+  "reviewStatus": "draft",
+  "provenance": ["claude-draft"],
+  "note": "策展草稿（Issue #15，參參 2.1）。不把《金剛經》引文當作心理處方；line、summary、note 都是參參自撰；原典未查核。待點點與奈奈審。"
+}

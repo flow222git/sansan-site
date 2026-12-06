@@ -1,0 +1,22 @@
+{
+  "id": "empty-space",
+  "title": "空著的地方",
+  "question": null,
+  "summary": "有些庭大半留給白砂，有些連石頭都沒有。庭園的留白是美學；佛學說的「空」是另一回事。這裡把兩者並排放著看，不拿一個去證明另一個。",
+  "steps": [
+    { "node": "garden-ryoanji-hojo", "note": "白砂上十五塊石，沒有說明。" },
+    { "node": "garden-shodenji", "note": "沒有石頭的枯山水：白砂、修剪的杜鵑，和牆外的山。" },
+    { "node": "concept-karesansui", "note": "不用水的山水。石與砂的寓意，多半是後人的讀法。" },
+    { "node": "emptiness", "note": "佛學的空，說的是沒有獨立不變的自性，不是空白。" },
+    { "node": "poem-xinxinming-circle", "note": "沒有缺少，也沒有多餘。" }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-12-stones",
+    "line": "空著，也很好。",
+    "experiences": [{ "to": "garden", "text": "到一座畫出來的石庭裡，選一組石走近。" }],
+    "offline": "整理桌上的一小角，讓它空著。"
+  },
+  "reviewStatus": "draft",
+  "provenance": ["claude-draft"],
+  "note": "策展草稿（Issue #15，參參 2.1）。美學的留白與佛學的空明確分開寫。line、summary、note 都是參參自撰。待點點定稿。"
+}

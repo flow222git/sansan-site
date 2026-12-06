@@ -1942,7 +1942,7 @@
       "title": "一盞茶",
       "asset": "asset-hero-02-tea",
       "quote": "吃茶去。",
-      "attribution": "趙州從諗　見《五燈會元》卷四",
+      "attribution": "趙州從諗　見《四家錄》卷三",
       "inquiry": "這一口茶，你喝到了嗎？",
       "primaryNode": "koan-zhaozhou-tea",
       "related": [
@@ -2140,6 +2140,94 @@
   ],
   "paths": [
     {
+      "id": "a-cup-of-tea",
+      "title": "一盞茶",
+      "question": null,
+      "summary": "趙州對來的人只說一句「吃茶去」。這裡把那句話、它背後的「平常心」，和一點茶的美學放在一起。可以只看一件，也可以隨時離開。",
+      "steps": [
+        {
+          "node": "koan-zhaozhou-tea",
+          "note": "到過也好，沒到過也好，都是這一句。"
+        },
+        {
+          "node": "koan-ordinary-mind",
+          "note": "更早，年輕的趙州問什麼是道，南泉這樣回答。"
+        },
+        {
+          "node": "concept-ordinary-mind",
+          "note": "不另外造作出一個目標的心。不是隨便，也不是習以為常。"
+        },
+        {
+          "node": "wabi",
+          "note": "樸素、帶著時間痕跡的器物之美。這是美學的讀法，不等於禪的教義。"
+        },
+        {
+          "node": "temple-daitokuji",
+          "note": "與茶道淵源很深的一座寺。"
+        }
+      ],
+      "exhibit": {
+        "cover": "asset-hero-02-tea",
+        "line": "此刻，不妨只喝一杯茶。",
+        "experiences": [
+          {
+            "to": "master",
+            "text": "到禪室坐一會兒，看著一景。"
+          }
+        ],
+        "offline": "要是方便，去泡一杯茶。也可以什麼都不做。"
+      },
+      "reviewStatus": "draft",
+      "provenance": [
+        "claude-draft"
+      ],
+      "note": "策展草稿（Issue #15，參參 2.1）。line、summary、每站的 note 都是參參自撰，不是古人的話。茶器只用已登錄的素材（侘寂卡的原創版畫），沒有任何館藏圖。待點點定稿。"
+    },
+    {
+      "id": "empty-space",
+      "title": "空著的地方",
+      "question": null,
+      "summary": "有些庭大半留給白砂，有些連石頭都沒有。庭園的留白是美學；佛學說的「空」是另一回事。這裡把兩者並排放著看，不拿一個去證明另一個。",
+      "steps": [
+        {
+          "node": "garden-ryoanji-hojo",
+          "note": "白砂上十五塊石，沒有說明。"
+        },
+        {
+          "node": "garden-shodenji",
+          "note": "沒有石頭的枯山水：白砂、修剪的杜鵑，和牆外的山。"
+        },
+        {
+          "node": "concept-karesansui",
+          "note": "不用水的山水。石與砂的寓意，多半是後人的讀法。"
+        },
+        {
+          "node": "emptiness",
+          "note": "佛學的空，說的是沒有獨立不變的自性，不是空白。"
+        },
+        {
+          "node": "poem-xinxinming-circle",
+          "note": "沒有缺少，也沒有多餘。"
+        }
+      ],
+      "exhibit": {
+        "cover": "asset-hero-12-stones",
+        "line": "空著，也很好。",
+        "experiences": [
+          {
+            "to": "garden",
+            "text": "到一座畫出來的石庭裡，選一組石走近。"
+          }
+        ],
+        "offline": "整理桌上的一小角，讓它空著。"
+      },
+      "reviewStatus": "draft",
+      "provenance": [
+        "claude-draft"
+      ],
+      "note": "策展草稿（Issue #15，參參 2.1）。美學的留白與佛學的空明確分開寫。line、summary、note 都是參參自撰。待點點定稿。"
+    },
+    {
       "id": "letting-go",
       "title": "放不下",
       "question": "我想放下的，究竟是事情，還是對事情的要求？",
@@ -2170,6 +2258,46 @@
       "provenance": [
         "diandian-seed-0.2"
       ]
+    },
+    {
+      "id": "moon-in-water",
+      "title": "水中月",
+      "question": null,
+      "summary": "水裡的月亮看得見，撈不起來。經典裡常用這類比喻說「無常」與「不住」。這裡的經文是讓人讀的，不是給誰的處方；原典還沒有逐字查核。",
+      "steps": [
+        {
+          "node": "poem-diamond-gatha",
+          "note": "《金剛經》結尾的四句偈：夢、幻、泡、影。"
+        },
+        {
+          "node": "diamond",
+          "note": "應無所住而生其心。先讀它在經裡的位置，再談它說什麼。"
+        },
+        {
+          "node": "no-abiding",
+          "note": "不固著於所經歷的境。不是不在乎，也不是逃開。"
+        },
+        {
+          "node": "impermanence",
+          "note": "現象會變化。這是佛學的觀察，不保證帶來平靜。"
+        }
+      ],
+      "exhibit": {
+        "cover": "asset-hero-03-moon",
+        "line": "看得見，撈不起。",
+        "experiences": [
+          {
+            "to": "master",
+            "text": "到禪室坐一會兒，看著一景。"
+          }
+        ],
+        "offline": "今晚要是有月亮，抬頭看一下。"
+      },
+      "reviewStatus": "draft",
+      "provenance": [
+        "claude-draft"
+      ],
+      "note": "策展草稿（Issue #15，參參 2.1）。不把《金剛經》引文當作心理處方；line、summary、note 都是參參自撰；原典未查核。待點點與奈奈審。"
     },
     {
       "id": "path-ordinary-mind",

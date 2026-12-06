@@ -55,6 +55,7 @@ async function pathBar(ctx, node, query) {
   const p = query.path && (await ctx.repo.getPath(query.path));
   const i = p ? p.steps.findIndex((s) => s.node === node.id) : -1;
   if (i < 0) return null;
+  if (p.exhibit) return h('nav', { class: 'path-bar', 'aria-label': '策展' }, h('span', null, '策展　', h('a', { href: href(`path/${p.id}`) }, `回到「${p.title}」`)));
   const link = (step, text) => h('a', { href: href(`card/${step.node}`, { path: p.id }) }, text);
   return h(
     'nav',

@@ -1,0 +1,22 @@
+{
+  "id": "a-cup-of-tea",
+  "title": "一盞茶",
+  "question": null,
+  "summary": "趙州對來的人只說一句「吃茶去」。這裡把那句話、它背後的「平常心」，和一點茶的美學放在一起。可以只看一件，也可以隨時離開。",
+  "steps": [
+    { "node": "koan-zhaozhou-tea", "note": "到過也好，沒到過也好，都是這一句。" },
+    { "node": "koan-ordinary-mind", "note": "更早，年輕的趙州問什麼是道，南泉這樣回答。" },
+    { "node": "concept-ordinary-mind", "note": "不另外造作出一個目標的心。不是隨便，也不是習以為常。" },
+    { "node": "wabi", "note": "樸素、帶著時間痕跡的器物之美。這是美學的讀法，不等於禪的教義。" },
+    { "node": "temple-daitokuji", "note": "與茶道淵源很深的一座寺。" }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-02-tea",
+    "line": "此刻，不妨只喝一杯茶。",
+    "experiences": [{ "to": "master", "text": "到禪室坐一會兒，看著一景。" }],
+    "offline": "要是方便，去泡一杯茶。也可以什麼都不做。"
+  },
+  "reviewStatus": "draft",
+  "provenance": ["claude-draft"],
+  "note": "策展草稿（Issue #15，參參 2.1）。line、summary、每站的 note 都是參參自撰，不是古人的話。茶器只用已登錄的素材（侘寂卡的原創版畫），沒有任何館藏圖。待點點定稿。"
+}

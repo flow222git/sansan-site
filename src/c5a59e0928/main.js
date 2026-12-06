@@ -81,7 +81,7 @@ const ctx = {
 };
 
 const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, works: hut, start };
-const NAV = { wander: 'wander', card: 'wander', art: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'hut', temples: 'temples', garden: 'garden' };
+const NAV = { wander: 'wander', card: 'wander', art: 'wander', paths: 'paths', path: 'paths', master: 'master', hut: 'hut', pick: 'hut', works: 'hut', myGarden: 'hut', temples: 'temples', garden: 'paths' };
 let firstRender = true;
 let renderToken = 0;
 

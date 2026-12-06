@@ -268,8 +268,10 @@ export function validatePath(p) {
   for (const key of ['question', 'summary']) {
     if (!optionalText(p?.[key])) errors.push(`${where}: ${key} 需為文字或 null`);
   }
-  if (!Array.isArray(p?.steps) || p.steps.length < 5 || p.steps.length > 10) {
-    errors.push(`${where}: 禪徑需串聯 5–10 個節點`);
+  // 策展（有 exhibit 的禪徑）不講站序，3 件就可以成展；一般禪徑仍是 5–10 站。
+  const min = p?.exhibit ? 3 : 5;
+  if (!Array.isArray(p?.steps) || p.steps.length < min || p.steps.length > 10) {
+    errors.push(`${where}: 禪徑需串聯 ${min}–10 個節點`);
   } else {
     for (const s of p.steps) {
       if (!isText(s?.node)) errors.push(`${where}: 步驟缺少 node`);
@@ -277,5 +279,18 @@ export function validatePath(p) {
     }
   }
   if (!REVIEW_STATUS[p?.reviewStatus]) errors.push(`${where}: reviewStatus 不合法`);
+  // 可選的策展欄位：封面圖（已登錄的素材 id）、一句主題文字、可進入的既有體驗、線下的邀請。
+  if (p?.exhibit != null) {
+    const x = p.exhibit;
+    if (!isText(x.cover)) errors.push(`${where}: exhibit.cover 需為素材 id`);
+    if (!isText(x.line)) errors.push(`${where}: exhibit.line 需為文字`);
+    if (!optionalText(x.offline)) errors.push(`${where}: exhibit.offline 需為文字或 null`);
+    if (x.experiences != null && (!Array.isArray(x.experiences) || !x.experiences.every((e) => EXHIBIT_EXPERIENCES.includes(e?.to) && isText(e?.text)))) {
+      errors.push(`${where}: exhibit.experiences 只能指向 ${EXHIBIT_EXPERIENCES.join('、')}`);
+    }
+  }
   return errors;
 }
+
+/** 策展裡可以「進去坐坐」的既有體驗（路由名稱）。 */
+export const EXHIBIT_EXPERIENCES = ['garden', 'master', 'wander', 'temples'];
