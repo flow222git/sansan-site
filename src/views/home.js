@@ -85,7 +85,7 @@ export async function home(ctx) {
           { class: 'encounter__attr' },
           hero.quote ? hero.attribution + (hero.quoteStatus === 'traditional_quote_locator_pending' ? '（出處待核）' : '') : '此圖無語',
           ' ',
-          hero.reviewStatus !== 'verified' && statusBadge(hero.reviewStatus),
+          hero.reviewStatus !== 'verified' && statusBadge(hero.reviewStatus, { link: true }),
         ),
       ),
       h('p', { class: 'encounter__inquiry' }, h('small', null, '參'), hero.inquiry),
@@ -105,6 +105,8 @@ export async function home(ctx) {
           related.map((n) => h('li', null, h('a', { href: href(`card/${n.id}`) }, n.title))),
         ),
     ),
+    // 給第一次來的人的一道門：一行說明與一個連結。不記錄誰看過，一直都在。
+    h('p', { class: 'first-door' }, '參參是一座可以隨意走走的禪學園地。', h('a', { href: href('start') }, '第一次來？從這裡看起')),
     h(
       'nav',
       { class: 'entrances', 'aria-label': '入口' },
@@ -113,6 +115,7 @@ export async function home(ctx) {
     h(
       'p',
       { class: 'beyond' },
+      h('a', { href: href('start') }, '第一次來'),
       h('a', { href: href('temples') }, '尋禪：寺院與枯山水'),
       h('a', { href: href('pick') }, '拾禪：拾起此刻'),
       h('a', { href: href('wander', { find: 1 }) }, '全部知識與搜尋'),

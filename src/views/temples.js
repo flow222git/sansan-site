@@ -363,7 +363,7 @@ export async function temples(ctx, route) {
   return view(
     'temples',
     tab ? `${current.label}・尋禪` : '尋禪',
-    h('p', { class: 'eyebrow' }, '禪的足跡'),
+    h('p', { class: 'eyebrow' }, '寺院與枯山水'),
     h('h1', { class: 'page-title' }, '尋禪'),
     h(
       'nav',

@@ -190,7 +190,7 @@ export async function card(ctx, route) {
         { class: 'card-page__meta eyebrow' },
         h('span', null, [typeLabel(node.type), node.era].filter(Boolean).join('・')),
         node.facets.map((f) => h('span', { class: 'badge badge--quiet' }, f)),
-        node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus),
+        node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus, { link: true }),
       ),
       h('h1', { class: 'page-title' }, node.title),
       h('p', { class: 'lede' }, node.summary),

@@ -80,6 +80,9 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
   background: var(--kareha); border-radius: var(--torn); white-space: nowrap; vertical-align: middle;
 }
 .badge--quiet { background: transparent; border: 1px solid var(--line); color: var(--text-soft); }
+/* 可以點的草稿標籤：通往導引頁的說明。樣子和一般標籤一樣，只多一條底線。 */
+a.badge--link { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.2em; }
+a.badge--link:hover { color: var(--text-link); }
 
 .btn {
   font: inherit; font-size: var(--step-0); letter-spacing: 0.14em; color: var(--ink);
@@ -176,7 +179,7 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 
 /* 靜靜看：只留下圖 */
 .view--home[data-pure] .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "actions"; }
-.view--home[data-pure] :is(.encounter__words, .encounter__inquiry, .encounter__related, .entrances, .beyond, .encounter__caption .badge) { display: none; }
+.view--home[data-pure] :is(.encounter__words, .encounter__inquiry, .encounter__related, .entrances, .beyond, .first-door, .encounter__caption .badge) { display: none; }
 
 .entrances {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
@@ -195,6 +198,27 @@ main { flex: 1; padding-block: var(--space-3) var(--space-5); }
 .entrances a:nth-child(5) { padding-top: calc(var(--space-3) + 0.6rem); }
 
 .beyond { margin-top: var(--space-3); color: var(--text-soft); font-size: 0.9rem; }
+.first-door { margin-top: var(--space-4); color: var(--text-soft); font-size: 0.95rem; }
+.first-door a { margin-left: 0.4em; }
+
+/* ── 第一次來（導引頁） ───────────────────────────── */
+.view--start { max-width: 44rem; }
+.start__section { margin-top: var(--space-5); }
+.start__section > p { margin-top: var(--space-2); }
+.start__section .section-title .badge { margin-left: 0.6em; }
+.start__section .section-title:focus { outline: none; }
+.start__cards { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); }
+.start__card { display: grid; gap: 0.5rem var(--space-3); color: inherit; text-decoration: none; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); }
+.start__card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line-soft); background: #fff; }
+.start__card-text { display: grid; gap: 0.2rem; align-content: start; }
+.start__card-text strong { font-weight: 500; font-size: var(--step-1); letter-spacing: 0.12em; color: var(--ink); }
+.start__card:hover strong { color: var(--text-link); }
+.start__card-type { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-soft); }
+@media (min-width: 560px) { .start__card { grid-template-columns: 11rem 1fr; align-items: start; } }
+.start__words { margin: var(--space-3) 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem var(--space-3); }
+.start__words dt { font-weight: 500; letter-spacing: 0.12em; color: var(--ink); }
+.start__words dd { margin: 0; }
+.start__onward { margin-top: var(--space-5); color: var(--text-soft); }
 .beyond a, .beyond span { margin-right: 1.4em; }
 
 /* ── 逛逛 ───────────────────────────── */

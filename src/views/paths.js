@@ -43,7 +43,7 @@ export async function path(ctx, route) {
     'path',
     p.title,
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 所有禪徑')),
-    h('p', { class: 'eyebrow' }, '禪徑 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus)),
+    h('p', { class: 'eyebrow' }, '禪徑 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true })),
     h('h1', { class: 'page-title' }, p.title),
     p.question && h('p', { class: 'inquiry', style: 'margin-top:0' }, p.question),
     p.summary

@@ -22,9 +22,15 @@ export function view(name, title, ...children) {
   return el;
 }
 
-export function statusBadge(reviewStatus) {
+/**
+ * 審查狀態的標籤。link: true 時是連結，通往導引頁「關於草稿」那一段。
+ * link 只能用在不在別的連結裡面的地方（清單的每一項本身是連結，那裡不能用）。
+ */
+export function statusBadge(reviewStatus, { link = false } = {}) {
   if (reviewStatus === 'verified') return h('span', { class: 'badge badge--quiet' }, REVIEW_STATUS.verified);
-  return h('span', { class: 'badge' }, REVIEW_STATUS[reviewStatus] ?? reviewStatus);
+  const label = REVIEW_STATUS[reviewStatus] ?? reviewStatus;
+  if (!link) return h('span', { class: 'badge' }, label);
+  return h('a', { class: 'badge badge--link', href: href('start', { at: 'draft' }), 'aria-label': `${label}：這是什麼意思` }, label);
 }
 
 export const typeLabel = (type) => NODE_TYPES[type]?.label ?? type;

@@ -14,6 +14,7 @@ const ROUTES = [
   { name: 'works', pattern: /^works$/ },
   { name: 'master', pattern: /^master$/ },
   { name: 'hut', pattern: /^hut$/ },
+  { name: 'start', pattern: /^start$/ },
 ];
 
 export function parseHash(hash = '') {
