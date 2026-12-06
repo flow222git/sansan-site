@@ -8,7 +8,7 @@
       "author": "點點（ChatGPT）依賽門選定的圖手工重描成向量",
       "source": "docs/design-reference/brand/sansan-angular-mark.svg（commit cb898c4）",
       "license": "參參專案原創，僅供本站使用",
-      "aiGenerated": "向量為手工重描；選定原圖是否 AI 生成，交付時未註明",
+      "aiGenerated": "賽門選定的原圖是 AI 生成；這個向量是點點依原圖手工重描（點點 2026-12-06 於 Issue #15 確認）",
       "usage": "頁首標誌"
     },
     {

@@ -32,7 +32,7 @@ export async function openInMyGarden(ctx, garden, { leaving = '' } = {}) {
   const replaces = Array.isArray(current?.stones) && current.stones.length > 0;
   const question = `${replaces ? '「自己擺的庭」只有一座，這會取代你現在擺的那一座。' : '這會把這一庭的副本放進「自己擺的庭」。'}${leaving}要繼續嗎？`;
   if (!window.confirm(question)) return false;
-  await ctx.store.set('myGarden', { style: garden.style, sand: garden.sand, stones: garden.stones });
+  await ctx.store.set('myGarden', { style: garden.style, sand: garden.sand, stones: garden.stones }); // 沒有境：讀進來時當作「無」
   location.hash = '#/my-garden';
   return true;
 }

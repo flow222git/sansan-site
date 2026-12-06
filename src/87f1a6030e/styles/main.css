@@ -678,3 +678,19 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 .rest__away li { padding: 0.5rem 0; border-top: 1px solid var(--line-soft); }
 .rest__away li a { margin-left: 0.6em; color: var(--text-soft); }
 @media (max-width: 40rem) { .rest__list { grid-template-columns: 1fr; } }
+
+/* ── 一方庭的境與觀庭（決策 E65） ───────────────────────── */
+/* 動：只動 transform 與 opacity。預設不動，按了才動；下一陣就自己停（沒有不停重複的動畫）；分頁看不見時暫停。 */
+@keyframes atmo-rain { from { transform: translate(18px, -70px); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translate(-18px, 70px); opacity: 0; } }
+@keyframes atmo-snow { from { transform: translate(0, -60px); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translate(26px, 150px); opacity: 0; } }
+.own__stage.is-moving .atmo-rain path { animation: atmo-rain 1.4s linear 20 both; }
+.own__stage.is-moving .atmo-snow circle { animation: atmo-snow 9s linear 3 both; }
+.own__stage.is-paused .atmo-rain path, .own__stage.is-paused .atmo-snow circle { animation-play-state: paused; }
+.own__svg[data-dragging] .atmo { display: none; }
+/* 觀：只留這座庭。 */
+.own__watchbar { margin: 0 0 var(--space-2); }
+.view--own.is-watching { display: block; }
+.view--own.is-watching > :not(.own__stage):not(.own__watchbar) { display: none; }
+.view--own.is-watching .own__stage { max-width: min(100%, calc((100vh - 9rem) * 1000 / 720)); margin-inline: auto; }
+.view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
+body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }

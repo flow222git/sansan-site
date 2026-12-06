@@ -4,8 +4,9 @@
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
+import { SCENES, atmosphere } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
-import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize } from '../garden/own.js';
+import { ANGLE_STEP, MAX_STONES, MOVE, SANDS, SIZE, describeStone, ownSandPaths, reduce, sanitize, toSaved } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -21,10 +22,32 @@ function s(tag, attrs, ...children) {
 const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
 const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
-/** 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。 */
-export function drawGarden(state, { interactive = true } = {}) {
+/** 境的圖層是純資料（src/garden/atmosphere.js），在這裡變成 SVG。{ stone } 是「把那組石再畫一次」。 */
+function atmo(node, state) {
+  if (node.stone) {
+    const st = state.stones.find((x) => x.id === node.stone);
+    return st ? s('g', { transform: stoneTransform(st) }, stoneBodies(state.style, st)) : null;
+  }
+  return s(node.tag, node.attrs, (node.children ?? []).map((c) => atmo(c, state)));
+}
+
+/** 一組石的每一塊：先墊一圈紙色（耙線不會穿過石頭），再畫石面、刻面、細刻。 */
+function stoneBodies(style, st) {
+  const { paper } = STYLES[style];
+  return stoneArt(style, st.shape).map((body) =>
+    s('g', { transform: body.transform }, mark(body.outline, { fill: paper, stroke: paper, 'stroke-width': 22 }), mark(body.rock), body.cut.map((m) => mark(m)), body.grain.map((m) => mark(m))),
+  );
+}
+
+/**
+ * 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。
+ * moving 為真才畫雨絲（靜止的細雨只有濕石與水圈）；雪片靜止時也在。
+ */
+export function drawGarden(state, { interactive = true, moving = false } = {}) {
   const { paper, ink, sand } = STYLES[state.style];
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
+  const air = atmosphere(state);
+  const layer = (nodes) => nodes.length > 0 && s('g', { class: 'atmo', 'pointer-events': 'none' }, nodes.map((node) => atmo(node, state)));
   const stones = state.stones.map((st, i) => {
     const on = interactive && st.id === state.selected;
     // 可點範圍至少 132 個畫布單位（畫面寬 350px 時約 46px）。
@@ -45,17 +68,7 @@ export function drawGarden(state, { interactive = true } = {}) {
         stroke: on ? ink : 'none', 'stroke-width': 150 / st.size, 'stroke-dasharray': on ? `${600 / st.size} ${700 / st.size}` : null,
       }),
       st.moss && s('ellipse', { cx: 50, cy: 60, rx: 56, ry: 40, fill: 'url(#own-moss)' }),
-      // 石在砂紋與苔上面：先墊一圈紙色，耙線不會穿過石頭。
-      stoneArt(state.style, st.shape).map((body) =>
-        s(
-          'g',
-          { transform: body.transform },
-          mark(body.outline, { fill: paper, stroke: paper, 'stroke-width': 22 }),
-          mark(body.rock),
-          body.cut.map((m) => mark(m)),
-          body.grain.map((m) => mark(m)),
-        ),
-      ),
+      stoneBodies(state.style, st),
     );
   });
   return [
@@ -70,10 +83,14 @@ export function drawGarden(state, { interactive = true } = {}) {
         s('circle', { cx: 5.2, cy: 4.9, r: 0.9, fill: mossInk }),
         s('circle', { cx: 4.4, cy: 1.2, r: 0.5, fill: mossInk }),
       ),
+      air.defs.map((node) => atmo(node, state)),
     ),
     s('rect', { width: CANVAS.w, height: CANVAS.h, fill: paper }),
-    s('g', { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round' }, ownSandPaths(state).map((d) => s('path', { d }))),
+    s('g', { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round', ...air.sand }, ownSandPaths(state).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) }))),
+    layer(air.under),
     stones,
+    layer(air.over),
+    layer(air.front.filter((node) => moving || node.attrs.class !== 'atmo-rain')),
   ];
 }
 
@@ -137,6 +154,52 @@ export async function myGarden(ctx) {
     b.dataset.style = style;
     return b;
   });
+  const sceneBtns = Object.entries(SCENES).map(([scene, label]) => {
+    const b = btn(label, () => act({ type: 'scene', scene }, scene === 'none' ? '境：無。' : `境：${label}。石的位置沒有動。`));
+    b.dataset.scene = scene;
+    return b;
+  });
+  // 動：預設不動，按了才動；下一陣（約半分鐘）就自己停，不會一直動下去。分頁看不見時暫停。這個不存檔。
+  // 不用計時器：樣式裡的動畫播完固定的次數，每一條播完會通知，全部播完就是這一陣過去了。
+  let moving = false;
+  let falling = 0;
+  const moveBtn = btn('動', () => {
+    moving = !moving;
+    draw();
+    say(moving ? '下一陣。會自己停，也可以再按一次先停。' : '停了。');
+  }, { 'aria-pressed': 'false' });
+  svg.addEventListener('animationend', () => {
+    falling -= 1;
+    if (!moving || falling > 0) return;
+    moving = false;
+    draw();
+    say('這一陣過去了。');
+  });
+  // 觀：收起所有工具，只留這座庭。
+  let root = null;
+  const watchBtn = btn('觀', () => setWatching(true));
+  const backBtn = btn('回來', () => setWatching(false));
+  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn);
+  function setWatching(on) {
+    if (on && state.selected) {
+      state = reduce(state, { type: 'select', id: null });
+      draw();
+    }
+    root.classList.toggle('is-watching', on);
+    watchBar.hidden = !on;
+    (on ? backBtn : watchBtn).focus({ preventScroll: true });
+    if (on) window.scrollTo(0, 0);
+  }
+  const onKey = (e) => {
+    if (!root?.isConnected) return document.removeEventListener('keydown', onKey);
+    if (e.key === 'Escape' && root.classList.contains('is-watching')) setWatching(false);
+  };
+  document.addEventListener('keydown', onKey);
+  const onHide = () => {
+    if (!root?.isConnected) return document.removeEventListener('visibilitychange', onHide);
+    stage.classList.toggle('is-paused', document.hidden);
+  };
+  document.addEventListener('visibilitychange', onHide);
   const clearBtn = btn('清空', () => {
     if (!window.confirm('要把這座庭的石全部移走嗎？')) return;
     act({ type: 'clear' }, '清空了。');
@@ -144,7 +207,7 @@ export async function myGarden(ctx) {
   const pickBtn = btn('把這座庭拾起來', async () => {
     pickBtn.disabled = true;
     try {
-      await ctx.moments.add({ photo: await snapshot(state), text: '自己擺的庭', pickedOn: today() });
+      await ctx.moments.add({ photo: await snapshot(state), text: state.scene === 'none' ? '自己擺的庭' : `自己擺的庭・${SCENES[state.scene]}`, pickedOn: today() });
       status.replaceChildren('拾起來了，放在', h('a', { href: href('pick') }, '拾起此刻'), '裡（私人，只在這台裝置）。');
     } catch {
       say('拾不起來：這個瀏覽器可能不允許儲存，或不支援把圖存下來。');
@@ -155,7 +218,15 @@ export async function myGarden(ctx) {
   const selectedLabel = h('span', { class: 'small muted' });
 
   function draw({ refocus = false } = {}) {
-    svg.replaceChildren(...drawGarden(state).flat(Infinity).filter(Boolean));
+    svg.replaceChildren(...drawGarden(state, { moving }).flat(Infinity).filter(Boolean));
+    stage.classList.toggle('is-moving', moving);
+    falling = moving ? svg.querySelectorAll('.atmo-rain path, .atmo-snow circle').length : 0;
+    for (const b of sceneBtns) b.setAttribute('aria-pressed', String(b.dataset.scene === state.scene));
+    // 晨光沒有會動的東西；沒有選境時也沒有。
+    moveBtn.disabled = state.scene === 'none' || state.scene === 'morning';
+    if (moveBtn.disabled) moving = false;
+    moveBtn.setAttribute('aria-pressed', String(moving));
+    moveBtn.textContent = moving ? '停' : '動';
     const sel = state.stones.find((st) => st.id === state.selected);
     for (const b of [...stoneBtns, mossBtn, removeBtn]) b.disabled = !sel;
     mossBtn.setAttribute('aria-pressed', String(Boolean(sel?.moss)));
@@ -182,7 +253,7 @@ export async function myGarden(ctx) {
     if (message) say(message);
     if (action.type !== 'select') {
       try {
-        await ctx.store.set(KEY, { style: state.style, sand: state.sand, stones: state.stones });
+        await ctx.store.set(KEY, toSaved(state));
       } catch {
         say('存不進去：這個瀏覽器可能不允許儲存。');
       }
@@ -242,6 +313,8 @@ export async function myGarden(ctx) {
     drag.x = p.x + drag.dx;
     drag.y = p.y + drag.dy;
     drag.moved = true;
+    // 拖的時候先把境的圖層收起來（影與雪是照石的位置算的），放開再畫回來。
+    svg.dataset.dragging = '';
     // 拖曳途中只動這組石的位置，放開才整個重畫與存檔。
     const preview = reduce(state, { type: 'moveTo', id: drag.id, x: drag.x, y: drag.y }).stones.find((st) => st.id === drag.id);
     svg.querySelector(`[data-stone="${drag.id}"]`)?.setAttribute('transform', stoneTransform(preview));
@@ -250,6 +323,7 @@ export async function myGarden(ctx) {
     if (!drag) return;
     const d = drag;
     drag = null;
+    delete svg.dataset.dragging;
     if (d.moved) act({ type: 'moveTo', id: d.id, x: d.x, y: d.y });
   };
   svg.addEventListener('pointerup', drop);
@@ -260,12 +334,12 @@ export async function myGarden(ctx) {
   const group = (label, ...children) => h('div', { class: 'own__group', role: 'group', 'aria-label': label }, h('p', { class: 'own__label' }, label), h('div', { class: 'btn-row' }, ...children));
   stage.append(svg);
   draw();
-  return view(
+  root = view(
     'own',
     '自己擺的庭',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
-    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
+    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以換一個境，或只是看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     h(
       'p',
       { class: 'pick__private' },
@@ -273,6 +347,7 @@ export async function myGarden(ctx) {
       h('span', { class: 'badge' }, '點點原創素材・AI 生成・審查中'),
       !ctx.store.persistent && h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。'),
     ),
+    watchBar,
     stage,
     status,
     group('放一組石', ...addBtns, count),
@@ -280,7 +355,8 @@ export async function myGarden(ctx) {
     h('p', { class: 'own__selected' }, selectedLabel),
     group('砂紋', ...sandBtns),
     group('風格', ...styleBtns),
-    group('整座庭', clearBtn, pickBtn),
+    group('境', ...sceneBtns, moveBtn),
+    group('整座庭', watchBtn, clearBtn, pickBtn),
     h(
       'p',
       { class: 'small muted prose own__help' },
@@ -298,4 +374,5 @@ export async function myGarden(ctx) {
       '。',
     ),
   );
+  return root;
 }
