@@ -48,8 +48,9 @@ main:focus { outline: none; }
   display: flex; align-items: baseline; justify-content: space-between;
   gap: var(--space-3); padding-block: var(--space-3) var(--space-2);
 }
-.wordmark { color: var(--ink); text-decoration: none; display: inline-flex; align-items: baseline; gap: 0.7em; }
-.wordmark__zh { font-size: var(--step-2); letter-spacing: 0.24em; }
+.wordmark { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.7em; min-height: 2.75rem; }
+/* 標誌：點點交付的雙參稜角字形。小小的，不搶首頁主圖。 */
+.wordmark__mark { display: block; height: 2.25rem; width: auto; }
 .wordmark__en { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.34em; color: var(--text-soft); }
 
 /* 導覽只有三個字（遇／參／訪）：每個字至少 44px 見方，好點。 */

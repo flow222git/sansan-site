@@ -1,0 +1,25 @@
+{
+  "note": "品牌標誌。原稿在 docs/design-reference/brand/（不進公開網站）；這裡是網站實際使用的副本。",
+  "assets": [
+    {
+      "id": "sansan-mark",
+      "file": "sansan-mark.svg",
+      "alt": "參參",
+      "author": "點點（ChatGPT）依賽門選定的圖手工重描成向量",
+      "source": "docs/design-reference/brand/sansan-angular-mark.svg（commit cb898c4）",
+      "license": "參參專案原創，僅供本站使用",
+      "aiGenerated": "向量為手工重描；選定原圖是否 AI 生成，交付時未註明",
+      "usage": "頁首標誌"
+    },
+    {
+      "id": "sansan-favicon",
+      "file": "sansan-favicon.svg",
+      "alt": "參參",
+      "author": "同上；Claude Code 只改了畫布成正方形，圖形未動",
+      "source": "assets/brand/sansan-mark.svg",
+      "license": "參參專案原創，僅供本站使用",
+      "aiGenerated": "同上",
+      "usage": "分頁小圖示"
+    }
+  ]
+}
