@@ -654,3 +654,11 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .view--temples .fold.toolbar { margin-top: var(--space-2); }
 .view--temples #temples-gardens { margin-top: var(--space-5); }
 .view--temples #temples-gardens:focus { outline: none; }
+
+/* ── 換行：寧可在標點提早換行，也不要把一句話從中間折斷 ─────────────────────────
+   文字依標點切成一段一段（span.ph，見 src/ui/phrases.js）：放得下就整段留在同一行；
+   放不下時在段內平均分行，不會只掉一兩個字。標題與短句各行長度相近。 */
+main, .site-footer { line-break: strict; }
+.ph { display: inline-block; max-width: 100%; text-wrap: balance; }
+main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line, .lede { text-wrap: balance; }
+main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }

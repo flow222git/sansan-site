@@ -19,6 +19,7 @@ import { myGarden } from './views/my-garden.js';
 import { start } from './views/start.js';
 import { createArtEngine } from './art/engine.js';
 import { createArtworks } from './personal/artworks.js';
+import { watchPhrases, wrapPhrases } from './ui/phrases.js';
 import { buildVisuals } from './visual/for-node.js';
 import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
 
@@ -120,5 +121,8 @@ async function render() {
   firstRender = false;
 }
 
+// 換行：文字依標點分段，之後加進來的內容也照樣處理。
+watchPhrases(document.querySelector('main'));
+wrapPhrases(document.querySelector('.site-footer'));
 window.addEventListener('hashchange', render);
 render();
