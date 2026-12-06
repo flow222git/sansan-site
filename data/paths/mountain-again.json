@@ -1,0 +1,37 @@
+{
+  "id": "mountain-again",
+  "title": "山還是山",
+  "question": null,
+  "summary": "第一次看山與第二次看山，風景可能沒有改變，觀看它的人卻已有不同經驗。青原惟信的山水語錄最後提出問題：這三般見解是相同還是不同？",
+  "steps": [
+    {
+      "node": "garden-shodenji",
+      "note": "從庭內白砂與遠山的視覺關係看借景。"
+    },
+    {
+      "node": "concept-karesansui",
+      "note": "用無水庭園比較觀看山水的方式。"
+    },
+    {
+      "node": "awakening",
+      "note": "不同文獻中的見性思想不先統一成三階。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-06-ox",
+    "line": "同一座山，兩次相遇。",
+    "question": "第二次看，與第一次有何不同？",
+    "experiences": [
+      {
+        "to": "temples",
+        "text": "看正傳寺庭園與借景的介紹。"
+      }
+    ],
+    "offline": "從兩個位置看同一件日常物，不要求第二次得到新的洞見。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

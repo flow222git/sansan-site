@@ -14,7 +14,8 @@
       "locator": "開創、宗派、塔頭、復興、典藏及茶道",
       "url": "https://ja.kyoto.travel/komafuda/show.php?id=2250",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
     },
     {
       "work": "京都市官方京都觀光Navi・大德寺",
@@ -22,7 +23,8 @@
       "locator": "山號、1315開創、伽藍與金毛閣敘事",
       "url": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=410",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
     }
   ],
   "reading": {

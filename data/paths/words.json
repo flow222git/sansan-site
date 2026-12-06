@@ -2,31 +2,45 @@
   "id": "words",
   "title": "言與默",
   "question": "當語言不能完整表達體會時，我們如何學習？",
-  "summary": "從不立文字到公案與看話禪，區分歷史敘事、閱讀理解與正式參究。",
+  "summary": "有些話使事情清楚，有些停頓讓理解發生。維摩詰以沉默回應眾菩薩與文殊的問答；禪門則有眾多語錄和公案，文字與沉默都不能預先判定為唯一正確。",
   "steps": [
     {
       "node": "words",
-      "note": "想想文字何時是指引，何時變成固定答案。"
+      "note": "從不立文字的歷史與語言功能開始，不把四句傳承標語直接歸於達摩本人。"
     },
     {
       "node": "koan-flower",
-      "note": "將拈花微笑視為傳法敘事，分開象徵與史實。"
+      "note": "拈花傳說與無門對傳授的追問。"
     },
     {
       "node": "koan-tree",
-      "note": "讀趙州的回應，暫不急著替柏樹指定象徵。"
+      "note": "庭前柏樹子的問答不能以字面解答概括。"
     },
     {
       "node": "zhaozhou",
-      "note": "回到趙州語錄與後代公案集的脈絡。"
+      "note": "語錄與人物傳承。"
     },
     {
       "node": "huatou",
-      "note": "認識話頭與解謎的差別；正式修習宜有老師指導。"
+      "note": "看話修習有其特定歷史脈絡。"
     }
   ],
+  "exhibit": {
+    "cover": "asset-hero-04-cypress",
+    "line": "一句話之後，還有空間。",
+    "question": "什麼時候一句話有用？什麼時候留白有用？",
+    "experiences": [
+      {
+        "to": "master",
+        "text": "在禪室看一景，也可以不說話。"
+      }
+    ],
+    "offline": "聽完一句話，留一個自然停頓；不以沉默逃避需要的溝通。"
+  },
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.2"
-  ]
+    "diandian-seed-0.2",
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
 }

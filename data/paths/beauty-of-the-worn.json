@@ -1,0 +1,32 @@
+{
+  "id": "beauty-of-the-worn",
+  "title": "殘缺之美",
+  "question": null,
+  "summary": "使用過的器物，表面會留下時間。從釉色、手感與磨痕談器物價值；修補有技術與歷史，不必將每個破損浪漫化，也不將人的創傷視為藝術材料。",
+  "steps": [
+    {
+      "node": "wabi",
+      "note": "美學概念不可化約為不完整。"
+    },
+    {
+      "node": "impermanence",
+      "note": "有為現象的變化，與器物使用史作策展並觀。"
+    },
+    {
+      "node": "practice",
+      "note": "在日常使用物件時觀察表面與尺度。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-08-persimmons",
+    "line": "留下的痕跡，也是一種形狀。",
+    "question": "不完整，是否就失去價值？",
+    "experiences": [],
+    "offline": "找一件有使用痕跡的安全物件，觀察其表面；不操作破碎陶片或生漆。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

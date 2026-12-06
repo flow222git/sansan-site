@@ -1,0 +1,32 @@
+{
+  "id": "clouds-and-water",
+  "title": "行雲流水",
+  "question": null,
+  "summary": "流動不是漫無方向，也不是要求人順從一切。蘇軾以雲水形容文章，行與止各有其時；王維的山水詩及雪舟的墨色提供另一種觀看。",
+  "steps": [
+    {
+      "node": "poem-cloud",
+      "note": "王維終南別業中的山水相遇；詩句另行核對。"
+    },
+    {
+      "node": "no-abiding",
+      "note": "不把不執取解成不行動。"
+    },
+    {
+      "node": "dependent",
+      "note": "條件不同，流動也有不同形態。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-01-clouds",
+    "line": "雲來，水去。",
+    "question": "有什麼正在變，而你還在用昨天的方式看它？",
+    "experiences": [],
+    "offline": "用手指在紙面畫一道不中斷的曲線，允許停頓；或看看雲。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

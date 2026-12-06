@@ -20,7 +20,8 @@
       "locator": "卷三，0148a08–10，兩位來客",
       "url": "https://cbetaonline.dila.edu.tw/zh-tw/mobile/D8942_003",
       "checkedAt": "2026-12-05",
-      "citationType": "quote"
+      "citationType": "quote",
+      "verificationScope": "bibliographic_record_only"
     },
     {
       "work": "宗門統要正續集",
@@ -28,7 +29,8 @@
       "locator": "卷五，趙州問新到及院主問答",
       "url": "https://tripitaka2.zensoul.org/P/P1519/5",
       "checkedAt": "2026-12-05",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "bibliographic_record_only"
     },
     {
       "work": "續集宗門統要",

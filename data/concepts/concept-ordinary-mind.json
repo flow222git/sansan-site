@@ -19,7 +19,8 @@
       "locator": "卷二十八〈江西大寂道一禪師語〉，p.440a",
       "url": "https://deerpark.app/cbeta/T2076/28",
       "checkedAt": "2026-12-06",
-      "citationType": "quote"
+      "citationType": "quote",
+      "verificationScope": "selected_passages_parallel_text"
     },
     {
       "work": "景德傳燈錄",
@@ -27,7 +28,8 @@
       "locator": "卷第二十八・江西大寂道一禪師示眾",
       "url": "https://zh.wikisource.org/zh-hant/景德傳燈錄_(四部叢刊本)/卷第二十八",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "selected_passages_parallel_text"
     }
   ],
   "reading": {

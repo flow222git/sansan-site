@@ -14,7 +14,8 @@
       "locator": "方丈移築、庭園位置與五群十五石",
       "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005637.html",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
     },
     {
       "work": "京都府觀光連盟・龍安寺",
@@ -22,7 +23,8 @@
       "locator": "白砂十五石；作者不明、寓意諸說",
       "url": "https://www.kyoto-kankou.or.jp/info_search/3455",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
     },
     {
       "work": "京都府・世界文化遺產 龍安寺",
@@ -30,7 +32,8 @@
       "locator": "五組石排列數量；通稱虎子渡",
       "url": "https://www.pref.kyoto.jp/isan/ryoanji.html",
       "checkedAt": "2026-12-06",
-      "citationType": "paraphrase"
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
     }
   ],
   "reading": {

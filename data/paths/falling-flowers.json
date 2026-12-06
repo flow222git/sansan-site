@@ -1,0 +1,32 @@
+{
+  "id": "falling-flowers",
+  "title": "花落",
+  "question": null,
+  "summary": "由花瓣、空枝、落葉看季節與時間。失去有不同形式，不必把悲傷說成需要被克服的問題；讀無常可以是一種觀看，不能取代陪伴或照顧。",
+  "steps": [
+    {
+      "node": "impermanence",
+      "note": "條件所生的現象會變化，不意味失去的感受不真實。"
+    },
+    {
+      "node": "poem-diamond-gatha",
+      "note": "以經末諸譬喻並讀有為法，不直接作安慰處方。"
+    },
+    {
+      "node": "wabi",
+      "note": "時間留下的痕跡與對器物的觀看。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-13-autumn",
+    "line": "花落了，季節還在走。",
+    "question": "此刻的感受，可以先不被解釋。",
+    "experiences": [],
+    "offline": "觀察一片落葉或花瓣；如果不舒服就離開，無須留下紀錄。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

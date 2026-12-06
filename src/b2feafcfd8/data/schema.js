@@ -98,6 +98,8 @@ export const STORY_KINDS = ['legend', 'historical_research', 'temple_statement']
 export const VERIFICATION_SCOPES = {
   secondary_context_only: '僅對照二手資料的脈絡',
   selected_passages_parallel_text: '僅對照部分段落（版本對讀）',
+  selected_passage_text_only: '僅核對指定段落文字（單一版本）',
+  bibliographic_record_only: '僅保留書目紀錄（未回讀原文）',
   collection_and_case_locator_only: '僅確認所屬集與則數',
   primary_locator_pending: '原典位置待核',
 };
@@ -144,8 +146,11 @@ export function validateNode(node) {
     for (const s of node.sources) {
       if (!isText(s?.work)) errors.push(`${where}: 來源缺少 work`);
       if (!CITATION_TYPES.includes(s?.citationType)) errors.push(`${where}: 來源 citationType 不合法`);
-      if (s?.verificationScope != null && !VERIFICATION_SCOPES[s.verificationScope]) {
+      if (s?.verificationScope != null && !Object.hasOwn(VERIFICATION_SCOPES, s.verificationScope)) {
         errors.push(`${where}: 未知的查核範圍 ${s.verificationScope}`);
+      }
+      if (s?.checkedAt && !Object.hasOwn(VERIFICATION_SCOPES, s.verificationScope)) {
+        errors.push(`${where}: 有 checkedAt 的來源必須標明合法的 verificationScope`);
       }
     }
     // 已查核的節點必須有可追溯來源與查核日期。
@@ -285,6 +290,7 @@ export function validatePath(p) {
     if (!isText(x.cover)) errors.push(`${where}: exhibit.cover 需為素材 id`);
     if (!isText(x.line)) errors.push(`${where}: exhibit.line 需為文字`);
     if (!optionalText(x.offline)) errors.push(`${where}: exhibit.offline 需為文字或 null`);
+    if (!optionalText(x.question)) errors.push(`${where}: exhibit.question 需為文字或 null`);
     if (x.experiences != null && (!Array.isArray(x.experiences) || !x.experiences.every((e) => EXHIBIT_EXPERIENCES.includes(e?.to) && isText(e?.text)))) {
       errors.push(`${where}: exhibit.experiences 只能指向 ${EXHIBIT_EXPERIENCES.join('、')}`);
     }

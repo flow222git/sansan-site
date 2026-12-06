@@ -81,6 +81,8 @@ async function exhibitPage(ctx, p) {
           );
         }),
     ),
+    // 展末的一問（決策 E63）：參參自撰，放著就好，不必回答
+    p.exhibit.question && h('p', { class: 'exhibit__question' }, p.exhibit.question),
     h(
       'section',
       { class: 'exhibit__elsewhere', 'aria-label': '也可以' },

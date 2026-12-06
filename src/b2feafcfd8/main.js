@@ -16,6 +16,8 @@ import { garden } from './views/garden.js';
 import { gaze } from './views/gaze.js';
 import { pick } from './views/pick.js';
 import { myGarden } from './views/my-garden.js';
+import { action } from './views/action.js';
+import { breath } from './views/breath.js';
 import { rest } from './views/rest.js';
 import { start } from './views/start.js';
 import { createArtEngine } from './art/engine.js';
@@ -82,9 +84,9 @@ const ctx = {
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, works: hut, start, rest };
+const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, action, breath, breathe: breath, works: hut, start, rest };
 // 遇（隨意相遇、卡片、賞畫）收在「參」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
-const NAV = { wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', temples: 'temples' };
+const NAV = { wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
 let firstRender = true;
 let renderToken = 0;
 

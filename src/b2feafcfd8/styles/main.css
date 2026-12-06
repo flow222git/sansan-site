@@ -625,6 +625,7 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .exhibit-card:hover h2 a { color: var(--text-link); }
 .exhibit-card p { margin: 0; color: var(--text-soft); }
 .exhibits-more { margin-top: var(--space-5); }
+.exhibit__question { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.14em; color: var(--ink); }
 .exhibits-more ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 .exhibit__cover { margin: var(--space-3) 0 0; }
 .exhibit__cover img { display: block; width: 100%; max-height: 20rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px 14px 4px 18px / 12px 4px 16px 3px; background: var(--surface); }
@@ -665,13 +666,41 @@ main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line,
 main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 
 /* ── 參／息／訪（決策 E60） ───────────────────────── */
-.rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .rest__item { position: relative; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: 3px 12px 4px 14px / 10px 4px 12px 3px; }
 .rest__item h2 { margin: 0 0 0.3rem; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.18em; }
 .rest__item h2 a { color: var(--ink); text-decoration: none; }
 .rest__item h2 a::after { content: ""; position: absolute; inset: 0; }
 .rest__item:hover h2 a { color: var(--text-link); }
 .rest__item p { margin: 0; color: var(--text-soft); }
+.rest__actions { margin-top: var(--space-5); }
+.rest__actions > p { margin: 0; }
+.rest__actions ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.rest__actions li { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2em; align-items: baseline; padding: 0.6rem 0; border-top: 1px solid var(--line-soft); }
+.rest__actions li[hidden] { display: none; }
+.rest__actions li a { color: var(--ink); text-decoration: none; font-size: var(--step-1); letter-spacing: 0.18em; }
+.rest__actions li a:hover { color: var(--text-link); }
+.rest__actions li span { color: var(--text-soft); }
+.rest__actions .btn { margin-top: var(--space-1); }
+/* 禪行的一項、觀息（決策 E82） */
+.action__line { margin: 0 0 var(--space-1); font-size: var(--step-1); letter-spacing: 0.14em; color: var(--ink); }
+.action__prepare { margin-top: var(--space-4); max-width: var(--measure); color: var(--text-soft); }
+.action__steps { max-width: var(--measure); margin: var(--space-3) 0; padding-left: 1.4em; }
+.action__steps li { padding: 0.35rem 0; }
+.action__finish { max-width: var(--measure); }
+.action__more { margin-top: var(--space-5); }
+.action__more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4em; }
+.breath__care { max-width: var(--measure); color: var(--text-soft); }
+.breath__begin { margin-top: var(--space-4); }
+.breath__done { margin-top: var(--space-4); font-size: var(--step-1); letter-spacing: 0.14em; }
+.breath__stage { margin-top: var(--space-4); display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
+.breath__stage[hidden] { display: none; }
+.breath__circle { --breath: 0.5; width: min(15rem, 60vw); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; }
+.breath__cue { margin: 0; min-height: 1.5em; font-size: 1.8rem; letter-spacing: 0.2em; color: var(--ink); opacity: calc(0.45 + var(--breath) * 0.55); transform: scale(calc(0.85 + var(--breath) * 0.35)); }
+.breath__label { margin: 0; font-size: var(--step-1); letter-spacing: 0.2em; color: var(--ink); }
+.breath__text { margin: 0.3rem 0 0; min-height: 3.6em; max-width: 22em; color: var(--text-soft); }
+.breath__controls { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .breath__cue { opacity: 1; transform: none; } }
 .rest__away { margin-top: var(--space-5); }
 .rest__away ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; }
 .rest__away li { padding: 0.5rem 0; border-top: 1px solid var(--line-soft); }
@@ -727,3 +756,5 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .zen__ambient .amb--steam.amb--late { animation: amb-steam-late 9s ease-out 4.5s 20 both; }
 .zen__ambient .amb--fall { animation: amb-fall 26s linear 7 both; }
 @media (prefers-reduced-motion: reduce) { .zen__ambient { display: none; } }
+/* 有 hidden 的就真的不顯示（.btn、.btn-row 自己設了 display，會蓋掉 hidden） */
+.rest__actions [hidden], .view--breath [hidden] { display: none; }

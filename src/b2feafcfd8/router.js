@@ -14,6 +14,9 @@ const ROUTES = [
   { name: 'works', pattern: /^works$/ },
   { name: 'master', pattern: /^master$/ },
   { name: 'rest', pattern: /^rest$/ },
+  { name: 'action', pattern: /^action\/(sit|walk|work|tea|stone|sweep)$/, keys: ['id'] },
+  { name: 'breath', pattern: /^breath$/ },
+  { name: 'breathe', pattern: /^breath\/(three|count|scan)$/, keys: ['key'] },
   { name: 'hut', pattern: /^hut$/ },
   { name: 'start', pattern: /^start$/ },
 ];

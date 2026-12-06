@@ -52,7 +52,8 @@
       "locator": "定慧品第四",
       "url": "https://deerpark.app/cbeta/T2008",
       "checkedAt": "2026-12-06",
-      "citationType": "quote"
+      "citationType": "quote",
+      "verificationScope": "selected_passage_text_only"
     }
   ],
   "reading": {

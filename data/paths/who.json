@@ -1,32 +1,46 @@
 {
   "id": "who",
-  "title": "我是誰",
+  "title": "本來面目",
   "question": "如果不靠身分、記憶或評價，我會如何理解自己？",
-  "summary": "並讀無我、佛性與見性，不急著把它們統一成永恆真我，也不否認日常人格與責任。",
+  "summary": "「我是誰」有許多種回答：職業、身分、關係、期待。惠明問答從另一個角度追問本來面目，讓既有自我描述成為觀照的素材，而不是要找出一個人格測驗的答案。",
   "steps": [
     {
       "node": "no-self",
-      "note": "列出平常用來定義自己的條件，看看哪些在變。"
+      "note": "讀無我時不等於否定人的存在與價值。"
     },
     {
       "node": "buddhanature",
-      "note": "辨析成佛可能性與固定自我是否必然相同。"
+      "note": "佛性思想另有不同文本脈絡。"
     },
     {
       "node": "awakening",
-      "note": "區分知道一個道理與實際體會。"
+      "note": "不把見性當心理分類或一次性測驗。"
     },
     {
       "node": "huineng",
-      "note": "從壇經的版本脈絡理解慧能所說的心性。"
+      "note": "由惠明問答及宗寶本版本進入。"
     },
     {
       "node": "no-thought",
-      "note": "念起時先看見，不必消滅它，也不必追隨。"
+      "note": "無念不是壓制念頭。"
     }
   ],
+  "exhibit": {
+    "cover": "asset-hero-05-enso",
+    "line": "不急著替自己取一個名字。",
+    "question": "除了你對自己的描述，此刻還有什麼？",
+    "experiences": [
+      {
+        "to": "master",
+        "text": "也可以不回答，坐一會兒。"
+      }
+    ],
+    "offline": "寫下一個此刻的自我描述；看看它是否能涵蓋所有經驗，寫完可不保存。"
+  },
   "reviewStatus": "draft_pending_primary_check",
   "provenance": [
-    "diandian-seed-0.2"
-  ]
+    "diandian-seed-0.2",
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
 }
