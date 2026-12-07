@@ -1,0 +1,112 @@
+// 畫與故事（路徑 #/koans；決策 E98）。2026-12-07 上線二十件（賽門：「先上線」），同日他要求移除〈趙州狗子〉〈南泉斬貓〉，現在十八件。
+// 原本是「公案六作」；二十件不全是公案，所以照來源性質分組，每組一行說明它是什麼、可信到哪裡。
+// 頁名、分組與說明文字是 Claude Code 暫定的（賽門：「你先用相同原則判斷看看」），依點點給每件的 type 與她的界線
+// （十牛圖是圖頌、維摩詰是佛典敘事、〈言與無言〉是當代策展，都不稱公案；傳承敘事不當實錄）。待點點覆核。
+// 標籤（主題、人物、出處）也是 Claude Code 的草稿，同樣待點點覆核；主題是一種讀法，不是定論。
+// 有卡的作品標題連到卡片；其餘站上還沒有卡，先只在這一頁。畫面不加編號。
+import { href } from '../router.js';
+import { h, view } from '../ui/dom.js';
+import { usableWorks, workPiece } from './work-piece.js';
+
+export const WORK_GROUPS = [
+  { id: 'koan', title: '禪門公案與問答', note: '禪籍裡記下來的師徒問答與上堂的話。這些本子多是後人編集的；這裡讀的是禪門怎麼傳這些話，不是現場錄音。' },
+  { id: 'lineage', title: '祖師傳承的故事', note: '達摩、惠能、迦葉的這幾個故事很有名，但都是後世禪門講述自己來歷時的敘事，不能當作當時的實錄。' },
+  { id: 'oxherding', title: '十牛圖', note: '宋代以來，用牧牛的十幅圖來說修行的一個傳統；不是某一次真實的問答。這裡取頭尾兩幅，重新構圖。' },
+  { id: 'sutra', title: '佛典裡的一段', note: '出自大乘經典《維摩詰所說經》，是經典的敘事，不是禪師的公案。' },
+  { id: 'editorial', title: '參參的當代策展', note: '不是古代的故事，也不是哪一次歷史上的會面。是參參把兩種思想放在一起看的一件作品，內容還在研究中。' },
+];
+
+// 標籤（賽門 2026-12-07：多重標注）：一件可以有好幾個。三個面向——主題、人物、出處；來源性質就是上面的分組。
+// 只用來在這一頁篩選瀏覽，不代替作品與卡片的關聯。標籤值是清單裡寫死的，沒有訪客輸入，也不進網址。
+export const TAG_FACETS = [
+  { id: 'themes', title: '主題' },
+  { id: 'people', title: '人物' },
+  { id: 'source', title: '出處' },
+];
+export const tagsOf = (work, facet) => [work?.tags?.[facet]].flat().filter((t) => typeof t === 'string' && t);
+/** 每個面向有哪些標籤、各幾件；件數多的在前，同數照出現的先後。 */
+export function tagCounts(works) {
+  return TAG_FACETS.map((facet) => {
+    const count = new Map();
+    for (const w of works) for (const t of tagsOf(w, facet.id)) count.set(t, (count.get(t) ?? 0) + 1);
+    return { ...facet, tags: [...count].sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })) };
+  }).filter((f) => f.tags.length);
+}
+export const hasTag = (work, pick) => !pick || tagsOf(work, pick.facet).includes(pick.name);
+
+const piece = (w) =>
+  workPiece(w, {
+    heading: h(
+      'div',
+      { class: 'work-piece__head' },
+      h('h3', { class: 'work-piece__title' }, w.node ? h('a', { href: href(`card/${w.node}`) }, w.name ?? '作品') : (w.name ?? '作品')),
+      w.type && h('p', { class: 'work-piece__type small muted' }, w.type),
+      TAG_FACETS.some((f) => tagsOf(w, f.id).length) && h('p', { class: 'work-piece__tags small muted' }, TAG_FACETS.flatMap((f) => tagsOf(w, f.id)).join('・')),
+    ),
+  });
+
+export async function koanWorks(ctx) {
+  const works = usableWorks(ctx.visuals ? await ctx.visuals() : null);
+  const known = new Set(WORK_GROUPS.map((g) => g.id));
+  // 舊清單（沒有 group）配新程式時：全部照原順序排在第一組下面，不整頁空白
+  const of = (g, i) => works.filter((w) => (known.has(w.group) ? w.group === g.id : i === 0));
+  const groups = WORK_GROUPS.map((g, i) => {
+    const items = of(g, i).map((w) => ({ w, el: piece(w) }));
+    return { items, el: items.length ? h('section', { class: 'work-group', 'aria-labelledby': `work-group-${g.id}` }, h('h2', { class: 'work-group__title', id: `work-group-${g.id}` }, g.title), h('p', { class: 'work-group__note muted' }, g.note), items.map((x) => x.el)) : null };
+  }).filter((g) => g.el);
+
+  // 標籤篩選：一次選一個；再點一次或按「看全部」就回到全部。沒有符合的組整組收起。
+  let pick = null;
+  const buttons = [];
+  const status = h('p', { class: 'work-filter__status small muted', role: 'status' });
+  const apply = () => {
+    let shown = 0;
+    for (const g of groups) {
+      let any = false;
+      for (const { w, el } of g.items) {
+        const on = hasTag(w, pick);
+        el.hidden = !on;
+        any ||= on;
+        if (on) shown += 1;
+      }
+      g.el.hidden = !any;
+    }
+    for (const b of buttons) b.el.setAttribute('aria-pressed', String(!!pick && pick.facet === b.facet && pick.name === b.name));
+    status.replaceChildren(...(pick ? [`「${pick.name}」${shown} 幅　`, h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
+  };
+  const facets = tagCounts(works);
+  const filter = facets.length
+    ? h(
+        'section',
+        { class: 'work-filter', 'aria-label': '用標籤看' },
+        // 主題直接看得到；人物與出處收著，要用再打開（不讓標籤佔掉整個畫面）
+        facets.slice(0, 1).map(row),
+        facets.length > 1 && h('details', { class: 'work-filter__more' }, h('summary', null, facets.slice(1).map((x) => x.title).join('、')), facets.slice(1).map(row)),
+        status,
+      )
+    : null;
+  function row(f) {
+    return (
+          h(
+            'div',
+            { class: 'work-filter__row' },
+            h('span', { class: 'work-filter__name small muted' }, f.title),
+            h('div', { class: 'chips' }, f.tags.map((t) => {
+              const el = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onClick: () => { pick = pick && pick.facet === f.id && pick.name === t.name ? null : { facet: f.id, name: t.name }; apply(); } }, t.name, h('small', null, String(t.n)));
+              buttons.push({ el, facet: f.id, name: t.name });
+              return el;
+            })),
+          )
+    );
+  }
+
+  return view(
+    'koan-works',
+    '畫與故事',
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
+    h('h1', { class: 'page-title' }, '畫與故事'),
+    h('p', { class: 'lede' }, '十八件，各一幅畫、一段故事。畫是參參的創作試作，文字是轉述，都還是草稿。'),
+    filter,
+    works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
+  );
+}
