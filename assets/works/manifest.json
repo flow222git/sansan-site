@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」首批三件（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；點點尚未審定，可再換成她的正式畫作。node 是這件作品所在的公案卡。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。",
   "version": 1,
   "assets": [
     {
@@ -93,7 +93,73 @@
         ],
         "more": "三個人的位置並不一樣，趙州卻沒有順著「到過」與「未到」去分別回答。茶是眼前之物，還是另一種接引？這裡不替讀者決定。畫中的人物與茶碗是當代藝術構圖，不是史實場景重建。",
         "sourceNote": "公案卡為 needs_review。已記《四家錄》卷三（兩位來客）、《宗門統要正續集》卷五及《續集宗門統要》卷四（含院主問答）；分傳本呈現，不拼接為一段原文。《祖堂集》《古尊宿語錄》尚未逐字核對。"
-      }
+      },
+      "name": "吃茶去"
+    },
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "id": "work-02-linji-shout",
+      "kind": "work",
+      "title": "02 臨濟一喝",
+      "node": null,
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "朱砂枯筆",
+      "concept": "不畫怒容，只有一筆。出聲的人和聽的人都很小。",
+      "alt": "一筆朱砂色的枯筆從左下掃到右上，筆頭濃、筆尾散成飛白與點；左下一個很小的坐著的人，右下一個很小的站著的人，身子微微後仰。",
+      "palette": [
+        {
+          "name": "素紙",
+          "hex": "#e6dfd0"
+        },
+        {
+          "name": "朱砂",
+          "hex": "#b2381f"
+        },
+        {
+          "name": "墨",
+          "hex": "#22211e"
+        },
+        {
+          "name": "深朱",
+          "hex": "#8a2414"
+        }
+      ],
+      "motion": null,
+      "category": "illustration",
+      "file": "assets/works/work-02-linji-shout.svg",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482317427",
+        "copyStatus": "drafted",
+        "line": "問話才出口，忽然聽見一聲喝。",
+        "story": [
+          "一位僧人向臨濟請問佛法的大意。臨濟沒有鋪陳道理，便是一聲喝。僧人禮拜，臨濟接著評了這個問話的人。",
+          "一問、一喝、一拜，事情似乎很快就過去了。那聲喝究竟在對誰說話？又打斷了什麼？"
+        ],
+        "more": "臨濟的「喝」並不等於責罵，更不是把聲音放大就能教禪。這是一種在師徒相遇中發生的問答方式，必須連同對方如何回應一起讀，不能只把「喝」當作視覺特效。",
+        "sourceNote": "《臨濟錄》卷首上堂，王常侍請法會「僧問如何是佛法大意，師便喝」一段。目前未回核 CBETA 原版與異文；故事據可查網路轉錄改寫，仍需學理校核。建新卡前先查重。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/臨濟錄"
+        ]
+      },
+      "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
+      "label": "參參原創藝術・創作試作",
+      "motionNote": "建議不動。",
+      "name": "臨濟一喝"
     },
     {
       "author": "Claude Code／參參",
@@ -188,7 +254,82 @@
         ],
         "more": "「庭前柏樹子」不是植物知識問答，也不能簡化成「去看大自然就能開悟」。作品讓柏樹佔去大部分畫面，是參參對「被指向的眼前」所做的藝術詮釋，而非趙州當時庭院的歷史復原。",
         "sourceNote": "公案卡有《無門關》第三十七則與原文短句，狀態 draft_pending_primary_check。較長的追問段未核，不當作已核引文。"
-      }
+      },
+      "name": "庭前柏樹子"
+    },
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "id": "work-04-bodhidharma-calm",
+      "kind": "work",
+      "title": "04 達摩安心",
+      "node": null,
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "焦墨塊面",
+      "concept": "洞裡的暗佔大半。一坐一立，中間隔著那塊光；站著的人影子先進了洞。",
+      "alt": "畫面大半是洞裡的暗。偏右是洞口的一塊光，外面下著雪。洞裡一人背對著我們面壁而坐；洞口站著一人，影子拖進洞裡。",
+      "palette": [
+        {
+          "name": "焦墨",
+          "hex": "#1b1613"
+        },
+        {
+          "name": "暗褐",
+          "hex": "#3a2d22"
+        },
+        {
+          "name": "赭黃",
+          "hex": "#dccba2"
+        },
+        {
+          "name": "雪白",
+          "hex": "#f4f0e6"
+        },
+        {
+          "name": "岩紋",
+          "hex": "#5a4735"
+        },
+        {
+          "name": "遠山",
+          "hex": "#c2b28a"
+        }
+      ],
+      "motion": null,
+      "category": "illustration",
+      "file": "assets/works/work-04-bodhidharma-calm.svg",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482317427",
+        "copyStatus": "drafted",
+        "line": "想安一顆心，卻找不到那顆心。",
+        "story": [
+          "慧可向達摩求安心。達摩沒有先給他方法，反而要他把那顆不安的心拿出來。",
+          "慧可尋覓，卻說找不到。達摩回答：心，已經為你安好了。",
+          "這場問答沒有拿出一件可以看見、可以握住的東西。"
+        ],
+        "more": "求安心的故事在後世禪門傳承中很著名；它不應被寫成「有煩惱的人只要想一想，病就好了」的心理處方。畫中的洞穴與人物是依傳統敘事創作；相關立雪、斷臂故事不可為戲劇效果無條件當成歷史事實。",
+        "sourceNote": "需在《景德傳燈錄》達摩／慧可相關段逐行確認 locator 與版本。目前是來源線索支持的草稿，不得標 verified。",
+        "sources": [
+          "https://old.ddc.shengyen.org/mobile/text/04-04/184.php"
+        ]
+      },
+      "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
+      "label": "參參原創藝術・創作試作",
+      "motionNote": "建議：洞口的雪慢慢落。尚未實作。",
+      "name": "達摩安心"
     },
     {
       "author": "Claude Code／參參",
@@ -265,7 +406,83 @@
         ],
         "more": "故事往下還有牛與車的譬喻。它所碰觸的不只是「坐」這個姿勢，而是修行和期待成果之間的關係；不能把這則寫成「禪宗反對坐禪」。畫中磨磚的人與坐禪的人要能同時成立，而不是只有磨磚者一個人。",
         "sourceNote": "公案卡已核對《景德傳燈錄》卷五 T51n2076_p0240c18–28，並列出明本相關異文；這裡是轉述。整張卡仍是 draft。"
-      }
+      },
+      "name": "磨磚作鏡"
+    },
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "id": "work-06-wind-banner",
+      "kind": "work",
+      "title": "06 風幡心動",
+      "node": null,
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "靛染",
+      "concept": "只畫幡和廊。風看不見，心不畫。兩個人指著幡，第三個人沒有指。",
+      "alt": "一條靛青色的長幡從左邊的竿子往右下飄，幡身有摺、幡尾捲起。右邊是一排往遠處縮小的丹色廊柱。幡下兩個極小的人各伸手指著幡，廊柱邊另有一人站著。",
+      "palette": [
+        {
+          "name": "灰紙",
+          "hex": "#e4e2da"
+        },
+        {
+          "name": "靛青",
+          "hex": "#284766"
+        },
+        {
+          "name": "深靛",
+          "hex": "#1b3148"
+        },
+        {
+          "name": "丹",
+          "hex": "#8e3b28"
+        },
+        {
+          "name": "灰",
+          "hex": "#8b8d88"
+        },
+        {
+          "name": "淺靛",
+          "hex": "#6f8ba6"
+        }
+      ],
+      "motion": null,
+      "category": "illustration",
+      "file": "assets/works/work-06-wind-banner.svg",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482317427",
+        "copyStatus": "drafted",
+        "line": "風在動，幡在動，還是心在動？",
+        "story": [
+          "寺中一面幡被風吹動。兩位僧人爭論起來：一人說是風動，另一人說是幡動。",
+          "惠能走近，說的卻不是風，也不是幡，而是看著這一切的人的心。",
+          "幡還在風裡，爭論卻被帶往另一個地方。"
+        ],
+        "more": "這不是否認風吹幡動的自然現象，也不宜簡化成「外界都是假的」。作品可以只畫幡、柱與兩個小小的人；不必把心畫成一顆發光的球。",
+        "sourceNote": "《六祖壇經》〈行由品〉風幡段。本輪僅核可見網頁段落，尚未針對敦煌本及其他版本完整校勘，先標 draft。",
+        "sources": [
+          "https://w.ctworld.org.tw/turn/sutra/013.htm",
+          "https://waken.org/translations/han/chan/tanjing/01_xingyou/"
+        ]
+      },
+      "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
+      "label": "參參原創藝術・創作試作",
+      "motionNote": "建議：幡尾輕動（要把幡尾分層）。尚未實作。",
+      "name": "風幡心動"
     }
   ]
 }

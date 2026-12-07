@@ -25,6 +25,7 @@ import { createArtEngine } from './art/engine.js';
 import { createArtworks } from './personal/artworks.js';
 import { watchPhrases, wrapPhrases } from './ui/phrases.js';
 import { buildVisuals } from './visual/for-node.js';
+import { koanWorks } from './views/koan-works.js';
 import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
 
 // 圖像的登錄表與節點對應表：第一次用到時才讀；讀不到就只用內建的素材，頁面照常。
@@ -86,9 +87,9 @@ const ctx = {
   rerender: () => render(),
 };
 
-const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, action, breath, breathe: breath, works: hut, start, rest };
+const VIEWS = { koans: koanWorks, home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, action, breath, breathe: breath, works: hut, start, rest };
 // 遇（隨意相遇、卡片、賞畫）收在「參」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
-const NAV = { wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
+const NAV = { koans: 'paths', wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
 let firstRender = true;
 // 卡片與賞畫亮哪一格跟著來路走（src/views/origin.js）；其他頁照上面的表。
 async function navFor(route) {

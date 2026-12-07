@@ -12,7 +12,7 @@ import { accountsSection, artworkFacts, footprintControl, gardenFacts, templeFac
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
 import { visualForNode } from '../visual/for-node.js';
-import { workMotionLayer } from '../visual/story-motion.js';
+import { usableWorks, workPiece } from './work-piece.js';
 
 /** 網址 ?depth= 可以指定一進來就展開到哪一層（禪徑等處帶過來的連結）。 */
 const DEPTHS = ['short', 'medium', 'deep'];
@@ -70,29 +70,11 @@ async function pathBar(ctx, node, query) {
   );
 }
 
-/**
- * 公案作品（決策 E98）：這則公案有一件獨立的作品時，放在卡片最上面。
- * 圖上一點動靜（茶氣、葉、磚屑）另外疊一層，自己停、沒有按鈕；圖讀不出來時整塊拿掉。
- */
+/** 公案作品（決策 E98）：這則公案有一件獨立的作品時，放在卡片最上面，下面是它的故事。 */
 async function workArt(ctx, node) {
   if (!ctx.visuals) return null;
-  const work = ((await ctx.visuals()).works ?? []).find((w) => w.node === node.id && /^assets\/works\/[a-z0-9-]+\.svg$/.test(w.file ?? ''));
-  if (!work) return null;
-  const figure = h('figure', { class: 'card-page__work' });
-  const frame = h('div', { class: 'card-page__work-frame' }, h('img', { src: work.file, alt: work.alt, width: work.size?.[0], height: work.size?.[1], decoding: 'async', onError: () => figure.remove() }));
-  frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
-  figure.append(frame, h('figcaption', { class: 'small muted' }, work.label ?? '參參原創'));
-  // 故事（點點 2026-12-07 交付）：參參據禪籍的轉述，不是原典引文；標明出處。想多看的人自己展開。
-  const copy = work.copy;
-  if (!Array.isArray(copy?.story) || !copy.story.length) return figure;
-  return h(
-    'section',
-    { class: 'work-piece', 'aria-label': '作品與故事' },
-    figure,
-    h('div', { class: 'work-piece__story' }, copy.story.map((para) => h('p', null, String(para)))),
-    h('p', { class: 'work-piece__credit small muted' }, copy.credit ?? '參參轉述'),
-    copy.more && h('details', { class: 'work-piece__more' }, h('summary', null, '再讀一層'), h('p', null, String(copy.more)), copy.sourceNote && h('p', { class: 'small muted' }, `來源狀態：${copy.sourceNote}`)),
-  );
+  const work = usableWorks(await ctx.visuals()).find((w) => w.node === node.id);
+  return work ? workPiece(work) : null;
 }
 
 async function cardArt(ctx, node, query) {

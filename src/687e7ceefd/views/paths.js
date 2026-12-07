@@ -53,6 +53,8 @@ export async function paths(ctx) {
         ),
       ),
     ),
+    // 公案六作（決策 E98）：六則公案各一幅畫、一段故事
+    h('p', { class: 'exhibits-koans' }, h('a', { href: href('koans') }, '公案六作'), h('span', { class: 'small muted' }, '　六則公案，各一幅畫、一段故事')),
     // 參只放展覽（決策 E71）：沒有說明文字，也不再從這裡連去「遇」。遇的網址還在。
     others.length > 0 &&
       h(
