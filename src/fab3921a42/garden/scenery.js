@@ -271,6 +271,32 @@ export function planks({ base, line }) {
       c.bezierCurveTo(gx + 6, from + 150, gx - 6, from + 300, gx + 2, from + 380 + rand() * 120);
       c.stroke();
     }
+    // 細木理：更細、更多，長短不一
+    c.lineWidth = 0.9;
+    for (let k = 0; k < 7; k += 1) {
+      const gx = x + 22 + rand() * 220;
+      const from = rand() * 900;
+      const len = 90 + rand() * 260;
+      c.beginPath();
+      c.moveTo(gx, from);
+      c.bezierCurveTo(gx + 3, from + len * 0.3, gx - 3, from + len * 0.7, gx + 1, from + len);
+      c.stroke();
+    }
+    // 節眼：一兩圈小橢圓，木理繞著它走
+    if (rand() < 0.7) {
+      const kx = x + 60 + rand() * 140;
+      const ky = 80 + rand() * 860;
+      c.lineWidth = 1.2;
+      for (const r of [5, 10, 16]) {
+        c.beginPath();
+        c.ellipse(kx, ky, r * 0.55, r * 1.5, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.fillStyle = line;
+      c.beginPath();
+      c.ellipse(kx, ky, 1.6, 3.4, 0, 0, Math.PI * 2);
+      c.fill();
+    }
     // 接縫：這塊板在這裡接下一塊
     if (rand() < 0.6) {
       const jy = 120 + rand() * 780;
@@ -279,6 +305,13 @@ export function planks({ base, line }) {
       c.moveTo(x + 4, jy);
       c.lineTo(x + 260, jy);
       c.stroke();
+      // 接縫兩邊的釘頭
+      c.fillStyle = line;
+      for (const [nx, ny] of [[40, -16], [222, -16], [40, 16], [222, 16]]) {
+        c.beginPath();
+        c.arc(x + nx, jy + ny, 3.2, 0, Math.PI * 2);
+        c.fill();
+      }
     }
   }
   return canvas;
@@ -300,6 +333,41 @@ export function strata({ base, line }) {
     c.lineTo(512, y);
     c.stroke();
   }
+  // 土裡的細砂（點）與稻草（短筆）
+  c.setLineDash([]);
+  c.fillStyle = line;
+  for (let i = 0; i < 260; i += 1) c.fillRect(rand() * 512, rand() * 256, 1.4, 1.1);
+  c.lineWidth = 1;
+  for (let i = 0; i < 70; i += 1) {
+    const x = rand() * 500;
+    const y = rand() * 250;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + 5 + rand() * 9, y + (rand() - 0.5) * 3);
+    c.stroke();
+  }
+  return canvas;
+}
+
+/** 牆頂的一排瓦當：一張是一個圓瓦頭，圓裡一圈、中間一點；瓦與瓦之間一道縫。重複鋪。 */
+export function tiles({ base, line }) {
+  const { canvas, c } = sheet(104, 48);
+  c.fillStyle = base;
+  c.fillRect(0, 0, 104, 48);
+  c.strokeStyle = line;
+  c.fillStyle = line;
+  c.lineWidth = 3;
+  c.beginPath();
+  c.arc(52, 24, 17, 0, Math.PI * 2);
+  c.stroke();
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(52, 24, 9, 0, Math.PI * 2);
+  c.stroke();
+  c.beginPath();
+  c.arc(52, 24, 3, 0, Math.PI * 2);
+  c.fill();
+  c.fillRect(0, 0, 2.5, 48);
   return canvas;
 }
 

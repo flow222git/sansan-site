@@ -7,6 +7,7 @@ import { href } from '../router.js';
 import { h, notFound, typeLabel, view } from '../ui/dom.js';
 import { ownArt, relatedWorks } from '../visual/related-works.js';
 import { artFrame, artSize } from './art-frame.js';
+import { carry } from './origin.js';
 
 export async function gaze(ctx, route) {
   const node = await ctx.repo.getNode(route.params.id);
@@ -45,7 +46,7 @@ export async function gaze(ctx, route) {
     h(
       'div',
       { class: 'btn-row gaze__actions' },
-      h('a', { class: 'btn btn--primary', href: href(`card/${node.id}`), 'aria-label': `看它在說什麼：${node.title}` }, '看它在說什麼'),
+      h('a', { class: 'btn btn--primary', href: href(`card/${node.id}`, carry(route.query)), 'aria-label': `看它在說什麼：${node.title}` }, '看它在說什麼'),
       h('a', { class: 'btn btn--plain', href: href('pick', { at: node.id }) }, '在這裡拾一則'),
     ),
     h(
@@ -63,7 +64,7 @@ export async function gaze(ctx, route) {
                   null,
                   h(
                     'a',
-                    { href: href(`art/${w.node.id}`), 'aria-label': `${verb(w.node)}：${w.node.title}（${w.label}）` },
+                    { href: href(`art/${w.node.id}`, carry(route.query)), 'aria-label': `${verb(w.node)}：${w.node.title}（${w.label}）` },
                     artFrame(w.visual, h('img', { src: w.visual.asset.source.path, alt: '', ...artSize(w.visual, { w: 300, h: 200 }), loading: 'lazy', decoding: 'async' })),
                     h('span', { class: 'gaze__list-title' }, w.node.title),
                   ),

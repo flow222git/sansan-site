@@ -10,6 +10,7 @@ import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
 import { artFrame } from './art-frame.js';
+import { FROM_VISIT } from './origin.js';
 
 const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).join('・');
 
@@ -17,8 +18,8 @@ const place = (t) => [COUNTRIES[t.country], t.region, t.city].filter(Boolean).jo
 const LIST_NOTE = '寺院與庭園的圖是策展示意，不是實景。開放時間請以各寺官網為準。';
 /** 前段先引介的寺院（點點 2026-12-07 建議的三座）。不在資料裡的略過。完整清單在後面。 */
 export const INTRO_TEMPLES = ['temple-nongchan', 'temple-chungtai', 'temple-yunlai'];
-/** 前段先引介幾座庭園（照資料的順序取前幾座，沒有另外挑）。 */
-export const INTRO_GARDENS = 3;
+/** 前段先引介的庭園（點點 2026-12-07 的策展選擇）：石群與留白、植栽與遠景、狹長空間的流向。用固定的 ID 取，不在資料裡的略過。完整清單在後面。 */
+export const INTRO_GARDENS = ['garden-ryoanji-hojo', 'garden-shodenji', 'garden-daisenin-shoin'];
 
 /** 清單裡的一張圖。替代文字留空：旁邊就是這一座的名稱與解說，圖的性質由「策展示意」標明。讀不出來時整塊拿掉。 */
 function itemArt(visual) {
@@ -36,7 +37,7 @@ function templeItem(entry, { parent, visited, extra, art } = {}) {
     null,
     h(
       'a',
-      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${entry.id}`) },
+      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${entry.id}`, FROM_VISIT) },
       itemArt(art),
       h(
         'span',
@@ -143,7 +144,7 @@ function gardenItem(g, art) {
     null,
     h(
       'a',
-      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${g.id}`) },
+      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${g.id}`, FROM_VISIT) },
       itemArt(art),
       h(
         'span',
@@ -189,7 +190,7 @@ function workItem(w, art) {
     null,
     h(
       'a',
-      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${w.id}`) },
+      { class: art ? 'node-item node-item--art' : 'node-item', href: href(`card/${w.id}`, FROM_VISIT) },
       itemArt(art),
       h(
         'span',
@@ -210,9 +211,10 @@ async function front(ctx, { at }) {
   const works = (await ctx.repo.listNodes({ type: 'artwork' })).sort((a, b) => (a.artwork.order ?? 99) - (b.artwork.order ?? 99));
   const byId = new Map(allTemples.map((t) => [t.id, t]));
   const temples = INTRO_TEMPLES.map((id) => byId.get(id)).filter(Boolean);
-  const gardens = allGardens.slice(0, INTRO_GARDENS);
+  const gardenById = new Map(allGardens.map((g) => [g.id, g]));
+  const gardens = INTRO_GARDENS.map((id) => gardenById.get(id)).filter(Boolean);
   const brief = (items, meta) =>
-    h('ul', { class: 'visit__brief', role: 'list' }, items.map((n) => h('li', null, h('a', { href: href(`card/${n.id}`) }, n.title), h('span', { class: 'small muted' }, meta(n)))));
+    h('ul', { class: 'visit__brief', role: 'list' }, items.map((n) => h('li', null, h('a', { href: href(`card/${n.id}`, FROM_VISIT) }, n.title), h('span', { class: 'small muted' }, meta(n)))));
   const block = (key, title, ...children) => h('section', { class: `visit__block visit__block--${key}`, 'aria-labelledby': `visit-${key}` }, h('h2', { class: 'section-title', id: `visit-${key}`, tabindex: '-1', 'data-return-focus': at === key ? '' : null }, title), children);
   return h(
     'div',
@@ -234,11 +236,20 @@ async function front(ctx, { at }) {
 export async function temples(ctx, route) {
   const atGardens = route.params.tab === 'gardens';
   const atList = route.params.tab === 'list';
-  return view(
+  // 頁內連結（點點 2026-12-07）：手機上前段很長，先給三個去處。連到的是同一頁的三段。
+  const jump = h(
+    'nav',
+    { class: 'visit__jump', 'aria-label': '這一頁的三段' },
+    h('a', { href: href('temples/list') }, '寺院與建築'),
+    h('a', { href: href('temples/gardens') }, '庭園'),
+    h('a', { href: href('temples/works') }, '書畫與器物'),
+  );
+  const page = view(
     'temples',
     atGardens ? '枯山水・訪' : route.params.tab === 'works' ? '書畫與器物・訪' : '訪',
     h('h1', { class: 'page-title' }, '訪'),
     h('p', { class: 'lede' }, '沿著寺院、庭園、書畫與器物，慢慢走近禪。'),
+    jump,
     await front(ctx, { at: route.params.tab === 'works' ? 'works' : null }),
     h('h2', { class: 'section-title', id: 'temples-list', tabindex: '-1', 'data-return-focus': atList ? '' : null }, '全部的寺院'),
     await catalog(ctx, route),
@@ -247,4 +258,7 @@ export async function temples(ctx, route) {
     // 整頁說一次：介紹是草稿、圖是示意。
     h('p', { class: 'small muted node-list__note' }, LIST_NOTE, '石組的寓意屬於詮釋，卡片上會標成「傳說」或「策展詮釋」。'),
   );
+  // 直接開 #/temples/list、gardens、works（不是從站內點過來）也要落在那一段：告訴 main.js 第一次畫也要定位。
+  if (route.params.tab) page.dataset.land = '1';
+  return page;
 }

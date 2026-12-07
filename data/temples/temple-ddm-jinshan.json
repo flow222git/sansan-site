@@ -2,18 +2,28 @@
   "id": "temple-ddm-jinshan",
   "type": "temple",
   "title": "法鼓山金山",
-  "summary": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
+  "summary": "聖嚴法師承繼臨濟與曹洞兩系，並在這裡整合禪法、開展佛教教育。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "內政部宗教文化地圖・法鼓山",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://taiwangods.moi.gov.tw/Religious_Culture/html/Landscape/1_0011.aspx?i=19",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
-    "medium": "法鼓山世界佛教教育園區位於新北市金山區，聖嚴法師於 1989 年覓得此地，2005 年落成開山。聖嚴法師同時承接臨濟與曹洞兩系的法脈，並在晚年立「中華禪法鼓宗」。園區的建築以灰、白、木色為主，刻意不用鮮豔的彩繪。",
-    "deep": ""
+    "short": "聖嚴法師承繼臨濟與曹洞兩系，並在這裡整合禪法、開展佛教教育。",
+    "medium": "1989年取得基地後，1996年設置地宮，用來保存佛教文物，並於2005年正式開山。聖嚴法師承繼臨濟與曹洞兩系，整合兩系禪法，開展佛教教育。",
+    "deep": "【參參策展引導】比較農禪寺的地方性起源與金山園區的教育尺度。沿著山勢觀察建築與自然的關係，思考修行如何從個人延伸到共同生活。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -21,10 +31,10 @@
     "region": "新北",
     "city": "新北市金山區",
     "school": "中華禪法鼓宗",
-    "lineage": "承臨濟、曹洞兩系法脈",
+    "lineage": "聖嚴承臨濟、曹洞兩系",
     "mountainName": null,
     "founded": {
-      "text": "1989 年覓地，2005 年落成開山，聖嚴法師創辦",
+      "text": "1989取得基地，2005正式開山。",
       "year": 2005
     },
     "coordinates": {
@@ -32,7 +42,7 @@
       "lng": 121.615,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": "https://fagushan.ddm.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -46,25 +56,34 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "依山勢配置、素樸的建築群"
+        "text": "山地教育園區與地宮"
       },
       {
         "kind": "practice",
-        "text": "禪修教育"
-      },
-      {
-        "kind": "art",
-        "text": "法華鐘"
+        "text": "禪修與佛教教育"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "historical_research",
+      "title": "內政部宗教文化地圖・法鼓山",
+      "text": "1996設地宮保存佛教文物；聖嚴整合兩系禪法，開展佛教教育。",
+      "source": "https://taiwangods.moi.gov.tw/Religious_Culture/html/Landscape/1_0011.aspx?i=19（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "山林中的教育道場",
+      "text": "比較農禪寺的地方性起源與金山園區的教育尺度。沿著山勢觀察建築與自然的關係，思考修行如何從個人延伸到共同生活。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

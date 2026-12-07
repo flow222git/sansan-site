@@ -2,18 +2,37 @@
   "id": "temple-yunlai",
   "type": "temple",
   "title": "雲來寺",
-  "summary": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
+  "summary": "這處法鼓山道場服務社區的學佛與共修，建築結合現代與傳統形式。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "法鼓山・雲來寺啟用報導",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://dws.ddm.org.tw/default-ddmtw/xmnews/cont?sid=0L242577282492937976&xsmsid=0K297353878952538129",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "法鼓全集・2006年譜",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://ddc.shengyen.org/?doc=11-02-082",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
-    "medium": "候選名單只寫「雲來寺」，這裡暫時理解為台北市北投區的法鼓山雲來寺，請點點確認。雲來寺是法鼓山各事業體辦公與共修的地方，建築是一棟都市裡的大樓，與山上的道場很不一樣。創建年代與細節待補。",
-    "deep": ""
+    "short": "這處法鼓山道場服務社區的學佛與共修，建築結合現代與傳統形式。",
+    "medium": "這處法鼓山道場歷經十年建設，於2006年10月7日正式啟用。建築地上七層、地下二層，兼具現代與傳統形式，服務社區的學佛與共修。\n\n依聖嚴法師的記述，這裡原稱「新農禪寺」，後改名為「雲來寺」，並成為台北行政中心。",
+    "deep": "【參參策展引導】走出寺院仍是街道。觀察安靜是否一定依賴遠離城市，將參訪時的注意力帶回通勤與日常互動。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -21,15 +40,18 @@
     "region": "台北",
     "city": "台北市北投區",
     "school": "中華禪法鼓宗",
-    "lineage": null,
+    "lineage": "法鼓山道場",
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "2006年10月7日正式啟用。",
+      "year": 2006
+    },
     "coordinates": {
       "lat": 25.13,
       "lng": 121.5,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": "https://yunlai.ddm.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -42,18 +64,41 @@
     },
     "features": [
       {
+        "kind": "architecture",
+        "text": "都市多層寺院"
+      },
+      {
         "kind": "practice",
-        "text": "法鼓山的共修道場與行政中心"
+        "text": "社區學佛共修"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "temple_statement",
+      "title": "法鼓山・雲來寺啟用報導",
+      "text": "歷經十年建設；地上七層地下二層，兼具現代與傳統形式，服務社區學佛共修。",
+      "source": "https://dws.ddm.org.tw/default-ddmtw/xmnews/cont?sid=0L242577282492937976&xsmsid=0K297353878952538129（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "temple_statement",
+      "title": "法鼓全集・2006年譜",
+      "text": "聖嚴記述原稱新農禪寺，後改名雲來寺，並成為台北行政中心。",
+      "source": "https://ddc.shengyen.org/?doc=11-02-082（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "都市裡的禪",
+      "text": "走出寺院仍是街道。觀察安靜是否一定依賴遠離城市，將參訪時的注意力帶回通勤與日常互動。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

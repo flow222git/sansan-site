@@ -2,34 +2,65 @@
   "id": "temple-xiangguang",
   "type": "temple",
   "title": "香光寺",
-  "summary": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
+  "summary": "起源於玉山岩，後來歷經更名與地震後重建。寺方以念佛、禪修與佛教教育介紹自身，並自稱嘉義分院。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "香光寺・緣起",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://xianguan.gaya.org.tw/history/",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "香光尼眾佛學院・創校沿革",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://hkbi.gaya.org.tw/2-4/",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "香光寺・首頁",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://xianguan.gaya.org.tw/",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
-    "medium": "候選名單只寫「香光寺」，這裡暫時理解為嘉義縣竹崎鄉的香光寺，請點點確認是不是這一座。香光寺是香光尼僧團的本山，1980 年代起由悟因法師主持，創辦香光尼眾佛學院，以培養比丘尼與推廣佛學教育為主。它是否適合放在以禪宗為主的尋禪名單裡，也請一併確認。",
-    "deep": ""
+    "short": "起源於玉山岩，後來歷經更名與地震後重建。寺方以念佛、禪修與佛教教育介紹自身，並自稱嘉義分院。",
+    "medium": "道場起源於1876年的玉山岩。1974年心志法師晉山，1975年更名為香光寺；寺院也曾在地震後重建，1979年由悟因法師接任。\n\n殿堂、藏經與講堂支持教育及修行；1980年創辦淨修苑，1981年改稱佛學院。寺方介紹自身的念佛、禪修與佛教教育，並自稱嘉義分院。這裡的介紹沿用寺方對修行與教育的說明，不將其歸入特定禪宗支派。",
+    "deep": "【參參策展引導】從女性僧團的教育歷史理解修行不只有坐禪，也包括學習與共同生活。尊重寺方非觀光導向，參訪前先確認官網。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
     "region": "嘉義",
     "city": "嘉義縣竹崎鄉",
-    "school": null,
-    "lineage": null,
+    "school": "漢傳大乘佛教（香光尼僧團）",
+    "lineage": "心志、悟因法師；不指定禪宗支派",
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "1876玉山岩起源，1974心志晉山，1975更名香光寺。",
+      "year": 1876
+    },
     "coordinates": {
       "lat": 23.5,
       "lng": 120.56,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": "https://xianguan.gaya.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -42,18 +73,47 @@
     },
     "features": [
       {
+        "kind": "architecture",
+        "text": "大殿、講堂與教育空間"
+      },
+      {
         "kind": "practice",
-        "text": "尼眾僧伽教育"
+        "text": "尼眾教育、禪修與念佛"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "temple_statement",
+      "title": "香光寺・緣起",
+      "text": "地震後重建，1979悟因接任；殿堂、藏經與講堂支持教育及修行。",
+      "source": "https://xianguan.gaya.org.tw/history/（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "temple_statement",
+      "title": "香光尼眾佛學院・創校沿革",
+      "text": "1980創淨修苑，1981改稱佛學院。",
+      "source": "https://hkbi.gaya.org.tw/2-4/（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "temple_statement",
+      "title": "香光寺・首頁",
+      "text": "寺方介紹念佛、禪修與佛教教育，並自稱嘉義分院。",
+      "source": "https://xianguan.gaya.org.tw/（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "解行並進",
+      "text": "從女性僧團的教育歷史理解修行不只有坐禪，也包括學習與共同生活。尊重寺方非觀光導向，參訪前先確認官網。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

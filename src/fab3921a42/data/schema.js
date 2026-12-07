@@ -109,6 +109,8 @@ export const VERIFICATION_SCOPES = {
   bibliographic_record_only: '僅保留書目紀錄（未回讀原文）',
   collection_and_case_locator_only: '僅確認所屬集與則數',
   primary_locator_pending: '原典位置待核',
+  // 台灣八寺（Issue #3）：只對過檢索時看得到的網頁段落，沒有讀完全文，也沒有回到原始史料。
+  web_excerpt_only: '僅核對檢索可見的網頁段落（未讀全文）',
   // 館藏作品：只對過館方的作品頁、開放資料與影像權利；作品的藝術史解說沒有查。
   museum_record_and_image_rights_only: '僅核對館方著錄與圖像權利',
 };

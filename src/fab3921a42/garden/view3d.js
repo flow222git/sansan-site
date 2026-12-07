@@ -107,6 +107,29 @@ function groundCanvas(garden, c, K) {
     ctx.fill();
   }
 
+  // 庭外：一撮一撮的短草（三筆）
+  ctx.strokeStyle = c.snow ? (c.mono ? c.ink : c.sand) : c.moss;
+  ctx.lineWidth = 0.9;
+  for (let i = 0; i < (c.snow ? 90 : 420); i += 1) {
+    const x = -SIDE + rand() * cw;
+    const y = -BACK + rand() * ch;
+    if (x > -16 && x < W + 16 && y > -16 && y < D + 16) continue;
+    for (const lean of [-2.2, 0, 2.4]) {
+      ctx.beginPath();
+      ctx.moveTo(x + lean * 0.4, y);
+      ctx.lineTo(x + lean, y - 4 - rand() * 3);
+      ctx.stroke();
+    }
+  }
+  // 庭裡：一粒一粒的砂。很小、很疏，近看才看得到。
+  ctx.fillStyle = c.sand;
+  for (let i = 0; i < (c.mono ? 2600 : 5200); i += 1) {
+    const x = 4 + rand() * (W - 8);
+    const y = 4 + rand() * (D - 8);
+    const r = 0.35 + rand() * 0.5;
+    ctx.fillRect(x, y, r * 2, r * 1.4);
+  }
+
   // 砂紋：另畫一層（遇石要挖開），再蓋上來
   const hand = ownSandHand(garden);
   const around = ownSandAround(garden);
@@ -141,10 +164,45 @@ function groundCanvas(garden, c, K) {
   ctx.drawImage(sand.canvas, 0, 0);
   ctx.restore();
 
-  // 庭的邊：一道墨線
+  // 庭的邊：一道墨線，外面排一圈緣石——長短不一，石與石之間留縫，每塊上一兩道鑿痕
   ctx.strokeStyle = c.ink;
   ctx.lineWidth = 4;
   ctx.strokeRect(0, 0, W, D);
+  const kerb = (x, y, w, h) => {
+    ctx.fillStyle = c.wall;
+    ctx.strokeStyle = c.ink;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 2.6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.lineWidth = 0.7;
+    const across = w > h;
+    for (let k = 0; k < 2; k += 1) {
+      const t = 0.2 + rand() * 0.6;
+      ctx.beginPath();
+      if (across) { ctx.moveTo(x + w * t, y + h * 0.3); ctx.lineTo(x + w * t + 5, y + h * 0.7); }
+      else { ctx.moveTo(x + w * 0.3, y + h * t); ctx.lineTo(x + w * 0.7, y + h * t + 5); }
+      ctx.stroke();
+    }
+  };
+  const DEEP = 11;
+  for (const y of [-DEEP - 3, D + 3]) {
+    let x = -DEEP - 3;
+    while (x < W + DEEP) {
+      const len = Math.min(26 + rand() * 30, W + DEEP + 3 - x);
+      kerb(x, y, len - 2.5, DEEP);
+      x += len;
+    }
+  }
+  for (const x of [-DEEP - 3, W + 3]) {
+    let y = 0;
+    while (y < D) {
+      const len = Math.min(26 + rand() * 30, D - y);
+      kerb(x, y + 1, DEEP, len - 2.5);
+      y += len;
+    }
+  }
 
   for (const st of garden.stones) {
     // 苔：石腳下的一片點
@@ -356,11 +414,25 @@ function buildScene(garden, stones, props, renderer) {
     const yaw = group.rotation.y;
     const line = 1.5 / k;
     const parts = isProp(st.shape) ? props.props?.[st.shape]?.parts ?? [] : stones.groups[st.shape]?.parts ?? [];
+    // 面上的刻線：資料裡每一塊可以有幾道（略往外推，才不會陷進面裡）。剪紙沒有刻線。
+    const carve = (part, material) => {
+      if (treat === 'papercut') return;
+      const apex = part.apex ?? [0, 0];
+      for (const groove of part.grooves ?? []) {
+        const points = groove.map((index) => {
+          const [x, y, z] = part.vertices[index];
+          return new THREE.Vector3(x + (x - apex[0]) * 0.03, y + 0.6, z + (z - apex[1]) * 0.03);
+        });
+        group.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(points)), material));
+      }
+    };
     for (const part of parts) {
       const geo = geometryOf(part);
       const role = part.role ?? 'body';
       if (role !== 'body' && role !== 'leaf') {
         group.add(new THREE.Mesh(keep(geo), role === 'window' ? windowMat : role === 'water' ? waterMat : inkMat));
+        // 墨色的幹上，樹皮是刻白的線
+        if (role === 'trunk') carve(part, cutLine);
         continue;
       }
       const tones = role === 'leaf' ? c.leaf : c.stone;
@@ -370,16 +442,9 @@ function buildScene(garden, stones, props, renderer) {
       } else group.add(new THREE.Mesh(keep(tint(geo, yaw, light, pickers[treat](tones))), painted));
       group.add(new THREE.Mesh(keep(hull(geo, treat === 'papercut' ? line * 2.2 : line)), treat === 'papercut' ? gap : outline));
       geo.dispose();
-      // 石上的刻線：點點的資料裡每塊石有幾道（略往外推，才不會陷進石面）。剪紙沒有刻線。
+      // 石上的刻線：點點的資料裡每塊石有幾道。物件的造形也可以帶。
       if (treat === 'papercut') continue;
-      const apex = part.apex ?? [0, 0];
-      for (const groove of part.grooves ?? []) {
-        const points = groove.map((index) => {
-          const [x, y, z] = part.vertices[index];
-          return new THREE.Vector3(x + (x - apex[0]) * 0.03, y + 0.6, z + (z - apex[1]) * 0.03);
-        });
-        group.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(points)), treat === 'engraving' ? edgeLine : cutLine));
-      }
+      carve(part, treat === 'engraving' ? edgeLine : cutLine);
     }
     scene.add(group);
   }
@@ -396,7 +461,13 @@ function buildScene(garden, stones, props, renderer) {
   scene.add(boards);
   const EAVE = 262;
   const reach = edge - 170; // 簷口伸到庭的上方多遠
-  for (const x of [-620, -210, 210, 620]) box(15, EAVE - FLOOR, 15, x, (EAVE + FLOOR) / 2, edge + 12, inkMat);
+  for (const x of [-620, -210, 210, 620]) {
+    box(15, EAVE - FLOOR, 15, x, (EAVE + FLOOR) / 2, edge + 12, inkMat);
+    box(24, 5, 24, x, FLOOR + 3, edge + 12, flat(c.wall), true); // 柱腳的礎
+    box(21, 7, 21, x, EAVE - 42, edge + 12, inkMat); // 柱頭的斗
+  }
+  // 緣側最外面一根橫框，框上看得到釘頭
+  box(span, 5, 14, 0, FLOOR + 2.6, edge + 7, flat(c.floor), true);
   box(span, 18, 16, 0, EAVE - 30, edge + 12, inkMat); // 柱頂的橫木
   const under = new THREE.Mesh(keep(new THREE.PlaneGeometry(span, 1100)), flat(c.mono ? c.paper : c.wall));
   under.rotation.x = Math.PI / 2;
@@ -412,6 +483,11 @@ function buildScene(garden, stones, props, renderer) {
     box(W + SIDE * 2 + 20, wallH, 20, 0, wallH / 2, back, material, true);
     box(W + SIDE * 2 + 60, 12, 48, 0, wallH + 6, back, inkMat);
     box(W + SIDE * 2 + 60, 8, 14, 0, wallH + 16, back, inkMat);
+    // 牆頂朝庭的那一面：一排瓦當（圓的瓦頭）
+    const tw = W + SIDE * 2 + 60;
+    const tiles = new THREE.Mesh(keep(new THREE.PlaneGeometry(tw, 12)), flat('#ffffff', { map: texture(scenery.tiles({ base: c.ink, line: c.mono ? c.paper : c.wall }), [tw / 26, 1]) }));
+    tiles.position.set(0, wallH + 6, back + 24.3);
+    scene.add(tiles);
     for (const x of [-W / 2 - SIDE, W / 2 + SIDE]) {
       const depth = edge - back;
       box(20, wallH, depth, x, wallH / 2, back + depth / 2, material, true);

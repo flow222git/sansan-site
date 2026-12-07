@@ -2,29 +2,48 @@
   "id": "temple-chungtai",
   "type": "temple",
   "title": "中台禪寺",
-  "summary": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
+  "summary": "殿堂與禪堂兼具宗教、藝術及教育機能，建築由李祖原參與設計。這裡也推動佛學院、精舍與禪修教育。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "中台世界・十周年回顧",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://www.ctworld.org.tw/dialogue/2011/2011-08/10thAnniversary/sub02.htm",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "日月潭國家風景區・中台禪寺",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://www.sunmoonlake.gov.tw/zh-TW/attractions/Attractions?A=20&Id=84",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
-    "medium": "中台禪寺位於南投縣埔里鎮，由惟覺和尚創辦，2001 年落成啟用，建築由李祖原設計，融合了中國寺院與現代高層建築的形式。惟覺和尚出自靈源和尚門下，屬虛雲和尚一系的禪宗法脈。道場以舉辦禪七、設立各地精舍推廣禪修著稱。",
-    "deep": ""
+    "short": "殿堂與禪堂兼具宗教、藝術及教育機能，建築由李祖原參與設計。這裡也推動佛學院、精舍與禪修教育。",
+    "medium": "這處道場由惟覺和尚創辦，1992年開始籌建，1994年奠基，於2001年9月1日啟用。具體的傳承脈絡仍待查核。\n\n建築由李祖原參與設計，殿堂與禪堂兼具宗教、藝術及教育機能。這裡也推動佛學院、精舍與禪修教育。",
+    "deep": "【參參策展引導】大型殿堂帶來的感受不必等同於教義。比較視線向上的空間與坐禪時向內的注意力，理解不同的修習條件。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
     "region": "南投",
     "city": "南投縣埔里鎮",
-    "school": "禪宗（臨濟法脈）",
-    "lineage": null,
+    "school": "禪宗（臨濟法脈待細核）",
+    "lineage": "惟覺和尚創辦；具體傳承待核",
     "mountainName": null,
     "founded": {
-      "text": "2001 年落成啟用，惟覺和尚創辦",
+      "text": "1992籌建，1994奠基，2001年9月1日啟用。",
       "year": 2001
     },
     "coordinates": {
@@ -32,7 +51,7 @@
       "lng": 120.938,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": "https://www.ctworld.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -46,21 +65,44 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "李祖原設計的主體建築"
+        "text": "大型現代伽藍與多層殿堂"
+      },
+      {
+        "kind": "garden",
+        "text": "奇石與植栽"
       },
       {
         "kind": "practice",
-        "text": "禪七與各地精舍的禪修課程"
+        "text": "禪修教育與禪七"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "temple_statement",
+      "title": "中台世界・十周年回顧",
+      "text": "籌建始於1992，並推動佛學院、精舍與禪修教育。",
+      "source": "https://www.ctworld.org.tw/dialogue/2011/2011-08/10thAnniversary/sub02.htm（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "historical_research",
+      "title": "日月潭國家風景區・中台禪寺",
+      "text": "李祖原參與設計，殿堂與禪堂兼具宗教、藝術及教育機能。",
+      "source": "https://www.sunmoonlake.gov.tw/zh-TW/attractions/Attractions?A=20&Id=84（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "莊嚴與次第",
+      "text": "大型殿堂帶來的感受不必等同於教義。比較視線向上的空間與坐禪時向內的注意力，理解不同的修習條件。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

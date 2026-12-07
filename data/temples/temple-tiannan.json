@@ -2,18 +2,28 @@
   "id": "temple-tiannan",
   "type": "temple",
   "title": "天南寺",
-  "summary": "法鼓山在新北三峽的禪修道場。",
+  "summary": "由邱氏家族捐地並提供建設資金，這座法鼓山道場於2009年迎來男眾部進駐。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "天南寺・天南紀事",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://tannan.ddm.org.tw/xchome?xsmsid=0K318595933150745798",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "法鼓山在新北三峽的禪修道場。",
-    "medium": "天南寺位於新北市三峽區，是法鼓山體系裡以禪修為主的分支道場，由信眾捐地興建。建築延續法鼓山素樸的風格，設有禪堂，定期舉辦禪修活動。創建經過與年代待補。",
-    "deep": ""
+    "short": "由邱氏家族捐地並提供建設資金，這座法鼓山道場於2009年迎來男眾部進駐。",
+    "medium": "這座法鼓山道場由邱氏家族捐地並提供建設資金，2003年捐地、2007年動土，2008年大殿安樑，2009年僧團男眾部進駐。另有2010年籌備落成典禮的記載，這項記錄不等於已確認的落成日期。",
+    "deep": "【參參策展引導】把道場理解為長期共同修習的場所，不只是一棟供觀賞的建築。觀察步行、停留與安靜之間的轉換；不進入未開放區域。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -21,15 +31,18 @@
     "region": "新北",
     "city": "新北市三峽區",
     "school": "中華禪法鼓宗",
-    "lineage": null,
+    "lineage": "法鼓山道場",
     "mountainName": null,
-    "founded": null,
+    "founded": {
+      "text": "2003捐地，2007動土，2009僧團進駐；2010落成典禮籌備記載。",
+      "year": null
+    },
     "coordinates": {
       "lat": 24.89,
       "lng": 121.39,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": "https://tannan.ddm.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -42,18 +55,35 @@
     },
     "features": [
       {
+        "kind": "architecture",
+        "text": "山間大殿"
+      },
+      {
         "kind": "practice",
-        "text": "法鼓山的禪修道場"
+        "text": "僧團常住；現行課程待核"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "temple_statement",
+      "title": "天南寺・天南紀事",
+      "text": "邱氏家族捐地及建設資金，2008大殿安樑，2009男眾部進駐。",
+      "source": "https://tannan.ddm.org.tw/xchome?xsmsid=0K318595933150745798（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "山中共住",
+      "text": "把道場理解為長期共同修習的場所，不只是一棟供觀賞的建築。觀察步行、停留與安靜之間的轉換；不進入未開放區域。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

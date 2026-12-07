@@ -2,18 +2,28 @@
   "id": "temple-nongchan",
   "type": "temple",
   "title": "農禪寺",
-  "summary": "法鼓山的發源地。原是東初老人帶弟子耕作的農舍，如今有一座映在水面上的大殿。",
+  "summary": "開山農舍與入慈悲門保留了早期道場的歷史，水月道場則由姚仁喜以水與光組織空間。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "內政部宗教文化地圖・農禪寺",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=130",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "法鼓山的發源地。原是東初老人帶弟子耕作的農舍，如今有一座映在水面上的大殿。",
-    "medium": "農禪寺位於台北市北投區，1975 年由東初老人創建，取「一日不作，一日不食」的農禪家風為名。東初老人圓寂後由聖嚴法師接續，法鼓山的僧團與禪修活動都從這裡開始。2012 年新建的水月道場由姚仁喜設計，大殿前是一方水池，牆面鏤刻《心經》，陽光會把字投進殿內。",
-    "deep": ""
+    "short": "開山農舍與入慈悲門保留了早期道場的歷史，水月道場則由姚仁喜以水與光組織空間。",
+    "medium": "這裡現屬法鼓山，傳承由東初老人延續至聖嚴法師。道場於1971年購地開墾，1975年農舍落成，1977年由聖嚴法師承接。\n\n開山農舍與入慈悲門於2004年登錄為歷史建築。2012年啟用的水月道場，由姚仁喜以水與光組織空間。",
+    "deep": "【參參策展引導】先看舊農舍，再看水面倒影。勞動與靜坐並非互斥；試著在步行時覺察腳底與呼吸。水月的觀看是參參策展引導，而非證悟的判準。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -21,18 +31,18 @@
     "region": "台北",
     "city": "台北市北投區",
     "school": "中華禪法鼓宗",
-    "lineage": null,
+    "lineage": "東初老人至聖嚴法師；現屬法鼓山",
     "mountainName": null,
     "founded": {
-      "text": "1975 年，東初老人創建",
-      "year": 1975
+      "text": "1971購地開墾，1975農舍落成，1977聖嚴承接。",
+      "year": 1971
     },
     "coordinates": {
-      "lat": 25.1259,
-      "lng": 121.4983,
-      "precision": "approximate",
-      "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "lat": 25.12269,
+      "lng": 121.49583,
+      "precision": "site",
+      "verified": true,
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=130"
     },
     "officialUrl": "https://ncm.ddm.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -46,23 +56,29 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "水月道場（姚仁喜設計，2012）"
+        "text": "開山農舍、入慈悲門、水月道場"
       },
       {
-        "kind": "art",
-        "text": "鏤刻《心經》的牆面"
+        "kind": "garden",
+        "text": "映水池"
       },
       {
         "kind": "practice",
-        "text": "法鼓山的禪修與共修活動"
+        "text": "農禪家風與禪坐共修"
       }
     ]
   },
   "accounts": [
     {
+      "kind": "historical_research",
+      "title": "內政部宗教文化地圖・農禪寺",
+      "text": "開山農舍及入慈悲門於2004年登錄歷史建築；2012年水月道場啟用，姚仁喜以水與光組織空間。",
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=130（2026-12-05 查閱；限所列敘述）"
+    },
+    {
       "kind": "curatorial",
-      "title": "水月道場",
-      "text": "據說聖嚴法師對這座建築的描述只有六個字：「水中月，空中花」。設計者以此發想。這個說法常見於建築介紹，原始出處待查。"
+      "title": "從農作到坐禪",
+      "text": "先看舊農舍，再看水面倒影。勞動與靜坐並非互斥；試著在步行時覺察腳底與呼吸。水月的觀看是參參策展引導，而非證悟的判準。"
     }
   ],
   "relations": [],
@@ -70,7 +86,8 @@
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

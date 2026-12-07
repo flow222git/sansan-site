@@ -12,6 +12,7 @@ import { paths, path } from './views/paths.js';
 import { master } from './views/master.js';
 import { hut } from './views/hut.js';
 import { temples } from './views/temples.js';
+import { cardNav } from './views/origin.js';
 import { garden } from './views/garden.js';
 import { gaze } from './views/gaze.js';
 import { pick } from './views/pick.js';
@@ -88,6 +89,13 @@ const VIEWS = { home, wander, card, art: gaze, paths, path, master, hut, temples
 // 遇（隨意相遇、卡片、賞畫）收在「參」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
 const NAV = { wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
 let firstRender = true;
+// 卡片與賞畫亮哪一格跟著來路走（src/views/origin.js）；其他頁照上面的表。
+async function navFor(route) {
+  if (route.name !== 'card' && route.name !== 'art') return NAV[route.name];
+  let node = null;
+  try { node = await ctx.repo.getNode(route.params.id); } catch { /* 找不到就照預設 */ }
+  return cardNav(route.query, node);
+}
 let renderToken = 0;
 
 async function render() {
@@ -105,14 +113,16 @@ async function render() {
       h('p', { class: 'notice' }, String(error.message ?? error)),
     );
   }
+  const nav = await navFor(route);
   if (token !== renderToken) return; // 期間已換頁
   main.replaceChildren(node);
   document.title = node.dataset.title ? `${node.dataset.title}｜參參` : '參參 SAN SAN';
   for (const a of document.querySelectorAll('[data-nav]')) {
-    if (a.dataset.nav === NAV[route.name]) a.setAttribute('aria-current', 'page');
+    if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  if (!firstRender) {
+  // 第一次畫通常不動捲動與焦點；頁面標了 data-land（直接開某一段的網址）才定位。
+  if (!firstRender || node.dataset.land) {
     const y = Number(node.dataset.scrollY) || 0;
     window.scrollTo(0, y);
     // 圖片載入後版面可能再變動，下一個畫格再對一次位置。
@@ -120,6 +130,8 @@ async function render() {
     // 讓鍵盤與螢幕報讀使用者落在新內容；畫面可以用 data-return-focus 指定回來時該落在哪個控制項。
     const target = node.querySelector('[data-return-focus]');
     if (target) target.focus({ preventScroll: Boolean(y) });
+    // 直接開某一段的網址：把那一段的標題放到畫面上緣
+    if (firstRender && target) target.scrollIntoView();
     else main.focus({ preventScroll: true });
   }
   firstRender = false;

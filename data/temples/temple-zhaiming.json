@@ -2,18 +2,28 @@
   "id": "temple-zhaiming",
   "type": "temple",
   "title": "齋明寺",
-  "summary": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
+  "summary": "從龍華齋教、日本曹洞宗，到1999年由法鼓山承接，寺史呈現了不同時期的信仰傳承。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "內政部宗教文化地圖・大溪齋明寺",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=89",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
-    "medium": "齋明寺位於桃園市大溪區，一般記為清道光年間創建，原是一座奉祀觀音的草庵，後來屢次改建、改名，日治時期歸入曹洞宗。寺院本體是傳統閩南式建築，被指定為古蹟。1999 年起由法鼓山承接，聖嚴法師任住持；其後增建了素色的禪堂與迴廊，與古寺並立。",
-    "deep": ""
+    "short": "從龍華齋教、日本曹洞宗，到1999年由法鼓山承接，寺史呈現了不同時期的信仰傳承。",
+    "medium": "寺院的起源與普陀山佛教有關，性悅曾在草庵供奉觀音。沿革中保留1850年草庵起源的說法，文化資產資料則列1873年創建，這兩種年代記載並存。\n\n其後由歷任居士住持延續龍華齋教，並在日治時期的1937年加入日本曹洞宗。1985年列為古蹟，1999年由聖嚴法師接任，並由法鼓山承接。",
+    "deep": "【參參策展引導】觀看不同年代的建築細節，不把後來的教團身份套回所有歷史。舊與新可以並存；現代增建的設計者與年代另待建築資料核對。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
@@ -21,18 +31,18 @@
     "region": "桃園",
     "city": "桃園市大溪區",
     "school": "中華禪法鼓宗",
-    "lineage": "日治時期屬曹洞宗",
+    "lineage": "普陀山佛教起源、龍華齋教、日治曹洞宗；1999法鼓山承接",
     "mountainName": null,
     "founded": {
-      "text": "一般記為清道光年間（十九世紀中葉）創建；1999 年起由法鼓山承接",
+      "text": "1850草庵起源；文化資產資料列1873創建，兩者並存。",
       "year": null
     },
     "coordinates": {
-      "lat": 24.8876,
-      "lng": 121.277,
-      "precision": "approximate",
-      "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "lat": 24.88912,
+      "lng": 121.27453,
+      "precision": "site",
+      "verified": true,
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=89"
     },
     "officialUrl": "https://jms.ddm.org.tw/",
     "officialUrlCheckedAt": "2026-12-05",
@@ -46,25 +56,34 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "閩南式的古寺本體（古蹟）"
+        "text": "市定古蹟寺廟"
       },
       {
-        "kind": "architecture",
-        "text": "增建的禪堂與迴廊"
-      },
-      {
-        "kind": "practice",
-        "text": "法鼓山的禪修活動"
+        "kind": "art",
+        "text": "齋教與日式圖騰痕跡"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "historical_research",
+      "title": "內政部宗教文化地圖・大溪齋明寺",
+      "text": "性悅草庵奉觀音；歷任居士住持延續齋教，1937加入日本曹洞宗，1985列古蹟，1999聖嚴接任。",
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=89（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "一座寺的多重時間",
+      "text": "觀看不同年代的建築細節，不把後來的教團身份套回所有歷史。舊與新可以並存；現代增建的設計者與年代另待建築資料核對。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

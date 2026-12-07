@@ -6,6 +6,8 @@ import { ARTWORK_KINDS, NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.j
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
 import { artFrame, artSize } from './art-frame.js';
+import { carry } from './origin.js';
+import { placeMotionLayer } from '../visual/place-motion.js';
 import { accountsSection, artworkFacts, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
@@ -67,7 +69,7 @@ async function pathBar(ctx, node, query) {
   );
 }
 
-async function cardArt(ctx, node) {
+async function cardArt(ctx, node, query) {
   if (!ctx.visuals) return null;
   const visual = visualForNode(await ctx.visuals(), node, { dedicatedOnly: true });
   if (!['illustration', 'museum'].includes(visual?.asset.category) || visual.asset.source.type !== 'file') return null;
@@ -84,9 +86,13 @@ async function cardArt(ctx, node) {
         decoding: 'async',
         onError: () => figure.remove(),
       }),
-      { tag: 'a', attrs: { href: href(`art/${node.id}`), 'aria-label': `${visual.museum ? '單獨看這件作品' : '單獨看這幅畫'}：${node.title}` } },
+      { tag: 'a', attrs: { href: href(`art/${node.id}`, carry(query)), 'aria-label': `${visual.museum ? '單獨看這件作品' : '單獨看這幅畫'}：${node.title}` } },
     ),
   );
+  // 寺院與庭園的示意圖上疊一點很小的動靜（決策 E94）；館方影像與其他卡沒有。圖讀不出來時整個 figure 會拿掉，這一層跟著走。
+  // 內容是 src/visual/place-motion.js 裡寫死的形狀，沒有卡片或訪客的文字。
+  const layer = placeMotionLayer(node, visual);
+  if (layer) figure.firstElementChild?.insertAdjacentHTML?.('beforeend', layer);
   if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, [visual.label, visual.asset.credit].filter(Boolean).join('・')));
   return figure;
 }
@@ -195,7 +201,7 @@ export async function card(ctx, route) {
         { class: 'btn-row' },
         await favoriteButton(ctx, node.id),
       ),
-      await cardArt(ctx, node),
+      await cardArt(ctx, node, route.query),
       layers.short,
       layers.medium,
       layers.deep,

@@ -2,29 +2,48 @@
   "id": "temple-lingquan",
   "type": "temple",
   "title": "靈泉禪寺",
-  "summary": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
+  "summary": "寺史連著福建鼓山湧泉寺的傳承，也留下善慧推動傳戒與教育的歷程。",
   "era": null,
   "attribution": null,
   "facets": [],
   "original": null,
-  "sources": [],
+  "sources": [
+    {
+      "work": "內政部宗教文化地圖・佛殿",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=123",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    },
+    {
+      "work": "內政部宗教文化地圖・開山堂",
+      "edition": null,
+      "locator": "所列沿革或特色段落",
+      "url": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=345",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "web_excerpt_only",
+      "citationType": "paraphrase"
+    }
+  ],
   "reading": {
-    "short": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
-    "medium": "靈泉禪寺位於基隆月眉山，二十世紀初由善慧法師等人開創。善慧法師出自福州鼓山湧泉寺一系，後來也與日本曹洞宗往來。日治時期，月眉山靈泉禪寺與觀音山凌雲禪寺、大湖法雲寺、大崗山超峰寺並稱臺灣佛教的四大法脈。",
-    "deep": ""
+    "short": "寺史連著福建鼓山湧泉寺的傳承，也留下善慧推動傳戒與教育的歷程。",
+    "medium": "寺院由妙密、善智等人發起興建，創建年代有1901年興建或1902年創立的不同記載，1907年獲准擴建。寺史記錄了與福建鼓山湧泉寺的傳承關係，與日本曹洞宗的關係仍待細核。\n\n善慧推動傳戒與教育，並於1924年創辦佛學院。開山堂於1920年竣工，1995年整建；佛殿則在2008年登錄為歷史建築。",
+    "deep": "【參參策展引導】沿著寺史理解跨海傳承、地方捐助與教育如何交織。不要將日治時期的制度關係直接當成今日宗派歸屬。\n\n【查核界線】未核實完整法脈譜、藝術品清冊、當期修習安排及現地情況；請勿將本導讀視為完整寺史。"
   },
-  "readingNote": "Claude Code 依一般知識撰寫的草稿，尚未對照寺方資料或研究文獻查核；年代、人名與歸屬請以查核後的版本為準。開放時間與參拜方式請看寺方公告。",
+  "readingNote": "有限查核：僅所列公開來源段落；策展引導非寺方教義。15分鐘層為初稿，未經完整審查。",
   "interpretations": [],
   "inquiry": null,
   "temple": {
     "country": "tw",
     "region": "基隆",
     "city": "基隆市信義區",
-    "school": "曹洞宗",
-    "lineage": null,
+    "school": "月眉山派（歷史法脈）",
+    "lineage": "福建鼓山湧泉寺傳承；日本曹洞宗關係待細核",
     "mountainName": "月眉山",
     "founded": {
-      "text": "二十世紀初，善慧法師等人開創",
+      "text": "1901興建或1902創立；1907獲准擴建。",
       "year": null
     },
     "coordinates": {
@@ -32,7 +51,7 @@
       "lng": 121.76,
       "precision": "approximate",
       "verified": false,
-      "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+      "source": "原 Claude 約略座標，未查核"
     },
     "officialUrl": null,
     "officialUrlCheckedAt": null,
@@ -46,17 +65,40 @@
     "features": [
       {
         "kind": "architecture",
-        "text": "日治時期以來的伽藍與開山堂"
+        "text": "佛殿、開山堂"
+      },
+      {
+        "kind": "practice",
+        "text": "歷史上的傳戒與僧伽教育；當代活動待核"
       }
     ]
   },
-  "accounts": [],
+  "accounts": [
+    {
+      "kind": "historical_research",
+      "title": "內政部宗教文化地圖・佛殿",
+      "text": "善慧推動傳戒與教育，1924創佛學院，佛殿2008登錄歷史建築。",
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=123（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "historical_research",
+      "title": "內政部宗教文化地圖・開山堂",
+      "text": "妙密、善智等發起建寺；1920開山堂竣工，1995整建。",
+      "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=345（2026-12-05 查閱；限所列敘述）"
+    },
+    {
+      "kind": "curatorial",
+      "title": "本土佛教的形成",
+      "text": "沿著寺史理解跨海傳承、地方捐助與教育如何交織。不要將日治時期的制度關係直接當成今日宗派歸屬。"
+    }
+  ],
   "relations": [],
   "assets": [],
   "reviewStatus": "draft",
   "provenance": [
     "curation-candidate",
-    "claude-draft"
+    "claude-draft",
+    "diandian-brief"
   ],
   "aliases": []
 }

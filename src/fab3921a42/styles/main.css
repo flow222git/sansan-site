@@ -656,6 +656,8 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .view--temples .fold.toolbar { margin-top: var(--space-2); }
 .view--temples #temples-gardens, .view--temples #temples-list { margin-top: var(--space-5); }
 .view--temples #temples-gardens:focus, .view--temples #temples-list:focus, .visit__block > .section-title:focus { outline: none; }
+/* 訪頁最上面的頁內連結：三個去處，一行排開，窄螢幕會換行。 */
+.visit__jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.08em; }
 /* 訪的前段：寺院與建築、庭園、書畫與器物三塊。窄螢幕直排；寬螢幕前兩塊並排，書畫與器物佔整列。 */
 .visit__front { display: grid; gap: var(--space-4) var(--space-5); margin-top: var(--space-4); }
 .visit__block > .section-title { margin-top: 0; }
@@ -801,5 +803,23 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .hero-motion .hm--late { animation-delay: 3.2s; }
 .hero-motion .hm--later { animation-delay: 5.4s; }
 @media (prefers-reduced-motion: reduce) { .hero-motion { display: none; } }
+/* ---- 寺院與庭園的圖上的動靜（決策 E94）：疊在示意圖上的一層，圖本身不動。一張圖只有一樣（鳥、落葉、蜻蜓、蝴蝶、移過的光影），
+   由圖登錄的意象決定（src/visual/place-motion.js）。只動位置與淡入淡出；每一輪大半時間是空的；次數有限，約三分鐘後靜下來；
+   「減少動態」時整層不出現。館方影像沒有這一層。 */
+.place-motion { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.place-motion svg { display: block; width: 100%; height: 100%; }
+.place-motion .pm { opacity: 0; }
+@keyframes pm-bird { from { transform: translate(-20px, 92px); opacity: 0; } 5%, 50% { opacity: 1; } 56%, to { transform: translate(var(--pm-to-x, 620px), var(--pm-to-y, 54px)); opacity: 0; } }
+@keyframes pm-leaf { from { transform: translate(438px, -12px) rotate(0deg); opacity: 0; } 5%, 44% { opacity: 1; } 50%, to { transform: translate(352px, 408px) rotate(250deg); opacity: 0; } }
+@keyframes pm-dragonfly { from { transform: translate(-16px, 262px); opacity: 0; } 4% { opacity: 1; } 14%, 30% { transform: translate(150px, 244px); opacity: 1; } 38%, 52% { transform: translate(262px, 226px); opacity: 1; } 62%, to { transform: translate(470px, 150px); opacity: 0; } }
+@keyframes pm-butterfly { from { transform: translate(612px, 296px) rotate(-12deg); opacity: 0; } 5% { opacity: 1; } 18% { transform: translate(486px, 268px) rotate(10deg); } 30% { transform: translate(402px, 300px) rotate(-14deg); } 44% { transform: translate(296px, 262px) rotate(12deg); opacity: 1; } 58%, to { transform: translate(178px, 214px) rotate(-10deg); opacity: 0; } }
+@keyframes pm-shade { from { transform: translateX(-340px); opacity: 0; } 12%, 76% { opacity: 1; } 88%, to { transform: translateX(600px); opacity: 0; } }
+.place-motion .pm--bird { animation: pm-bird 48s linear 3s 4 both; }
+.place-motion .pm--leaf { animation: pm-leaf 40s linear 3s 5 both; }
+.place-motion .pm--dragonfly { animation: pm-dragonfly 36s ease-in-out 3s 5 both; }
+.place-motion .pm--butterfly { animation: pm-butterfly 38s ease-in-out 3s 5 both; }
+.place-motion .pm--shade { animation: pm-shade 58s linear 2s 3 both; }
+@media (prefers-reduced-motion: reduce) { .place-motion { display: none; } }
+@media print { .place-motion { display: none; } }
 /* 有 hidden 的就真的不顯示（.btn、.btn-row 自己設了 display，會蓋掉 hidden） */
 .rest__actions [hidden], .view--breath [hidden], .own__watchbar [hidden] { display: none; }

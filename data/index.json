@@ -365,22 +365,22 @@
       "id": "temple-chungtai",
       "type": "temple",
       "title": "中台禪寺",
-      "summary": "南投埔里的大型禪宗道場，惟覺和尚創辦，2001 年落成。",
+      "summary": "殿堂與禪堂兼具宗教、藝術及教育機能，建築由李祖原參與設計。這裡也推動佛學院、精舍與禪修教育。",
       "reviewStatus": "draft",
       "file": "temples/temple-chungtai.json",
       "temple": {
         "country": "tw",
         "region": "南投",
         "city": "南投縣埔里鎮",
-        "school": "禪宗（臨濟法脈）",
+        "school": "禪宗（臨濟法脈待細核）",
         "coordinates": {
           "lat": 24.006,
           "lng": 120.938,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 2
       }
     },
     {
@@ -425,7 +425,7 @@
       "id": "temple-ddm-jinshan",
       "type": "temple",
       "title": "法鼓山金山",
-      "summary": "法鼓山的總本山，聖嚴法師創辦；以禪修與教育為主軸。",
+      "summary": "聖嚴法師承繼臨濟與曹洞兩系，並在這裡整合禪法、開展佛教教育。",
       "reviewStatus": "draft",
       "file": "temples/temple-ddm-jinshan.json",
       "temple": {
@@ -438,9 +438,9 @@
           "lng": 121.615,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 1
       }
     },
     {
@@ -595,22 +595,22 @@
       "id": "temple-lingquan",
       "type": "temple",
       "title": "靈泉禪寺",
-      "summary": "基隆月眉山上的曹洞宗寺院，日治時期臺灣佛教的重要道場之一。",
+      "summary": "寺史連著福建鼓山湧泉寺的傳承，也留下善慧推動傳戒與教育的歷程。",
       "reviewStatus": "draft",
       "file": "temples/temple-lingquan.json",
       "temple": {
         "country": "tw",
         "region": "基隆",
         "city": "基隆市信義區",
-        "school": "曹洞宗",
+        "school": "月眉山派（歷史法脈）",
         "coordinates": {
           "lat": 25.118,
           "lng": 121.76,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 2
       }
     },
     {
@@ -683,7 +683,7 @@
       "id": "temple-nongchan",
       "type": "temple",
       "title": "農禪寺",
-      "summary": "法鼓山的發源地。原是東初老人帶弟子耕作的農舍，如今有一座映在水面上的大殿。",
+      "summary": "開山農舍與入慈悲門保留了早期道場的歷史，水月道場則由姚仁喜以水與光組織空間。",
       "reviewStatus": "draft",
       "file": "temples/temple-nongchan.json",
       "temple": {
@@ -692,13 +692,13 @@
         "city": "台北市北投區",
         "school": "中華禪法鼓宗",
         "coordinates": {
-          "lat": 25.1259,
-          "lng": 121.4983,
-          "precision": "approximate",
-          "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "lat": 25.12269,
+          "lng": 121.49583,
+          "precision": "site",
+          "verified": true,
+          "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=130"
         },
-        "stories": 0
+        "stories": 1
       }
     },
     {
@@ -879,7 +879,7 @@
       "id": "temple-tiannan",
       "type": "temple",
       "title": "天南寺",
-      "summary": "法鼓山在新北三峽的禪修道場。",
+      "summary": "由邱氏家族捐地並提供建設資金，這座法鼓山道場於2009年迎來男眾部進駐。",
       "reviewStatus": "draft",
       "file": "temples/temple-tiannan.json",
       "temple": {
@@ -892,9 +892,9 @@
           "lng": 121.39,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 1
       }
     },
     {
@@ -923,29 +923,29 @@
       "id": "temple-xiangguang",
       "type": "temple",
       "title": "香光寺",
-      "summary": "嘉義竹崎的尼眾道場，香光尼僧團的本山，以僧伽教育著稱。",
+      "summary": "起源於玉山岩，後來歷經更名與地震後重建。寺方以念佛、禪修與佛教教育介紹自身，並自稱嘉義分院。",
       "reviewStatus": "draft",
       "file": "temples/temple-xiangguang.json",
       "temple": {
         "country": "tw",
         "region": "嘉義",
         "city": "嘉義縣竹崎鄉",
-        "school": null,
+        "school": "漢傳大乘佛教（香光尼僧團）",
         "coordinates": {
           "lat": 23.5,
           "lng": 120.56,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 3
       }
     },
     {
       "id": "temple-yunlai",
       "type": "temple",
       "title": "雲來寺",
-      "summary": "法鼓山在台北北投的道場，也是法鼓山體系的行政中心。",
+      "summary": "這處法鼓山道場服務社區的學佛與共修，建築結合現代與傳統形式。",
       "reviewStatus": "draft",
       "file": "temples/temple-yunlai.json",
       "temple": {
@@ -958,16 +958,16 @@
           "lng": 121.5,
           "precision": "approximate",
           "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "source": "原 Claude 約略座標，未查核"
         },
-        "stories": 0
+        "stories": 2
       }
     },
     {
       "id": "temple-zhaiming",
       "type": "temple",
       "title": "齋明寺",
-      "summary": "桃園大溪的古寺，清代創建；現在由法鼓山承接，新舊建築並存。",
+      "summary": "從龍華齋教、日本曹洞宗，到1999年由法鼓山承接，寺史呈現了不同時期的信仰傳承。",
       "reviewStatus": "draft",
       "file": "temples/temple-zhaiming.json",
       "temple": {
@@ -976,13 +976,13 @@
         "city": "桃園市大溪區",
         "school": "中華禪法鼓宗",
         "coordinates": {
-          "lat": 24.8876,
-          "lng": 121.277,
-          "precision": "approximate",
-          "verified": false,
-          "source": "Claude Code 依一般地理知識填入的約略位置，未經查核"
+          "lat": 24.88912,
+          "lng": 121.27453,
+          "precision": "site",
+          "verified": true,
+          "source": "https://taiwangods.moi.gov.tw/html/cultural/3_0011.aspx?i=89"
         },
-        "stories": 0
+        "stories": 1
       }
     },
     {

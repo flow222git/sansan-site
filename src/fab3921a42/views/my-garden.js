@@ -202,7 +202,7 @@ export async function myGarden(ctx) {
   });
   // 周遭（決策 E89）：坐看時庭外的牆與風景，一組一組選。俯看時看不到。
   const settingBtns = Object.entries(SETTINGS).map(([setting, label]) => {
-    const b = btn(label, () => act({ type: 'setting', setting }, `周遭：${label}。按「觀」再換到坐看，就看得到。`));
+    const b = btn(label, () => act({ type: 'setting', setting }, `周遭：${label}。按「觀」就看得到。`));
     b.dataset.setting = setting;
     return b;
   });
@@ -233,8 +233,9 @@ export async function myGarden(ctx) {
   let root = null;
   const watchBtn = btn('觀', () => setWatching(true));
   const backBtn = btn('回來', () => setWatching(false));
-  // 視角（決策 E89，取代 E77 與 E87）：觀庭時可以換——俯看是這張平面的庭；坐看是坐在緣側往庭裡看，可以上下左右看一定範圍。
-  // 換到坐看才去載入立體的那一份（src/garden/view3d.js，連同 three.js）。載不到或這台裝置開不了，就留在俯看，說一句。
+  // 視角（決策 E89，取代 E77 與 E87）：坐看是坐在緣側往庭裡看，可以上下左右看一定範圍；俯看是這張平面的庭。
+  // 按「觀」直接是坐看（決策 E95，賽門 2026-12-07：「觀的時候直接出現坐看即可」）；「視角」那顆可以換回俯看。
+  // 進坐看才去載入立體的那一份（src/garden/view3d.js，連同 three.js）。載不到或這台裝置開不了，就留在俯看，說一句。
   let solid = null; // 開著的坐看
   let wantSolid = false;
   async function openSolid() {
@@ -295,6 +296,8 @@ export async function myGarden(ctx) {
     draw(); // 觀庭才畫完整的框
     watchBar.hidden = !on;
     if (on) wake();
+    // 觀：直接坐看（決策 E95）。載入要一下子，這段時間看到的是俯看；開不了就留在俯看。
+    if (on && config.garden3d) openSolid();
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
     if (on) window.scrollTo(0, 0);
     // 全螢幕（決策 E70）：瀏覽器肯給就進全螢幕；不肯（例如 iPhone 的 Safari）也沒關係，樣式已經讓庭鋪滿整個視窗。
