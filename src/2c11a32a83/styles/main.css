@@ -889,6 +889,9 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .work-piece__story { max-width: var(--measure); margin-top: var(--space-2); }
 .work-piece__story p { margin: 0 0 0.9em; line-height: 2.05; }
 .work-piece__credit { margin: 0; letter-spacing: 0.12em; }
+.card-page__other-art { margin: var(--space-2) 0 var(--space-3); }
+.card-page__other-art summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); }
+.card-page__other-art .card-page__art { margin-top: var(--space-2); }
 .work-piece__more { max-width: var(--measure); margin-top: var(--space-2); }
 .work-piece__more summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); }
 .work-piece__more p { margin: 0.8em 0 0; line-height: 1.95; }

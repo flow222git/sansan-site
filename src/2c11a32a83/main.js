@@ -31,16 +31,16 @@ import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './pe
 // 圖像的登錄表與節點對應表：第一次用到時才讀；讀不到就只用內建的素材，頁面照常。
 let visualsPromise = null;
 function loadVisuals() {
-  const optional = (url) => fetchJson(url).catch(() => null);
-  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json'), optional('assets/artworks/manifest.json'), optional('assets/works/manifest.json')]).then(
+  const optional = (url, init) => fetchJson(url, init).catch(() => null);
+  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json'), optional('assets/artworks/manifest.json'), optional('assets/works/manifest.json', { cache: 'no-cache' })]).then(
     // works：公案作品（決策 E98），另外一份清單，不經過點點的對應表
     ([heroes, delivered, nodeMap, museum, works]) => ({ ...buildVisuals({ heroes, delivered, nodeMap, museum }), works: works?.assets ?? [] }),
   );
   return visualsPromise;
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url);
+async function fetchJson(url, init) {
+  const res = await fetch(url, init);
   if (!res.ok) throw new Error(`讀取失敗：${url}（${res.status}）`);
   return res.json();
 }

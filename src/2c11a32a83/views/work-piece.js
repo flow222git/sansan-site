@@ -17,7 +17,7 @@ export function workPiece(work, { heading = null } = {}) {
   const frame = h('div', { class: `card-page__work-frame${work.motion?.shout ? ' card-page__work-frame--shout' : ''}` }, h('img', { src, alt: work.alt, width: work.size?.[0], height: work.size?.[1], loading: heading ? 'lazy' : undefined, decoding: 'async', onError: () => figure.remove() }));
   if (src !== work.file) frame.insertAdjacentHTML?.('beforeend', cloth);
   frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
-  figure.append(frame, h('figcaption', { class: 'small muted' }, work.label ?? '參參原創'));
+  figure.append(frame, h('figcaption', { class: 'small muted' }, [work.label ?? '參參原創', work.captionNote].filter(Boolean).join('・')));
   const copy = work.copy;
   const hasStory = Array.isArray(copy?.story) && copy.story.length > 0;
   if (!hasStory && !heading) return figure;

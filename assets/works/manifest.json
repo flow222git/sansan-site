@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。",
   "version": 1,
   "assets": [
     {
@@ -79,7 +79,7 @@
       "category": "illustration",
       "file": "assets/works/work-01-zhaozhou-tea.svg",
       "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "copy": {
         "author": "點點",
         "credit": "參參據禪籍轉述",
@@ -159,15 +159,17 @@
           "一問、一喝、一拜，事情似乎很快就過去了。那聲喝究竟在對誰說話？又打斷了什麼？"
         ],
         "more": "臨濟的「喝」並不等於責罵，更不是把聲音放大就能教禪。這是一種在師徒相遇中發生的問答方式，必須連同對方如何回應一起讀，不能只把「喝」當作視覺特效。",
-        "sourceNote": "《臨濟錄》卷首上堂，王常侍請法會「僧問如何是佛法大意，師便喝」一段。目前未回核 CBETA 原版與異文；故事據可查網路轉錄改寫，仍需學理校核。建新卡前先查重。",
+        "sourceNote": "《臨濟錄》卷首上堂，王常侍請法會「僧問如何是佛法大意，師便喝」一段。目前未回核 CBETA 原版與異文；故事據可查網路轉錄改寫，仍需學理校核。建新卡前先查重。（點點 2026-12-07 補：畫的是喝發生的那一瞬，禮拜是故事的後續。）",
         "sources": [
           "https://zh.wikisource.org/zh-hant/臨濟錄"
-        ]
+        ],
+        "revisedIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392"
       },
       "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議不動。",
-      "name": "臨濟一喝"
+      "name": "臨濟一喝",
+      "captionNote": "本圖取喝聲響起的瞬間"
     },
     {
       "author": "Claude Code／參參",
@@ -263,7 +265,7 @@
       "category": "illustration",
       "file": "assets/works/work-03-cypress.svg",
       "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "copy": {
         "author": "點點",
         "credit": "參參據禪籍轉述",
@@ -415,13 +417,15 @@
           "這場問答沒有拿出一件可以看見、可以握住的東西。"
         ],
         "more": "求安心的故事在後世禪門傳承中很著名；它不應被寫成「有煩惱的人只要想一想，病就好了」的心理處方。畫中的洞穴與人物是依傳統敘事創作；相關立雪、斷臂故事不可為戲劇效果無條件當成歷史事實。",
-        "sourceNote": "需在《景德傳燈錄》達摩／慧可相關段逐行確認 locator 與版本。目前是來源線索支持的草稿，不得標 verified。",
+        "sourceNote": "需在《景德傳燈錄》達摩／慧可相關段逐行確認 locator 與版本。目前是來源線索支持的草稿，不得標 verified。（點點 2026-12-07 補：正式文本來源優先選《無門關》第四十一則「達磨安心」，再補早期傳燈材料的異文與形成史；敘事屬後世傳承，不標歷史實錄。）",
         "sources": [
-          "https://old.ddc.shengyen.org/mobile/text/04-04/184.php"
-        ]
+          "https://old.ddc.shengyen.org/mobile/text/04-04/184.php",
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ],
+        "revisedIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392"
       },
       "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議：洞口的雪慢慢落。尚未實作。",
       "name": "達摩安心"
     },
@@ -485,7 +489,7 @@
       "category": "illustration",
       "file": "assets/works/work-05-polishing-tile.svg",
       "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "copy": {
         "author": "點點",
         "credit": "參參據禪籍轉述",
@@ -565,18 +569,19 @@
         "line": "風在動，幡在動，還是心在動？",
         "story": [
           "寺中一面幡被風吹動。兩位僧人爭論起來：一人說是風動，另一人說是幡動。",
-          "惠能走近，說的卻不是風，也不是幡，而是看著這一切的人的心。",
+          "惠能卻說：不是風動，不是幡動，是仁者心動。這話是對爭論中的僧人說的。",
           "幡還在風裡，爭論卻被帶往另一個地方。"
         ],
         "more": "這不是否認風吹幡動的自然現象，也不宜簡化成「外界都是假的」。作品可以只畫幡、柱與兩個小小的人；不必把心畫成一顆發光的球。",
-        "sourceNote": "《六祖壇經》〈行由品〉風幡段。本輪僅核可見網頁段落，尚未針對敦煌本及其他版本完整校勘，先標 draft。",
+        "sourceNote": "《六祖壇經》〈行由品〉風幡段。本輪僅核可見網頁段落，尚未針對敦煌本及其他版本完整校勘，先標 draft。（點點 2026-12-07 補：依《六祖壇經》所採版本註明出處，不與《無門關》第二十九則〈非風非幡〉混成同一傳本。）",
         "sources": [
           "https://w.ctworld.org.tw/turn/sutra/013.htm",
           "https://waken.org/translations/han/chan/tanjing/01_xingyou/"
-        ]
+        ],
+        "revisedIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392"
       },
       "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
-      "label": "參參原創藝術・創作試作",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議：幡尾輕動（要把幡尾分層）。尚未實作。",
       "name": "風幡心動",
       "baseFile": "assets/works/work-06-wind-banner-base.svg"

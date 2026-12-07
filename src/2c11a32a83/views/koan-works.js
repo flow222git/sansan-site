@@ -5,7 +5,7 @@ import { h, view } from '../ui/dom.js';
 import { usableWorks, workPiece } from './work-piece.js';
 
 export async function koanWorks(ctx) {
-  const works = usableWorks(ctx.visuals ? await ctx.visuals() : null).filter((w) => w.name);
+  const works = usableWorks(ctx.visuals ? await ctx.visuals() : null);
   return view(
     'koan-works',
     '公案六作',
@@ -15,7 +15,7 @@ export async function koanWorks(ctx) {
     works.length
       ? works.map((w) =>
           workPiece(w, {
-            heading: h('h2', { class: 'work-piece__title' }, w.node ? h('a', { href: href(`card/${w.node}`) }, w.name) : w.name),
+            heading: h('h2', { class: 'work-piece__title' }, w.node ? h('a', { href: href(`card/${w.node}`) }, w.name ?? '公案') : (w.name ?? '公案')),
           }),
         )
       : h('p', { class: 'muted' }, '作品暫時讀不到。'),

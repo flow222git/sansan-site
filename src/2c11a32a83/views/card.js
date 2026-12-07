@@ -110,6 +110,9 @@ export async function card(ctx, route) {
   if (!node) return notFound();
   await ctx.history.record(node.id);
   const related = await ctx.repo.getRelated(node.id);
+  // 有公案作品的卡：作品是第一視覺，原來那幅畫收在「其他版本」裡（點點 2026-12-07；拿掉這兩行就回到兩幅並列）
+  const work = await workArt(ctx, node);
+  const art = await cardArt(ctx, node, route.query);
   // 從哪一展進來的（網址帶 path，而且這張卡真的在那一展裡）。
   const from = route.query.path ? await ctx.repo.getPath(route.query.path) : null;
   const exhibit = from?.exhibit && from.steps.some((s) => s.node === node.id) ? from : null;
@@ -209,8 +212,8 @@ export async function card(ctx, route) {
         { class: 'btn-row' },
         await favoriteButton(ctx, node.id),
       ),
-      await workArt(ctx, node),
-      await cardArt(ctx, node, route.query),
+      work,
+      work && art ? h('details', { class: 'card-page__other-art' }, h('summary', null, '其他版本'), art) : art,
       layers.short,
       layers.medium,
       layers.deep,
