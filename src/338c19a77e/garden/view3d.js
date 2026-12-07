@@ -4,7 +4,8 @@
 // 立體只負責空間與透視：所有的面都是平塗（沒有光影計算、沒有漸層），顏色只用該風格的紙、墨、砂、細節四色；
 // 黑白三種風格只有黑與白——朝光的面白、背光的面黑，外加一圈墨線。
 // 只有換到坐看才會載入這個檔（連同 three.js，src/vendor/three，MIT 授權）；載不到或開不了 WebGL，造庭頁就留在俯看。
-// 石是點點交付的立體石形六式（stones3d.json）。石燈籠、松、手水鉢與景片是 Claude 的暫代造形。
+// 石是點點交付的立體石形六式（stones3d.json）。石燈籠、松、手水鉢（props3d.json）與景片（scenery.js）是 Claude 的暫代造形；
+// 物件的形是資料檔，點點交正式的形時換資料檔就好，不必改這裡。
 // 沒有一直跑的迴圈：轉頭或視窗大小改變時才重畫一次。
 import * as THREE from '../vendor/three/three.module.min.js';
 import { MOSS, STYLES, isMonochrome, sandStroke } from './atlas.js';
@@ -20,11 +21,11 @@ const SHAPES = ['tall', 'low', 'pair', 'triad', 'lean', 'scatter'];
 const SIDE = 150;
 const BACK = 130;
 const FRONT = 26;
-const FLOOR = 42;
-const EYE = 125;
+const FLOOR = 30;
+const EYE = 118;
 const SEAT = D / 2 + 230;
 /** 可以看的範圍（度）：左右各這麼多、最低、最高、一開始的俯仰。螢幕窄的時候左右會再多一點。 */
-export const LOOK = { side: 24, down: -20, up: 7, rest: -6 };
+export const LOOK = { side: 24, down: -18, up: 8, rest: -6 };
 const RAKE_DASH = [340, 6, 520, 9, 210, 5];
 const RIDGE_DASH = [60, 14, 130, 22, 36, 30];
 
@@ -37,6 +38,18 @@ async function stoneAtlas() {
   if (data.schemaVersion !== 1 || SHAPES.some((key) => !data.groups?.[key]?.parts?.length)) throw new Error('立體石形的資料版本或石組不對');
   atlas = data;
   return atlas;
+}
+
+/** 庭裡的物件（石燈籠、松、手水鉢）的立體形：tools/make-props.mjs 產生，格式比照石形。 */
+let propData = null;
+async function propAtlas() {
+  if (propData) return propData;
+  const response = await fetch(new URL('./props3d.json', import.meta.url));
+  if (!response.ok) throw new Error('物件的立體形讀不到');
+  const data = await response.json();
+  if (data.schemaVersion !== 1 || !data.props) throw new Error('物件的資料版本不對');
+  propData = data;
+  return propData;
 }
 
 const mix = (a, b, t) => `#${new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString()}`;
@@ -97,7 +110,7 @@ function groundCanvas(garden, c, K) {
   // 砂紋：另畫一層（遇石要挖開），再蓋上來
   const hand = ownSandHand(garden);
   const around = ownSandAround(garden);
-  const weight = sandStroke(garden.style).weight * 1.5; // 斜著看，線要粗一點才不會在遠處消失
+  const weight = sandStroke(garden.style).weight * 1.2; // 斜著看，線略粗一點才不會在遠處消失；太粗會搶過石（點點審查 B1）
   const turn = Number(/rotate\((-?[\d.]+)/.exec(ownSandTransform(garden) ?? '')?.[1] ?? 0);
   const sand = make();
   const sc = sand.ctx;
@@ -180,35 +193,69 @@ function groundCanvas(garden, c, K) {
 const LIGHT = new THREE.Vector3(-0.6, 0.75, -0.2).normalize();
 const LIGHT_MORNING = new THREE.Vector3(-0.9, 0.4, -0.1).normalize();
 
-/**
- * 把一個形體塗成版畫：每一個三角面依朝向分成亮、中、暗（黑白風格只有亮與暗），整面同一色。
- * yaw 是這個形體在庭裡轉了多少（弧度），光不跟著轉。cap：初雪時朝上的面蓋成這個顏色。
- */
-function toon(geometry, yaw, tones, { light = LIGHT, cap = null } = {}) {
+/** 排線一格多大（形體自己的單位）。 */
+const HATCH = 20;
+
+/** 每個三角面朝哪裡、受光多少。回傳不共用頂點的幾何，和每一面的 { tone, up }。yaw 是形體在庭裡轉了多少（弧度），光不跟著轉。 */
+function facets(geometry, yaw, light) {
   const geo = geometry.index ? geometry.toNonIndexed() : geometry.clone();
   const p = geo.attributes.position;
-  const colors = new Float32Array(p.count * 3);
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
   const d = new THREE.Vector3();
   const normal = new THREE.Vector3();
   const cos = Math.cos(yaw);
   const sin = Math.sin(yaw);
-  const shade = { lit: new THREE.Color(tones.lit), mid: tones.mid ? new THREE.Color(tones.mid) : null, dark: new THREE.Color(tones.dark), cap: cap ? new THREE.Color(cap) : null };
+  const list = [];
   for (let i = 0; i < p.count; i += 3) {
     a.fromBufferAttribute(p, i);
     b.fromBufferAttribute(p, i + 1).sub(a);
     d.fromBufferAttribute(p, i + 2).sub(a);
     normal.crossVectors(b, d).normalize();
-    const tone = (normal.x * cos + normal.z * sin) * light.x + normal.y * light.y + (-normal.x * sin + normal.z * cos) * light.z;
-    const color = shade.cap && normal.y > 0.5 ? shade.cap : shade.mid ? (tone > 0.5 ? shade.lit : tone > 0 ? shade.mid : shade.dark) : tone > 0.25 ? shade.lit : shade.dark;
-    for (let k = 0; k < 3; k += 1) colors.set([color.r, color.g, color.b], (i + k) * 3);
+    list.push({ tone: (normal.x * cos + normal.z * sin) * light.x + normal.y * light.y + (-normal.x * sin + normal.z * cos) * light.z, up: normal.y });
   }
+  return { geo, list };
+}
+
+/** 平塗：pick(面) 回傳這一面的顏色，整面同一色。 */
+function tint(geometry, yaw, light, pick) {
+  const { geo, list } = facets(geometry, yaw, light);
+  const colors = new Float32Array(list.length * 9);
+  const color = new THREE.Color();
+  list.forEach((face, i) => {
+    color.set(pick(face));
+    for (let k = 0; k < 3; k += 1) colors.set([color.r, color.g, color.b], i * 9 + k * 3);
+  });
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   return geo;
 }
 
-/** 墨線輪廓：同一個形體放大一圈、只畫背面。t 是線的粗細（形體自己的單位）。 */
+/** 線刻：把面依受光分成幾堆（留白、疏線、密線），每一堆各是一個幾何，帶著排線用的座標。沒有面的那一堆是 null。 */
+function piles(geometry, yaw, light, classify, count) {
+  const { geo, list } = facets(geometry, yaw, light);
+  const p = geo.attributes.position;
+  const out = Array.from({ length: count }, () => ({ position: [], uv: [] }));
+  list.forEach((face, i) => {
+    const pile = out[classify(face)];
+    for (let k = 0; k < 3; k += 1) {
+      const x = p.getX(i * 3 + k);
+      const y = p.getY(i * 3 + k);
+      const z = p.getZ(i * 3 + k);
+      pile.position.push(x, y, z);
+      pile.uv.push((x + z * 0.5) / HATCH, y / HATCH);
+    }
+  });
+  geo.dispose();
+  return out.map((pile) => {
+    if (!pile.position.length) return null;
+    const made = new THREE.BufferGeometry();
+    made.setAttribute('position', new THREE.Float32BufferAttribute(pile.position, 3));
+    made.setAttribute('uv', new THREE.Float32BufferAttribute(pile.uv, 2));
+    return made;
+  });
+}
+
+/** 輪廓：同一個形體放大一圈、只畫背面。t 是線的粗細（形體自己的單位）。 */
 function hull(geometry, t) {
   const geo = geometry.clone();
   geo.computeBoundingBox();
@@ -220,32 +267,16 @@ function hull(geometry, t) {
   return geo;
 }
 
-const cyl = (top, bottom, h, sides, y) => new THREE.CylinderGeometry(top, bottom, h, sides).translate(0, y + h / 2, 0);
-
-/** 庭裡的物件：用簡單的形體組起來（100 單位的格子，腳在 y=0）。role 決定怎麼上色。 */
-const PROP_PARTS = {
-  lantern: () => [
-    { role: 'body', geo: cyl(17, 19, 8, 6, 0) },
-    { role: 'body', geo: cyl(6.5, 7, 34, 8, 8) },
-    { role: 'body', geo: cyl(16, 11, 6, 6, 42) },
-    { role: 'body', geo: new THREE.BoxGeometry(20, 18, 20).translate(0, 57, 0) },
-    { role: 'body', geo: cyl(3, 27, 14, 6, 66) },
-    { role: 'body', geo: cyl(2.5, 4.5, 6, 6, 80) },
-    { role: 'body', geo: new THREE.IcosahedronGeometry(4, 0).translate(0, 89, 0) },
-    ...[0, 1, 2, 3].map((k) => ({ role: 'window', geo: new THREE.PlaneGeometry(10, 10).translate(0, 57, 10.4).rotateY((k * Math.PI) / 2) })),
-  ],
-  pine: () => [
-    { role: 'trunk', geo: new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0, 0], [6, 30, 2], [-6, 58, -2], [4, 98, 0]].map((v) => new THREE.Vector3(...v))), 12, 4.5, 6) },
-    ...[[-20, 60, 4, 26, 9, 20], [20, 80, -5, 27, 9, 21], [-2, 104, 2, 21, 9, 17], [26, 52, 8, 13, 6, 11]].map(([x, y, z, rx, ry, rz]) => ({ role: 'leaf', geo: new THREE.IcosahedronGeometry(1, 1).scale(rx, ry, rz).translate(x, y, z) })),
-  ],
-  basin: () => [
-    { role: 'body', geo: cyl(34, 24, 34, 10, 0) },
-    { role: 'water', geo: new THREE.CircleGeometry(27, 16).rotateX(-Math.PI / 2).translate(0, 34.5, 0) },
-  ],
-};
+/** 資料檔裡的一塊（頂點與三角面）變成幾何。石與物件同一種格式。 */
+function geometryOf(part) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(part.vertices.flat(), 3));
+  geo.setIndex(part.triangles.flat());
+  return geo;
+}
 
 /** 整個場景：地、庭裡的石與物件、眼前的緣側與簷、庭外的周遭。 */
-function buildScene(garden, stones, renderer) {
+function buildScene(garden, stones, props, renderer) {
   const disposables = [];
   const keep = (x) => { disposables.push(x); return x; };
   const c = palette(garden);
@@ -295,9 +326,27 @@ function buildScene(garden, stones, renderer) {
   beyond.position.y = -0.8;
   scene.add(beyond);
 
-  // ---- 庭裡的石與物件。石的網格已經含每塊石在石組裡的位置與方向；這裡只套石組的位置、角度與大小。
+  // ---- 庭裡的石與物件。石與物件都是資料檔裡的形（頂點與三角面），這裡只套位置、角度與大小。
+  // 畫法跟著風格走（點點 2026-12-07 審查 B2）：
+  //   木版刻白：大塊的墨面，只有朝光最正的面留白，加幾道刻白。
+  //   黑白線刻：大面留白，背光的面用排線——越背光線越密；輪廓與刻線都是墨線。
+  //   黑白剪紙：整塊是墨，沒有刻線；前後疊在一起的地方留一道紙色的縫。
+  //   有色的三種：亮、中、暗三階平塗。
+  const treat = c.mono ? (STYLES[garden.style] ? garden.style : 'woodcut') : 'colour';
   const light = c.morning ? LIGHT_MORNING : LIGHT;
   const cap = c.snow ? c.cap : null;
+  const gap = flat(c.paper, { side: THREE.BackSide });
+  const paperMat = flat(c.paper);
+  const hatched = (period) => flat('#ffffff', { map: texture(scenery.hatch({ base: c.paper, line: c.ink, period }), [1, 1]) });
+  const shades = treat === 'engraving' ? [paperMat, hatched(16), hatched(8)] : null;
+  const windowMat = flat(c.mono ? c.paper : c.detail);
+  const waterMat = flat(c.mono ? c.ink : c.sand);
+  const snowy = (face) => cap && face.up > 0.5;
+  const pickers = {
+    woodcut: (tones) => (face) => (snowy(face) ? cap : face.tone > 0.5 ? tones.lit : tones.dark),
+    papercut: (tones) => (face) => (snowy(face) ? cap : face.tone > 0.82 ? tones.lit : tones.dark),
+    colour: (tones) => (face) => (snowy(face) ? cap : face.tone > 0.5 ? tones.lit : face.tone > 0 ? tones.mid : tones.dark),
+  };
   for (const st of garden.stones) {
     const group = new THREE.Group();
     const k = st.size / 100;
@@ -306,49 +355,57 @@ function buildScene(garden, stones, renderer) {
     group.scale.setScalar(k);
     const yaw = group.rotation.y;
     const line = 1.5 / k;
-    const solid = (geo, tones) => {
-      group.add(new THREE.Mesh(keep(toon(geo, yaw, tones, { light, cap })), painted), new THREE.Mesh(keep(hull(geo, line)), outline));
-      geo.dispose();
-    };
-    if (isProp(st.shape)) {
-      for (const part of PROP_PARTS[st.shape]()) {
-        if (part.role === 'body') solid(part.geo, c.stone);
-        else if (part.role === 'leaf') solid(part.geo, c.leaf);
-        else group.add(new THREE.Mesh(keep(part.geo), part.role === 'window' ? flat(c.mono ? c.paper : c.detail) : part.role === 'water' ? flat(c.mono ? c.ink : c.sand) : inkMat));
+    const parts = isProp(st.shape) ? props.props?.[st.shape]?.parts ?? [] : stones.groups[st.shape]?.parts ?? [];
+    for (const part of parts) {
+      const geo = geometryOf(part);
+      const role = part.role ?? 'body';
+      if (role !== 'body' && role !== 'leaf') {
+        group.add(new THREE.Mesh(keep(geo), role === 'window' ? windowMat : role === 'water' ? waterMat : inkMat));
+        continue;
       }
-    } else {
-      for (const part of stones.groups[st.shape]?.parts ?? []) {
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(part.vertices.flat(), 3));
-        geo.setIndex(part.triangles.flat());
-        solid(geo, c.stone);
-        // 石上的刻線：點點的資料裡每塊石有幾道，畫成留白的線（略往外推，才不會陷進石面）
-        const apex = part.apex ?? [0, 0];
-        for (const groove of part.grooves ?? []) {
-          const points = groove.map((index) => {
-            const [x, y, z] = part.vertices[index];
-            return new THREE.Vector3(x + (x - apex[0]) * 0.03, y + 0.6, z + (z - apex[1]) * 0.03);
-          });
-          group.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(points)), cutLine));
-        }
+      const tones = role === 'leaf' ? c.leaf : c.stone;
+      if (shades) {
+        const sorted = piles(geo, yaw, light, (face) => (snowy(face) || face.tone > 0.3 ? 0 : face.tone > -0.15 ? 1 : 2), 3);
+        sorted.forEach((made, i) => made && group.add(new THREE.Mesh(keep(made), shades[i])));
+      } else group.add(new THREE.Mesh(keep(tint(geo, yaw, light, pickers[treat](tones))), painted));
+      group.add(new THREE.Mesh(keep(hull(geo, treat === 'papercut' ? line * 2.2 : line)), treat === 'papercut' ? gap : outline));
+      geo.dispose();
+      // 石上的刻線：點點的資料裡每塊石有幾道（略往外推，才不會陷進石面）。剪紙沒有刻線。
+      if (treat === 'papercut') continue;
+      const apex = part.apex ?? [0, 0];
+      for (const groove of part.grooves ?? []) {
+        const points = groove.map((index) => {
+          const [x, y, z] = part.vertices[index];
+          return new THREE.Vector3(x + (x - apex[0]) * 0.03, y + 0.6, z + (z - apex[1]) * 0.03);
+        });
+        group.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(points)), treat === 'engraving' ? edgeLine : cutLine));
       }
     }
     scene.add(group);
   }
 
   // ---- 眼前：緣側的木地板、柱、簷
+  // 地板的板是朝庭鋪的（切目緣），板縫往遠處收，看得出透視。
+  // 簷不是一整片黑：淺色的簷底、一根一根的椽、最外面一道簷口（點點審查 B1：抬頭時大片黑簷壓住構圖）。
   const edge = D / 2 + FRONT;
   const span = W + SIDE * 2 + 800;
   box(span, FLOOR, 900, 0, FLOOR / 2, edge + 450, inkMat);
-  const boards = new THREE.Mesh(keep(new THREE.PlaneGeometry(span, 900)), flat('#ffffff', { map: texture(scenery.planks({ base: c.floor, line: c.ink }), [span / 420, 900 / 300]) }));
+  const boards = new THREE.Mesh(keep(new THREE.PlaneGeometry(span, 900)), flat('#ffffff', { map: texture(scenery.planks({ base: c.floor, line: c.ink }), [span / 152, 900 / 260]) }));
   boards.rotation.x = -Math.PI / 2;
   boards.position.set(0, FLOOR + 0.5, edge + 450);
   scene.add(boards);
-  for (const x of [-620, -210, 210, 620]) box(17, 260, 17, x, FLOOR + 130, edge + 12, inkMat);
-  box(span, 22, 20, 0, FLOOR + 220, edge + 12, inkMat); // 柱頂的橫木
-  box(span, 14, 1100, 0, 239, edge - 180 + 550, inkMat); // 簷：往庭的上方伸出去
+  const EAVE = 262;
+  const reach = edge - 170; // 簷口伸到庭的上方多遠
+  for (const x of [-620, -210, 210, 620]) box(15, EAVE - FLOOR, 15, x, (EAVE + FLOOR) / 2, edge + 12, inkMat);
+  box(span, 18, 16, 0, EAVE - 30, edge + 12, inkMat); // 柱頂的橫木
+  const under = new THREE.Mesh(keep(new THREE.PlaneGeometry(span, 1100)), flat(c.mono ? c.paper : c.wall));
+  under.rotation.x = Math.PI / 2;
+  under.position.set(0, EAVE, reach + 550);
+  scene.add(under);
+  for (let x = -span / 2; x <= span / 2; x += 74) box(8, 13, 1100, x, EAVE - 7, reach + 550, inkMat); // 椽
+  box(span, 12, 10, 0, EAVE - 8, reach, inkMat); // 簷口
 
-  // ---- 庭外的周遭
+  // ---- 庭外的周遭。景片也跟著風格：木版是墨塊加刻白、線刻是線與排線、剪紙是整片的剪影。
   const back = -D / 2 - BACK;
   const wallH = 140;
   const wall = (material) => {
@@ -362,24 +419,28 @@ function buildScene(garden, stones, renderer) {
       box(14, 8, depth, x, wallH + 16, back + depth / 2, inkMat);
     }
   };
+  const lineOnly = treat === 'engraving';
+  const cutOf = treat === 'woodcut' ? c.paper : treat === 'colour' ? c.detail : null;
+  const nearHills = { color: c.nearHill, mode: lineOnly ? 'hatch' : 'fill', cut: treat === 'woodcut' || treat === 'colour' ? c.paper : null };
+  const farHills = { color: c.farHill, mode: treat === 'woodcut' ? 'hatch' : c.mono ? 'line' : 'fill' };
+  const leaf = c.mono ? c.ink : mix(MOSS, c.ink, 0.45);
+  const tree = (seed) => scenery.pine({ color: c.ink, leaf, cut: cutOf, outline: lineOnly ? c.paper : null, seed });
   if (setting === 'bamboo') {
     wall(flat('#ffffff', { map: texture(scenery.strata({ base: c.wall, line: c.mono ? c.ink : c.sand }), [5, 1]) }));
-    card(scenery.bamboo({ color: c.farHill, count: 54, thin: true, seed: 8 }), 2100, 700, 40, 0, back - 230);
-    card(scenery.bamboo({ color: c.ink, count: 40, seed: 3 }), 1900, 580, 0, 0, back - 90);
+    // 竹林：遠的一層細而疏，近的一層幾叢、叢與叢之間留天空（點點審查 B1：竹林偏密、重複）
+    if (treat !== 'papercut') card(scenery.bamboo({ color: c.farHill, clumps: 7, thin: true, seed: 8 }), 2300, 720, 60, 0, back - 260);
+    card(scenery.bamboo({ color: c.ink, clumps: 5, thin: lineOnly, seed: 3 }), 2000, 600, 0, 0, back - 90);
   } else if (setting === 'hills') {
     wall(flat(c.paper));
-    card(scenery.hills({ color: c.farHill, mode: c.mono ? 'line' : 'fill', seed: 14, rise: 0.8 }), 6400, 900, 300, 0, back - 2600);
-    card(scenery.hills({ color: c.nearHill, mode: c.mono ? 'hatch' : 'fill', cut: c.mono ? null : c.paper, seed: 5, rise: 0.7 }), 4600, 560, -200, 0, back - 1300);
-    const leaf = c.mono ? c.ink : mix(MOSS, c.ink, 0.45);
-    for (const [x, h, seed] of [[-400, 400, 9], [140, 330, 12], [520, 440, 17]]) card(scenery.pine({ color: c.ink, leaf, cut: c.mono ? c.paper : c.detail, seed }), h * 0.8, h, x, 0, back - 110);
+    card(scenery.hills({ ...farHills, seed: 14, rise: 0.8 }), 6400, 900, 300, 0, back - 2600);
+    card(scenery.hills({ ...nearHills, seed: 5, rise: 0.7 }), 4600, 560, -200, 0, back - 1300);
+    for (const [x, h, seed] of [[-430, 410, 9], [470, 330, 17]]) card(tree(seed), h * 0.9, h, x, 0, back - 110);
   } else {
     box(9000, 3, 4, 0, 1.5, back - 2300, inkMat); // 遠處的水平線
-    card(scenery.hills({ color: c.farHill, mode: c.mono ? 'line' : 'fill', seed: 23, rise: 0.55 }), 7000, 620, -400, 0, back - 2400);
-    card(scenery.hills({ color: c.nearHill, mode: c.mono ? 'hatch' : 'fill', cut: c.mono ? null : c.paper, seed: 31, rise: 0.45 }), 3200, 300, 900, 0, back - 1200);
-    const leaf = c.mono ? c.ink : mix(MOSS, c.ink, 0.45);
-    card(scenery.pine({ color: c.ink, leaf, cut: c.mono ? c.paper : c.detail, seed: 4 }), 330, 420, -560, 0, back - 60);
-    card(scenery.pine({ color: c.ink, leaf, cut: c.mono ? c.paper : c.detail, seed: 6 }), 250, 320, 610, 0, back - 160);
-    card(scenery.shrubs({ color: c.ink, cut: c.mono ? c.paper : c.detail, seed: 11 }), 1500, 86, 0, 0, back + 40);
+    card(scenery.hills({ ...farHills, seed: 23, rise: 0.55 }), 7000, 620, -400, 0, back - 2400);
+    card(scenery.hills({ ...nearHills, seed: 31, rise: 0.45 }), 3200, 300, 900, 0, back - 1200);
+    card(tree(4), 380, 420, -560, 0, back - 60);
+    card(scenery.shrubs({ color: c.ink, cut: cutOf, seed: 11 }), 1500, 86, 0, 0, back + 40);
   }
   // 晨光：低低的日輪，在最遠的地方
   if (c.morning) card(scenery.sun({ color: c.sun, ring: c.mono }), 420, 420, -1500, 430, back - 3000);
@@ -392,7 +453,7 @@ function buildScene(garden, stones, renderer) {
  * 回傳 { canvas, turn(往右幾度, 往上幾度), render(), dispose() }。開不了就丟出錯誤，由呼叫的人留在俯看。
  */
 export async function openGarden3d(host, garden) {
-  const stones = await stoneAtlas();
+  const [stones, props] = await Promise.all([stoneAtlas(), propAtlas()]);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const canvas = renderer.domElement;
@@ -413,10 +474,10 @@ export async function openGarden3d(host, garden) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    built ??= buildScene(garden, stones, renderer);
+    built ??= buildScene(garden, stones, props, renderer);
     renderer.setSize(w, h, false);
-    // 橫的畫面：左右看得到 68 度。直拿的手機上下不超過 60 度，左右看到的就少，所以可以轉的範圍多一點。
-    const fov = Math.max(34, Math.min(60, (2 * Math.atan(Math.tan((34 * Math.PI) / 180) / (w / h)) * 180) / Math.PI));
+    // 橫的畫面：左右看得到 68 度。直拿的手機上下不超過 52 度（再大，簷與廊板會佔掉太多畫面），左右看到的就少，所以可以轉的範圍多一點。
+    const fov = Math.max(34, Math.min(52, (2 * Math.atan(Math.tan((34 * Math.PI) / 180) / (w / h)) * 180) / Math.PI));
     const across = (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * (w / h)) * 180) / Math.PI;
     view.reach = LOOK.side + Math.max(0, (68 - across) / 2);
     view.yaw = Math.max(-view.reach, Math.min(view.reach, view.yaw));

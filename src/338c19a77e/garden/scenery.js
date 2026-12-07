@@ -1,7 +1,7 @@
-// 坐看時庭外的景片（決策 E89）：竹林、遠山、松、矮籬、日輪、木地板、土牆的紋。
+// 坐看時庭外的景片（決策 E89）：竹林、遠山、松、矮籬、日輪、木地板、土牆的紋、線刻用的排線。
 // 每一張都是畫在 canvas 上的平面圖，像紙戲台的景片一樣立在庭的後面；只用平塗與線，沒有漸層。
 // 原創、程式產生（Claude 的暫代圖，正式的圖待點點）。固定種子，每次畫出來都一樣。
-// 這一檔只碰 canvas 2D，不帶 three.js。
+// 這一檔只碰 canvas 2D，不帶 three.js。顏色全部由呼叫的人給。
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -21,42 +21,49 @@ function sheet(w, h) {
   return { canvas, c };
 }
 
-/** 竹林。thin：遠的一層，只有細稈與少量的葉，看起來淡（黑白風格不能用灰）。 */
-export function bamboo({ color, count = 44, thin = false, seed = 3 }) {
+/**
+ * 竹林：一叢一叢的，叢與叢之間留空（看得到天與牆）。clumps 是幾叢。
+ * thin：只有細稈與少量的葉，看起來淡（遠的一層；黑白風格不能用灰，線刻也用這個）。
+ */
+export function bamboo({ color, clumps = 5, thin = false, seed = 3 }) {
   const w = 2048;
   const h = 768;
   const { canvas, c } = sheet(w, h);
   const rand = rng(seed);
   c.strokeStyle = color;
   c.fillStyle = color;
-  for (let i = 0; i < count; i += 1) {
-    const x0 = ((i + rand()) / count) * w;
-    const lean = (rand() - 0.5) * 0.16;
-    const top = h * (0.04 + rand() * 0.3);
-    const width = (thin ? 3 : 6) + rand() * (thin ? 3 : 7);
+  // 每叢的位置大致平均，但左右挪一點；每叢三到六稈，稈與稈不等距、不等高
+  const stalks = [];
+  for (let g = 0; g < clumps; g += 1) {
+    const centre = ((g + 0.5 + (rand() - 0.5) * 0.7) / clumps) * w;
+    const count = 3 + Math.floor(rand() * 4);
+    for (let i = 0; i < count; i += 1) stalks.push(centre + (rand() - 0.5) * (thin ? 190 : 150) * (0.5 + i * 0.25));
+  }
+  for (const x0 of stalks) {
+    const lean = (rand() - 0.5) * 0.2;
+    const top = h * (0.05 + rand() * 0.38);
+    const width = (thin ? 3 : 7) + rand() * (thin ? 3 : 7);
     // 稈：一節一節，節與節之間留一道縫
     let y = h;
     while (y > top) {
       const len = 70 + rand() * 60;
       const y2 = Math.max(top, y - len);
-      const xa = x0 + (h - y) * lean;
-      const xb = x0 + (h - y2) * lean;
       c.lineWidth = width * (0.55 + 0.45 * (y / h));
       c.beginPath();
-      c.moveTo(xa, y - 4);
-      c.lineTo(xb, y2 + 4);
+      c.moveTo(x0 + (h - y) * lean, y - 4);
+      c.lineTo(x0 + (h - y2) * lean, y2 + 4);
       c.stroke();
       y = y2;
     }
     // 葉：稈頂往下垂的幾撮
     const tx = x0 + (h - top) * lean;
-    const tufts = thin ? 3 : 6;
+    const tufts = thin ? 2 : 4 + Math.floor(rand() * 3);
     for (let k = 0; k < tufts; k += 1) {
-      const lx = tx + (rand() - 0.5) * 150;
-      const ly = top + rand() * 190;
+      const lx = tx + (rand() - 0.5) * 170;
+      const ly = top + rand() * 210;
       for (let j = 0; j < (thin ? 3 : 5); j += 1) {
         const a = Math.PI * (0.25 + rand() * 0.5);
-        const len = 28 + rand() * 34;
+        const len = 30 + rand() * 40;
         const ex = lx + Math.cos(a) * len * (rand() < 0.5 ? 1 : -1);
         const ey = ly + Math.sin(a) * len;
         c.beginPath();
@@ -71,7 +78,7 @@ export function bamboo({ color, count = 44, thin = false, seed = 3 }) {
 }
 
 /**
- * 山。mode：'fill' 平塗；'hatch' 斜刻線（黑白風格的中景）；'line' 只有稜線（最遠的一層）。
+ * 山。mode：'fill' 平塗；'hatch' 斜刻線；'line' 只有稜線（最遠的一層）。
  * cut：平塗的山上幾道留白的刻線，用這個顏色。
  */
 export function hills({ color, mode = 'fill', cut = null, seed = 5, rise = 0.6 }) {
@@ -131,44 +138,64 @@ export function hills({ color, mode = 'fill', cut = null, seed = 5, rise = 0.6 }
   return canvas;
 }
 
-/** 牆外露出來的一株松：幹與幾片葉團。leaf 是葉的顏色，cut 是葉團上的刻線。 */
-export function pine({ color, leaf = color, cut = null, seed = 9 }) {
-  const w = 512;
+/**
+ * 牆外露出來的一株松：主幹斜出去再回頭，側枝長短不一，葉團大小、高低都不一樣，中間留空。
+ * leaf 是葉的顏色，cut 是葉團上的刻線；outline 有給時葉團是這個顏色的面加墨線（線刻）。
+ */
+export function pine({ color, leaf = color, cut = null, outline = null, seed = 9 }) {
+  const w = 640;
   const h = 640;
   const { canvas, c } = sheet(w, h);
   const rand = rng(seed);
   const side = rand() < 0.5 ? 1 : -1;
+  const X = (v) => w / 2 + side * v * w;
+  const Y = (v) => v * h;
   c.strokeStyle = color;
-  c.lineWidth = 26;
-  c.beginPath();
-  c.moveTo(w / 2, h);
-  c.bezierCurveTo(w / 2 + side * 60, h * 0.7, w / 2 - side * 70, h * 0.45, w / 2 + side * 20, h * 0.16);
-  c.stroke();
-  const pads = [[0.5 + side * 0.04, 0.14, 0.2], [0.5 - side * 0.2, 0.3, 0.26], [0.5 + side * 0.2, 0.42, 0.24], [0.5 - side * 0.12, 0.56, 0.2]];
+  const limb = (points, from, to) => {
+    for (let i = 0; i < points.length - 1; i += 1) {
+      c.lineWidth = from + ((to - from) * i) / (points.length - 1);
+      c.beginPath();
+      c.moveTo(X(points[i][0]), Y(points[i][1]));
+      c.lineTo(X(points[i + 1][0]), Y(points[i + 1][1]));
+      c.stroke();
+    }
+  };
+  limb([[0.02, 1], [0.08, 0.78], [-0.04, 0.58], [-0.16, 0.42], [-0.1, 0.2]], 30, 9);
+  limb([[-0.02, 0.6], [0.16, 0.52], [0.33, 0.46]], 12, 5);
+  limb([[-0.15, 0.43], [-0.3, 0.37]], 9, 5);
+  limb([[-0.11, 0.3], [0.04, 0.27]], 7, 4);
+  // 葉團：[中心 x, 中心 y, 半寬]，四片都不一樣大
+  const pads = [[-0.1, 0.17, 0.22 + rand() * 0.04], [0.34, 0.44, 0.15 + rand() * 0.03], [-0.33, 0.35, 0.13 + rand() * 0.03], [0.07, 0.26, 0.1]];
   for (const [px, py, pr] of pads) {
-    const cx = px * w;
-    const cy = py * h;
+    const cx = X(px);
+    const cy = Y(py);
     const rx = pr * w;
-    const ry = rx * 0.34;
-    c.fillStyle = leaf;
+    const ry = rx * (0.3 + rand() * 0.12);
     c.beginPath();
     for (let i = 0; i <= 12; i += 1) {
       const t = Math.PI * (1 - i / 12);
-      const bump = 1 + 0.16 * Math.sin(i * 2.3 + rand() * 2);
+      const bump = 1 + 0.2 * Math.sin(i * 2.3 + rand() * 3);
       c[i ? 'lineTo' : 'moveTo'](cx + Math.cos(t) * rx, cy - Math.sin(t) * ry * bump);
     }
-    c.lineTo(cx + rx * 0.7, cy + ry * 0.4);
-    c.lineTo(cx - rx * 0.65, cy + ry * 0.45);
+    c.lineTo(cx + rx * 0.72, cy + ry * 0.42);
+    c.lineTo(cx - rx * 0.6, cy + ry * 0.5);
     c.closePath();
+    c.fillStyle = outline ?? leaf;
     c.fill();
-    if (cut) {
-      c.strokeStyle = cut;
+    if (outline) {
+      c.strokeStyle = color;
       c.lineWidth = 5;
-      c.beginPath();
-      c.moveTo(cx - rx * 0.6, cy - ry * 0.1);
-      c.quadraticCurveTo(cx, cy - ry * 0.6, cx + rx * 0.55, cy - ry * 0.05);
       c.stroke();
     }
+    if (cut || outline) {
+      c.strokeStyle = outline ? color : cut;
+      c.lineWidth = outline ? 3 : 5;
+      c.beginPath();
+      c.moveTo(cx - rx * 0.6, cy - ry * 0.1);
+      c.quadraticCurveTo(cx, cy - ry * 0.6, cx + rx * 0.5, cy - ry * 0.05);
+      c.stroke();
+    }
+    c.strokeStyle = color;
   }
   return canvas;
 }
@@ -217,27 +244,40 @@ export function sun({ color, ring = false }) {
   return canvas;
 }
 
-/** 緣側的木地板：一條一條的板縫，偶爾一道木紋。重複鋪。 */
+/**
+ * 緣側的木地板：板是朝庭鋪的，所以板縫是直的（往遠處收）；每塊板一兩道順著板走的木理，偶爾一道接縫。重複鋪。
+ * 一張是四塊板寬。
+ */
 export function planks({ base, line }) {
   const { canvas, c } = sheet(1024, 1024);
-  c.scale(2, 2);
   const rand = rng(21);
   c.fillStyle = base;
-  c.fillRect(0, 0, 512, 512);
+  c.fillRect(0, 0, 1024, 1024);
   c.strokeStyle = line;
-  for (let y = 0; y < 512; y += 128) {
-    c.lineWidth = 5;
+  c.lineCap = 'butt';
+  for (let x = 0; x < 1024; x += 256) {
+    c.lineWidth = 7;
     c.beginPath();
-    c.moveTo(0, y + 2);
-    c.lineTo(512, y + 2);
+    c.moveTo(x + 4, 0);
+    c.lineTo(x + 4, 1024);
     c.stroke();
-    c.lineWidth = 1.5;
-    for (let k = 0; k < 3; k += 1) {
-      const gx = rand() * 380;
-      const gy = y + 24 + rand() * 84;
+    // 木理：順著板走的長線，很細，一塊板一兩道
+    c.lineWidth = 2;
+    for (let k = 0; k < 1 + Math.floor(rand() * 2); k += 1) {
+      const gx = x + 50 + rand() * 160;
+      const from = rand() * 500;
       c.beginPath();
-      c.moveTo(gx, gy);
-      c.quadraticCurveTo(gx + 60, gy + (rand() - 0.5) * 12, gx + 90 + rand() * 40, gy);
+      c.moveTo(gx, from);
+      c.bezierCurveTo(gx + 6, from + 150, gx - 6, from + 300, gx + 2, from + 380 + rand() * 120);
+      c.stroke();
+    }
+    // 接縫：這塊板在這裡接下一塊
+    if (rand() < 0.6) {
+      const jy = 120 + rand() * 780;
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(x + 4, jy);
+      c.lineTo(x + 260, jy);
       c.stroke();
     }
   }
@@ -258,6 +298,24 @@ export function strata({ base, line }) {
     c.beginPath();
     c.moveTo(0, y);
     c.lineTo(512, y);
+    c.stroke();
+  }
+  return canvas;
+}
+
+/** 線刻的排線：斜線，period 越小越密（越暗）。接得起來，重複鋪。 */
+export function hatch({ base, line, period = 16 }) {
+  const size = 64;
+  const { canvas, c } = sheet(size, size);
+  c.fillStyle = base;
+  c.fillRect(0, 0, size, size);
+  c.strokeStyle = line;
+  c.lineCap = 'butt';
+  c.lineWidth = 2.2;
+  for (let i = 0; i <= size * 2; i += period) {
+    c.beginPath();
+    c.moveTo(i, 0);
+    c.lineTo(i - size, size);
     c.stroke();
   }
   return canvas;

@@ -729,7 +729,9 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 .view--own.is-watching .own__watchbar { animation: watchbar-rest 4s linear 1 both; }
 .view--own.is-watching .own__watchbar { position: absolute; z-index: 2; top: max(0.6rem, env(safe-area-inset-top)); left: max(0.6rem, env(safe-area-inset-left)); margin: 0; }
 .view--own.is-watching .own__watchbar button { background: var(--bg, #f2eee4); }
-.view--own.is-watching > :not(.own__stage):not(.own__watchbar):not(.own__3d) { display: none; }
+.view--own.is-watching > :not(.own__stage):not(.own__watchbar):not(.own__3d):not(.own__status.is-alert) { display: none; }
+/* 坐看開不了的那一句：觀庭當下就要看得到（在紙紋上面、畫面下緣），不等按了「回來」。 */
+.view--own.is-watching .own__status.is-alert { position: absolute; z-index: 2; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 0.5rem 0.9rem; max-width: calc(100% - 2rem); background: var(--bg, #f2eee4); border: 1px solid var(--line); border-radius: var(--torn); text-align: center; }
 /* 立體的觀（決策 E77）：沒有框時畫布鋪滿整個螢幕；有框時畫布在庭的那一塊裡，上面蓋著框。 */
 .own__3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 /* 有框時坐看的畫面放在庭那一塊裡：往內收一點，框才蓋得住它的邊。 */

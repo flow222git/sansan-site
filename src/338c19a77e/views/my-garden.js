@@ -239,6 +239,7 @@ export async function myGarden(ctx) {
   let wantSolid = false;
   async function openSolid() {
     wantSolid = true;
+    status.classList.remove('is-alert'); // 再試一次：先把上一次的提示收起來
     viewBtn.disabled = true;
     let opened = null;
     try {
@@ -247,6 +248,8 @@ export async function myGarden(ctx) {
       opened = await openGarden3d(state.frame === 'none' ? root : stage, state);
     } catch {
       wantSolid = false;
+      // 觀庭時其他的字都收起來了；這一句要留在畫面上（樣式 own__status.is-alert），螢幕報讀也讀得到
+      status.classList.add('is-alert');
       say('這台裝置開不了坐看，留在俯看。');
       return;
     } finally {
@@ -288,6 +291,7 @@ export async function myGarden(ctx) {
     }
     root.classList.toggle('is-watching', on);
     if (!on) closeSolid();
+    status.classList.remove('is-alert');
     draw(); // 觀庭才畫完整的框
     watchBar.hidden = !on;
     if (on) wake();
