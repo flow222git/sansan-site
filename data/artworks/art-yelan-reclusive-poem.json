@@ -1,0 +1,57 @@
+{
+  "id": "art-yelan-reclusive-poem",
+  "type": "artwork",
+  "title": "山居詩",
+  "summary": "館方著錄為也嬾性圭 17 世紀中葉的墨蹟，內容是一首求歸隱山居的漢詩。也嬾是明末的中國禪僧，館方記他的生卒為 1613?–1651。幾行行草從上寫到底，最後是小字落款。",
+  "era": "17 世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Chinese poem on seeking a reclusive life in the mountains（2020.396.7）",
+      "edition": null,
+      "locator": "object 845128",
+      "url": "https://www.metmuseum.org/art/collection/search/845128",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為也嬾性圭 17 世紀中葉的墨蹟，內容是一首求歸隱山居的漢詩。也嬾是明末的中國禪僧，館方記他的生卒為 1613?–1651。幾行行草從上寫到底，最後是小字落款。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "還沒讀懂詩句以前，筆的快慢你看得出來嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-yelan-reclusive-poem"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 8,
+    "artist": "也嬾性圭",
+    "artistOfficial": "Yelan Xinggui",
+    "date": "17 世紀中葉",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "Chinese poem on seeking a reclusive life in the mountains",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2020.396.7",
+    "url": "https://www.metmuseum.org/art/collection/search/845128",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（238 × 625），很窄，在清單裡會顯得小。詩的原文沒有逐字核對，這裡不錄。"
+  }
+}

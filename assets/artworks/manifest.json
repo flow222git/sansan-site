@@ -67,6 +67,182 @@
         "x": 50,
         "y": 50
       }
+    },
+    {
+      "id": "asset-art-hakuin-virtue",
+      "node": "art-hakuin-virtue",
+      "category": "museum",
+      "file": "assets/artworks/art-hakuin-virtue.jpg",
+      "alt": "《悳》館方掛軸影像。米白紙上一個極大的濃墨「悳」字佔去畫面下大半，右上方有幾行小字題識，外圍是褐色裝裱與花紋天地。",
+      "author": "白隱慧鶴（Hakuin Ekaku）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/77197",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Fishbein-Bender Collection, Gift of T. Richard Fishbein and Estelle P. Bender, 2014",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 468,
+        "h": 624
+      },
+      "sha256": "75b13d5dd0c438133978712a3b441b659edf704ca05928aea0517ca05979e9e8",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-hakuin-bodhidharma",
+      "node": "art-hakuin-bodhidharma",
+      "category": "museum",
+      "file": "assets/artworks/art-hakuin-bodhidharma.jpg",
+      "alt": "白隱《達磨像》館方掛軸影像。淡墨畫成的達磨半身，光頭、粗眉、眼睛上翻，鬍鬚以短筆點出，一道濃墨粗筆繞過肩頭成為衣袍；上方有一行草書題字，裝裱為金色織錦。",
+      "author": "白隱慧鶴（Hakuin Ekaku）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/78145",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Florence and Herbert Irving, 2015",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 346,
+        "h": 624
+      },
+      "sha256": "0c64ec90d63ceb95a089475cebb939d4901fd96193fc60e4423a3f29cf71e72a",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-shunso-daito-beggar",
+      "node": "art-shunso-daito-beggar",
+      "category": "museum",
+      "file": "assets/artworks/art-shunso-daito-beggar.jpg",
+      "alt": "春叢紹珠《乞食大燈》館方掛軸影像。細長的紙上，一位老僧披著層層蓑衣、戴斗笠，一手持碗與筷子，身後斜倚一根杖，赤腳站立；上方有幾行草書題字與印章。",
+      "author": "春叢紹珠（Shunsō Joshu）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/78138",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Florence and Herbert Irving, 2015",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 468,
+        "h": 624
+      },
+      "sha256": "b0eff2c2c4a66f764870fc684479a123369283f7c836b1fbd329aa7d26befdcf",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-seisetsu-moon-amid-clouds",
+      "node": "art-seisetsu-moon-amid-clouds",
+      "category": "museum",
+      "file": "assets/artworks/art-seisetsu-moon-amid-clouds.jpg",
+      "alt": "《雲間月》館方掛軸影像。淡黃的紙上，灰黑的墨染出翻捲的雲，中間留下一輪沒有上墨的圓，成為月亮；上方有幾行題字與印章，灰綠色裝裱。",
+      "author": "Gekijō 畫，誠拙周樗題（Seisetsu Shūcho）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/845132",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 300,
+        "h": 625
+      },
+      "sha256": "7005e6334b4ed34dd30ff50b036aa85f8858507a0cff4d750805987d6d59674a",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yelan-reclusive-poem",
+      "node": "art-yelan-reclusive-poem",
+      "category": "museum",
+      "file": "assets/artworks/art-yelan-reclusive-poem.jpg",
+      "alt": "也嬾性圭《山居詩》館方掛軸影像。細長的紙上幾行行草大字由上而下，左下有小字落款與兩方印，外圍是藍色花紋織錦裝裱。",
+      "author": "也嬾性圭（Yelan Xinggui）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/845128",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 238,
+        "h": 625
+      },
+      "sha256": "f28f5b53320b0bef19f6468b620afbaa86d570298a2c12dd320d74e1ad60d58e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-obaku-calligraphy-handscroll",
+      "node": "art-obaku-calligraphy-handscroll",
+      "category": "museum",
+      "file": "assets/artworks/art-obaku-calligraphy-handscroll.jpg",
+      "alt": "黃檗禪僧墨蹟卷的館方影像，只是一段。米白紙上幾行行書，左邊有落款與數方紅印，最左端露出前一張紙的一筆濃墨。",
+      "author": "隱元隆琦等（Yinyuan Longqi (Ingen Ryūki)）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/852552",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Friends of Asian Art Gifts, 2021",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 255
+      },
+      "sha256": "e60924c3bb90282a4941deda18640858b58ca77747517ac10b404ef3f68d2f96",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-karasumaru-ten-oxherding-songs",
+      "node": "art-karasumaru-ten-oxherding-songs",
+      "category": "museum",
+      "file": "assets/artworks/art-karasumaru-ten-oxherding-songs.jpg",
+      "alt": "《十牛圖歌贊圖卷》館方影像的一段。淡藍、米色的染紙上有金銀紋樣，散寫著假名和歌；中間一個圓框小畫，畫一個人站在樹下。",
+      "author": "烏丸光廣（Karasumaru Mitsuhiro）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/44761",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Friends of Asian Art Gifts, 1986",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 369
+      },
+      "sha256": "90da22793aae48bf6f407b027dd0735883a7b9e2a9e4d3f6826134e342b5e870",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sengai-entsu-zenji-iboku",
+      "node": "art-sengai-entsu-zenji-iboku",
+      "category": "museum",
+      "file": "assets/artworks/art-sengai-entsu-zenji-iboku.jpg",
+      "alt": "《圓通禪師遺墨》館方影像。攤開的木版書兩頁：左頁一叢竹子與小字題詩，右頁一個人物與一隻老虎，旁有題字。",
+      "author": "仙厓義梵（原作）（Sengai Gibon 仙厓義梵）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/78695",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Mary and James G. Wallach Foundation Gift, 2013",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 400
+      },
+      "sha256": "af450716174345481f9aea20567e5fae2f4695080950d43a3d3b3c9395e7db5c",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
     }
   ]
 }

@@ -668,6 +668,8 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .visit__brief { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 0.5rem; }
 .visit__brief li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
 .visit__brief a { letter-spacing: 0.08em; }
+/* 書畫與器物裡的小標（名品，只附官方連結）。 */
+.visit__sub { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); letter-spacing: 0.12em; font-weight: normal; }
 @media (min-width: 48rem) {
   .visit__front { grid-template-columns: 1fr 1fr; }
   .visit__block--works { grid-column: 1 / -1; }

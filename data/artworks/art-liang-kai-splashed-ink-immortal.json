@@ -1,0 +1,57 @@
+{
+  "id": "art-liang-kai-splashed-ink-immortal",
+  "type": "artwork",
+  "title": "潑墨仙人",
+  "summary": "梁楷的冊頁。大片的潑墨就是仙人的身體，臉上的五官擠在一起，好像醉了，也好像在笑。筆很少，卻不覺得少。",
+  "era": "南宋",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "國立故宮博物院（臺北） 官方頁面：名畫琳瑯　冊　宋梁楷潑墨仙人",
+      "edition": null,
+      "locator": "故畫001292N000000002",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14658?dep=P",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "梁楷的冊頁。大片的潑墨就是仙人的身體，臉上的五官擠在一起，好像醉了，也好像在笑。筆很少，卻不覺得少。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "筆這麼少，你覺得他少了什麼？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 15,
+    "linkOnly": true,
+    "artist": "梁楷",
+    "artistOfficial": null,
+    "date": "南宋",
+    "medium": "紙本，冊頁（收在《名畫琳瑯》冊）",
+    "titleOfficial": "名畫琳瑯　冊　宋梁楷潑墨仙人",
+    "institution": "國立故宮博物院（臺北）",
+    "objectNumber": "故畫001292N000000002",
+    "designation": null,
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14658?dep=P",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "故宮有開放授權的版本（低解析 CC0、中解析 CC BY 4.0），這一輪還沒有取用檔案，先只放連結。"
+  }
+}

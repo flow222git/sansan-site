@@ -1,0 +1,57 @@
+{
+  "id": "art-karasumaru-ten-oxherding-songs",
+  "type": "artwork",
+  "title": "十牛圖歌贊圖卷",
+  "summary": "館方著錄為烏丸光廣約 1634 年的手卷。烏丸是公家歌人，這一卷用和歌讚頌十牛圖，配上圓形的小畫。紙是染過的，有金銀的型染紋樣。站上「十牛圖」那一組有參參自己畫的十幅，可以對著看。",
+  "era": "約 1634 年",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Ten Oxherding Songs（1986.142）",
+      "edition": null,
+      "locator": "object 44761",
+      "url": "https://www.metmuseum.org/art/collection/search/44761",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為烏丸光廣約 1634 年的手卷。烏丸是公家歌人，這一卷用和歌讚頌十牛圖，配上圓形的小畫。紙是染過的，有金銀的型染紋樣。站上「十牛圖」那一組有參參自己畫的十幅，可以對著看。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "畫只有掌心大小，字卻寫得很開，你的眼睛先去哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-karasumaru-ten-oxherding-songs"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 10,
+    "artist": "烏丸光廣",
+    "artistOfficial": "Karasumaru Mitsuhiro",
+    "date": "約 1634 年",
+    "medium": "染紙水墨手卷，金銀泥型染紋樣",
+    "titleOfficial": "Ten Oxherding Songs",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "1986.142",
+    "url": "https://www.metmuseum.org/art/collection/search/44761",
+    "credit": "Purchase, Friends of Asian Art Gifts, 1986",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方只提供一段的預覽影像（599 × 369），不是整卷。"
+  }
+}

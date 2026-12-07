@@ -1134,6 +1134,21 @@
       }
     },
     {
+      "id": "art-hakuin-bodhidharma",
+      "type": "artwork",
+      "title": "達磨像",
+      "summary": "館方著錄為白隱慧鶴 18 世紀中葉所畫的達磨。淡墨勾出光頭、濃眉與往上看的大眼，一筆粗重的墨從肩頭繞過，就是衣服。上方有幾個字的題。白隱一生畫過很多達磨，筆法各不相同。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-hakuin-bodhidharma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 5,
+        "artist": "白隱慧鶴",
+        "date": "18 世紀中葉",
+        "medium": "紙本水墨掛軸"
+      }
+    },
+    {
       "id": "art-hakuin-kannon-by-lotus-pond",
       "type": "artwork",
       "title": "蓮池觀音",
@@ -1146,6 +1161,187 @@
         "artist": "白隱慧鶴",
         "date": "1750 年代",
         "medium": "紙本墨彩掛軸"
+      }
+    },
+    {
+      "id": "art-hakuin-virtue",
+      "type": "artwork",
+      "title": "大字「悳」",
+      "summary": "館方著錄為白隱慧鶴 18 世紀中葉的墨蹟。「悳」是「德」的古寫。一個字幾乎佔滿整幅紙，墨又濃又重；右上方是幾行細小的題字。先別急著讀，看那一大團墨和旁邊那幾行小字，彼此怎麼站在同一張紙上。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-hakuin-virtue.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 4,
+        "artist": "白隱慧鶴",
+        "date": "18 世紀中葉",
+        "medium": "紙本水墨掛軸"
+      }
+    },
+    {
+      "id": "art-ikkyu-portrait",
+      "type": "artwork",
+      "title": "一休和尚像",
+      "summary": "一休宗純的肖像。鬍子沒刮，眼睛斜看，不像一般莊嚴的高僧像。e國寶只寫贊者是没倫紹等（也就是墨齋）；文化廳的資料則說是墨齋所畫。兩邊寫的不一樣，這裡照錄，不替它定。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ikkyu-portrait.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 23,
+        "artist": "畫者的著錄不一；贊：没倫紹等（墨齋）",
+        "date": "室町時代，15 世紀",
+        "medium": "紙本墨畫淡彩",
+        "linkOnly": true,
+        "institution": "東京國立博物館"
+      }
+    },
+    {
+      "id": "art-inaba-tenmoku",
+      "type": "artwork",
+      "title": "曜變天目茶碗（稻葉天目）",
+      "summary": "南宋的黑釉茶碗，碗裡散著一圈圈帶藍光的斑點，叫做「曜變」。完整傳世的曜變天目很少，幾件都在日本。這一件因為舊藏稻葉家，稱「稻葉天目」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-inaba-tenmoku.json",
+      "artwork": {
+        "kind": "object",
+        "order": 18,
+        "artist": "作者不詳（官方登錄未列）",
+        "date": "南宋",
+        "medium": "茶碗 1 口",
+        "linkOnly": true,
+        "institution": "靜嘉堂（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-josetsu-hyonen",
+      "type": "artwork",
+      "title": "瓢鮎圖",
+      "summary": "一個人拿著葫蘆，要去按住水裡的鯰魚。圓滑的葫蘆，怎麼按得住滑溜的魚？通行的說法是：這是將軍足利義持出的題，畫的上方有許多禪僧各寫一首詩來回答。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-josetsu-hyonen.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 17,
+        "artist": "如拙",
+        "date": "室町時代",
+        "medium": "紙本墨畫淡彩",
+        "linkOnly": true,
+        "institution": "妙心寺退藏院（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-karasumaru-ten-oxherding-songs",
+      "type": "artwork",
+      "title": "十牛圖歌贊圖卷",
+      "summary": "館方著錄為烏丸光廣約 1634 年的手卷。烏丸是公家歌人，這一卷用和歌讚頌十牛圖，配上圓形的小畫。紙是染過的，有金銀的型染紋樣。站上「十牛圖」那一組有參參自己畫的十幅，可以對著看。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-karasumaru-ten-oxherding-songs.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 10,
+        "artist": "烏丸光廣",
+        "date": "約 1634 年",
+        "medium": "染紙水墨手卷，金銀泥型染紋樣"
+      }
+    },
+    {
+      "id": "art-kizaemon-ido",
+      "type": "artwork",
+      "title": "井戶茶碗「喜左衛門」",
+      "summary": "朝鮮半島燒的碗，到了日本茶人手裡成為名碗，名字「喜左衛門」通說來自舊主。常說它原本只是日常的器皿，這個說法有爭議。它常被拿來說侘：粗，不完美，不起眼。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kizaemon-ido.json",
+      "artwork": {
+        "kind": "object",
+        "order": 19,
+        "artist": "作者不詳（官方登錄未列）",
+        "date": "朝鮮時代（官方登錄寫「李朝」）",
+        "medium": "茶碗 1 口",
+        "linkOnly": true,
+        "institution": "京都大德寺孤篷庵（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-liang-kai-shakyamuni",
+      "type": "artwork",
+      "title": "出山釋迦圖",
+      "summary": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，衣服垂著，手攏在袖裡。梁楷畫。官方頁面把它和兩幅雪景山水圖放在一起，三幅合為一件國寶；館藏編號頁面沒有分開寫，這裡不錄。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-liang-kai-shakyamuni.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 21,
+        "artist": "梁楷",
+        "date": "南宋",
+        "medium": "絹本墨畫淡彩",
+        "linkOnly": true,
+        "institution": "東京國立博物館"
+      }
+    },
+    {
+      "id": "art-liang-kai-splashed-ink-immortal",
+      "type": "artwork",
+      "title": "潑墨仙人",
+      "summary": "梁楷的冊頁。大片的潑墨就是仙人的身體，臉上的五官擠在一起，好像醉了，也好像在笑。筆很少，卻不覺得少。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-liang-kai-splashed-ink-immortal.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 15,
+        "artist": "梁楷",
+        "date": "南宋",
+        "medium": "紙本，冊頁（收在《名畫琳瑯》冊）",
+        "linkOnly": true,
+        "institution": "國立故宮博物院（臺北）"
+      }
+    },
+    {
+      "id": "art-muqi-chestnuts",
+      "type": "artwork",
+      "title": "栗圖",
+      "summary": "和《六柿圖》是一對，同樣傳為牧谿所畫，同在龍光院。畫的是枝頭的栗子。一顆栗子、幾片葉子，沒有什麼故事。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muqi-chestnuts.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 13,
+        "artist": "傳牧谿",
+        "date": "南宋",
+        "medium": "紙本墨畫",
+        "linkOnly": true,
+        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-muqi-six-persimmons",
+      "type": "artwork",
+      "title": "六柿圖",
+      "summary": "傳為南宋禪僧牧谿所畫：六顆柿子排成一列，墨的濃淡、形狀各不相同。文化廳把它和《栗圖》登錄為同一件重要文化財，藏在大德寺龍光院，平時很少公開。作者寫「傳」，表示是傳承的歸屬，不是定論。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muqi-six-persimmons.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 12,
+        "artist": "傳牧谿",
+        "date": "南宋",
+        "medium": "紙本墨畫",
+        "linkOnly": true,
+        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-obaku-calligraphy-handscroll",
+      "type": "artwork",
+      "title": "黃檗禪僧墨蹟卷",
+      "summary": "館方著錄是一對手卷，四十三張紙，收了黃檗宗禪僧的墨蹟，列名的作者是隱元隆琦（1592–1673）。隱元從中國渡海到日本，開了黃檗山萬福寺。館方的影像只拍到其中一段：幾行行書、落款與印。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-obaku-calligraphy-handscroll.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 9,
+        "artist": "隱元隆琦等",
+        "date": "17 世紀中葉至 18 世紀中葉",
+        "medium": "紙本水墨，四十三紙裱成一對手卷"
       }
     },
     {
@@ -1176,6 +1372,134 @@
         "artist": "良寬大愚",
         "date": "19 世紀初",
         "medium": "紙本水墨"
+      }
+    },
+    {
+      "id": "art-seisetsu-moon-amid-clouds",
+      "type": "artwork",
+      "title": "雲間月",
+      "summary": "館方著錄這一幅是兩個人合作：畫者 Gekijō，題字是禪僧誠拙周樗（1745–1820）。月亮看起來不是畫出來的：淡墨染出四周的雲，留下一圈沒有染的紙，月亮就在那裡。上方是誠拙的題字。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-seisetsu-moon-amid-clouds.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 7,
+        "artist": "Gekijō 畫，誠拙周樗題",
+        "date": "19 世紀初",
+        "medium": "紙本水墨掛軸"
+      }
+    },
+    {
+      "id": "art-sengai-entsu-zenji-iboku",
+      "type": "artwork",
+      "title": "圓通禪師遺墨",
+      "summary": "這不是仙厓的親筆。館方著錄為 1894 年刊行的木版書，把仙厓義梵（1750–1837）的書畫刻版印出來，作者欄寫的是「After Sengai」（依仙厓）。影像是攤開的一頁：左邊竹子，右邊一個人和老虎。仙厓的畫常常帶著笑。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sengai-entsu-zenji-iboku.json",
+      "artwork": {
+        "kind": "book",
+        "order": 11,
+        "artist": "仙厓義梵（原作）",
+        "date": "1894 年",
+        "medium": "木版印刷書，紙本"
+      }
+    },
+    {
+      "id": "art-sesshu-haboku-landscape-1495",
+      "type": "artwork",
+      "title": "破墨山水圖",
+      "summary": "雪舟 1495 年的作品。墨一層一層潑上去、破開來，就成了山、樹和水邊的人家。e國寶的日文著錄記上方有雪舟的自序與月翁周鏡等六位禪僧的贊。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sesshu-haboku-landscape-1495.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 14,
+        "artist": "雪舟等楊",
+        "date": "1495 年（室町時代・明應 4 年）",
+        "medium": "紙本墨畫掛軸",
+        "linkOnly": true,
+        "institution": "東京國立博物館"
+      }
+    },
+    {
+      "id": "art-sesshu-huike",
+      "type": "artwork",
+      "title": "慧可斷臂圖",
+      "summary": "雪舟七十七歲的款記。畫的是禪門的傳說：慧可在雪中求法，達磨面壁不回頭，慧可斷臂表明心意。這是傳說，不是史實的紀錄。達磨的衣服只是一圈粗線，臉卻畫得很細。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sesshu-huike.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 16,
+        "artist": "雪舟",
+        "date": "1496 年（室町時代）",
+        "medium": "紙本墨畫淡彩",
+        "linkOnly": true,
+        "institution": "齊年寺（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-shunso-daito-beggar",
+      "type": "artwork",
+      "title": "乞食大燈",
+      "summary": "館方著錄為春叢紹珠 19 世紀初所畫，題為「僧人大燈國師作乞丐」。大燈國師（宗峰妙超）是大德寺的開山。傳說他悟後在京都五條橋下與乞丐同住多年；這是傳說，畫裡的他披著蓑衣、拿著碗和筷子，赤著腳。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-shunso-daito-beggar.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 6,
+        "artist": "春叢紹珠",
+        "date": "19 世紀初",
+        "medium": "紙本水墨掛軸"
+      }
+    },
+    {
+      "id": "art-wuzhun-portrait",
+      "type": "artwork",
+      "title": "無準師範像",
+      "summary": "南宋禪僧無準師範的頂相，也就是禪師的肖像，1238 年。通行的說法是東福寺開山圓爾從宋朝回日本時帶回來。頂相常是師父給弟子的，像一種傳承的證明。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-wuzhun-portrait.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 22,
+        "artist": "作者不詳（官方登錄未列）",
+        "date": "1238 年（南宋）",
+        "medium": "絹本著色",
+        "linkOnly": true,
+        "institution": "京都東福寺（連結為文化廳「文化遺產線上」）"
+      }
+    },
+    {
+      "id": "art-yelan-reclusive-poem",
+      "type": "artwork",
+      "title": "山居詩",
+      "summary": "館方著錄為也嬾性圭 17 世紀中葉的墨蹟，內容是一首求歸隱山居的漢詩。也嬾是明末的中國禪僧，館方記他的生卒為 1613?–1651。幾行行草從上寫到底，最後是小字落款。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yelan-reclusive-poem.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 8,
+        "artist": "也嬾性圭",
+        "date": "17 世紀中葉",
+        "medium": "紙本水墨掛軸"
+      }
+    },
+    {
+      "id": "art-yuanwu-certificate",
+      "type": "artwork",
+      "title": "圜悟克勤墨蹟（流れ圜悟）",
+      "summary": "《碧巖錄》的圜悟克勤寫給弟子的印可狀，就是證明弟子已經得法的一紙文書。傳說它裝在桐筒裡，漂流到薩摩的海邊被人撿到，所以叫「流れ圜悟」（漂流來的圜悟）。這是傳說。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yuanwu-certificate.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 20,
+        "artist": "圜悟克勤",
+        "date": "1124 年（北宋・宣和 6 年）",
+        "medium": "紙本墨書",
+        "linkOnly": true,
+        "institution": "東京國立博物館"
       }
     }
   ],

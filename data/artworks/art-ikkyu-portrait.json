@@ -1,0 +1,57 @@
+{
+  "id": "art-ikkyu-portrait",
+  "type": "artwork",
+  "title": "一休和尚像",
+  "summary": "一休宗純的肖像。鬍子沒刮，眼睛斜看，不像一般莊嚴的高僧像。e國寶只寫贊者是没倫紹等（也就是墨齋）；文化廳的資料則說是墨齋所畫。兩邊寫的不一樣，這裡照錄，不替它定。",
+  "era": "室町時代，15 世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "東京國立博物館 官方頁面：一休和尚像",
+      "edition": null,
+      "locator": "A-10137",
+      "url": "https://emuseum.nich.go.jp/detail?langId=ja&webView=0&content_base_id=100278&content_part_id=0&content_pict_id=0",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "一休宗純的肖像。鬍子沒刮，眼睛斜看，不像一般莊嚴的高僧像。e國寶只寫贊者是没倫紹等（也就是墨齋）；文化廳的資料則說是墨齋所畫。兩邊寫的不一樣，這裡照錄，不替它定。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一位禪師，為什麼願意被畫成這樣？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 23,
+    "linkOnly": true,
+    "artist": "畫者的著錄不一；贊：没倫紹等（墨齋）",
+    "artistOfficial": null,
+    "date": "室町時代，15 世紀",
+    "medium": "紙本墨畫淡彩",
+    "titleOfficial": "一休和尚像",
+    "institution": "東京國立博物館",
+    "objectNumber": "A-10137",
+    "designation": "重要文化財",
+    "url": "https://emuseum.nich.go.jp/detail?langId=ja&webView=0&content_base_id=100278&content_part_id=0&content_pict_id=0",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+  }
+}

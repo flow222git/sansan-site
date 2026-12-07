@@ -1,0 +1,57 @@
+{
+  "id": "art-sesshu-huike",
+  "type": "artwork",
+  "title": "慧可斷臂圖",
+  "summary": "雪舟七十七歲的款記。畫的是禪門的傳說：慧可在雪中求法，達磨面壁不回頭，慧可斷臂表明心意。這是傳說，不是史實的紀錄。達磨的衣服只是一圈粗線，臉卻畫得很細。",
+  "era": "1496 年（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "齊年寺（連結為文化廳「文化遺產線上」） 官方頁面：紙本墨画淡彩慧可断臂図〈雪舟筆/七十七歳の款記がある〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/207600",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "雪舟七十七歲的款記。畫的是禪門的傳說：慧可在雪中求法，達磨面壁不回頭，慧可斷臂表明心意。這是傳說，不是史實的紀錄。達磨的衣服只是一圈粗線，臉卻畫得很細。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "兩個人都沒有看對方，你看見了什麼？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 16,
+    "linkOnly": true,
+    "artist": "雪舟",
+    "artistOfficial": null,
+    "date": "1496 年（室町時代）",
+    "medium": "紙本墨畫淡彩",
+    "titleOfficial": "紙本墨画淡彩慧可断臂図〈雪舟筆/七十七歳の款記がある〉",
+    "institution": "齊年寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/207600",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+  }
+}

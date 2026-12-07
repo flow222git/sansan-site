@@ -1,0 +1,57 @@
+{
+  "id": "art-obaku-calligraphy-handscroll",
+  "type": "artwork",
+  "title": "黃檗禪僧墨蹟卷",
+  "summary": "館方著錄是一對手卷，四十三張紙，收了黃檗宗禪僧的墨蹟，列名的作者是隱元隆琦（1592–1673）。隱元從中國渡海到日本，開了黃檗山萬福寺。館方的影像只拍到其中一段：幾行行書、落款與印。",
+  "era": "17 世紀中葉至 18 世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Handscroll of Calligraphy by Ōbaku Zen Monks（2021.185a, b）",
+      "edition": null,
+      "locator": "object 852552",
+      "url": "https://www.metmuseum.org/art/collection/search/852552",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄是一對手卷，四十三張紙，收了黃檗宗禪僧的墨蹟，列名的作者是隱元隆琦（1592–1673）。隱元從中國渡海到日本，開了黃檗山萬福寺。館方的影像只拍到其中一段：幾行行書、落款與印。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "同一卷裡有很多人的字，你會想先找誰的？",
+  "relations": [],
+  "assets": [
+    "asset-art-obaku-calligraphy-handscroll"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 9,
+    "artist": "隱元隆琦等",
+    "artistOfficial": "Yinyuan Longqi (Ingen Ryūki)",
+    "date": "17 世紀中葉至 18 世紀中葉",
+    "medium": "紙本水墨，四十三紙裱成一對手卷",
+    "titleOfficial": "Handscroll of Calligraphy by Ōbaku Zen Monks",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2021.185a, b",
+    "url": "https://www.metmuseum.org/art/collection/search/852552",
+    "credit": "Purchase, Friends of Asian Art Gifts, 2021",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方只提供一段的預覽影像（599 × 255），不是整卷。"
+  }
+}

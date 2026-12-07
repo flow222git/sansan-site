@@ -1,0 +1,57 @@
+{
+  "id": "art-shunso-daito-beggar",
+  "type": "artwork",
+  "title": "乞食大燈",
+  "summary": "館方著錄為春叢紹珠 19 世紀初所畫，題為「僧人大燈國師作乞丐」。大燈國師（宗峰妙超）是大德寺的開山。傳說他悟後在京都五條橋下與乞丐同住多年；這是傳說，畫裡的他披著蓑衣、拿著碗和筷子，赤著腳。",
+  "era": "19 世紀初",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：The Monk Daitō Kokushi as a Beggar（2015.500.9.58）",
+      "edition": null,
+      "locator": "object 78138",
+      "url": "https://www.metmuseum.org/art/collection/search/78138",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為春叢紹珠 19 世紀初所畫，題為「僧人大燈國師作乞丐」。大燈國師（宗峰妙超）是大德寺的開山。傳說他悟後在京都五條橋下與乞丐同住多年；這是傳說，畫裡的他披著蓑衣、拿著碗和筷子，赤著腳。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "如果在橋下遇見他，你認得出來嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-shunso-daito-beggar"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 6,
+    "artist": "春叢紹珠",
+    "artistOfficial": "Shunsō Joshu",
+    "date": "19 世紀初",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "The Monk Daitō Kokushi as a Beggar",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2015.500.9.58",
+    "url": "https://www.metmuseum.org/art/collection/search/78138",
+    "credit": "Gift of Florence and Herbert Irving, 2015",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（468 × 624），影像左側的色票與比例尺是館方攝影時放的，照原樣保留。"
+  }
+}

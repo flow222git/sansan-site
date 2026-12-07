@@ -97,15 +97,17 @@ export function artworkFacts(node) {
       row('媒材', a.medium),
       row('典藏', a.institution),
       row('館藏編號', a.objectNumber),
-      row('館方頁面', ext(a.url, a.titleOfficial ?? '在館方網站看')),
-      row('影像', [ext(a.licenseUrl, a.license), '，依', ext(a.policyUrl, '館方開放取用政策'), '。', a.imageNote]),
+      row('指定', a.designation),
+      row(a.linkOnly ? '官方頁面' : '館方頁面', ext(a.url, a.titleOfficial ?? '在官方網站看')),
+      // 只放連結的：影像沒有開放授權，參參不放圖，也不仿作。
+      row('影像', a.linkOnly ? ['參參不放圖：', a.imageNote, '要看作品，請到官方頁面。'] : [ext(a.licenseUrl, a.license), '，依', ext(a.policyUrl, '館方開放取用政策'), '。', a.imageNote]),
       row('Credit', a.credit),
     ),
     h(
       'p',
       { class: 'notice' },
       a.display ? `館方頁面於 ${a.display.checkedAt} 查核時標示${DISPLAY_STATUS[a.display.status]}。` : null,
-      '這是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。',
+      a.linkOnly ? '收藏不等於正在展出；寺院的寶物多半不常公開，要去看之前，請以官方當時的公告為準。' : '這是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。',
     ),
   );
 }

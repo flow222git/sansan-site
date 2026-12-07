@@ -1,0 +1,57 @@
+{
+  "id": "art-hakuin-bodhidharma",
+  "type": "artwork",
+  "title": "達磨像",
+  "summary": "館方著錄為白隱慧鶴 18 世紀中葉所畫的達磨。淡墨勾出光頭、濃眉與往上看的大眼，一筆粗重的墨從肩頭繞過，就是衣服。上方有幾個字的題。白隱一生畫過很多達磨，筆法各不相同。",
+  "era": "18 世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Portrait of Bodhidharma（2015.500.9.3）",
+      "edition": null,
+      "locator": "object 78145",
+      "url": "https://www.metmuseum.org/art/collection/search/78145",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為白隱慧鶴 18 世紀中葉所畫的達磨。淡墨勾出光頭、濃眉與往上看的大眼，一筆粗重的墨從肩頭繞過，就是衣服。上方有幾個字的題。白隱一生畫過很多達磨，筆法各不相同。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他的眼睛在看哪裡？你被看著，還是在看他？",
+  "relations": [],
+  "assets": [
+    "asset-art-hakuin-bodhidharma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 5,
+    "artist": "白隱慧鶴",
+    "artistOfficial": "Hakuin Ekaku",
+    "date": "18 世紀中葉",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "Portrait of Bodhidharma",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2015.500.9.3",
+    "url": "https://www.metmuseum.org/art/collection/search/78145",
+    "credit": "Gift of Florence and Herbert Irving, 2015",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（346 × 624），保留窄直幅與裝裱。"
+  }
+}

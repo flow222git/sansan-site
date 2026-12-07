@@ -1,0 +1,57 @@
+{
+  "id": "art-seisetsu-moon-amid-clouds",
+  "type": "artwork",
+  "title": "雲間月",
+  "summary": "館方著錄這一幅是兩個人合作：畫者 Gekijō，題字是禪僧誠拙周樗（1745–1820）。月亮看起來不是畫出來的：淡墨染出四周的雲，留下一圈沒有染的紙，月亮就在那裡。上方是誠拙的題字。",
+  "era": "19 世紀初",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Moon amid Clouds（2020.396.11）",
+      "edition": null,
+      "locator": "object 845132",
+      "url": "https://www.metmuseum.org/art/collection/search/845132",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄這一幅是兩個人合作：畫者 Gekijō，題字是禪僧誠拙周樗（1745–1820）。月亮看起來不是畫出來的：淡墨染出四周的雲，留下一圈沒有染的紙，月亮就在那裡。上方是誠拙的題字。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "月亮在哪裡？是畫出來的，還是留出來的？",
+  "relations": [],
+  "assets": [
+    "asset-art-seisetsu-moon-amid-clouds"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 7,
+    "artist": "Gekijō 畫，誠拙周樗題",
+    "artistOfficial": "Inscription by Seisetsu Shūcho",
+    "date": "19 世紀初",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "Moon amid Clouds",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2020.396.11",
+    "url": "https://www.metmuseum.org/art/collection/search/845132",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（300 × 625）。畫者的漢字名館方沒有寫出，這裡照館方寫 Gekijō。"
+  }
+}

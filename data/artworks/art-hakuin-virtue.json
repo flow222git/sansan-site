@@ -1,0 +1,57 @@
+{
+  "id": "art-hakuin-virtue",
+  "type": "artwork",
+  "title": "大字「悳」",
+  "summary": "館方著錄為白隱慧鶴 18 世紀中葉的墨蹟。「悳」是「德」的古寫。一個字幾乎佔滿整幅紙，墨又濃又重；右上方是幾行細小的題字。先別急著讀，看那一大團墨和旁邊那幾行小字，彼此怎麼站在同一張紙上。",
+  "era": "18 世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：\"Virtue\"（2014.768.2）",
+      "edition": null,
+      "locator": "object 77197",
+      "url": "https://www.metmuseum.org/art/collection/search/77197",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為白隱慧鶴 18 世紀中葉的墨蹟。「悳」是「德」的古寫。一個字幾乎佔滿整幅紙，墨又濃又重；右上方是幾行細小的題字。先別急著讀，看那一大團墨和旁邊那幾行小字，彼此怎麼站在同一張紙上。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一個字寫得這麼大，你覺得它想讓人先看見什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-hakuin-virtue"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 4,
+    "artist": "白隱慧鶴",
+    "artistOfficial": "Hakuin Ekaku",
+    "date": "18 世紀中葉",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "\"Virtue\"",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2014.768.2",
+    "url": "https://www.metmuseum.org/art/collection/search/77197",
+    "credit": "Fishbein-Bender Collection, Gift of T. Richard Fishbein and Estelle P. Bender, 2014",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（468 × 624），連裝裱一起，不是高解析原作圖。"
+  }
+}

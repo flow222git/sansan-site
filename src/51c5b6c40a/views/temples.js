@@ -196,7 +196,7 @@ function workItem(w, art) {
         'span',
         { class: 'node-item__head' },
         h('span', { class: 'node-item__title' }, w.title),
-        h('span', { class: 'node-item__meta' }, [ARTWORK_KINDS[a.kind], a.artist, a.date].filter(Boolean).join('　')),
+        h('span', { class: 'node-item__meta' }, [ARTWORK_KINDS[a.kind], a.artist, a.date, a.linkOnly && a.institution?.split('（')[0]].filter(Boolean).join('　')),
       ),
       h('span', { class: 'node-item__summary' }, w.summary),
     ),
@@ -209,6 +209,7 @@ async function front(ctx, { at }) {
   const allTemples = await ctx.repo.listTemples({});
   const allGardens = await ctx.repo.listGardens({ style: 'karesansui' });
   const works = (await ctx.repo.listNodes({ type: 'artwork' })).sort((a, b) => (a.artwork.order ?? 99) - (b.artwork.order ?? 99));
+  const linked = works.filter((w) => w.artwork.linkOnly);
   const byId = new Map(allTemples.map((t) => [t.id, t]));
   const temples = INTRO_TEMPLES.map((id) => byId.get(id)).filter(Boolean);
   const gardenById = new Map(allGardens.map((g) => [g.id, g]));
@@ -227,8 +228,14 @@ async function front(ctx, { at }) {
       block(
         'works',
         '書畫與器物',
-        h('ul', { class: 'node-list' }, works.map((w) => workItem(w, ownArt(visuals, w)))),
+        h('ul', { class: 'node-list' }, works.filter((w) => !w.artwork.linkOnly).map((w) => workItem(w, ownArt(visuals, w)))),
         h('p', { class: 'small muted' }, '圖是館方提供的影像，照原樣顯示。這些是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。'),
+        // 影像沒有開放授權的名品：只有文字與官方頁面的連結，不放圖、不仿作。
+        linked.length > 0 && [
+          h('h3', { class: 'visit__sub' }, '名品，只附官方連結'),
+          h('p', { class: 'small muted' }, '這些作品的影像沒有開放授權，參參不放圖，也不仿畫。點進去有著錄與官方頁面的連結，到那裡看原作的影像。'),
+          h('ul', { class: 'node-list' }, linked.map((w) => workItem(w, null))),
+        ],
       ),
   );
 }

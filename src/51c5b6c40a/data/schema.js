@@ -80,7 +80,8 @@ export const GARDEN_ELEMENTS = {
 };
 
 // ---- 館藏作品（type: artwork）的專屬欄位，放在 node.artwork ----
-export const ARTWORK_KINDS = { painting: '繪畫', calligraphy: '書法', object: '器物' };
+// book：後人刻版印行的書畫集，不是親筆，分開標。
+export const ARTWORK_KINDS = { painting: '繪畫', calligraphy: '書法', object: '器物', book: '刻本' };
 /** 館藏不等於正在展出。展出狀態只記館方頁面在查核那一天寫的，畫面上要連日期一起說。 */
 export const DISPLAY_STATUS = { not_on_view: '未展出' };
 
@@ -111,6 +112,8 @@ export const VERIFICATION_SCOPES = {
   primary_locator_pending: '原典位置待核',
   // 台灣八寺（Issue #3）：只對過檢索時看得到的網頁段落，沒有讀完全文，也沒有回到原始史料。
   web_excerpt_only: '僅核對檢索可見的網頁段落（未讀全文）',
+  // 只放連結的館藏：只對過官方頁面上的著錄（名稱、作者、年代、媒材、典藏），影像未開放授權。
+  official_page_record_only: '僅核對官方頁面的著錄',
   // 館藏作品：只對過館方的作品頁、開放資料與影像權利；作品的藝術史解說沒有查。
   museum_record_and_image_rights_only: '僅核對館方著錄與圖像權利',
 };
@@ -187,7 +190,11 @@ export function validateNode(node) {
   else if (node?.temple != null) errors.push(`${where}: 只有寺院節點可以有 temple 欄位`);
   if (node?.type === 'garden') validateGarden(node.garden, where, errors);
   else if (node?.garden != null) errors.push(`${where}: 只有庭園節點可以有 garden 欄位`);
-  if (node?.type === 'artwork') validateArtwork(node.artwork, where, errors);
+  if (node?.type === 'artwork') {
+    validateArtwork(node.artwork, where, errors);
+    // 影像沒有開放授權的，不能掛任何圖。
+    if (node.artwork?.linkOnly === true && node.assets?.length) errors.push(`${where}: 只放連結的作品不能有圖`);
+  }
   else if (node?.artwork != null) errors.push(`${where}: 只有館藏作品節點可以有 artwork 欄位`);
   validateRelations(node?.relations, where, errors);
   return errors;
@@ -214,11 +221,15 @@ export function validateArtwork(a, where, errors) {
   if (a == null || typeof a !== 'object') return errors.push(`${where}: 館藏作品節點需要 artwork 欄位`);
   if (!ARTWORK_KINDS[a.kind]) errors.push(`${where}: artwork.kind 不合法 ${a.kind}`);
   // 著錄要追得回去：作者、年代、媒材、典藏單位、館藏編號、館方頁面、credit 都必填。
-  for (const key of ['artist', 'date', 'medium', 'institution', 'objectNumber', 'credit', 'license']) {
+  // 只放連結的（linkOnly）沒有圖，也就沒有影像授權與 credit；館藏編號官方頁面沒寫就留空。為什麼不放圖寫在 imageNote。
+  if (a.linkOnly != null && a.linkOnly !== true) errors.push(`${where}: artwork.linkOnly 只能是 true 或不寫`);
+  const linkOnly = a.linkOnly === true;
+  for (const key of linkOnly ? ['artist', 'date', 'medium', 'institution', 'imageNote'] : ['artist', 'date', 'medium', 'institution', 'objectNumber', 'credit', 'license']) {
     if (!isText(a[key])) errors.push(`${where}: artwork 缺少 ${key}`);
   }
-  for (const key of ['url', 'licenseUrl', 'policyUrl']) if (!isHttpUrl(a[key])) errors.push(`${where}: artwork.${key} 需為網址`);
-  for (const key of ['artistOfficial', 'titleOfficial', 'imageNote']) if (!optionalText(a[key])) errors.push(`${where}: artwork.${key} 需為文字或 null`);
+  for (const key of linkOnly ? ['url'] : ['url', 'licenseUrl', 'policyUrl']) if (!isHttpUrl(a[key])) errors.push(`${where}: artwork.${key} 需為網址`);
+  if (linkOnly && [a.license, a.licenseUrl, a.policyUrl, a.credit].some((v) => v != null)) errors.push(`${where}: 只放連結的作品不能有影像授權欄位`);
+  for (const key of ['artistOfficial', 'titleOfficial', 'imageNote', 'objectNumber', 'designation']) if (!optionalText(a[key])) errors.push(`${where}: artwork.${key} 需為文字或 null`);
   if (a.order != null && !Number.isInteger(a.order)) errors.push(`${where}: artwork.order 需為整數`);
   // 展出狀態會變：有寫就必須帶查核日期。
   if (a.display != null && !(DISPLAY_STATUS[a.display.status] && isDate(a.display.checkedAt))) errors.push(`${where}: artwork.display 需有合法的 status 與查核日期`);
