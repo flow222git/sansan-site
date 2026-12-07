@@ -14,6 +14,8 @@ export const NODE_TYPES = {
   temple: { dir: 'temples', label: '寺院', hall: '寺院與庭園' },
   // 庭園（枯山水等）也是節點，以 garden_of 連到所在的寺院。
   garden: { dir: 'gardens', label: '庭園', hall: '寺院與庭園' },
+  // 館藏作品（訪第一批，Issue #15）：博物館典藏的繪畫、書法、器物。是哪一種寫在 node.artwork.kind，不把茶碗叫成禪畫。
+  artwork: { dir: 'artworks', label: '館藏', hall: '寺院與庭園' },
 };
 
 export const REVIEW_STATUS = {
@@ -77,6 +79,11 @@ export const GARDEN_ELEMENTS = {
   'borrowed-scenery': '借景',
 };
 
+// ---- 館藏作品（type: artwork）的專屬欄位，放在 node.artwork ----
+export const ARTWORK_KINDS = { painting: '繪畫', calligraphy: '書法', object: '器物' };
+/** 館藏不等於正在展出。展出狀態只記館方頁面在查核那一天寫的，畫面上要連日期一起說。 */
+export const DISPLAY_STATUS = { not_on_view: '未展出' };
+
 // ---- 寺院（type: temple）的專屬欄位，放在 node.temple ----
 export const COUNTRIES = { tw: '台灣', jp: '日本' };
 // 座標的精確度：site 為寺院本身；approximate 為約略位置；city 只到城市。
@@ -102,6 +109,8 @@ export const VERIFICATION_SCOPES = {
   bibliographic_record_only: '僅保留書目紀錄（未回讀原文）',
   collection_and_case_locator_only: '僅確認所屬集與則數',
   primary_locator_pending: '原典位置待核',
+  // 館藏作品：只對過館方的作品頁、開放資料與影像權利；作品的藝術史解說沒有查。
+  museum_record_and_image_rights_only: '僅核對館方著錄與圖像權利',
 };
 
 /** 關聯在畫面上的名稱：由此出發用 label，指向此處用 inverse。 */
@@ -176,6 +185,8 @@ export function validateNode(node) {
   else if (node?.temple != null) errors.push(`${where}: 只有寺院節點可以有 temple 欄位`);
   if (node?.type === 'garden') validateGarden(node.garden, where, errors);
   else if (node?.garden != null) errors.push(`${where}: 只有庭園節點可以有 garden 欄位`);
+  if (node?.type === 'artwork') validateArtwork(node.artwork, where, errors);
+  else if (node?.artwork != null) errors.push(`${where}: 只有館藏作品節點可以有 artwork 欄位`);
   validateRelations(node?.relations, where, errors);
   return errors;
 }
@@ -195,6 +206,20 @@ export function validateAccounts(accounts, where, errors) {
       errors.push(`${where}: 「${ACCOUNT_KINDS[a.kind]}」必須註明出處（source）`);
     }
   }
+}
+
+export function validateArtwork(a, where, errors) {
+  if (a == null || typeof a !== 'object') return errors.push(`${where}: 館藏作品節點需要 artwork 欄位`);
+  if (!ARTWORK_KINDS[a.kind]) errors.push(`${where}: artwork.kind 不合法 ${a.kind}`);
+  // 著錄要追得回去：作者、年代、媒材、典藏單位、館藏編號、館方頁面、credit 都必填。
+  for (const key of ['artist', 'date', 'medium', 'institution', 'objectNumber', 'credit', 'license']) {
+    if (!isText(a[key])) errors.push(`${where}: artwork 缺少 ${key}`);
+  }
+  for (const key of ['url', 'licenseUrl', 'policyUrl']) if (!isHttpUrl(a[key])) errors.push(`${where}: artwork.${key} 需為網址`);
+  for (const key of ['artistOfficial', 'titleOfficial', 'imageNote']) if (!optionalText(a[key])) errors.push(`${where}: artwork.${key} 需為文字或 null`);
+  if (a.order != null && !Number.isInteger(a.order)) errors.push(`${where}: artwork.order 需為整數`);
+  // 展出狀態會變：有寫就必須帶查核日期。
+  if (a.display != null && !(DISPLAY_STATUS[a.display.status] && isDate(a.display.checkedAt))) errors.push(`${where}: artwork.display 需有合法的 status 與查核日期`);
 }
 
 export function validateGarden(g, where, errors) {

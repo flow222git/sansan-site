@@ -9,7 +9,9 @@ import { el } from './marks.js';
 import { VISUAL_BOX, motifAlt, motifMarks } from './motifs.js';
 import { MOTIF_KEYS, isMotif } from './vocab.js';
 
-export const CATEGORIES = { hero: '主圖', stone: '石組', sand: '砂紋', motif: '意象示意', scene: '禪室的景', illustration: '插畫' };
+export const CATEGORIES = { hero: '主圖', stone: '石組', sand: '砂紋', motif: '意象示意', scene: '禪室的景', illustration: '插畫', museum: '館藏影像' };
+/** 館方提供的原作影像：照原樣完整顯示，不疊紙紋、不裁切、不上動畫。 */
+export const isMuseum = (asset) => asset?.category === 'museum';
 /** final：正式素材。placeholder：暫用的示意，畫面上要標明，等正式素材替換。 */
 export const STATUSES = { final: '正式', placeholder: '暫用示意' };
 const SAND_LABELS = { rings: '繞石', lines: '直紋', waves: '波紋' };
@@ -51,6 +53,9 @@ export function normalizeAsset(raw, defaults = {}) {
     license: a.license.trim(),
     status,
     focus: { x: focus.x, y: focus.y },
+    // 館藏影像才有：原圖的寬高（照比例顯示用）與館方要求保留的 credit。
+    ...(Number.isInteger(a.size?.w) && Number.isInteger(a.size?.h) && a.size.w > 0 && a.size.h > 0 && { size: { w: a.size.w, h: a.size.h } }),
+    ...(typeof a.credit === 'string' && a.credit.trim() && { credit: a.credit.trim() }),
   };
 }
 

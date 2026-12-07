@@ -20,3 +20,13 @@ export function activeFeatured(featured, heroes, today = localDay()) {
   const hero = heroes.find((h) => h.id === featured.hero);
   return hero ? { hero, path: featured.path ?? null } : null;
 }
+
+/** 參頁十二展的櫥窗順序（data/guide/exhibits.json，點點可以直接改）。 */
+export const EXHIBITS_DATA = 'data/guide/exhibits.json';
+
+/** 照 order 排；沒列到的照原本的先後排在後面。order 不是陣列就原樣回傳。 */
+export function inOrder(exhibits, order) {
+  if (!Array.isArray(order)) return exhibits;
+  const at = (p) => { const i = order.indexOf(p.id); return i < 0 ? order.length : i; };
+  return exhibits.map((p, i) => [p, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(([p]) => p);
+}

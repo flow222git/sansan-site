@@ -1132,6 +1132,51 @@
       "garden": {
         "style": "karesansui"
       }
+    },
+    {
+      "id": "art-hakuin-kannon-by-lotus-pond",
+      "type": "artwork",
+      "title": "蓮池觀音",
+      "summary": "館方著錄為白隱慧鶴 1750 年代作品。觀音、月輪、題字與蓮池，沿狹長的畫幅展開。可以先從上方題字慢慢往下看，再回到人物與周圍的空間。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-hakuin-kannon-by-lotus-pond.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 1,
+        "artist": "白隱慧鶴",
+        "date": "1750 年代",
+        "medium": "紙本墨彩掛軸"
+      }
+    },
+    {
+      "id": "art-raku-donyu-black-teabowl",
+      "type": "artwork",
+      "title": "黑釉樂燒茶碗",
+      "summary": "約 1650 年的樂燒茶碗，館方著錄作者為樂道入。從碗口、碗身與低圈足的輪廓，看一件日常器物如何形成；再留意黑釉表面的光澤與照片中的反光。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-raku-donyu-black-teabowl.json",
+      "artwork": {
+        "kind": "object",
+        "order": 3,
+        "artist": "樂道入",
+        "date": "約 1650 年",
+        "medium": "黑釉樂燒陶"
+      }
+    },
+    {
+      "id": "art-ryokan-hundred-flowers",
+      "type": "artwork",
+      "title": "百花春",
+      "summary": "良寬大愚的三字墨蹟，館方定年為 19 世紀初。先看筆畫的濃淡、字與字之間的距離，再讀「百花春」。文字的意思與筆墨的形狀，可以分開看，也可以一起看。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ryokan-hundred-flowers.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 2,
+        "artist": "良寬大愚",
+        "date": "19 世紀初",
+        "medium": "紙本水墨"
+      }
     }
   ],
   "edges": [
@@ -2204,7 +2249,7 @@
         }
       ],
       "exhibit": {
-        "cover": "asset-hero-08-persimmons",
+        "cover": "asset-hero-14-window-tea",
         "line": "留下的痕跡，也是一種形狀。",
         "question": "不完整，是否就失去價值？",
         "experiences": [],
@@ -2455,7 +2500,7 @@
         }
       ],
       "exhibit": {
-        "cover": "asset-hero-06-ox",
+        "cover": "asset-hero-01-clouds",
         "line": "同一座山，兩次相遇。",
         "question": "第二次看，與第一次有何不同？",
         "experiences": [
@@ -2617,7 +2662,7 @@
       "id": "who",
       "title": "本來面目",
       "question": "如果不靠身分、記憶或評價，我會如何理解自己？",
-      "summary": "「我是誰」有許多種回答：職業、身分、關係、期待。惠明問答從另一個角度追問本來面目，讓既有自我描述成為觀照的素材，而不是要找出一個人格測驗的答案。",
+      "summary": "「我是誰」有許多種回答：職業、身分、關係、期待。這一展從自我與念頭的幾種說法出發，邀請你看看這些描述如何形成，又有哪些經驗尚未被說清楚。不急著下定義，也不替你做人格分類。",
       "steps": [
         {
           "node": "no-self",
@@ -2633,7 +2678,7 @@
         },
         {
           "node": "huineng",
-          "note": "由惠明問答及宗寶本版本進入。"
+          "note": "從慧能與《壇經》的介紹，留意「無念」的提問及版本差異。"
         },
         {
           "node": "no-thought",

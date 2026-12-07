@@ -1,0 +1,60 @@
+{
+  "id": "art-ryokan-hundred-flowers",
+  "type": "artwork",
+  "title": "百花春",
+  "summary": "良寬大愚的三字墨蹟，館方定年為 19 世紀初。先看筆畫的濃淡、字與字之間的距離，再讀「百花春」。文字的意思與筆墨的形狀，可以分開看，也可以一起看。",
+  "era": "19 世紀初",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：“One Hundred Flowers of Spring”（2024.412.14）",
+      "edition": null,
+      "locator": "object 902225",
+      "url": "https://www.metmuseum.org/art/collection/search/902225",
+      "checkedAt": "2026-12-07",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "良寬大愚的三字墨蹟，館方定年為 19 世紀初。先看筆畫的濃淡、字與字之間的距離，再讀「百花春」。文字的意思與筆墨的形狀，可以分開看，也可以一起看。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "還沒讀出字義以前，你看見什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-ryokan-hundred-flowers"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 2,
+    "artist": "良寬大愚",
+    "artistOfficial": "Ryōkan Taigu",
+    "date": "19 世紀初",
+    "medium": "紙本水墨",
+    "titleOfficial": "“One Hundred Flowers of Spring”",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2024.412.14",
+    "url": "https://www.metmuseum.org/art/collection/search/902225",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2024",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": {
+      "status": "not_on_view",
+      "checkedAt": "2026-12-07"
+    },
+    "imageNote": "依館方影像本身的方向顯示（橫向 600 × 450），沒有旋轉或裁切。"
+  }
+}

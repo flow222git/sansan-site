@@ -5,7 +5,9 @@ import { BREATH_KEYS, BREATHS, nextStep, paced, stepMs } from '../practice/breat
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 
-const NOTE = '不是醫療建議，也不是正式的禪修教學。頭暈或不舒服就停，回到平常的呼吸。';
+const NOTE = '覺得頭暈或不舒服就停，照平常的方式呼吸。這些是日常覺察提示，不替代醫療與正式禪修指導。';
+// 跟著節奏是固定等長的吸吐自動往前，沒有感測呼吸；這一句在開始前就看得到（點點 2026-12-07 審查 E4）
+const PACE_NOTE = '跟著節奏時也不必追趕畫面，照自己的步調，隨時可以停。';
 
 function list() {
   return view(
@@ -44,7 +46,7 @@ export async function breath(ctx, route) {
   const stage = h('div', { class: 'breath__stage', hidden: true }, circle, words, h('div', { class: 'btn-row breath__controls' }, nextBtn, stopBtn));
   const ownBtn = h('button', { class: 'btn', type: 'button', onClick: () => start('own') }, '照自己的呼吸');
   const pacedBtn = h('button', { class: 'btn', type: 'button', onClick: () => start('paced') }, '跟著節奏');
-  const begin = h('div', { class: 'btn-row breath__begin' }, ownBtn, pacedBtn);
+  const begin = h('div', { class: 'breath__begin' }, h('div', { class: 'btn-row' }, ownBtn, pacedBtn), h('p', { class: 'small muted' }, PACE_NOTE));
   const done = h('p', { class: 'breath__done', hidden: true }, '好了。想再坐一下，也可以。');
 
   const show = (i) => {

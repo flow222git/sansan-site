@@ -50,7 +50,7 @@ async function meeting(ctx, { entry, node, layout, asset, visual }) {
       )
     : h(
         'figure',
-        { class: big ? 'meet__figure meet__figure--art paper' : 'meet__art paper' },
+        { class: `${big ? 'meet__figure meet__figure--art' : 'meet__art'} ${visual.museum ? 'museum-image' : 'paper'}` },
         // 圖不另設連結，也不各自掛標示：整張卡就是一個連結；圖的性質在清單底下說一次。
         artNode(visual),
       );

@@ -1,0 +1,60 @@
+{
+  "id": "art-raku-donyu-black-teabowl",
+  "type": "artwork",
+  "title": "黑釉樂燒茶碗",
+  "summary": "約 1650 年的樂燒茶碗，館方著錄作者為樂道入。從碗口、碗身與低圈足的輪廓，看一件日常器物如何形成；再留意黑釉表面的光澤與照片中的反光。",
+  "era": "約 1650 年",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Teabowl（17.118.76）",
+      "edition": null,
+      "locator": "object 62900",
+      "url": "https://www.metmuseum.org/art/collection/search/62900",
+      "checkedAt": "2026-12-07",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "約 1650 年的樂燒茶碗，館方著錄作者為樂道入。從碗口、碗身與低圈足的輪廓，看一件日常器物如何形成；再留意黑釉表面的光澤與照片中的反光。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "如果暫時不替它評價，你會先看它的哪一處？",
+  "relations": [],
+  "assets": [
+    "asset-art-raku-donyu-black-teabowl"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "artwork": {
+    "kind": "object",
+    "order": 3,
+    "artist": "樂道入",
+    "artistOfficial": "Raku Donyu",
+    "date": "約 1650 年",
+    "medium": "黑釉樂燒陶",
+    "titleOfficial": "Teabowl",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "17.118.76",
+    "url": "https://www.metmuseum.org/art/collection/search/62900",
+    "credit": "Rogers Fund, 1917",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": {
+      "status": "not_on_view",
+      "checkedAt": "2026-12-07"
+    },
+    "imageNote": "館方的照片本來就是灰階，沒有補色；亮處是釉面的反光。"
+  }
+}

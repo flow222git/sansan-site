@@ -1,0 +1,19 @@
+{
+  "id": "guide-exhibits",
+  "reviewStatus": "draft",
+  "note": "參頁十二展的櫥窗順序（點點 2026-12-07 審查 D3）。這是編排，不是修行階級或必讀次序；畫面不加編號。order 是 data/paths 裡帶 exhibit 的策展 id；沒列到的排在後面，id 無效的略過；檔案不在或讀取失敗就照原本的順序。",
+  "order": [
+    "a-cup-of-tea",
+    "empty-space",
+    "moon-in-water",
+    "one-flower",
+    "listening-to-rain",
+    "clouds-and-water",
+    "polishing-tile",
+    "mountain-again",
+    "who",
+    "falling-flowers",
+    "beauty-of-the-worn",
+    "words"
+  ]
+}

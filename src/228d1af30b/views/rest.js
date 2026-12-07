@@ -1,6 +1,8 @@
 // 息：停一下，做一件小事（決策 E60）。
-// 少而精，全是站上已有的能力：自己擺一座庭、坐一會兒（靜觀），再加上三展裡已經寫好的線下邀請。
+// 少而精，全是站上已有的能力：自己擺一座庭、坐一會兒（靜觀）、觀息，再加上本期那一展已經寫好的線下邀請。
 // 沒有分數、任務或下一步；每一件都可以不做，也隨時可以停。這不是正式的禪修。
+import { activeFeatured, FEATURED_DATA } from '../home/featured.js';
+import { eligibleHeroes } from '../home/pick-hero.js';
 import { ACTIONS } from '../practice/actions.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
@@ -34,8 +36,12 @@ function actions() {
 }
 
 export async function rest(ctx) {
-  // 不在螢幕前也可以做的：直接用各展已經寫好的那一句，不另外寫一份。
-  const away = (await ctx.repo.paths()).filter((p) => p.exhibit?.offline);
+  // 不在螢幕前也可以做的：只放本期那一展已經寫好的那一句（點點 2026-12-07 審查 E5），不另外寫一份、不列十二則。
+  // 本期的判定和首頁同一套（data/guide/featured.json）；沒有有效的本期，或那一展沒有邀請，這一段就不出現。其餘各展的邀請留在各展的結尾。
+  const heroes = eligibleHeroes(await ctx.repo.heroes(), { allowDraft: ctx.config.allowDraftContent });
+  const current = activeFeatured(await ctx.fetchJson(FEATURED_DATA).catch(() => null), heroes);
+  const featured = current?.path ? await ctx.repo.getPath(current.path) : null;
+  const away = featured?.exhibit?.offline ? [featured] : [];
   return view(
     'rest',
     '息',

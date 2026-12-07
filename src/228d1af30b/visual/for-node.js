@@ -3,7 +3,7 @@
 // 節點不直接指向檔案，一律經過登錄表。
 // 所以點點補上正式圖、或改對應，都只動清單，不必改頁面程式。
 // 純函式，瀏覽器與測試共用。
-import { createRegistry, heroAssets, normalizeAsset, renderAsset } from './registry.js';
+import { createRegistry, heroAssets, isMuseum, normalizeAsset, renderAsset } from './registry.js';
 import { MOTIFS, isMotif, seedFrom } from './vocab.js';
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -39,6 +39,7 @@ export function motifsForNode(nodeMap, entry) {
  * - picture：{ box, marks }（程式畫的）或 null（檔案素材，用 asset.source.path）
  * - alt、placeholder（還不是正式素材：暫用的示意，或審查中的版畫）、motif、seed
  * - site：寺院或庭園的圖。那是對卡文的策展轉譯，不是實景，畫面上要標明
+ * - museum：館方提供的原作影像（館藏作品）。照原樣完整顯示，不疊紙紋、不裁切
  * - label：畫面上要標的字（沒有要標的是 null）
  * 同一個節點永遠得到同一張；不同節點的種子不同，所以同一個意象也各自不同。
  */
@@ -56,12 +57,17 @@ export function visualForNode({ registry, nodeMap }, entry, { dedicatedOnly = fa
   const described = site && !isMotifArt && !asset.alt.includes('策展示意') ? `${asset.alt}（策展示意）` : asset.alt;
   // 「暫用」「審查中」的字樣依決策 E74 收起來了；placeholder 仍然回傳，資料沒有變。
   const alt = isMotifArt ? `${MOTIFS[motif].label}（示意圖）` : described;
-  const label = site && !isMotifArt ? '策展示意・不是實景' : null;
-  return { asset, picture, alt, placeholder, motif, seed, site, label };
+  const museum = isMuseum(asset);
+  const label = museum ? '館方影像' : site && !isMotifArt ? '策展示意・不是實景' : null;
+  return { asset, picture, alt, placeholder, motif, seed, site, museum, label };
 }
 
 /** 從清單組出登錄表與對應表。任何一份讀不到或格式不對，就只用內建的素材，頁面照常。 */
-export function buildVisuals({ heroes = null, delivered = null, nodeMap = null } = {}) {
-  const extra = [...heroAssets(heroes), ...(Array.isArray(delivered?.assets) ? delivered.assets : []).map((a) => normalizeAsset(a)).filter(Boolean)];
-  return { registry: createRegistry(extra), nodeMap: normalizeNodeMap(nodeMap) };
+export function buildVisuals({ heroes = null, delivered = null, nodeMap = null, museum = null } = {}) {
+  const listed = (manifest) => (Array.isArray(manifest?.assets) ? manifest.assets : []);
+  // 館藏影像（assets/artworks/manifest.json）：清單裡每一筆自己寫明是哪張卡的圖（node），不必另外改對應表。
+  const works = listed(museum).filter((a) => a?.category === 'museum');
+  const extra = [...heroAssets(heroes), ...[...listed(delivered), ...works].map((a) => normalizeAsset(a)).filter(Boolean)];
+  const nodes = { ...Object.fromEntries(works.filter((a) => typeof a.node === 'string').map((a) => [a.node, { asset: a.id }])), ...(nodeMap?.nodes ?? {}) };
+  return { registry: createRegistry(extra), nodeMap: normalizeNodeMap({ ...nodeMap, nodes }) };
 }

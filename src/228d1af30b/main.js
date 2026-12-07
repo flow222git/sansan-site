@@ -30,8 +30,8 @@ import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './pe
 let visualsPromise = null;
 function loadVisuals() {
   const optional = (url) => fetchJson(url).catch(() => null);
-  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json')]).then(
-    ([heroes, delivered, nodeMap]) => buildVisuals({ heroes, delivered, nodeMap }),
+  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json'), optional('assets/artworks/manifest.json')]).then(
+    ([heroes, delivered, nodeMap, museum]) => buildVisuals({ heroes, delivered, nodeMap, museum }),
   );
   return visualsPromise;
 }

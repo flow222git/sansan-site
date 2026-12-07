@@ -2,10 +2,11 @@
 // 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
 // 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
 import { config } from '../config.js';
-import { NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
+import { ARTWORK_KINDS, NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
-import { accountsSection, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
+import { artFrame, artSize } from './art-frame.js';
+import { accountsSection, artworkFacts, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
 import { visualForNode } from '../visual/for-node.js';
@@ -69,25 +70,24 @@ async function pathBar(ctx, node, query) {
 async function cardArt(ctx, node) {
   if (!ctx.visuals) return null;
   const visual = visualForNode(await ctx.visuals(), node, { dedicatedOnly: true });
-  if (visual?.asset.category !== 'illustration' || visual.asset.source.type !== 'file') return null;
+  if (!['illustration', 'museum'].includes(visual?.asset.category) || visual.asset.source.type !== 'file') return null;
 
   const figure = h('figure', { class: 'card-page__art' });
   // 點圖就是單獨看這幅畫；不另外放一個連結。圖說只留圖的性質。
   figure.append(
-    h(
-      'a',
-      { class: 'paper', href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` },
+    artFrame(
+      visual,
       h('img', {
         src: visual.asset.source.path,
         alt: visual.alt,
-        width: '600',
-        height: '400',
+        ...artSize(visual),
         decoding: 'async',
         onError: () => figure.remove(),
       }),
+      { tag: 'a', attrs: { href: href(`art/${node.id}`), 'aria-label': `${visual.museum ? '單獨看這件作品' : '單獨看這幅畫'}：${node.title}` } },
     ),
   );
-  if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, visual.label));
+  if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, [visual.label, visual.asset.credit].filter(Boolean).join('・')));
   return figure;
 }
 
@@ -123,7 +123,7 @@ export async function card(ctx, route) {
       node.inquiry && h('p', { class: 'inquiry' }, h('small', null, sit ? '參參提問' : '參'), node.inquiry),
       sit && h('p', { class: 'sit-onward' }, sit),
     ),
-    medium: h(
+    medium: node.type === 'artwork' && !node.reading.medium ? null : h(
       'details',
       { class: 'layer layer--fold', open: openTo >= 1 },
       h('summary', null, '白話與脈絡'),
@@ -133,7 +133,7 @@ export async function card(ctx, route) {
     deep: h(
       'details',
       { class: 'layer layer--fold', open: openTo >= 2 },
-      h('summary', null, '原典與延伸'),
+      h('summary', null, node.type === 'artwork' ? '來源' : '原典與延伸'),
       node.outline &&
         h(
           'div',
@@ -144,7 +144,7 @@ export async function card(ctx, route) {
         ),
       node.reading.deep
         ? h('div', { class: 'prose' }, paragraphs(node.reading.deep))
-        : !node.outline && h('p', { class: 'prose' }, '這一層還沒有內容。'),
+        : !node.outline && node.type !== 'artwork' && h('p', { class: 'prose' }, '這一層還沒有內容。'),
       node.interpretations.length > 0 && [
         h('h2', { style: 'margin-top:1.4rem' }, '不同的讀法'),
         h(
@@ -185,7 +185,7 @@ export async function card(ctx, route) {
       h(
         'p',
         { class: 'card-page__meta eyebrow' },
-        h('span', null, [typeLabel(node.type), node.era].filter(Boolean).join('・')),
+        h('span', null, [typeLabel(node.type), node.type === 'artwork' && ARTWORK_KINDS[node.artwork.kind], node.era].filter(Boolean).join('・')),
         node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus, { link: true }),
       ),
       h('h1', { class: 'page-title' }, node.title),
@@ -199,6 +199,7 @@ export async function card(ctx, route) {
       layers.short,
       layers.medium,
       layers.deep,
+      node.type === 'artwork' && artworkFacts(node),
       node.type === 'temple' && templeFacts(node),
       node.type === 'garden' && gardenFacts(node, related.find((r) => r.type === 'garden_of' && r.direction === 'out')?.node ?? null),
       accountsSection(node),

@@ -654,8 +654,23 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .wander__find { color: var(--text-soft); font-size: var(--step--1); }
 .view--temples .lede a { margin-left: 0.6em; }
 .view--temples .fold.toolbar { margin-top: var(--space-2); }
-.view--temples #temples-gardens { margin-top: var(--space-5); }
-.view--temples #temples-gardens:focus { outline: none; }
+.view--temples #temples-gardens, .view--temples #temples-list { margin-top: var(--space-5); }
+.view--temples #temples-gardens:focus, .view--temples #temples-list:focus, .visit__block > .section-title:focus { outline: none; }
+/* 訪的前段：寺院與建築、庭園、書畫與器物三塊。窄螢幕直排；寬螢幕前兩塊並排，書畫與器物佔整列。 */
+.visit__front { display: grid; gap: var(--space-4) var(--space-5); margin-top: var(--space-4); }
+.visit__block > .section-title { margin-top: 0; }
+.visit__brief { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 0.5rem; }
+.visit__brief li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+.visit__brief a { letter-spacing: 0.08em; }
+@media (min-width: 48rem) {
+  .visit__front { grid-template-columns: 1fr 1fr; }
+  .visit__block--works { grid-column: 1 / -1; }
+}
+/* 館方提供的原作影像：照原樣完整顯示。不疊紙紋、不裁切、不加白底與框線，不上動畫。 */
+.museum-image { display: block; }
+.museum-image img { display: block; max-width: 100%; height: auto; margin-inline: auto; object-fit: contain; border: 0; background: none; animation: none; transition: none; }
+.gaze__figure .museum-image img, .card-page__art .museum-image img { width: auto; max-height: 82vh; }
+.node-item__art.museum-image img, .gaze__list .museum-image img, .meet__figure--art.museum-image img, .meet__art.museum-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border: 0; background: none; }
 
 /* ── 換行：寧可在標點提早換行，也不要把一句話從中間折斷 ─────────────────────────
    文字依標點切成一段一段（span.ph，見 src/ui/phrases.js）：放得下就整段留在同一行；
@@ -692,6 +707,7 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 .action__more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4em; }
 .breath__care { max-width: var(--measure); color: var(--text-soft); }
 .breath__begin { margin-top: var(--space-4); }
+.breath__begin > p { margin: var(--space-2) 0 0; }
 .breath__done { margin-top: var(--space-4); font-size: var(--step-1); letter-spacing: 0.14em; }
 .breath__stage { margin-top: var(--space-4); display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
 .breath__stage[hidden] { display: none; }

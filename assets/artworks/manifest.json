@@ -1,0 +1,72 @@
+{
+  "note": "館藏作品的館方影像。由 tools/import-artworks.mjs 產生，不手改。影像是館方提供的檔案，逐位元複製，沒有裁切、改色或重繪；顯示時不疊紙紋。",
+  "version": 1,
+  "assets": [
+    {
+      "id": "asset-art-hakuin-kannon-by-lotus-pond",
+      "node": "art-hakuin-kannon-by-lotus-pond",
+      "category": "museum",
+      "file": "assets/artworks/art-hakuin-kannon-by-lotus-pond.jpg",
+      "alt": "《蓮池觀音》館方掛軸影像。米色紙上白衣觀音坐倚岩石，上方有題字與月輪，下方有蓮池，四周保留金褐色裝裱。",
+      "author": "白隱慧鶴（Hakuin Ekaku）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/906843",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Jane and Raphael Bernstein Gift, 2025",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 231,
+        "h": 623
+      },
+      "sha256": "f847cadaf7188c985c3f825fb4b5f858e894fbdeb50d22b8c140f367869e9d25",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ryokan-hundred-flowers",
+      "node": "art-ryokan-hundred-flowers",
+      "category": "museum",
+      "file": "assets/artworks/art-ryokan-hundred-flowers.jpg",
+      "alt": "《百花春》館方橫向影像。米色紙上排列三個草書大字，左側有較小題署，外圍保留金褐色裝裱。",
+      "author": "良寬大愚（Ryōkan Taigu）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/902225",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2024",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 600,
+        "h": 450
+      },
+      "sha256": "79126b15b262da16795cf8af8deb5d42c13503b5316df3b2399beefbe7490ac9",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-raku-donyu-black-teabowl",
+      "node": "art-raku-donyu-black-teabowl",
+      "category": "museum",
+      "file": "assets/artworks/art-raku-donyu-black-teabowl.jpg",
+      "alt": "黑釉樂燒茶碗的館方灰階照片。寬口、略不規則的碗緣與低圈足可見，亮釉表面有大片反光。",
+      "author": "樂道入（Raku Donyu）；影像：The Metropolitan Museum of Art",
+      "source": "https://www.metmuseum.org/art/collection/search/62900",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Rogers Fund, 1917",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 461
+      },
+      "sha256": "ae705236f35a9ce9ab22cb3be31278c7c87d64f1d53ab9cadef5fd92055252ba",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // 寺院卡片的專屬區塊：基本資料、參訪資訊、特色、不同性質的敘述、我的足跡。
 // 參訪資訊：開放時間與預約條件會變動，預設不抄錄，只引導到確認過的官網；沒有官網就整段不顯示。
-import { ACCOUNT_KINDS, COUNTRIES, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
+import { ACCOUNT_KINDS, ARTWORK_KINDS, COUNTRIES, DISPLAY_STATUS, FEATURE_KINDS, GARDEN_ELEMENTS, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
 import { externalMapUrl } from '../temples/external-map.js';
 import { h } from '../ui/dom.js';
@@ -75,6 +75,38 @@ export function gardenFacts(node, at) {
       row('觀看引導', g.viewing && [h('span', { class: 'badge badge--quiet' }, '策展引導'), ' ', g.viewing]),
     ),
     h('p', { class: 'notice' }, '能不能參觀、開放時間與預約條件，請看所在寺院的頁面，並以寺方公告為準。'),
+  );
+}
+
+/**
+ * 館藏作品的著錄：作者、年代、媒材、典藏單位、館藏編號、館方頁面、影像授權與 credit。
+ * 館藏不等於正在展出：展出狀態只說館方頁面在查核那一天寫的，連日期一起說，不寫成現況。
+ */
+export function artworkFacts(node) {
+  const a = node.artwork;
+  const row = (label, value) => (value == null || value === '' ? null : [h('dt', null, label), h('dd', null, value)]);
+  return h(
+    'section',
+    { class: 'temple-facts', 'aria-label': '作品資料' },
+    h(
+      'dl',
+      { class: 'facts' },
+      row('類別', ARTWORK_KINDS[a.kind]),
+      row('作者', a.artistOfficial ? `${a.artist}（${a.artistOfficial}）` : a.artist),
+      row('年代', a.date),
+      row('媒材', a.medium),
+      row('典藏', a.institution),
+      row('館藏編號', a.objectNumber),
+      row('館方頁面', ext(a.url, a.titleOfficial ?? '在館方網站看')),
+      row('影像', [ext(a.licenseUrl, a.license), '，依', ext(a.policyUrl, '館方開放取用政策'), '。', a.imageNote]),
+      row('Credit', a.credit),
+    ),
+    h(
+      'p',
+      { class: 'notice' },
+      a.display ? `館方頁面於 ${a.display.checkedAt} 查核時標示${DISPLAY_STATUS[a.display.status]}。` : null,
+      '這是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。',
+    ),
   );
 }
 

@@ -1,6 +1,7 @@
 // 策展：禪徑與策展合一（Issue #15，參參 2.1）。
 // 帶 exhibit 欄位的禪徑是「一展」：圖文優先，不顯示站數、進度或順序，每一件都可以直接進去、回來、離開。
 // 其餘舊禪徑保留原本的路由與呈現，列在下方。
+import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
 import { href } from '../router.js';
 import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { visualForNode } from '../visual/for-node.js';
@@ -10,7 +11,8 @@ const EXPERIENCE_ROUTES = { garden: 'garden', master: 'master', wander: 'wander'
 
 export async function paths(ctx) {
   const all = await ctx.repo.paths();
-  const exhibits = all.filter((p) => p.exhibit);
+  // 櫥窗順序是編排，不是次序：畫面不加編號（點點 2026-12-07 審查 D3）
+  const exhibits = inOrder(all.filter((p) => p.exhibit), (await ctx.fetchJson(EXHIBITS_DATA).catch(() => null))?.order);
   const others = all.filter((p) => !p.exhibit);
   const covers = await Promise.all(exhibits.map((p) => ctx.repo.asset(p.exhibit.cover)));
   return view(

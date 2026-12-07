@@ -4,10 +4,10 @@ import { visualForNode } from './for-node.js';
 
 export const MAX_RELATED_WORKS = 6;
 
-/** 這個節點有沒有自己的版畫（檔案素材）；有的話回傳 visualForNode 的結果，否則 null。 */
+/** 這個節點有沒有自己的圖（檔案素材：版畫，或館藏作品的館方影像）；有的話回傳 visualForNode 的結果，否則 null。 */
 export function ownArt(visuals, entry) {
   const visual = visualForNode(visuals, entry, { dedicatedOnly: true });
-  return visual?.asset.category === 'illustration' && visual.asset.source.type === 'file' ? visual : null;
+  return ['illustration', 'museum'].includes(visual?.asset.category) && visual.asset.source.type === 'file' ? visual : null;
 }
 
 /**

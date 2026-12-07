@@ -1,0 +1,60 @@
+{
+  "id": "art-hakuin-kannon-by-lotus-pond",
+  "type": "artwork",
+  "title": "蓮池觀音",
+  "summary": "館方著錄為白隱慧鶴 1750 年代作品。觀音、月輪、題字與蓮池，沿狹長的畫幅展開。可以先從上方題字慢慢往下看，再回到人物與周圍的空間。",
+  "era": "1750 年代",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Kannon by a Lotus Pond（2025.91）",
+      "edition": null,
+      "locator": "object 906843",
+      "url": "https://www.metmuseum.org/art/collection/search/906843",
+      "checkedAt": "2026-12-07",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為白隱慧鶴 1750 年代作品。觀音、月輪、題字與蓮池，沿狹長的畫幅展開。可以先從上方題字慢慢往下看，再回到人物與周圍的空間。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "你的目光，先停在哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-hakuin-kannon-by-lotus-pond"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 1,
+    "artist": "白隱慧鶴",
+    "artistOfficial": "Hakuin Ekaku",
+    "date": "1750 年代",
+    "medium": "紙本墨彩掛軸",
+    "titleOfficial": "Kannon by a Lotus Pond",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2025.91",
+    "url": "https://www.metmuseum.org/art/collection/search/906843",
+    "credit": "Purchase, Jane and Raphael Bernstein Gift, 2025",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": {
+      "status": "not_on_view",
+      "checkedAt": "2026-12-07"
+    },
+    "imageNote": "館方的預覽影像（231 × 623），保留窄直幅與裝裱，不是高解析原作圖。"
+  }
+}
