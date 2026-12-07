@@ -3,6 +3,7 @@
 // 不顯示「再遇見一次」，不自動輪播；重新進站（或過一陣子再來）自然會遇見別的。
 import { activeFeatured, FEATURED_DATA } from '../home/featured.js';
 import { eligibleHeroes, pickHero } from '../home/pick-hero.js';
+import { heroMotionLayer } from '../visual/hero-motion.js';
 import { href } from '../router.js';
 import { h, statusBadge, view } from '../ui/dom.js';
 
@@ -36,6 +37,8 @@ export async function home(ctx) {
         onError: () => wrap.classList.add('is-missing'),
       }),
     );
+    // 主圖上的一點動靜（決策 E84）：疊在圖上的一層，圖本身不動
+    wrap.insertAdjacentHTML('beforeend', heroMotionLayer(asset.id, asset.focus?.x ?? 50));
   } else {
     wrap.classList.add('is-missing');
   }

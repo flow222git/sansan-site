@@ -72,7 +72,7 @@ export function closingPanel(ctx, { closing, works, isDemo, getRole, onBack, onL
     'section',
     { class: 'zen__closing', 'aria-label': '今日至此' },
     h('p', { class: 'zen__closing-line', tabindex: '-1' }, closing.closingLine),
-    works.map((item) => h('div', { class: `art__frame art__frame--${item.mode} zen__closing-work`, 'aria-label': MODES[item.mode] }, workNode(item.mode, item.work))),
+    works.map((item) => h('div', { class: `art__frame art__frame--${item.mode} zen__closing-work${item.mode === 'poem' ? '' : ' paper'}`, 'aria-label': MODES[item.mode] }, workNode(item.mode, item.work))),
     basis && h('p', { class: 'small muted zen__closing-basis' }, basis),
     source && h('p', { class: 'small muted' }, source),
     works.length > 0 && saveNote,

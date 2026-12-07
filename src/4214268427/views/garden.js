@@ -232,7 +232,7 @@ export async function garden(ctx) {
     h(
       'figure',
       { class: 'garden__figure' },
-      h('div', { class: 'garden__stage' }, svg),
+      h('div', { class: 'garden__stage paper' }, svg),
     ),
     hint,
     depths,

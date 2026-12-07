@@ -23,7 +23,7 @@ export async function worksSection(ctx) {
       'li',
       { class: 'art__item' },
       h('h3', { class: 'art__heading' }, name, h('span', { class: 'badge badge--quiet' }, modeLabel(a.mode))),
-      h('div', { class: `art__frame art__frame--${a.mode}` }, workNode(a.mode, a.work)),
+      h('div', { class: `art__frame art__frame--${a.mode}${a.mode === 'poem' ? '' : ' paper'}` }, workNode(a.mode, a.work)),
       a.note && h('p', { class: 'art__note' }, h('small', null, '一念　'), a.note),
       // 13. 作品的技術說明收起來，想看再展開。
       h(

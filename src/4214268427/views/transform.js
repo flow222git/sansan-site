@@ -130,7 +130,7 @@ export function transformPanel(ctx, { getRole, onClose, initialMotifs = null }) 
       'article',
       { class: 'art__card', 'data-mode': mode },
       h('h3', { class: 'art__heading' }, modeLabel(mode), h('span', { class: 'badge' }, '本機示範・參參現代創作')),
-      mode === 'poem' ? poemText : h('div', { class: `art__frame art__frame--${mode}` }, workNode(mode, draft.work)),
+      mode === 'poem' ? poemText : h('div', { class: `art__frame art__frame--${mode} paper` }, workNode(mode, draft.work)),
       mode === 'poem' && h('p', { class: 'small muted' }, '現代擬寫的示範短詩，不是任何禪師的話。可以直接改。'),
       h('div', { class: 'art__keep' }, title, role && h('label', { class: 'art__choice small' }, keepRole, `記下模擬角色：${role}`)),
       h('div', { class: 'btn-row' }, again, edit, save, drop),

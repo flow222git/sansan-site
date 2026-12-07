@@ -418,7 +418,7 @@ export async function master(ctx, route = { query: {} }) {
     h(
       'figure',
       { class: 'zen__scene' },
-      h('div', { class: 'zen__frame' }, picture),
+      h('div', { class: 'zen__frame paper' }, picture),
       h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, !carried && stillBtn, backBtn),
       question,
     ),

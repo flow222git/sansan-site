@@ -76,7 +76,7 @@ async function cardArt(ctx, node) {
   figure.append(
     h(
       'a',
-      { href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` },
+      { class: 'paper', href: href(`art/${node.id}`), 'aria-label': `單獨看這幅畫：${node.title}` },
       h('img', {
         src: visual.asset.source.path,
         alt: visual.alt,

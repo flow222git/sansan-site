@@ -5,10 +5,10 @@ import { config } from '../config.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
-import { SCENES, atmosphere } from '../garden/atmosphere.js';
+import { SCENES, atmosphere, stoneTransform } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
 import { FRAMES, frameLayer } from '../garden/frames.js';
-import { ANGLE_STEP, BLEED, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, ownSandAround, ownSandPaths, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
+import { ANGLE_STEP, BLEED, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, VIEWPOINTS, nextViewpoint, standFor, ownSandAround, ownSandHand, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -22,7 +22,6 @@ function s(tag, attrs, ...children) {
 }
 
 const mark = ({ tag, attrs }, extra) => s(tag, { ...attrs, ...extra });
-const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 境的圖層是純資料（src/garden/atmosphere.js），在這裡變成 SVG。{ stone } 是「把那組石再畫一次」。 */
 function atmo(node, state, spread = null) {
@@ -43,19 +42,31 @@ function stoneBodies(style, st) {
   );
 }
 
+// 溝的斷筆（很長的線、很短的空）與砂脊的斷筆（短而疏）。數字加起來是一輪的長度。
+const RAKE_DASH = '340 6 520 9 210 5';
+const RAKE_DASH_LENGTH = 1090;
+const RIDGE_DASH = '60 14 130 22 36 30';
+
 /**
  * 畫出一方庭。interactive 為假時不放選取框與可聚焦的屬性（拿去存成圖片用）。
  * moving 為真才畫雨絲（靜止的細雨只有濕石與水圈）；雪片靜止時也在。
  * framed 為真畫完整的框（觀庭、拾起來的圖）；否則只畫一圈虛線，石頭照樣拿得到。
  */
-export function drawGarden(state, { interactive = true, moving = false, framed = !interactive, bleed = false } = {}) {
+export function drawGarden(state, { interactive = true, moving = false, framed = !interactive, bleed = false, stand = 1 } = {}) {
+  // stand：換了視角時石要拉高幾倍（決策 E87）。只影響畫面，不進存檔。
+  if (stand > 1) state = { ...state, stones: state.stones.map((st) => ({ ...st, stand })) };
   // bleed：觀庭滿螢幕時，紙與砂一直鋪到畫布外面（決策 E73）
   const sheet = bleed ? { x: -BLEED, y: -BLEED, width: CANVAS.w + BLEED * 2, height: CANVAS.h + BLEED * 2 } : { width: CANVAS.w, height: CANVAS.h };
   const { paper, ink, sand } = STYLES[state.style];
   const around = ownSandAround(state);
   const mossInk = isMonochrome(state.style) ? ink : MOSS;
   const air = atmosphere(state);
-  const sandLine = { fill: 'none', stroke: sand, 'stroke-width': sandStroke(state.style).weight, 'stroke-linecap': 'round', ...air.sand };
+  // 砂紋是手耙的（決策 E85）：溝偶爾有很短的斷筆，溝旁一道細而斷續的砂脊。境（雪）自己有斷筆時照境的。
+  const weight = sandStroke(state.style).weight;
+  const hand = ownSandHand(state, { bleed });
+  const sandLine = { fill: 'none', stroke: sand, 'stroke-width': weight, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': RAKE_DASH, ...air.sand };
+  const ridgeLine = { ...sandLine, 'stroke-width': Math.round(Number(sandLine['stroke-width']) * 45) / 100, 'stroke-dasharray': RIDGE_DASH };
+  const lift = (i) => air.dashOffset(i) ?? (hand.rows[i] * 137) % RAKE_DASH_LENGTH;
   const layer = (nodes) => nodes.length > 0 && s('g', { class: 'atmo', 'pointer-events': 'none' }, nodes.map((node) => atmo(node, state, bleed ? sheet : null)));
   const stones = state.stones.map((st, i) => {
     const on = interactive && st.id === state.selected;
@@ -102,8 +113,9 @@ export function drawGarden(state, { interactive = true, moving = false, framed =
     ),
     s('rect', { ...sheet, fill: paper }),
     s('g', { mask: around.holes.length ? 'url(#own-sand-clear)' : null },
-      s('g', { ...sandLine, transform: ownSandTransform(state) }, ownSandPaths(state, { bleed }).map((d, i) => s('path', { d, 'stroke-dashoffset': air.dashOffset(i) })))),
-    s('g', sandLine, around.rings.map((d) => s('path', { d }))),
+      s('g', { ...sandLine, transform: ownSandTransform(state) }, hand.main.map((d, i) => s('path', { d, 'stroke-dashoffset': lift(i) }))),
+      s('g', { ...ridgeLine, transform: ownSandTransform(state) }, hand.ridge.map((d, i) => s('path', { d, 'stroke-dashoffset': (hand.rows[i] * 53) % 292 })))),
+    s('g', { ...sandLine, 'stroke-dasharray': air.sand['stroke-dasharray'] ?? null }, hand.rings.map((d) => s('path', { d }))),
     layer(air.under),
     stones,
     layer(air.over),
@@ -143,7 +155,7 @@ export async function myGarden(ctx) {
   let state = sanitize(await ctx.store.get(KEY, null));
   state = { ...state, selected: null };
 
-  const stage = h('div', { class: 'own__stage' });
+  const stage = h('div', { class: 'own__stage paper' });
   const svg = s('svg', { class: 'own__svg', viewBox: `0 0 ${CANVAS.w} ${CANVAS.h}`, role: 'group', 'aria-label': '自己擺的庭' });
   const status = h('p', { class: 'small own__status', role: 'status' });
   const say = (text) => (status.textContent = text);
@@ -201,7 +213,9 @@ export async function myGarden(ctx) {
     draw();
     say(moving ? '下一陣。會自己停，也可以再按一次先停。' : '停了。');
   }, { 'aria-pressed': 'false' });
-  svg.addEventListener('animationend', () => {
+  svg.addEventListener('animationend', (e) => {
+    // 只數雨絲與雪片；水圈比它們早結束，不算
+    if (!e.target.closest?.('.atmo-rain, .atmo-snow')) return;
     falling -= 1;
     if (!moving || falling > 0) return;
     moving = false;
@@ -244,7 +258,16 @@ export async function myGarden(ctx) {
     else flatBtn.textContent = '立體';
     draw();
   }
-  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn, flatBtn);
+  // 視角（決策 E87）：觀庭時可以換——俯看、坐看、近看。同一座庭往後傾，石立起來；怎麼傾寫在樣式裡。
+  // 有框的時候不換（框是眼前的窗，不該跟著地面倒下去）；立體開著的時候也不換。
+  let viewpoint = 'top';
+  const viewBtn = btn('視角：俯看', () => {
+    viewpoint = nextViewpoint(viewpoint);
+    draw();
+    wake();
+    say(`視角：${VIEWPOINTS[viewpoint].label}。`);
+  });
+  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn, viewBtn, flatBtn);
   // 滿螢幕（決策 E73）：觀庭時「回來」過幾秒自己收起來（樣式裡的一段動畫，不用計時器）；
   // 碰一下螢幕或按任何鍵，它再出來一下。Esc 隨時可以回來。
   function wake() {
@@ -258,6 +281,7 @@ export async function myGarden(ctx) {
       draw();
     }
     root.classList.toggle('is-watching', on);
+    if (!on) viewpoint = 'top';
     if (!on) closeSolid({ leaving: true });
     draw(); // 觀庭才畫完整的框
     if (on && config.garden3d) openSolid(); // 現在是關著的（決策 E79）：觀就是平面的庭
@@ -321,7 +345,12 @@ export async function myGarden(ctx) {
     const watching = Boolean(root?.classList.contains('is-watching'));
     // 立體的庭開著的時候，平面這一張只留框（從窗裡看出去）；沒有框就是空的
     if (solid) svg.replaceChildren(...frameLayer(state.style, state.frame).map((node) => atmo(node, state)));
-    else svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none' }).flat(Infinity).filter(Boolean));
+    const canTilt = watching && !solid && state.frame === 'none';
+    const view = canTilt ? viewpoint : 'top';
+    if (root) root.dataset.view = view;
+    viewBtn.hidden = !canTilt;
+    viewBtn.textContent = `視角：${VIEWPOINTS[view].label}`;
+    if (!solid) svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none', stand: standFor(view) }).flat(Infinity).filter(Boolean));
     // 庭以外的地方：有框是牆的墨色，沒有框是紙色（砂已經鋪出去了）
     root?.style.setProperty('--watch-bg', state.frame !== 'none' ? STYLES[state.style].ink : STYLES[state.style].paper);
     for (const b of frameBtns) b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame));

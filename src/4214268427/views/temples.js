@@ -16,7 +16,7 @@ const LIST_NOTE = '圖是策展示意，不是實景。開放時間請以各寺�
 /** 清單裡的一張圖。替代文字留空：旁邊就是這一座的名稱與解說，圖的性質由「策展示意」標明。讀不出來時整塊拿掉。 */
 function itemArt(visual) {
   if (!visual) return null;
-  const box = h('span', { class: 'node-item__art' });
+  const box = h('span', { class: 'node-item__art paper' });
   box.append(h('img', { src: visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async', onError: () => box.remove() }));
   return box;
 }

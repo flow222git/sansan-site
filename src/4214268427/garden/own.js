@@ -4,7 +4,7 @@ import { DEFAULT_STYLE, STYLES, sandStroke } from './atlas.js';
 import { DEFAULT_SCENE, knownScene } from './atmosphere.js';
 import { DEFAULT_FRAME, knownFrame } from './frames.js';
 import { CANVAS } from './compose.js';
-import { STONE_SHAPES, linePaths, ringPaths, wavePaths } from './shapes.js';
+import { STONE_SHAPES, handRakePaths, handRingPaths, linePaths, ringPaths, wavePaths } from './shapes.js';
 
 export const MAX_STONES = 12;
 export const SIZE = { min: 60, max: 260, step: 20, initial: 130 };
@@ -133,6 +133,20 @@ export function ownSandAround(state) {
   };
 }
 
+/**
+ * 觀庭的視角（決策 E87）：俯看是原本的樣子；坐看、近看是把同一座庭往後傾，像坐在緣側看出去。
+ * tilt 是往後傾幾度。庭還是同一張畫（砂紋、境都一樣），只有石頭會「立起來」——
+ * 地面往後傾了，石若跟著躺平就不像石了，所以照傾的角度把它拉高回來（standFor）。
+ */
+export const VIEWPOINTS = { top: { label: '俯看', tilt: 0 }, sit: { label: '坐看', tilt: 50 }, near: { label: '近看', tilt: 63 } };
+export const knownViewpoint = (key) => typeof key === 'string' && Object.hasOwn(VIEWPOINTS, key);
+export function nextViewpoint(key) {
+  const keys = Object.keys(VIEWPOINTS);
+  return keys[(keys.indexOf(knownViewpoint(key) ? key : 'top') + 1) % keys.length];
+}
+/** 這個視角下，石要拉高幾倍才像立著的。 */
+export const standFor = (key) => Math.round(100 / Math.cos(((VIEWPOINTS[knownViewpoint(key) ? key : 'top'].tilt) * Math.PI) / 180)) / 100;
+
 /** 觀庭滿螢幕時，砂往畫布外面多鋪多遠（畫布座標）。夠蓋住很寬或很高的螢幕。 */
 export const BLEED = 1600;
 
@@ -150,7 +164,17 @@ export function ownSandTransform(state) {
 export function ownSandPaths(state, { bleed = false } = {}) {
   const density = DENSITY[state.density] ?? DENSITY.mid;
   if (state.sand === 'rings') return state.stones.flatMap((s) => ringPaths(ringsOf(s, density)));
-  if (state.sand !== 'lines' && state.sand !== 'waves') return [];
+  const span = ownSandSpan(state, { bleed });
+  if (!span) return [];
+  return state.sand === 'lines' ? linePaths(span) : wavePaths({ ...span, ...WAVE });
+}
+
+const WAVE = { amp: 7, period: 92 };
+
+/** 直紋與波紋鋪在哪裡、幾條、隔多遠；素砂與繞石沒有（回傳 null）。 */
+function ownSandSpan(state, { bleed = false } = {}) {
+  const density = DENSITY[state.density] ?? DENSITY.mid;
+  if (state.sand !== 'lines' && state.sand !== 'waves') return null;
   const base = Math.round((20 * sandStroke(state.style ?? DEFAULT_STYLE).count) / 8);
   const count = Math.max(2, Math.round(base / density.gap)) + 1;
   const gap = 620 / (count - 1);
@@ -163,8 +187,29 @@ export function ownSandPaths(state, { bleed = false } = {}) {
     const more = Math.ceil(BLEED / gap);
     span = { x1: -BLEED, x2: CANVAS.w + BLEED, y: 50 - more * gap, gap, count: count + more * 2 };
   }
-  return state.sand === 'lines' ? linePaths(span) : wavePaths({ ...span, amp: 7, period: 92 });
+  return span;
 }
+
+/**
+ * 有手感的砂紋（決策 E85）：位置、條數、疏密、方向都和 ownSandPaths 一樣，只是線是手耙的——
+ * 一耙幾條一起晃、耙與耙略錯開、溝旁有一道淺淺的砂脊，石邊的圈也略有起伏。
+ * 回傳 { main, ridge, rows, rings }；rings 是石邊（遇石繞開）或繞石的圈。畫面用這個；立體與輸出仍用 ownSandPaths。
+ */
+export function ownSandHand(state, { bleed = false } = {}) {
+  const density = DENSITY[state.density] ?? DENSITY.mid;
+  const none = { main: [], ridge: [], rows: [] };
+  if (!SANDS[state.sand] || state.sand === 'plain') return { ...none, rings: [] };
+  const rings = state.stones.flatMap((s) => handRingPaths(ringsOf(s, density), Math.round(s.x * 7 + s.y * 13)));
+  const span = ownSandSpan(state, { bleed });
+  if (!span) return { ...none, rings };
+  const key = `${state.sand}|${state.density}|${state.direction}|${state.style}|${bleed}`;
+  if (!rakeCache.has(key)) {
+    if (rakeCache.size > 40) rakeCache.clear();
+    rakeCache.set(key, handRakePaths(span, { wave: state.sand === 'waves' ? WAVE : null }));
+  }
+  return { ...rakeCache.get(key), rings };
+}
+const rakeCache = new Map();
 
 /** 給螢幕報讀與狀態列用的一句話。 */
 export function describeStone(stone) {

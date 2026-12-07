@@ -16,15 +16,17 @@ export async function gaze(ctx, route) {
 
   const figure = h('figure', { class: 'gaze__figure' });
   figure.append(
-    h('img', {
-      src: visual.asset.source.path,
-      alt: visual.alt,
-      width: '600',
-      height: '400',
-      decoding: 'async',
-      // 圖讀不出來時不留一個破圖：說明一句，看它在說什麼與其他出口都還在。
-      onError: () => figure.replaceChildren(h('p', { class: 'notice' }, '這幅畫暫時讀不出來。')),
-    }),
+    h('span', { class: 'paper' },
+      h('img', {
+        src: visual.asset.source.path,
+        alt: visual.alt,
+        width: '600',
+        height: '400',
+        decoding: 'async',
+        // 圖讀不出來時不留一個破圖：說明一句，看它在說什麼與其他出口都還在。
+        onError: () => figure.replaceChildren(h('p', { class: 'notice' }, '這幅畫暫時讀不出來。')),
+      }),
+    ),
   );
   if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, visual.label));
 
@@ -57,7 +59,7 @@ export async function gaze(ctx, route) {
                   h(
                     'a',
                     { href: href(`art/${w.node.id}`), 'aria-label': `賞畫：${w.node.title}（${w.label}）` },
-                    h('img', { src: w.visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async' }),
+                    h('span', { class: 'paper' }, h('img', { src: w.visual.asset.source.path, alt: '', width: '300', height: '200', loading: 'lazy', decoding: 'async' })),
                     h('span', { class: 'gaze__list-title' }, w.node.title),
                   ),
                   h('span', { class: 'small muted' }, `${w.label}${w.visual.site ? '・策展示意' : ''}`),

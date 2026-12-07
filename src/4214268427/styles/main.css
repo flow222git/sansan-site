@@ -711,9 +711,12 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 /* 動：只動 transform 與 opacity。預設不動，按了才動；下一陣就自己停（沒有不停重複的動畫）；分頁看不見時暫停。 */
 @keyframes atmo-rain { from { transform: translate(18px, -70px); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translate(-18px, 70px); opacity: 0; } }
 @keyframes atmo-snow { from { transform: translate(0, -60px); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translate(26px, 150px); opacity: 0; } }
+@keyframes atmo-ripple { from { transform: scale(0.2); opacity: 0; } 18% { opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.atmo-ripple path { transform-box: fill-box; transform-origin: center; }
+.own__stage.is-moving .atmo-ripple path { animation: atmo-ripple 2.6s ease-out 9 both; }
 .own__stage.is-moving .atmo-rain path { animation: atmo-rain 1.4s linear 20 both; }
 .own__stage.is-moving .atmo-snow circle { animation: atmo-snow 9s linear 3 both; }
-.own__stage.is-paused .atmo-rain path, .own__stage.is-paused .atmo-snow circle { animation-play-state: paused; }
+.own__stage.is-paused .atmo-rain path, .own__stage.is-paused .atmo-ripple path, .own__stage.is-paused .atmo-snow circle { animation-play-state: paused; }
 .own__svg[data-dragging] .atmo { display: none; }
 /* 觀：只留這座庭。 */
 .own__watchbar { margin: 0 0 var(--space-2); }
@@ -738,6 +741,15 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
   .view--own.is-watching .own__stage { width: min(100vh, calc(100vw * 1000 / 720)); width: min(100dvh, calc(100vw * 1000 / 720)); transform: translate(-50%, -50%) rotate(90deg); }
 }
 .view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
+/* 觀庭時砂鋪到庭的外面，紙也要跟著鋪滿整個畫面（決策 E88）：庭那一塊的紙收起來，改蓋在整頁上。 */
+.view--own.is-watching .own__stage.paper::after { display: none; }
+.view--own.is-watching::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper-texture) 0 0 / 320px 320px; mix-blend-mode: multiply; pointer-events: none; }
+/* 視角（決策 E87）：同一座庭往後傾，像坐在緣側看出去。只有觀庭、沒有框的時候。石在畫裡另外拉高（src/garden/own.js 的 standFor）。 */
+.view--own.is-watching .own__stage { perspective: 1400px; perspective-origin: 50% 34%; }
+.view--own.is-watching .own__svg { transform-origin: 50% 62%; transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.view--own.is-watching[data-view="sit"] .own__svg { transform: rotateX(50deg) scale(1.32); }
+.view--own.is-watching[data-view="near"] .own__svg { transform: translateY(6%) rotateX(63deg) scale(1.7); }
+@media (prefers-reduced-motion: reduce) { .view--own.is-watching .own__svg { transition: none; } }
 body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }
 
 /* ---- 景裡的小動靜（決策 E75）：每一景多一樣很小的東西，動一陣（約三分鐘）就靜下來。
@@ -756,5 +768,22 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .zen__ambient .amb--steam.amb--late { animation: amb-steam-late 9s ease-out 4.5s 20 both; }
 .zen__ambient .amb--fall { animation: amb-fall 26s linear 7 both; }
 @media (prefers-reduced-motion: reduce) { .zen__ambient { display: none; } }
+/* ---- 主圖上的動靜（決策 E84）：疊在主圖上的一層，圖本身不動。只動位置與淡入淡出；次數有限，約三分鐘後靜下來；
+   「減少動態」或圖沒載入時整層不出現。位置寫在形狀裡（src/visual/hero-motion.js），這裡只管相對的移動。 */
+.hero-motion { position: absolute; top: 0; height: 100%; aspect-ratio: 16 / 9; pointer-events: none; }
+.hero-motion svg { display: block; width: 100%; height: 100%; }
+.hero-motion .hm { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.encounter__image-wrap.is-missing .hero-motion { display: none; }
+@keyframes hm-steam { from { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } to { transform: translate(10px, -150px); opacity: 0; } }
+@keyframes hm-glint { from { transform: translateX(0); opacity: 0; } 45%, 60% { opacity: 1; } to { transform: translateX(26px); opacity: 0; } }
+@keyframes hm-fall { from { transform: translate(0, 0) rotate(0deg); opacity: 0; } 8%, 86% { opacity: 1; } to { transform: translate(190px, 470px) rotate(200deg); opacity: 0; } }
+@keyframes hm-ripple { from { transform: scaleX(0.5); opacity: 0; } 40% { opacity: 1; } to { transform: scaleX(1.25); opacity: 0; } }
+.hero-motion .hm--steam { animation: hm-steam 9s ease-out 20 both; }
+.hero-motion .hm--glint { animation: hm-glint 7s ease-in-out 26 both; }
+.hero-motion .hm--fall { animation: hm-fall 26s linear 2s 7 both; }
+.hero-motion .hm--ripple { animation: hm-ripple 8s ease-out 22 both; }
+.hero-motion .hm--late { animation-delay: 3.2s; }
+.hero-motion .hm--later { animation-delay: 5.4s; }
+@media (prefers-reduced-motion: reduce) { .hero-motion { display: none; } }
 /* 有 hidden 的就真的不顯示（.btn、.btn-row 自己設了 display，會蓋掉 hidden） */
-.rest__actions [hidden], .view--breath [hidden] { display: none; }
+.rest__actions [hidden], .view--breath [hidden], .own__watchbar [hidden] { display: none; }

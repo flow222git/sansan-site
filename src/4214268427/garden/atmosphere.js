@@ -10,7 +10,15 @@ export const DEFAULT_SCENE = 'none';
 export const knownScene = (scene) => typeof scene === 'string' && Object.hasOwn(SCENES, scene);
 
 /** 雨絲與雪片的數量上限：少，才不遮住庭。 */
-export const RAIN_STREAKS = 34;
+export const RAIN_STREAKS = 36;
+/** 砂上的水圈幾個。 */
+export const RAIN_RIPPLES = 8;
+/** 雨絲的遠、中、近：長度、粗細（有色／黑白）、透明度、落一次幾秒。 */
+const RAIN_DEPTHS = [
+  { len: 22, width: 0.8, mono: 0.6, opacity: 0.34, seconds: 1.75 },
+  { len: 40, width: 1.2, mono: 0.9, opacity: 0.48, seconds: 1.4 },
+  { len: 62, width: 1.7, mono: 1.2, opacity: 0.6, seconds: 1.1 },
+];
 export const SNOW_FLAKES = 26;
 /** 積雪蓋住石頂多少（以石的半高為單位）。 */
 const SNOW_DEPTH = 0.55;
@@ -31,7 +39,10 @@ function rng(seed) {
   };
 }
 
-export const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
+/** 石腳大約在石心下面多遠（以石的大小為單位）。拉高時以石腳為準，石才不會往下沉。 */
+const FOOT = 0.26;
+// stand（選填，決策 E87）：換了視角、地面往後傾時，石往上拉高幾倍。影、雪、濕都用這個位置，所以會跟著石。
+export const stoneTransform = (st) => `translate(${st.x} ${st.stand > 1 ? n(st.y - (st.stand - 1) * st.size * FOOT) : st.y})${st.stand > 1 ? ` scale(1 ${st.stand})` : ''} rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 一組石裡每一塊的輪廓，連同它在畫布上的位置。 */
 export function silhouettes(style, st) {
@@ -96,14 +107,36 @@ export function atmosphere(state, { uid = 'own' } = {}) {
 
   if (scene === 'rain') {
     if (!mono) out.under.push(full({ fill: ink, opacity: 0.05 }));
-    // 砂上的水圈：少少幾個。
+    // 遠處的雨霧：上緣（遠的地方）略暗，往近處散開。黑白風格沒有灰，不畫。
+    if (!mono) {
+      out.defs.push(
+        el('linearGradient', { id: `${uid}-haze`, x1: 0, y1: 0, x2: 0, y2: 1 }, [
+          el('stop', { offset: 0, 'stop-color': ink, 'stop-opacity': 0.16 }),
+          el('stop', { offset: 0.45, 'stop-color': ink, 'stop-opacity': 0.04 }),
+          el('stop', { offset: 1, 'stop-color': ink, 'stop-opacity': 0 }),
+        ]),
+      );
+      out.over.push(full({ fill: `url(#${uid}-haze)` }));
+    }
+    // 砂上的水圈（決策 E86）：雨點落在砂上散開的圈。不蓋住砂紋；每個是兩道沒接上的弧（手畫的圈不會剛好接上）。
+    // 靜止時就是這幾個圈；動的時候一圈一圈由小散到大再淡掉（樣式 atmo-ripple）。遠的小、近的大。
     out.under.push(
-      ...Array.from({ length: 5 }, () => {
-        const x = n(90 + rand() * 820);
-        const y = n(90 + rand() * 540);
-        const r = 9 + rand() * 12;
-        return el('g', { fill: paper, stroke: sand, 'stroke-width': 1.1 }, [el('ellipse', { cx: x, cy: y, rx: n(r * 1.9), ry: n(r * 0.8) }), el('ellipse', { cx: x, cy: y, rx: n(r), ry: n(r * 0.42), fill: 'none' })]);
-      }),
+      el(
+        'g',
+        { class: 'atmo-ripple', fill: 'none', stroke: sand, 'stroke-width': mono ? 1 : 1.2, 'stroke-linecap': 'round' },
+        Array.from({ length: RAIN_RIPPLES }, (_, i) => {
+          const y = n(90 + rand() * 540);
+          const x = n(90 + rand() * 820);
+          const r = (7 + rand() * 9) * (0.6 + (y / CANVAS.h) * 0.8);
+          const turn = rand() * 360;
+          const arc = (rx, from, sweep) => {
+            const ry = rx * 0.42;
+            const p = (deg) => `${n(x + rx * Math.cos((deg * Math.PI) / 180))} ${n(y + ry * Math.sin((deg * Math.PI) / 180))}`;
+            return `M${p(from)} A${n(rx)} ${n(ry)} 0 ${sweep > 180 ? 1 : 0} 1 ${p(from + sweep)}`;
+          };
+          return el('path', { d: `${arc(r * 1.9, turn, 250)} ${arc(r, turn + 140, 290)}`, style: `animation-delay:${(i * 0.37).toFixed(2)}s` });
+        }),
+      ),
     );
     // 濕石：有色的風格把石面壓深一階；每塊石幾道反光。黑白風格的石面不變色，只加反光的刻痕。
     const streak = mono ? (style === 'engraving' ? ink : '#fff') : detail;
@@ -122,16 +155,22 @@ export function atmosphere(state, { uid = 'own' } = {}) {
         ]),
       );
     }
-    // 雨絲：稀疏、同一個斜度。只在「動」的時候畫。
+    // 雨絲：稀疏、同一個斜度，分遠、中、近三層——遠的短、細、慢，近的長、粗、快，才有深度。只在「動」的時候畫。
     out.front.push(
       el(
         'g',
-        { class: 'atmo-rain', fill: 'none', stroke: mono ? ink : sand, 'stroke-width': mono ? 1 : 1.5, 'stroke-linecap': 'round', ...(mono ? {} : { opacity: 0.5 }) },
+        { class: 'atmo-rain', fill: 'none', stroke: mono ? ink : sand, 'stroke-linecap': 'round' },
         Array.from({ length: RAIN_STREAKS }, (_, i) => {
+          const depth = RAIN_DEPTHS[i % RAIN_DEPTHS.length];
           const x = Math.round(rand() * 1100 - 40);
           const y = Math.round(rand() * 760 - 60);
-          const len = 34 + rand() * 30;
-          return el('path', { d: `M${x} ${y}l${n(-len * 0.26)} ${n(len)}`, style: `animation-delay:${(-rand() * 1.6).toFixed(2)}s;animation-duration:${(1.3 + (i % 5) * 0.14).toFixed(2)}s` });
+          const len = depth.len * (0.8 + rand() * 0.4);
+          return el('path', {
+            d: `M${x} ${y}l${n(-len * 0.26)} ${n(len)}`,
+            'stroke-width': mono ? depth.mono : depth.width,
+            ...(mono ? {} : { opacity: depth.opacity }),
+            style: `animation-delay:${(-rand() * 1.6).toFixed(2)}s;animation-duration:${(depth.seconds + rand() * 0.2).toFixed(2)}s`,
+          });
         }),
       ),
     );
