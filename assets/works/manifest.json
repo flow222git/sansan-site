@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。 group 是「畫與故事」那一頁的分組（Claude Code 2026-12-07 依點點給的 type 暫分，待她覆核）。copy.checkNote 是對照紀錄，不等於 verified；copy.editorNote 不顯示在頁面上。",
   "version": 1,
   "assets": [
     {
@@ -94,7 +94,8 @@
         "more": "三個人的位置並不一樣，趙州卻沒有順著「到過」與「未到」去分別回答。茶是眼前之物，還是另一種接引？這裡不替讀者決定。畫中的人物與茶碗是當代藝術構圖，不是史實場景重建。",
         "sourceNote": "公案卡為 needs_review。已記《四家錄》卷三（兩位來客）、《宗門統要正續集》卷五及《續集宗門統要》卷四（含院主問答）；分傳本呈現，不拼接為一段原文。《祖堂集》《古尊宿語錄》尚未逐字核對。"
       },
-      "name": "吃茶去"
+      "name": "吃茶去",
+      "group": "koan"
     },
     {
       "author": "Claude Code／參參",
@@ -169,7 +170,8 @@
       "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議不動。",
       "name": "臨濟一喝",
-      "captionNote": "本圖取喝聲響起的瞬間"
+      "captionNote": "本圖取喝聲響起的瞬間",
+      "group": "koan"
     },
     {
       "author": "Claude Code／參參",
@@ -281,7 +283,8 @@
         "more": "「庭前柏樹子」不是植物知識問答，也不能簡化成「去看大自然就能開悟」。作品讓柏樹佔去大部分畫面，是參參對「被指向的眼前」所做的藝術詮釋，而非趙州當時庭院的歷史復原。",
         "sourceNote": "公案卡有《無門關》第三十七則與原文短句，狀態 draft_pending_primary_check。較長的追問段未核，不當作已核引文。"
       },
-      "name": "庭前柏樹子"
+      "name": "庭前柏樹子",
+      "group": "koan"
     },
     {
       "author": "Claude Code／參參",
@@ -427,7 +430,8 @@
       "adoptedBy": "賽門 2026-12-07：「可以畫成正式作品」「直接上線吧」",
       "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議：洞口的雪慢慢落。尚未實作。",
-      "name": "達摩安心"
+      "name": "達摩安心",
+      "group": "lineage"
     },
     {
       "author": "Claude Code／參參",
@@ -505,7 +509,8 @@
         "more": "故事往下還有牛與車的譬喻。它所碰觸的不只是「坐」這個姿勢，而是修行和期待成果之間的關係；不能把這則寫成「禪宗反對坐禪」。畫中磨磚的人與坐禪的人要能同時成立，而不是只有磨磚者一個人。",
         "sourceNote": "公案卡已核對《景德傳燈錄》卷五 T51n2076_p0240c18–28，並列出明本相關異文；這裡是轉述。整張卡仍是 draft。"
       },
-      "name": "磨磚作鏡"
+      "name": "磨磚作鏡",
+      "group": "koan"
     },
     {
       "author": "Claude Code／參參",
@@ -584,7 +589,8 @@
       "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
       "motionNote": "建議：幡尾輕動（要把幡尾分層）。尚未實作。",
       "name": "風幡心動",
-      "baseFile": "assets/works/work-06-wind-banner-base.svg"
+      "baseFile": "assets/works/work-06-wind-banner-base.svg",
+      "group": "lineage"
     },
     {
       "id": "work-07-zhaozhou-dog",
@@ -630,7 +636,8 @@
       "placeholder": false,
       "title": "07 趙州狗子",
       "file": "assets/works/work-07-zhaozhou-dog.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-08-xiangyan-bamboo",
@@ -676,7 +683,8 @@
       "placeholder": false,
       "title": "08 香嚴擊竹",
       "file": "assets/works/work-08-xiangyan-bamboo.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-09-deshan-staff",
@@ -722,7 +730,8 @@
       "placeholder": false,
       "title": "09 德山棒",
       "file": "assets/works/work-09-deshan-staff.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-10-nanquan-cat",
@@ -768,7 +777,8 @@
       "placeholder": false,
       "title": "10 南泉斬貓",
       "file": "assets/works/work-10-nanquan-cat.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-11-baizhang-fox",
@@ -814,7 +824,8 @@
       "placeholder": false,
       "title": "11 百丈野狐",
       "file": "assets/works/work-11-baizhang-fox.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-12-original-face",
@@ -860,7 +871,8 @@
       "placeholder": false,
       "title": "12 本來面目",
       "file": "assets/works/work-12-original-face.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "lineage"
     },
     {
       "id": "work-13-ordinary-mind",
@@ -906,7 +918,8 @@
       "placeholder": false,
       "title": "13 平常心是道",
       "file": "assets/works/work-13-ordinary-mind.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-14-mountain-is-mountain",
@@ -953,7 +966,8 @@
       "placeholder": false,
       "title": "14 見山是山",
       "file": "assets/works/work-14-mountain-is-mountain.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-15-oxherding-seeking",
@@ -1001,7 +1015,8 @@
       "placeholder": false,
       "title": "15 十牛圖・尋牛",
       "file": "assets/works/work-15-oxherding-seeking.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "oxherding"
     },
     {
       "id": "work-16-oxherding-market",
@@ -1048,7 +1063,8 @@
       "placeholder": false,
       "title": "16 十牛圖・入廛垂手",
       "file": "assets/works/work-16-oxherding-market.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "oxherding"
     },
     {
       "id": "work-17-flower-smile",
@@ -1091,12 +1107,14 @@
         "sources": [
           "https://zh.wikisource.org/zh-hant/無門關",
           "https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-MAG/mag390273.pdf"
-        ]
+        ],
+        "checkNote": "Claude Code 2026-12-07 對照維基文庫轉錄的《無門關》第六則：故事段與本則相符（靈山會上拈花示眾、眾皆默然、惟迦葉破顏微笑），「若當時眾人都笑，法又怎麼傳」與無門評語「只如當時大眾都笑，正法眼藏作麼生傳」相符。未核 CBETA 底本；釋惠敏論文未讀。不是 verified。"
       },
       "placeholder": false,
       "title": "17 世尊拈花・迦葉微笑",
       "file": "assets/works/work-17-flower-smile.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "lineage"
     },
     {
       "id": "work-18-zhaozhou-bowl",
@@ -1143,7 +1161,8 @@
       "placeholder": false,
       "title": "18 趙州洗缽",
       "file": "assets/works/work-18-zhaozhou-bowl.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "koan"
     },
     {
       "id": "work-19-vimalakirti-silence",
@@ -1190,7 +1209,8 @@
       "placeholder": false,
       "title": "19 維摩詰默然",
       "file": "assets/works/work-19-vimalakirti-silence.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "sutra"
     },
     {
       "id": "work-20-chan-laozhuang",
@@ -1228,14 +1248,17 @@
         "story": [
           "中國禪宗在佛教經典與修行傳承中形成，也與中國既有的思想語言相互接觸。讀《莊子》談言意，再讀禪師如何使用與打斷語言，可以發現彼此照映，也能看見各自不同的問題。"
         ],
-        "more": "不可說「禪就是道家」「老莊直接創造禪宗」；要把佛教般若／佛性、老莊的言意與自然觀、後世中國禪宗分成不同歷史與概念層次。吳怡老師的禪與老莊研究是候選的重要讀物，尚未逐字核對，不得借名發言。",
+        "more": "不可說「禪就是道家」「老莊直接創造禪宗」；要把佛教般若／佛性、老莊的言意與自然觀、後世中國禪宗分成不同歷史與概念層次。",
         "sourceNote": "來源狀態 editorial_research_pending：這件不能當來源已核的歷史故事上架；可以作清楚標明參參原創的思想作品候選。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
-        "sources": []
+        "sources": [],
+        "editorNote": "吳怡老師的禪與老莊研究是候選的重要讀物，尚未逐字核對，不得借名發言。",
+        "editorNoteWhy": "這一句是點點寫給編輯的備註。Claude Code 2026-12-07 依她自己的原則（未核對的讀物不借名）把它從公開的「再讀一層」移到這裡，文字未改；賽門交代「用相同原則判斷」，待點點覆核。"
       },
       "placeholder": false,
       "title": "20 禪與老莊・言與無言",
       "file": "assets/works/work-20-chan-laozhuang.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
+      "group": "editorial"
     }
   ]
 }
