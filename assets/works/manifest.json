@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。 group 是「畫與故事」那一頁的分組（Claude Code 2026-12-07 依點點給的 type 暫分，待她覆核）。copy.checkNote 是對照紀錄，不等於 verified；copy.editorNote 不顯示在頁面上。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。 group 是「畫與故事」那一頁的分組（Claude Code 2026-12-07 依點點給的 type 暫分，待她覆核）。copy.checkNote 是對照紀錄，不等於 verified；copy.editorNote 不顯示在頁面上。 07〈趙州狗子〉、10〈南泉斬貓〉已移除（賽門 2026-12-07：「這兩則不大適合現代觀感，請移除」）；編號留空，不重排。",
   "version": 1,
   "assets": [
     {
@@ -593,53 +593,6 @@
       "group": "lineage"
     },
     {
-      "id": "work-07-zhaozhou-dog",
-      "name": "趙州狗子",
-      "type": "公案",
-      "size": [
-        1600,
-        1000
-      ],
-      "node": null,
-      "kind": "work",
-      "category": "illustration",
-      "author": "Claude Code／參參",
-      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
-      "license": "參參專案內部使用",
-      "aiGenerated": true,
-      "reviewStatus": "adopted",
-      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
-      "medium": "泥金與深墨",
-      "alt": "大片留白的紙上灑著泥金。左下一隻坐著的狗抬頭望向右邊，右下一位坐著的僧人。兩者之間的空白裡，有一個幾乎看不見的、沒有合起來的圈。",
-      "focus": {
-        "x": 50,
-        "y": 50
-      },
-      "motion": null,
-      "motionNote": "建議不動，或金屑極慢地落幾點。",
-      "copy": {
-        "author": "點點",
-        "credit": "參參據禪籍轉述",
-        "copyStatus": "drafted",
-        "deliveredAt": "2026-12-07",
-        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
-        "line": "問佛性，趙州只說一個「無」。",
-        "story": [
-          "有僧人問趙州：「狗有佛性嗎？」趙州答了一個字：「無」。問得很明白，回答也極短，卻讓人難以把它放進平常的是與否。"
-        ],
-        "more": "無門慧開把這一字當作參究的關口，並提醒不可只當作虛無或有無判斷。這不是「狗沒有價值」的宣告，也不是拿禪語推翻佛性教理的簡單選擇題。",
-        "sourceNote": "《無門關》第一則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
-        "sources": [
-          "https://zh.wikisource.org/zh-hant/無門關"
-        ]
-      },
-      "placeholder": false,
-      "title": "07 趙州狗子",
-      "file": "assets/works/work-07-zhaozhou-dog.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
-      "group": "koan"
-    },
-    {
       "id": "work-08-xiangyan-bamboo",
       "name": "香嚴擊竹",
       "type": "禪門傳記／悟道敘事",
@@ -730,53 +683,6 @@
       "placeholder": false,
       "title": "09 德山棒",
       "file": "assets/works/work-09-deshan-staff.svg",
-      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
-      "group": "koan"
-    },
-    {
-      "id": "work-10-nanquan-cat",
-      "name": "南泉斬貓",
-      "type": "公案",
-      "size": [
-        1600,
-        1000
-      ],
-      "node": null,
-      "kind": "work",
-      "category": "illustration",
-      "author": "Claude Code／參參",
-      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
-      "license": "參參專案內部使用",
-      "aiGenerated": true,
-      "reviewStatus": "adopted",
-      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
-      "medium": "黯赭與深灰",
-      "alt": "左右兩邊各坐著一堂深灰色的僧人，面對面。中間的地上有一塊貓形的空白，貓不在了。上方一只倒過來的草鞋，鞋底朝外，繫繩垂著。",
-      "focus": {
-        "x": 50,
-        "y": 50
-      },
-      "motion": null,
-      "motionNote": "不動。",
-      "copy": {
-        "author": "點點",
-        "credit": "參參據禪籍轉述",
-        "copyStatus": "drafted",
-        "deliveredAt": "2026-12-07",
-        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
-        "line": "一句話也說不出時，代價是什麼？",
-        "story": [
-          "據禪門記錄，東、西兩堂因一隻貓爭執。南泉舉起貓，要眾人道得一句便救；眾人無語，他竟將貓斬了。晚間趙州回來，聽完事情，卻把鞋放在頭上走開。"
-        ],
-        "more": "本則包含明確的傷害與倫理難題，不可抹去、淡化或稱其為值得仿效的智慧行為。趙州頂鞋的回應也不應被寫成可以消除傷害的萬能答案。",
-        "sourceNote": "《無門關》第十四則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
-        "sources": [
-          "https://zh.wikisource.org/zh-hant/無門關"
-        ]
-      },
-      "placeholder": false,
-      "title": "10 南泉斬貓",
-      "file": "assets/works/work-10-nanquan-cat.svg",
       "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）",
       "group": "koan"
     },
