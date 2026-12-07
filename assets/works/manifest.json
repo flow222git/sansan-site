@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。 group 是「畫與故事」那一頁的分組（Claude Code 2026-12-07 依點點給的 type 暫分，待她覆核）。copy.checkNote 是對照紀錄，不等於 verified；copy.editorNote 不顯示在頁面上。 07〈趙州狗子〉、10〈南泉斬貓〉已移除（賽門 2026-12-07：「這兩則不大適合現代觀感，請移除」）；編號留空，不重排。 tags 是「畫與故事」那一頁的標籤（主題、人物、出處），只用來瀏覽篩選，不代替作品與卡片的關聯（node）。Claude Code 2026-12-07 的草稿（賽門：「好的」，先做出來看）；主題是一種讀法，待點點覆核。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。 group 是「畫與故事」那一頁的分組（Claude Code 2026-12-07 依點點給的 type 暫分，待她覆核）。copy.checkNote 是對照紀錄，不等於 verified；copy.editorNote 不顯示在頁面上。 07〈趙州狗子〉、10〈南泉斬貓〉已移除（賽門 2026-12-07：「這兩則不大適合現代觀感，請移除」）；編號留空，不重排。 tags 是「畫與故事」那一頁的標籤（主題、人物、出處），只用來瀏覽篩選，不代替作品與卡片的關聯（node）。Claude Code 2026-12-07 的草稿（賽門：「好的」，先做出來看）；主題是一種讀法，待點點覆核。 21–28 是十牛圖其餘八幅（Claude Code 2026-12-07 的草稿：畫、文字、標籤都是；賽門：「你可以發展完整的內容了」），在清單裡排在 15 與 16 之間，十幅照次第。",
   "version": 1,
   "assets": [
     {
@@ -1048,6 +1048,448 @@
       }
     },
     {
+      "id": "work-21-oxherding-traces",
+      "name": "十牛圖・見跡",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "沙色、水灰、蘆綠",
+      "alt": "水邊的沙地。一串牛的蹄印從近處彎彎地走向遠處的蘆葦，越遠越小。左邊一個牧人彎著身子在看地上。畫裡沒有牛。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "沒看到牛，先看到腳印。",
+        "story": [
+          "第二幅是見跡。牧人還沒看到牛，但在水邊、草叢旁看到了蹄印。",
+          "有了腳印，就知道牛真的來過，也知道該往哪裡走。可是腳印還不是牛——讀到、聽到的道理，大概就像這一串印子。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "21 十牛圖・見跡",
+      "file": "assets/works/work-21-oxherding-traces.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "尋找"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-22-oxherding-glimpse",
+      "name": "十牛圖・見牛",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "深褐樹幹、苔綠",
+      "alt": "右邊是一排深色的樹幹。一頭牛站在樹幹後面，後半身和尾巴露在外面，前半身被樹一段一段擋住。左邊遠遠站著一個牧人，一手抬起來指著那邊。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "樹後面，有一截尾巴。",
+        "story": [
+          "第三幅是見牛。循著腳印走，終於在樹後看見牛——只看見一部分。",
+          "這一眼不必再靠別人說：是自己親眼看到的。但也只是看到，牛還不在手上。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "22 十牛圖・見牛",
+      "file": "assets/works/work-22-oxherding-glimpse.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "尋找",
+          "眼前"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-23-oxherding-catching",
+      "name": "十牛圖・得牛",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "濃墨、土紅的塵",
+      "alt": "一條繩子繃得筆直，橫過整個畫面。右邊一頭黑牛昂著頭往外掙，腳下揚起土紅色的塵；左邊牧人整個身子往後倒，兩手拉著繩。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "繩子套上了，牛還在掙。",
+        "story": [
+          "第四幅是得牛。繩子套住了牛，可是牛野慣了，拚命往外掙，牧人得用全身的力氣拉住。",
+          "抓到，不等於馴服。這一幅畫的是最費力的那一段。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "23 十牛圖・得牛",
+      "file": "assets/works/work-23-oxherding-catching.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "修行與期待"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-24-oxherding-tending",
+      "name": "十牛圖・牧牛",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "柳綠、土黃",
+      "alt": "一條平緩的土路。牧人走在前面，牛跟在後面，頭低低的，中間的繩子鬆鬆地垂成一道弧。左上垂下幾條柳枝。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "繩子還在手上，只是鬆了。",
+        "story": [
+          "第五幅是牧牛。牛不再亂跑，跟著人走；牧人手上還牽著繩，但不必用力了。",
+          "這一段沒有什麼大事，就是一天一天地牽著、看著，不讓牠又走進別人的田裡。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "24 十牛圖・牧牛",
+      "file": "assets/works/work-24-oxherding-tending.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "修行與期待",
+          "日常"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-25-oxherding-riding-home",
+      "name": "十牛圖・騎牛歸家",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "晚霞的金與淡紅",
+      "alt": "傍晚，天是金色和淡紅色的，一輪低低的太陽。一頭牛慢慢往右走，背上坐著牧人，橫著一支笛子在吹。繩子不見了。遠處幾隻歸鳥。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "不用牽了，騎著回家。",
+        "story": [
+          "第六幅是騎牛歸家。牧人坐在牛背上吹笛，牛自己認得路。",
+          "繩子用不上了。人和牛不再較勁，傍晚的路上只有笛聲。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "25 十牛圖・騎牛歸家",
+      "file": "assets/works/work-25-oxherding-riding-home.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "日常"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-26-oxherding-ox-forgotten",
+      "name": "十牛圖・忘牛存人",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "夜藍、月白",
+      "alt": "夜裡，一輪大月亮。右邊是一間茅屋的屋簷，屋前一個人獨自坐著。地上放著一條捲起來的繩子和一根鞭子。畫裡沒有牛。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "到家了，牛呢？",
+        "story": [
+          "第七幅是忘牛存人。回到家，牛不見了——不是走丟，是用不著再想牠。",
+          "繩子和鞭子擱在地上。屋前只剩一個人，安安靜靜坐在月亮底下。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "26 十牛圖・忘牛存人",
+      "file": "assets/works/work-26-oxherding-ox-forgotten.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "自己是誰"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-27-oxherding-both-forgotten",
+      "name": "十牛圖・人牛俱忘",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "一筆墨",
+      "alt": "紙上只有一個墨筆畫的圓圈，起筆濃、收筆乾，圈沒有完全合上。圈裡圈外都是空的，沒有人，也沒有牛。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "牛沒有了，人也沒有了。",
+        "story": [
+          "第八幅是人牛俱忘。畫面上只有一個圓圈，裡面什麼都沒有。",
+          "找牛的人、被找的牛，連已經找到了的那個念頭，都不在畫裡。十幅圖走到這裡，是最空的一幅。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "27 十牛圖・人牛俱忘",
+      "file": "assets/works/work-27-oxherding-both-forgotten.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "心"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
+      "id": "work-28-oxherding-return-to-source",
+      "name": "十牛圖・返本還源",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-d.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "溪水的青、花的紅",
+      "alt": "一條溪水從遠處彎過來，水面有幾道白色的波紋。左上伸進一枝開著紅花的樹枝，溪邊有幾塊石頭和青草。畫裡沒有人，也沒有牛。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參據十牛圖的次第轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "水在流，花在開。",
+        "story": [
+          "第九幅是返本還源。空過之後，畫面又有了東西：一條溪、一枝花。",
+          "沒有人在看，水照樣流，花照樣紅。它們本來就是這樣，不是因為誰修行了才這樣。"
+        ],
+        "more": "十牛圖有好幾個系統，圖數與次第不盡相同；這裡用的是流傳最廣的十幅次第。它是用牧牛來比喻修行的圖頌，不是哪一位禪師真實的遭遇。",
+        "sourceNote": "據廓庵系十牛圖的十個次第寫的現代轉述，不是序或頌的引文，也沒有逐句對照原文；本圖是參參重新構圖，不是任何傳本的摹本。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "28 十牛圖・返本還源",
+      "file": "assets/works/work-28-oxherding-return-to-source.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（21–28 八幅）",
+      "group": "oxherding",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": "十牛圖"
+      }
+    },
+    {
       "id": "work-16-oxherding-market",
       "name": "十牛圖・入廛垂手",
       "type": "宋代禪修圖頌傳統的末圖",
@@ -1328,6 +1770,745 @@
         ],
         "people": [],
         "source": null
+      }
+    },
+    {
+      "id": "work-29-seasons-window",
+      "name": "春花秋月",
+      "type": "宋代禪門的頌（無門慧開）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "花的紅、雪的白",
+      "alt": "一扇木格窗分成四格。左上一格是滿滿的紅花，右上一格是被風吹斜的綠葉，左下一格是夜空裡一輪月，右下一格在下雪。窗框是深褐色。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "四季都是好時節。",
+        "story": [
+          "一扇窗，四個季節。春天有花，夏天有風，秋天有月，冬天有雪。",
+          "心上沒有掛著閒事的時候，哪一季都是好時節。不必等到哪一天才對。"
+        ],
+        "more": "一般說這是《無門關》第十九則〈平常是道〉後面無門慧開的頌，寫春花、夏風、秋月、冬雪。",
+        "sourceNote": "頌的字句與則數，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "29 春花秋月",
+      "file": "assets/works/work-29-seasons-window.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "日常"
+        ],
+        "people": [],
+        "source": "《無門關》"
+      }
+    },
+    {
+      "id": "work-30-stream-mountain",
+      "name": "溪聲山色",
+      "type": "宋詩（蘇軾）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "夜的青黑、水的亮",
+      "alt": "夜裡。幾層山的黑影一層比一層淡，一道溪從山谷深處彎出來，流到眼前，水面一道一道細細的亮紋。沒有人。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "溪在說，山在聽。",
+        "story": [
+          "夜裡聽溪水的聲音，看山的影子。",
+          "有一首宋詩把溪聲說成佛在說法，把山色說成佛的身。不必另外找一部經來讀，眼前就在講。"
+        ],
+        "more": "一般說出自蘇軾寫給東林常總禪師的詩。這裡是轉述，不是原句。",
+        "sourceNote": "詩題與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "30 溪聲山色",
+      "file": "assets/works/work-30-stream-mountain.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "眼前",
+          "言與默"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-31-geese-no-trace",
+      "name": "雁過長空",
+      "type": "禪門的話（傳為天衣義懷）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "淡灰的天、水的平",
+      "alt": "上半是淡灰的天，一行雁斜斜飛過。下半是一片平靜的水，水面上什麼倒影都沒有。右邊水邊有一叢蘆葦。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "雁飛過，水不留影。",
+        "story": [
+          "一行雁飛過天空，影子落在水上，一下就過去了。",
+          "雁沒有想留下什麼，水也沒有想留住什麼。事情來了就照，走了就讓它走。"
+        ],
+        "more": "一般說這幾句是宋代天衣義懷禪師說的，見於後來的燈錄。這裡是轉述。",
+        "sourceNote": "說話的人與燈錄卷數，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "31 雁過長空",
+      "file": "assets/works/work-31-geese-no-trace.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "心"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-32-thousand-rivers-moon",
+      "name": "千江月",
+      "type": "宋代以來常見的禪語",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "月的白、夜的藍",
+      "alt": "夜空裡一輪月。下面的大地上散著許多大大小小的水塘和河彎，每一片水裡都有一個小小的月亮。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "一個月亮，千片水。",
+        "story": [
+          "天上只有一個月亮，地上每一片水裡都有一個。",
+          "月亮沒有分成很多個，也沒有特別去照哪一片。水在，就有月。"
+        ],
+        "more": "這兩句宋代以來在禪籍裡常被引用，最早出自哪裡還要查。",
+        "sourceNote": "最早的出處，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "32 千江月",
+      "file": "assets/works/work-32-thousand-rivers-moon.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "心",
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-33-bamboo-shadow-steps",
+      "name": "竹影掃階",
+      "type": "常見的禪語",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "石的灰、竹影的青",
+      "alt": "從上往下看幾級淺色的石階。竹子的影子斜斜地掃過石階，葉影一片一片。石階上落著細細的塵，沒有被影子掃動。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "影子掃過，塵不動。",
+        "story": [
+          "竹子的影子一遍一遍掃過石階，石階上的塵一點也沒動。",
+          "心裡的念頭也是這樣來來去去。看著它掃過去就好，不必每一道都當真。"
+        ],
+        "more": "這是常被寫成對聯的禪語，下句說月亮穿過潭底，水面沒有痕跡。",
+        "sourceNote": "語句的來處，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "33 竹影掃階",
+      "file": "assets/works/work-33-bamboo-shadow-steps.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "心",
+          "言與默"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-34-moon-in-hands",
+      "name": "掬水月在手",
+      "type": "唐詩（于良史）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "水的青、月的白",
+      "alt": "夜裡的水邊。一個人跪在岸上，兩手合起來捧起一捧水，手裡的水映著一點月光。天上一輪月，水面上也有月的倒影。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "捧起水，月就在手裡。",
+        "story": [
+          "一個人跪在水邊，兩手捧起一捧水，手裡就有一個月亮。",
+          "不必爬到天上去拿。它本來就照在這裡，捧起來就看見了。"
+        ],
+        "more": "一般說出自唐代于良史〈春山夜月〉，常被禪門借用。這不是禪師的話。",
+        "sourceNote": "作者與詩題，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "34 掬水月在手",
+      "file": "assets/works/work-34-moon-in-hands.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "眼前",
+          "尋找"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-35-clouds-rising",
+      "name": "水窮雲起",
+      "type": "唐詩（王維）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "山的深綠、雲的白",
+      "alt": "一道溪從近處往裡流，到幾塊石頭前就沒有了。後面兩座深綠的山之間有一道谷，白雲從谷口一團一團往上升。左邊石頭上坐著一個人，看著雲。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "走到水盡，坐下看雲。",
+        "story": [
+          "沿著溪往裡走，走到溪水沒了。",
+          "路斷了，沒有懊惱。就坐下來，看雲從山谷裡一團一團升起來。以為到了盡頭的地方，正好開始看見別的。"
+        ],
+        "more": "一般說出自唐代王維〈終南別業〉。王維親近禪門，但這是詩，不是公案。",
+        "sourceNote": "詩題與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "35 水窮雲起",
+      "file": "assets/works/work-35-clouds-rising.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "修行與期待",
+          "尋找"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-36-one-lamp",
+      "name": "一燈",
+      "type": "《六祖壇經》裡的比喻",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "燈的暖黃、屋的暗",
+      "alt": "一間很暗的屋子，地上一盞小油燈，火苗直直的，四周一圈暖黃的光，照亮了一小塊地板和燈座。其餘都是暗的。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "一盞燈，就不暗了。",
+        "story": [
+          "一間屋子暗了很久，點起一盞燈，就亮了。",
+          "暗了一千年和暗了一天，點燈的時候都一樣。不必先把暗趕走，也不必先等夠久。"
+        ],
+        "more": "《六祖壇經》講般若的地方有一燈能除千年暗的比喻。這裡是轉述。",
+        "sourceNote": "品名與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "36 一燈",
+      "file": "assets/works/work-36-one-lamp.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "心",
+          "修行與期待"
+        ],
+        "people": [],
+        "source": "《六祖壇經》"
+      }
+    },
+    {
+      "id": "work-37-cold-mountain-path",
+      "name": "寒山道",
+      "type": "唐代寒山的詩",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "雪的白、岩的黑",
+      "alt": "大雪的山。一條山路從近處彎彎曲曲往上，越往上越被雪蓋住，到半山就看不見了。兩旁是黑色的岩石和幾棵小松，雪還在下。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "路被雪蓋住了。",
+        "story": [
+          "有人問去寒山的路怎麼走。山路彎彎曲曲往上，走到半山就被雪蓋住了。",
+          "寒山詩裡說，這條路是走不通的。要到那裡，得換一種走法。"
+        ],
+        "more": "一般說出自寒山詩，寒山是唐代的隱者，他的詩後來很受禪門喜愛。這裡是轉述。",
+        "sourceNote": "詩句與版本，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "37 寒山道",
+      "file": "assets/works/work-37-cold-mountain-path.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "尋找",
+          "自己是誰"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-38-listening-rain",
+      "name": "聽雨",
+      "type": "禪門問答的意思（鏡清雨滴聲）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "簷的黑、芭蕉的綠",
+      "alt": "從屋簷下往外看。上方是深色的屋簷，簷口一排水滴正往下落。下面幾片很大的芭蕉葉，斜斜的雨絲落在葉上。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "外面是什麼聲音？",
+        "story": [
+          "屋簷下，雨一滴一滴落在芭蕉葉上。",
+          "有一則問答，老師問門外是什麼聲音，學生說是雨聲。老師說，眾生顛倒，迷己逐物。聽雨的時候，是誰在聽？"
+        ],
+        "more": "一般說這是《碧巖錄》第四十六則〈鏡清雨滴聲〉。這幅只借它的意思畫一個靜景，不是那一則的場景。",
+        "sourceNote": "則數與問答的字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "38 聽雨",
+      "file": "assets/works/work-38-listening-rain.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "眼前",
+          "言與默"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-39-stone",
+      "name": "石",
+      "type": "參參的靜景（沒有出處）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "砂的白、石的灰",
+      "alt": "一片耙過的白砂，一顆深灰的石頭偏在中間，砂紋一圈一圈繞著它，遠一點的砂紋是直的。石頭腳下有一點青苔。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "石頭在，砂紋繞著它。",
+        "story": [
+          "耙過的砂裡放著一顆石頭，砂紋一圈一圈繞著它。",
+          "這是日本禪寺庭園枯山水的做法。它是一種美學，不是教義；這裡只請你看一會兒。"
+        ],
+        "more": "這幅沒有文字出處，是參參的靜景。枯山水與侘寂是美學方向，不等於禪宗的教義。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "39 石",
+      "file": "assets/works/work-39-stone.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-40-snow-night",
+      "name": "雪夜",
+      "type": "參參的靜景（沒有出處）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "夜的藍、燈的黃",
+      "alt": "夜裡下雪。左上一根松枝伸進來，一撮一撮的針葉上積著雪。右下遠處一間小屋，窗裡亮著一點黃燈。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "雪下著，燈亮著。",
+        "story": [
+          "夜裡在下雪，松枝上積著雪。",
+          "遠遠一間小屋，窗裡一點燈。沒有要去哪裡，也沒有在等什麼。"
+        ],
+        "more": "這幅沒有文字出處，是參參的靜景。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "40 雪夜",
+      "file": "assets/works/work-40-snow-night.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "日常"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-41-morning-bell",
+      "name": "晨鐘",
+      "type": "參參的靜景（沒有出處）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "霧的灰白、樓的深褐",
+      "alt": "清晨的霧裡，一座鐘樓。翹起的屋頂下吊著一口大鐘，旁邊一根橫著的撞木。背後的樹都隱在霧裡，只看得見淡淡的影。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "鐘還沒響。",
+        "story": [
+          "清晨的霧裡，一座鐘樓，撞木還停著。",
+          "寺院早晚敲鐘打鼓，一天就這樣開始、結束。等它響，也是一種聽。"
+        ],
+        "more": "這幅沒有文字出處，是參參的靜景。晨鐘暮鼓是寺院作息的說法，不是哪一則公案。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "41 晨鐘",
+      "file": "assets/works/work-41-morning-bell.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "修行與期待",
+          "日常"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-42-empty-bowl",
+      "name": "空碗",
+      "type": "禪門公案的意思（趙州洗缽）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
+      "medium": "布的淺、碗的深褐",
+      "alt": "一塊淺色的布上，一只深褐色的碗倒扣著，碗底朝上，旁邊兩三滴還沒乾的水。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "line": "吃完了，碗洗好了。",
+        "story": [
+          "一只碗洗好了，倒扣在布上，還有兩三滴水。",
+          "有個新來的僧人請趙州指點，趙州問他吃過粥沒有，他說吃過了。趙州說，那就去洗碗吧。"
+        ],
+        "more": "一般說這是《無門關》第七則〈趙州洗缽〉。這幅只畫洗好的碗，不是那一則的場景。",
+        "sourceNote": "則數與問答的字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "42 空碗",
+      "file": "assets/works/work-42-empty-bowl.svg",
+      "adoptedBy": "賽門 2026-12-07：「我們就直接發展，最後再 update 給他就好，你可以發展完整的內容了」（29–42 十四幅）",
+      "group": "still",
+      "tags": {
+        "themes": [
+          "日常"
+        ],
+        "people": [
+          "趙州"
+        ],
+        "source": "《無門關》"
       }
     }
   ]

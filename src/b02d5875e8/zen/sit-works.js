@@ -4,7 +4,7 @@
 // 純邏輯，瀏覽器與測試共用。
 import { DEFAULT_SCENE, SCENE_IDS } from './scenes.js';
 
-export const SIT_WORKS = ['work-03-cypress', 'work-01-zhaozhou-tea', 'work-14-mountain-is-mountain', 'work-08-xiangyan-bamboo', 'work-18-zhaozhou-bowl', 'work-15-oxherding-seeking'];
+export const SIT_WORKS = ['work-03-cypress', 'work-01-zhaozhou-tea', 'work-14-mountain-is-mountain', 'work-08-xiangyan-bamboo', 'work-18-zhaozhou-bowl', 'work-15-oxherding-seeking', 'work-25-oxherding-riding-home', 'work-27-oxherding-both-forgotten', 'work-28-oxherding-return-to-source', 'work-32-thousand-rivers-moon', 'work-39-stone', 'work-36-one-lamp', 'work-40-snow-night'];
 
 /** 可以坐著看的畫：名單上有、清單裡也有的，照名單的順序。 */
 export const sitWorks = (works) => SIT_WORKS.map((id) => (works ?? []).find((w) => w?.id === id)).filter(Boolean);

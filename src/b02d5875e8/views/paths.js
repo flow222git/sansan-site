@@ -4,7 +4,7 @@
 import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
 import { href } from '../router.js';
 import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
-import { tagCounts } from './koan-works.js';
+import { countZh, tagCounts } from './koan-works.js';
 import { usableWorks } from './work-piece.js';
 import { visualForNode } from '../visual/for-node.js';
 import { storyMotionLayer } from '../visual/story-motion.js';
@@ -49,7 +49,7 @@ export async function paths(ctx) {
     h(
       'nav',
       { class: 'exhibits-koans', 'aria-label': '畫與故事' },
-      h('p', { class: 'exhibits-koans__head' }, h('a', { href: href('koans') }, '畫與故事'), h('span', { class: 'small muted' }, `　${works.length ? `${['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'][works.length] ?? works.length}件` : '十八件'}，各一幅畫、一段故事`)),
+      h('p', { class: 'exhibits-koans__head' }, h('a', { href: href('koans') }, '畫與故事'), h('span', { class: 'small muted' }, `　${works.length ? `${countZh(works.length)}件` : ''}，各一幅畫、一段故事`)),
       themes.length > 0 && h('div', { class: 'chips exhibits-koans__tags' }, themes.map((t) => h('a', { class: 'btn', href: href('koans', { tag: t.name }) }, t.name, h('small', null, String(t.n))))),
     ),
     h(

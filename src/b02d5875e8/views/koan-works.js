@@ -11,13 +11,20 @@ import { usableWorks, workPiece } from './work-piece.js';
 export const WORK_GROUPS = [
   { id: 'koan', title: '禪門公案與問答', note: '禪籍裡記下來的師徒問答與上堂的話。這些本子多是後人編集的；這裡讀的是禪門怎麼傳這些話，不是現場錄音。' },
   { id: 'lineage', title: '祖師傳承的故事', note: '達摩、惠能、迦葉的這幾個故事很有名，但都是後世禪門講述自己來歷時的敘事，不能當作當時的實錄。' },
-  { id: 'oxherding', title: '十牛圖', note: '宋代以來，用牧牛的十幅圖來說修行的一個傳統；不是某一次真實的問答。這裡取頭尾兩幅，重新構圖。' },
+  { id: 'oxherding', title: '十牛圖', note: '宋代以來，用牧牛的十幅圖來說修行的一個傳統；不是某一次真實的問答。十幅照次第排，都是重新構圖。' },
   { id: 'sutra', title: '佛典裡的一段', note: '出自大乘經典《維摩詰所說經》，是經典的敘事，不是禪師的公案。' },
+  { id: 'still', title: '詩與靜景', note: '一句詩、一個景，不是故事。有的借唐宋詩或禪籍裡的一句，有的是參參自己的靜景；出處都還沒核對，文字是轉述。' },
   { id: 'editorial', title: '參參的當代策展', note: '不是古代的故事，也不是哪一次歷史上的會面。是參參把兩種思想放在一起看的一件作品，內容還在研究中。' },
 ];
 
 // 標籤（賽門 2026-12-07：多重標注）：一件可以有好幾個。三個面向——主題、人物、出處；來源性質就是上面的分組。
 // 只用來在這一頁篩選瀏覽，不代替作品與卡片的關聯。標籤值是清單裡寫死的，沒有訪客輸入，也不進網址。
+/** 幾件，寫成國字（到九十九）。 */
+export const countZh = (k) => {
+  const d = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  if (!Number.isInteger(k) || k < 1 || k > 99) return String(k);
+  return k < 10 ? d[k] : `${k >= 20 ? d[Math.floor(k / 10)] : ''}十${d[k % 10]}`;
+};
 export const TAG_FACETS = [
   { id: 'themes', title: '主題' },
   { id: 'people', title: '人物' },
@@ -109,7 +116,7 @@ export async function koanWorks(ctx, route = { query: {} }) {
     '畫與故事',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
     h('h1', { class: 'page-title' }, '畫與故事'),
-    h('p', { class: 'lede' }, '十八件，各一幅畫、一段故事。畫是參參的創作試作，文字是轉述，都還是草稿。'),
+    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。畫是參參的創作試作，文字是轉述，都還是草稿。`),
     filter,
     works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
   );
