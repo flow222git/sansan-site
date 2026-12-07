@@ -82,7 +82,17 @@ async function workArt(ctx, node) {
   const frame = h('div', { class: 'card-page__work-frame' }, h('img', { src: work.file, alt: work.alt, width: work.size?.[0], height: work.size?.[1], decoding: 'async', onError: () => figure.remove() }));
   frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
   figure.append(frame, h('figcaption', { class: 'small muted' }, work.label ?? '參參原創'));
-  return figure;
+  // 故事（點點 2026-12-07 交付）：參參據禪籍的轉述，不是原典引文；標明出處。想多看的人自己展開。
+  const copy = work.copy;
+  if (!Array.isArray(copy?.story) || !copy.story.length) return figure;
+  return h(
+    'section',
+    { class: 'work-piece', 'aria-label': '作品與故事' },
+    figure,
+    h('div', { class: 'work-piece__story' }, copy.story.map((para) => h('p', null, String(para)))),
+    h('p', { class: 'work-piece__credit small muted' }, copy.credit ?? '參參轉述'),
+    copy.more && h('details', { class: 'work-piece__more' }, h('summary', null, '再讀一層'), h('p', null, String(copy.more)), copy.sourceNote && h('p', { class: 'small muted' }, `來源狀態：${copy.sourceNote}`)),
+  );
 }
 
 async function cardArt(ctx, node, query) {
