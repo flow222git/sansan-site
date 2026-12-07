@@ -1,5 +1,5 @@
 {
-  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。",
+  "note": "「六則公案、六件作品」（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；文案是點點交付的轉述（copy）。node 是這件作品所在的公案卡；null 表示站上還沒有那張卡，只在「公案六作」那一頁。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。 label 與 captionNote 是圖說；copy.revisedIn 是點點後來修正文案的那一則留言。 07–20 是點點 2026-12-07「擴至二十作」的十四件（type 是她給的分類：15、16 是圖頌，19 是佛典敘事，20 是當代思想策展，不稱公案）；賽門「先上線」。",
   "version": 1,
   "assets": [
     {
@@ -585,6 +585,657 @@
       "motionNote": "建議：幡尾輕動（要把幡尾分層）。尚未實作。",
       "name": "風幡心動",
       "baseFile": "assets/works/work-06-wind-banner-base.svg"
+    },
+    {
+      "id": "work-07-zhaozhou-dog",
+      "name": "趙州狗子",
+      "type": "公案",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "泥金與深墨",
+      "alt": "大片留白的紙上灑著泥金。左下一隻坐著的狗抬頭望向右邊，右下一位坐著的僧人。兩者之間的空白裡，有一個幾乎看不見的、沒有合起來的圈。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "建議不動，或金屑極慢地落幾點。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "問佛性，趙州只說一個「無」。",
+        "story": [
+          "有僧人問趙州：「狗有佛性嗎？」趙州答了一個字：「無」。問得很明白，回答也極短，卻讓人難以把它放進平常的是與否。"
+        ],
+        "more": "無門慧開把這一字當作參究的關口，並提醒不可只當作虛無或有無判斷。這不是「狗沒有價值」的宣告，也不是拿禪語推翻佛性教理的簡單選擇題。",
+        "sourceNote": "《無門關》第一則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "07 趙州狗子",
+      "file": "assets/works/work-07-zhaozhou-dog.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-08-xiangyan-bamboo",
+      "name": "香嚴擊竹",
+      "type": "禪門傳記／悟道敘事",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "竹青、土黃與焦墨",
+      "alt": "右邊幾竿粗竹直立出畫外，上方垂著竹葉。一小塊瓦礫剛碰到竹節，從那一點有幾圈留白的漣漪盪開。左下遠處一個除草的人停下來，手裡還拿著鋤。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "留白的漣漪一圈一圈盪開、淡掉，隔很久一次。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "一塊瓦礫擊中竹子，聲音忽然不同了。",
+        "story": [
+          "香嚴曾被溈山問住，翻遍記得的文字也找不到回答。後來在山中除草，瓦礫碰到竹子發出一聲響，他忽然有所省悟。原先說不出的，並不是另一篇背得更熟的答案。"
+        ],
+        "more": "故事不等於「聽到一個聲音就會開悟」。要看他此前的求索、困頓與師徒關係；此〈擊竹〉不同《無門關》第五則〈香嚴上樹〉，不得混名混文。",
+        "sourceNote": "《景德傳燈錄》卷十一〈香嚴智閑〉。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/傳燈錄/11"
+        ]
+      },
+      "placeholder": false,
+      "title": "08 香嚴擊竹",
+      "file": "assets/works/work-08-xiangyan-bamboo.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-09-deshan-staff",
+      "name": "德山棒",
+      "type": "語錄中的師徒問答",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "朱墨飛白與黑色木杖",
+      "alt": "兩道朱色的飛白從上方直落，到半途就停了。左邊一人坐著舉起一根黑色的木杖，右邊一人站著，伸手接住杖的另一頭往前送。兩人之間留著一段空白。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "建議不動（點點：不要把打擊做得賞心悅目）。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "說也三十棒，不說也三十棒。",
+        "story": [
+          "德山對眾人說：答得出也三十棒，答不出也三十棒。臨濟叫洛浦前去探問。德山舉杖，洛浦卻接住杖、往前送了一送；德山轉身回了方丈。一次交鋒，沒有留下標準答案。"
+        ],
+        "more": "「棒」是文獻記錄的特定禪門接引風格，不是現代師徒暴力的正當化；與臨濟的「喝」有異同，不能當成兩種可機械模仿的招式。",
+        "sourceNote": "《五燈會元》卷七〈德山宣鑑〉。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/五燈會元/卷第七"
+        ]
+      },
+      "placeholder": false,
+      "title": "09 德山棒",
+      "file": "assets/works/work-09-deshan-staff.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-10-nanquan-cat",
+      "name": "南泉斬貓",
+      "type": "公案",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "黯赭與深灰",
+      "alt": "左右兩邊各坐著一堂深灰色的僧人，面對面。中間的地上有一塊貓形的空白，貓不在了。上方一只倒過來的草鞋，鞋底朝外，繫繩垂著。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "一句話也說不出時，代價是什麼？",
+        "story": [
+          "據禪門記錄，東、西兩堂因一隻貓爭執。南泉舉起貓，要眾人道得一句便救；眾人無語，他竟將貓斬了。晚間趙州回來，聽完事情，卻把鞋放在頭上走開。"
+        ],
+        "more": "本則包含明確的傷害與倫理難題，不可抹去、淡化或稱其為值得仿效的智慧行為。趙州頂鞋的回應也不應被寫成可以消除傷害的萬能答案。",
+        "sourceNote": "《無門關》第十四則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "10 南泉斬貓",
+      "file": "assets/works/work-10-nanquan-cat.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-11-baizhang-fox",
+      "name": "百丈野狐",
+      "type": "公案",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "深藍灰與橙金",
+      "alt": "深藍灰的夜。右邊是法堂，門裡透出橙金色的燈光，堂上坐著一個人。左邊前景一隻狐狸的背影坐在暗處，望著那片光。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "燈光極輕地明暗；狐不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "不落因果，還是不昧因果？",
+        "story": [
+          "百丈講法時，有位老人總來旁聽。他說自己昔日曾回答「大修行人不落因果」，因此在傳說中五百生作野狐。百丈只改了幾個字：「不昧因果。」老人聽後便稱得到解脫。"
+        ],
+        "more": "不能用「空」或「修行」當成逃避行為與責任的藉口；野狐的輪迴是禪門敘事，不是參參對現實命運的可驗證預測。",
+        "sourceNote": "《無門關》第二則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "11 百丈野狐",
+      "file": "assets/works/work-11-baizhang-fox.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-12-original-face",
+      "name": "本來面目",
+      "type": "公案／後世六祖傳承敘事",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "大塊留白與淡赭",
+      "alt": "大片留白。兩旁是粗細不一、微微彎著的樹幹，上方有淡淡的葉影；遠處一道山嶺的稜線。中間偏下一塊石頭，石上放著摺好的衣與一只缽。小徑上兩個人的背影，一個站在石邊，一個離得遠些。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "建議不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "不思善，不思惡；此刻的你，是什麼面目？",
+        "story": [
+          "惠明追上攜帶衣缽離去的惠能。惠能把衣缽放在石上，惠明卻說他求的是法，不是衣。惠能讓他暫且不落善惡分別，問他此刻的本來面目。"
+        ],
+        "more": "「本來面目」不等於一張藏在內心的永久真我，也不能把無我、佛性和見性三個概念不加區分地揉在一起。大庾嶺場景屬傳承文獻敘事。",
+        "sourceNote": "《無門關》第二十三則。既有 who 展可關聯，不重建新展。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "12 本來面目",
+      "file": "assets/works/work-12-original-face.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-13-ordinary-mind",
+      "name": "平常心是道",
+      "type": "公案",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-b.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "淡墨與初春的綠",
+      "alt": "淡墨的矮丘，初春的田野點著新綠。一條土色的小路從左下彎過來，經過兩個站在路上說話的人，再從右邊出畫，沒有通往哪一座高山。路邊一間草屋、幾棵剛發芽的樹。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "田裡的新綠極輕地晃。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "想走向道，為何反而走偏？",
+        "story": [
+          "趙州問南泉，什麼是道？南泉說：「平常心是道。」趙州追問，能不能朝它走去？南泉又說，一打算朝它走，就已經偏離了。"
+        ],
+        "more": "平常心不是「想怎樣就怎樣」的任性，也不是假裝沒有煩惱。往下還有「道不屬知、不屬不知」的討論，可接既有「平常心」展與卡。",
+        "sourceNote": "《無門關》第十九則。點點 2026-12-07 的策展轉述初稿，不是原典引文；參考網路可讀的古籍轉錄，尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "13 平常心是道",
+      "file": "assets/works/work-13-ordinary-mind.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-14-mountain-is-mountain",
+      "name": "見山是山",
+      "type": "禪師上堂語錄",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "墨、靛青、淡彩三種筆",
+      "alt": "一道連綿的山橫過整個畫面，是同一座山，從左到右卻換了三種畫法：左邊是濃墨的實山；到中間，山形碎成一道道靛青的橫紋，像山又不像山；到右邊，又是清清楚楚的山，淡淡的青綠與赭。山腳是水，岸邊一個很小的人坐著看。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "水面極慢地晃；山不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "山還是山，眼前卻不再一樣。",
+        "story": [
+          "惟信說，未參禪時見山是山、見水是水；有了入處後，山不是山、水不是水；而今休歇下來，眼前依舊是山與水。他反問眾人：這三種見解相同嗎？"
+        ],
+        "more": "不要直接改寫成人人必經的三階段心理成長，最後一段也不等於「回到無知」。",
+        "sourceNote": "《五燈會元》卷十七〈青原惟信〉。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://www.shidianguji.com/zh/book/HY1733/chapter/1knzv59bupo2b"
+        ]
+      },
+      "placeholder": false,
+      "title": "14 見山是山",
+      "file": "assets/works/work-14-mountain-is-mountain.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-15-oxherding-seeking",
+      "name": "十牛圖・尋牛",
+      "type": "宋代禪修圖頌傳統（不是某次真實公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "亞麻紙、深山綠、枯筆",
+      "alt": "深綠的山一層疊一層，前面是比人還高的草。一條土色的小路斷斷續續，被草遮住。一個牧人撥著草往裡走，手裡拖著一條繩子。畫裡沒有牛。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "草極輕地擺。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "牛在哪裡？尋找的人已經上路。",
+        "story": [
+          "十牛圖的第一幅是尋牛。牧人撥草前行，山路愈遠，仍不見牛影。畫面裡的尋覓，既是旅程，也是禪門借牧牛來說修行的一種方式。"
+        ],
+        "more": "廓庵系十牛圖的版本、序與頌有傳承及署名研究；不拿後代圖頌當佛陀或某位唐代禪師的真實遭遇。",
+        "sourceNote": "十牛圖版本研究與〈十牛圖序〉；本圖是參參重新構圖，不是任何傳本的摹本。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf",
+          "https://zh.wikisource.org/zh-hant/佛學大辭典/十牛圖序"
+        ]
+      },
+      "placeholder": false,
+      "title": "15 十牛圖・尋牛",
+      "file": "assets/works/work-15-oxherding-seeking.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-16-oxherding-market",
+      "name": "十牛圖・入廛垂手",
+      "type": "宋代禪修圖頌傳統的末圖",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "溫赭、淡朱、青灰",
+      "alt": "市集。上方掛著淡朱、青灰、赭色的布幔，下面是貨攤和來來往往的人，有人戴笠、有人提著東西。人群裡有一個肩上掛著葫蘆的人，和大家是同一種顏色，沒有光環，不特別顯眼。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "布幔極輕地飄。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "從山林走進人群。",
+        "story": [
+          "十牛圖的末幅，牧人不再尋牛，也不留在山中獨自欣賞所得；他走進市集，和眾人相遇。圖頌把終點畫回了人間。"
+        ],
+        "more": "這是圖頌對入世與利他的表達，不應轉成「修行完成證書」；沒有經歷其他九圖的人，也可以單獨觀賞這幅。",
+        "sourceNote": "與 15 同源，待核對廓庵系十牛圖的版本異文；本圖是參參重新構圖。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://chinesebuddhiststudies.org/wp-content/uploads/chbj1904-1.pdf"
+        ]
+      },
+      "placeholder": false,
+      "title": "16 十牛圖・入廛垂手",
+      "file": "assets/works/work-16-oxherding-market.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-17-flower-smile",
+      "name": "世尊拈花・迦葉微笑",
+      "type": "後世禪宗傳承敘事（非可視為佛世逐字史實）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "淡金與靛墨",
+      "alt": "淡金色的紙。中央一枝蓮從下方伸上來，花側著開在畫面正中，瓣尖帶一點淡紅。花的後面，許多人化成一排排靛墨色的小點坐著；其中一點帶著一點點金色。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "建議不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "一朵花被舉起，只有一人微笑。",
+        "story": [
+          "《無門關》所記的故事裡，世尊在靈山會上拈花示眾。眾人默然，唯有迦葉微笑。故事後來成為禪門談不立文字、心心相印的著名形象。"
+        ],
+        "more": "故事來源與形成時代有重要學術爭議。需明列其後世文獻記載與傳承意義，不能說「佛陀歷史上確實如此」。無門自己的評語還反問：若當時眾人都笑，法又怎麼傳？",
+        "sourceNote": "《無門關》第六則；釋惠敏〈「正法眼藏」與「拈花微笑」公案史料再考〉已找到，上線前須完整回讀考證。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關",
+          "https://dlbs.liberal.ntu.edu.tw/FULLTEXT/JR-MAG/mag390273.pdf"
+        ]
+      },
+      "placeholder": false,
+      "title": "17 世尊拈花・迦葉微笑",
+      "file": "assets/works/work-17-flower-smile.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-18-zhaozhou-bowl",
+      "name": "趙州洗缽",
+      "type": "公案",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "蒼藍與灰白",
+      "alt": "清晨。一只深色的空缽斜斜地佔著畫面中間，缽緣的水珠一滴一滴落到下面的水裡，盪開幾圈。一道淡淡的晨光從右上斜下來。遠處一個很小的人。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "水珠隔很久落一滴，水面盪一圈。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "吃過粥了嗎？洗缽盂去。",
+        "story": [
+          "新來的僧人請趙州指示。趙州沒有立刻說法，先問他吃過粥沒有。僧人答吃過了，趙州便說：「洗缽盂去。」語錄接著記那僧人有所省悟。"
+        ],
+        "more": "不要把它縮成「做家事就是開悟」的勵志貼文；它與〈吃茶去〉可以彼此呼應，但不是同一則，更不必總是給出相同結論。",
+        "sourceNote": "《無門關》第七則。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://zh.wikisource.org/zh-hant/無門關"
+        ]
+      },
+      "placeholder": false,
+      "title": "18 趙州洗缽",
+      "file": "assets/works/work-18-zhaozhou-bowl.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-19-vimalakirti-silence",
+      "name": "維摩詰默然",
+      "type": "大乘佛典敘事（不是歷史禪師公案）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據禪籍構圖，非歷史場景重建",
+      "medium": "絹本的淡青與灰墨",
+      "alt": "像一段展開的絹本長卷，上下留著裱邊。許多人交錯坐著，高矮胖瘦不一，有的頂著髮髻、有的披巾、有的伸手像還在說話，顏色有淡青、灰墨與一點赭。人群中間空出一塊，什麼都沒有；空白的邊上一位長者坐在矮榻上，沒有開口。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參據禪籍轉述",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "眾人都說完了，維摩詰沒有開口。",
+        "story": [
+          "眾菩薩各談如何入不二法門。文殊師利說，於一切法離諸言說、問答。輪到維摩詰時，他卻默然無言，文殊因此讚歎。"
+        ],
+        "more": "「默」不是拒絕對話，也不是語言毫無價值；正因前面有長長一段問答，最後的沉默才有重量。",
+        "sourceNote": "《維摩詰所說經》卷中〈入不二法門品第九〉（T14n0475）。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": [
+          "https://tripitaka.zensoul.org/T/T0475/2"
+        ]
+      },
+      "placeholder": false,
+      "title": "19 維摩詰默然",
+      "file": "assets/works/work-19-vimalakirti-silence.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
+    },
+    {
+      "id": "work-20-chan-laozhuang",
+      "name": "禪與老莊・言與無言",
+      "type": "參參當代思想策展（不是古代公案，也不是單次歷史會面）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-c.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創思想作品，非歷史場景",
+      "medium": "冷靛水紋與土金枯筆",
+      "alt": "大片留白上兩種不同的筆。一種是冷靛色的細線，二十來道並行，像一條水從左邊流進來、往右下流出去；另一種是土金色的枯筆，濃濃的一筆從右上落下來，還沒到水就收筆，散成飛白，幾點金屑落向水面。兩者只在右邊擦身而過，各走各的。畫裡沒有人。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "motionNote": "水紋極慢地流；枯筆不動。",
+      "copy": {
+        "author": "點點",
+        "credit": "參參策展導言",
+        "copyStatus": "drafted",
+        "sourceStatus": "editorial_research_pending",
+        "deliveredAt": "2026-12-07",
+        "deliveredIn": "https://github.com/flow222git/sansan/issues/15#issuecomment-7482931392",
+        "line": "兩種思想相遇，不必變成同一種聲音。",
+        "story": [
+          "中國禪宗在佛教經典與修行傳承中形成，也與中國既有的思想語言相互接觸。讀《莊子》談言意，再讀禪師如何使用與打斷語言，可以發現彼此照映，也能看見各自不同的問題。"
+        ],
+        "more": "不可說「禪就是道家」「老莊直接創造禪宗」；要把佛教般若／佛性、老莊的言意與自然觀、後世中國禪宗分成不同歷史與概念層次。吳怡老師的禪與老莊研究是候選的重要讀物，尚未逐字核對，不得借名發言。",
+        "sourceNote": "來源狀態 editorial_research_pending：這件不能當來源已核的歷史故事上架；可以作清楚標明參參原創的思想作品候選。點點 2026-12-07 的策展轉述初稿，不是原典引文；尚未以 CBETA 底本及異文逐件校勘。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "20 禪與老莊・言與無言",
+      "file": "assets/works/work-20-chan-laozhuang.svg",
+      "adoptedBy": "賽門 2026-12-07：「先上線」（07–20 十四幅，重畫六幅之後）"
     }
   ]
 }

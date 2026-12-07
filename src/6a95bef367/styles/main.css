@@ -883,6 +883,9 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .card-page__work img { display: block; width: 100%; height: auto; }
 .card-page__work figcaption { margin-top: 0.4rem; }
 .work-piece { max-width: 46rem; margin-bottom: var(--space-4); }
+.work-piece__head { margin: var(--space-5) 0 0; }
+.work-piece__head .work-piece__title { margin: 0; }
+.work-piece__type { margin: 0.3em 0 0; letter-spacing: 0.08em; }
 .work-piece__title { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.18em; font-weight: 500; }
 .work-piece__title a { color: inherit; }
 .exhibits-koans { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line-soft); letter-spacing: 0.12em; }
