@@ -5,9 +5,30 @@ import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
 import { href } from '../router.js';
 import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { visualForNode } from '../visual/for-node.js';
+import { storyMotionLayer } from '../visual/story-motion.js';
 
 /** 每一展可以進去坐坐的既有體驗，對應到網址。 */
-const EXPERIENCE_ROUTES = { garden: 'garden', master: 'master', wander: 'wander', temples: 'temples' };
+const EXPERIENCE_ROUTES = { garden: 'garden', master: 'master', wander: 'wander', temples: 'temples', rest: 'rest' };
+
+/**
+ * 一幅圖、一個故事（點點 2026-12-07，Issue #15「一盞茶」樣本）：展頁的首屏。
+ * 故事是當代寫的，標明出處，不假託古人。圖上不疊字；動的只有另外疊上去的茶煙與葉片（src/visual/story-motion.js）。
+ * 主圖還沒交付時留一個空的位置，不拿別的圖代替。
+ */
+function storyBlock(story, image) {
+  const frame = image
+    ? h('div', { class: 'tale__frame' }, h('img', { src: image.file, alt: story.alt ?? image.alt ?? '', decoding: 'async' }))
+    : h('div', { class: 'tale__frame tale__frame--empty' }, h('span', null, '主圖待交付'));
+  if (image) frame.insertAdjacentHTML?.('beforeend', storyMotionLayer(story.motion));
+  return h(
+    'section',
+    { class: 'tale', 'aria-labelledby': 'story-title' },
+    h('figure', { class: 'tale__figure' }, frame),
+    h('h2', { class: 'tale__title', id: 'story-title' }, story.title),
+    h('div', { class: 'tale__body' }, story.body.map((para) => h('p', null, para))),
+    h('p', { class: 'tale__label' }, story.label, story.draftNote && h('span', null, `（${story.draftNote}）`)),
+  );
+}
 
 export async function paths(ctx) {
   const all = await ctx.repo.paths();
@@ -53,6 +74,9 @@ export async function path(ctx, route) {
 async function exhibitPage(ctx, p) {
   const entries = new Map((await ctx.repo.entries(p.steps.map((s) => s.node))).map((e) => [e.id, e]));
   const cover = await ctx.repo.asset(p.exhibit.cover);
+  // 故事要有主圖才上頁面（2026-12-07 第七十五輪）：主圖與定稿還沒到，空框與初擬不上線；資料留著，圖一填就出現。
+  const story = p.exhibit.story?.image ? p.exhibit.story : null;
+  const storyImage = story?.image ? await ctx.repo.asset(story.image) : null;
   const visuals = ctx.visuals ? await ctx.visuals() : null;
   const art = (e) => {
     const v = visuals && visualForNode(visuals, e, { dedicatedOnly: true });
@@ -63,7 +87,8 @@ async function exhibitPage(ctx, p) {
     p.title,
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
     h('h1', { class: 'page-title' }, p.title),
-    cover && h('figure', { class: 'exhibit__cover' }, h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` })),
+    story && storyBlock(story, storyImage),
+    !story && cover && h('figure', { class: 'exhibit__cover' }, h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` })),
     h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
     p.summary && h('p', { class: 'lede', style: 'margin-top:1.4rem' }, p.summary),
     h(

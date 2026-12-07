@@ -12,6 +12,7 @@ import { accountsSection, artworkFacts, footprintControl, gardenFacts, templeFac
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { markLeavingCard, returnedFromSit, sitSource } from '../zen/sit.js';
 import { visualForNode } from '../visual/for-node.js';
+import { workMotionLayer } from '../visual/story-motion.js';
 
 /** 網址 ?depth= 可以指定一進來就展開到哪一層（禪徑等處帶過來的連結）。 */
 const DEPTHS = ['short', 'medium', 'deep'];
@@ -67,6 +68,21 @@ async function pathBar(ctx, node, query) {
     h('span', null, '禪徑　', h('a', { href: href(`path/${p.id}`) }, p.title), `　第 ${i + 1}／${p.steps.length} 站`),
     h('span', { class: 'btn-row' }, i > 0 && link(p.steps[i - 1], '← 上一站'), i < p.steps.length - 1 && link(p.steps[i + 1], '下一站 →')),
   );
+}
+
+/**
+ * 公案作品（決策 E98）：這則公案有一件獨立的作品時，放在卡片最上面。
+ * 圖上一點動靜（茶氣、葉、磚屑）另外疊一層，自己停、沒有按鈕；圖讀不出來時整塊拿掉。
+ */
+async function workArt(ctx, node) {
+  if (!ctx.visuals) return null;
+  const work = ((await ctx.visuals()).works ?? []).find((w) => w.node === node.id && /^assets\/works\/[a-z0-9-]+\.svg$/.test(w.file ?? ''));
+  if (!work) return null;
+  const figure = h('figure', { class: 'card-page__work' });
+  const frame = h('div', { class: 'card-page__work-frame' }, h('img', { src: work.file, alt: work.alt, width: work.size?.[0], height: work.size?.[1], decoding: 'async', onError: () => figure.remove() }));
+  frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
+  figure.append(frame, h('figcaption', { class: 'small muted' }, work.label ?? '參參原創'));
+  return figure;
 }
 
 async function cardArt(ctx, node, query) {
@@ -201,6 +217,7 @@ export async function card(ctx, route) {
         { class: 'btn-row' },
         await favoriteButton(ctx, node.id),
       ),
+      await workArt(ctx, node),
       await cardArt(ctx, node, route.query),
       layers.short,
       layers.medium,

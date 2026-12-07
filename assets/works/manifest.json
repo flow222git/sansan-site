@@ -1,0 +1,227 @@
+{
+  "note": "「六則公案、六件作品」首批三件（Issue #15，決策 E98）。Claude Code 以程式繪製（tools/make-koan-works.mjs），賽門 2026-12-07 採用上線；點點尚未審定，可再換成她的正式畫作。node 是這件作品所在的公案卡。motion 的位置是 [x%, y%]（葉子多一個角度），相對於圖。",
+  "version": 1,
+  "assets": [
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 45,
+        "y": 60
+      },
+      "id": "work-01-zhaozhou-tea",
+      "kind": "work",
+      "title": "01 吃茶去",
+      "node": "koan-zhaozhou-tea",
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "淡彩＋墨",
+      "concept": "碗在中間，三個人都離它一段距離。來客有深有淡，碗只有一只。",
+      "alt": "一只鐵褐色的茶碗放在中間，右邊坐著一位老僧，左邊兩位來客站著，顏色較淡；上方有竹葉的影子。",
+      "palette": [
+        {
+          "name": "素紙",
+          "hex": "#ece3cf"
+        },
+        {
+          "name": "鐵褐",
+          "hex": "#33231c"
+        },
+        {
+          "name": "赭",
+          "hex": "#a9632d"
+        },
+        {
+          "name": "茶綠",
+          "hex": "#8a8c4e"
+        },
+        {
+          "name": "淡墨",
+          "hex": "#2b2a26"
+        },
+        {
+          "name": "竹影",
+          "hex": "#6d7763"
+        }
+      ],
+      "motion": {
+        "steam": [
+          45,
+          54
+        ],
+        "leaves": [
+          [
+            78,
+            22,
+            20
+          ],
+          [
+            86,
+            14,
+            -25
+          ],
+          [
+            91,
+            27,
+            35
+          ]
+        ],
+        "tone": {
+          "leaf": "#6d7763"
+        }
+      },
+      "category": "illustration",
+      "file": "assets/works/work-01-zhaozhou-tea.svg",
+      "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
+      "label": "參參原創・程式繪製"
+    },
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 40,
+        "y": 55
+      },
+      "id": "work-03-cypress",
+      "kind": "work",
+      "title": "03 庭前柏樹子",
+      "node": "koan-tree",
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "墨＋礦物青綠",
+      "concept": "樹大到畫面裝不下，人小到幾乎看不見。問的人在樹下。",
+      "alt": "一棵古柏的樹幹佔去畫面左半、往上伸出畫外，枝葉從上方垂進來；右下角庭中站著兩個極小的人。",
+      "palette": [
+        {
+          "name": "冷紙",
+          "hex": "#e8e6da"
+        },
+        {
+          "name": "焦墨",
+          "hex": "#1d211f"
+        },
+        {
+          "name": "石綠",
+          "hex": "#2f5d50"
+        },
+        {
+          "name": "淺綠",
+          "hex": "#55806a"
+        },
+        {
+          "name": "靛",
+          "hex": "#26404a"
+        },
+        {
+          "name": "牆灰",
+          "hex": "#8d9088"
+        }
+      ],
+      "motion": {
+        "leaves": [
+          [
+            70,
+            22,
+            15
+          ],
+          [
+            80,
+            30,
+            -20
+          ],
+          [
+            92,
+            36,
+            30
+          ],
+          [
+            62,
+            12,
+            -10
+          ]
+        ],
+        "tone": {
+          "leaf": "#2f5d50"
+        }
+      },
+      "category": "illustration",
+      "file": "assets/works/work-03-cypress.svg",
+      "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
+      "label": "參參原創・程式繪製"
+    },
+    {
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/make-koan-works.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "placeholder": false,
+      "reviewStatus": "adopted",
+      "focus": {
+        "x": 50,
+        "y": 60
+      },
+      "id": "work-05-polishing-tile",
+      "kind": "work",
+      "title": "05 磨磚作鏡",
+      "node": "koan-polishing-tile",
+      "size": [
+        1600,
+        1000
+      ],
+      "medium": "套色版畫的樣子",
+      "concept": "一坐一磨，兩個姿勢並排。背後那一輪什麼也沒有照出來。不替任何一邊說話。",
+      "alt": "一塊深色大石橫在前景，左邊一人靜坐，右邊一人俯身在石上磨一塊紅磚，磚屑飄起；背後是一輪沒有映出任何東西的素圓。",
+      "palette": [
+        {
+          "name": "赭紙",
+          "hex": "#e7dbc4"
+        },
+        {
+          "name": "靛黑",
+          "hex": "#1f2632"
+        },
+        {
+          "name": "靛",
+          "hex": "#2b3a57"
+        },
+        {
+          "name": "土褐",
+          "hex": "#7b4a2b"
+        },
+        {
+          "name": "磚紅",
+          "hex": "#b9532e"
+        },
+        {
+          "name": "素圓",
+          "hex": "#f5eedc"
+        }
+      ],
+      "motion": {
+        "dust": [
+          56,
+          70
+        ],
+        "tone": {
+          "dust": "#b9532e"
+        }
+      },
+      "category": "illustration",
+      "file": "assets/works/work-05-polishing-tile.svg",
+      "adoptedBy": "賽門 2026-12-07：「採用你的畫作。請作微動態並上線」",
+      "label": "參參原創・程式繪製"
+    }
+  ]
+}

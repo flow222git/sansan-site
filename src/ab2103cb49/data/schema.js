@@ -318,6 +318,16 @@ export function validatePath(p) {
     if (!isText(x.line)) errors.push(`${where}: exhibit.line 需為文字`);
     if (!optionalText(x.offline)) errors.push(`${where}: exhibit.offline 需為文字或 null`);
     if (!optionalText(x.question)) errors.push(`${where}: exhibit.question 需為文字或 null`);
+    if (x.story != null) {
+      const st = x.story;
+      if (!isText(st.title)) errors.push(`${where}: exhibit.story.title 需為文字`);
+      if (!isText(st.label)) errors.push(`${where}: exhibit.story.label 需標明是誰寫的（例如「參參當代創作」）`);
+      if (!Array.isArray(st.body) || st.body.length === 0 || !st.body.every(isText)) errors.push(`${where}: exhibit.story.body 需為一段一段的文字`);
+      for (const key of ['image', 'alt', 'draftNote']) if (!optionalText(st[key])) errors.push(`${where}: exhibit.story.${key} 需為文字或 null`);
+      if (isText(st.image) && !isText(st.alt)) errors.push(`${where}: exhibit.story 有主圖時要有 alt`);
+      const spot = (v) => v == null || (Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n >= 0 && n <= 100));
+      if (st.motion != null && !(spot(st.motion.steam) && spot(st.motion.leaf))) errors.push(`${where}: exhibit.story.motion 的位置是 [x%, y%]`);
+    }
     if (x.experiences != null && (!Array.isArray(x.experiences) || !x.experiences.every((e) => EXHIBIT_EXPERIENCES.includes(e?.to) && isText(e?.text)))) {
       errors.push(`${where}: exhibit.experiences 只能指向 ${EXHIBIT_EXPERIENCES.join('、')}`);
     }
@@ -326,4 +336,4 @@ export function validatePath(p) {
 }
 
 /** 策展裡可以「進去坐坐」的既有體驗（路由名稱）。 */
-export const EXHIBIT_EXPERIENCES = ['garden', 'master', 'wander', 'temples'];
+export const EXHIBIT_EXPERIENCES = ['garden', 'master', 'wander', 'temples', 'rest'];

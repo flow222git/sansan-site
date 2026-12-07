@@ -31,8 +31,9 @@ import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './pe
 let visualsPromise = null;
 function loadVisuals() {
   const optional = (url) => fetchJson(url).catch(() => null);
-  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json'), optional('assets/artworks/manifest.json')]).then(
-    ([heroes, delivered, nodeMap, museum]) => buildVisuals({ heroes, delivered, nodeMap, museum }),
+  visualsPromise ??= Promise.all([optional('assets/heroes/manifest.json'), optional('assets/visual/manifest.json'), optional('assets/visual/node-map.json'), optional('assets/artworks/manifest.json'), optional('assets/works/manifest.json')]).then(
+    // works：公案作品（決策 E98），另外一份清單，不經過點點的對應表
+    ([heroes, delivered, nodeMap, museum, works]) => ({ ...buildVisuals({ heroes, delivered, nodeMap, museum }), works: works?.assets ?? [] }),
   );
   return visualsPromise;
 }
