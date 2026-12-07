@@ -26,6 +26,7 @@ import { createArtworks } from './personal/artworks.js';
 import { watchPhrases, wrapPhrases } from './ui/phrases.js';
 import { buildVisuals } from './visual/for-node.js';
 import { koanWorks } from './views/koan-works.js';
+import { mountToTop } from './ui/to-top.js';
 import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './personal/moments.js';
 
 // 圖像的登錄表與節點對應表：第一次用到時才讀；讀不到就只用內建的素材，頁面照常。
@@ -144,3 +145,4 @@ watchPhrases(document.querySelector('main'));
 wrapPhrases(document.querySelector('.site-footer'));
 window.addEventListener('hashchange', render);
 render();
+mountToTop(document.querySelector('.to-top'));

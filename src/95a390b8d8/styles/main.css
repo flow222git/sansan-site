@@ -825,6 +825,12 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .place-motion .pm--shade { animation: pm-shade 58s linear 2s 3 both; }
 @media (prefers-reduced-motion: reduce) { .place-motion { display: none; } }
 @media print { .place-motion { display: none; } }
+/* 回到上方（賽門 2026-12-08）：右下角，捲過一個半螢幕才出現。靜觀、看庭院的全螢幕與列印時不出現。 */
+.to-top { position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 0.35em; min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.85rem; font: inherit; font-size: var(--step--1); letter-spacing: 0.14em; color: var(--ink); background: var(--washi); border: 1px solid var(--line); border-radius: var(--torn); box-shadow: 0 2px 10px rgba(53, 54, 49, 0.08); cursor: pointer; }
+.to-top:hover { border-color: var(--ink); }
+.to-top[hidden] { display: none; }
+body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .to-top { display: none; }
+@media print { .to-top { display: none; } }
 
 /* 一幅圖、一個故事（展頁首屏；Issue #15「一盞茶」樣本）。圖上不疊字。
    動的只有疊上去的茶煙與葉片：只動位置與淡入淡出，次數有限，約三分鐘後靜下來，沒有按鈕（賽門 2026-12-07：「自己停，不加按鈕」）；
