@@ -137,12 +137,12 @@
         }
       ],
       "motion": {
-        "dust": [
-          84,
-          26
+        "shout": [
+          9,
+          79
         ],
         "tone": {
-          "dust": "#b2381f"
+          "shout": "#b2381f"
         }
       },
       "category": "illustration",
