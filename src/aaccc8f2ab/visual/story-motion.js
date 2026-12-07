@@ -31,17 +31,30 @@ const FLUTTER = `<svg class="sm sm--flutter" viewBox="0 0 112 80" style="left:%X
 // 形狀照〈臨濟一喝〉那一筆的走向（左下到右上）寫死，只給這一件用。
 const SURGE = `<svg class="sm sm--surge" viewBox="0 0 1600 1000" preserveAspectRatio="none" style="left:0%;top:0%;transform-origin:%X% %Y%"><path transform="rotate(-22 800 500)" d="M-60 520C260 400 620 620 960 480S1500 440 1720 500" fill="none" stroke="${INK}" stroke-width="280" stroke-linecap="round"/></svg>`;
 const SPARK = `<svg class="sm sm--shout" viewBox="0 0 10 10" style="left:%X%;top:%Y%"><circle cx="5" cy="5" r="4.5" fill="${INK}"/></svg>`;
+// 炭火、香頭的微光（賽門 2026-12-07：「該有的動態也請發展」）：一團糊開的光，慢慢明暗；顏色用作品自己的。
+const GLOW = `<svg class="sm sm--glow" viewBox="0 0 10 10" style="left:%X%;top:%Y%"><circle cx="5" cy="5" r="4" fill="${INK}"/></svg>`;
+// 水紋：從手邊一圈一圈散開。
+const RIPPLE = `<svg class="sm sm--ripple" viewBox="0 0 40 14" style="left:%X%;top:%Y%"><ellipse cx="20" cy="7" rx="18" ry="6" fill="none" stroke="${INK}" stroke-width=".9"/></svg>`;
 const DUST = `<svg class="sm sm--dust" viewBox="0 0 10 10" style="left:%X%;top:%Y%"><circle cx="5" cy="5" r="4" fill="${INK}"/></svg>`;
 
 /**
  * 疊在公案作品上的那一層（決策 E98；賽門 2026-12-07：「請作微動態並上線」）。規矩和上面一樣。
- * motion：{ steam: [x, y], leaves: [[x, y, 角度], …], dust: [x, y], snow: [[x, y], …], flutter: [x, y], shout: [x, y]（筆頭）, tone: { leaf, dust, snow, flutter, shout } }，都可以沒有。
- * 茶氣是墨色；葉子、磚屑（或筆尾的朱點）、雪、幡尾用作品自己的顏色。形狀是這裡寫死的，沒有卡片或訪客的文字。
+ * motion：{ steam: [x, y], glow: [[x, y, 大小%], …], ripple: [[x, y], …], leaves: [[x, y, 角度], …], dust: [x, y], snow: [[x, y], …], flutter: [x, y], shout: [x, y]（筆頭）, tone: { steam, glow, ripple, leaf, dust, snow, flutter, shout } }，都可以沒有。
+ * 茶氣預設是墨色，深色的畫可以用 tone.steam 換成淺色；葉子、磚屑（或筆尾的朱點）、雪、幡尾用作品自己的顏色。形狀是這裡寫死的，沒有卡片或訪客的文字。
  * 幡尾（flutter）是照著圖上的幡尾再疊一片，繞著接點輕輕擺，停下來時和圖上的那一片重合。
  */
 export function workMotionLayer(motion) {
   const parts = [];
-  if (ok(motion?.steam)) parts.push(at(STEAM, motion.steam, -1), at(STEAM, motion.steam, 1.5));
+  if (ok(motion?.steam)) parts.push(tone(at(STEAM, motion.steam, -1), motion.tone?.steam), tone(at(STEAM, motion.steam, 1.5), motion.tone?.steam));
+  (Array.isArray(motion?.glow) ? motion.glow : []).slice(0, 4).forEach((spot, i) => {
+    if (!ok(spot?.slice?.(0, 2))) return;
+    const size = typeof spot[2] === 'number' && spot[2] > 0 && spot[2] <= 20 ? spot[2] : 4;
+    parts.push(tone(at(GLOW, spot), motion.tone?.glow).replace('style="', `style="width:${size}%;margin:-${size / 2}% 0 0 -${size / 2}%;animation-delay:${(1 + i * 1.7).toFixed(1)}s;`));
+  });
+  (Array.isArray(motion?.ripple) ? motion.ripple : []).slice(0, 2).forEach((spot, i) => {
+    if (!ok(spot)) return;
+    for (const k of [0, 1]) parts.push(tone(at(RIPPLE, spot), motion.tone?.ripple).replace('style="', `style="animation-delay:${(1.5 + i * 1.2 + k * 3).toFixed(1)}s;`));
+  });
   for (const leaf of (Array.isArray(motion?.leaves) ? motion.leaves : []).slice(0, 4)) {
     if (!ok(leaf?.slice?.(0, 2))) continue;
     const turn = typeof leaf[2] === 'number' && Math.abs(leaf[2]) <= 180 ? leaf[2] : 0;

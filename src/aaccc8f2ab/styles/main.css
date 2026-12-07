@@ -916,6 +916,11 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .work-piece__more { max-width: var(--measure); margin-top: var(--space-2); }
 .work-piece__more summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); }
 .work-piece__more p { margin: 0.8em 0 0; line-height: 1.95; }
+/* 炭火與香頭的微光、洗米的水紋（第七類〈禪與生活的藝〉）。一樣有限次數，約三分鐘後靜下來。 */
+.story-motion .sm--glow { filter: blur(6px); animation: sm-glow 5s ease-in-out 1s 36 both; }
+@keyframes sm-glow { from, to { transform: scale(0.9); opacity: 0.15; } 40% { transform: scale(1.06); opacity: 0.55; } 70% { opacity: 0.3; } }
+.story-motion .sm--ripple { width: 9%; margin: -1.6% 0 0 -4.5%; animation: sm-ripple 6s ease-out 1.5s 30 both; }
+@keyframes sm-ripple { from { transform: scale(0.3); opacity: 0; } 15% { opacity: 0.6; } to { transform: scale(1.6); opacity: 0; } }
 @keyframes sm-leaf { from, to { transform: rotate(-3deg); opacity: 0.85; } 50% { transform: rotate(5deg) translateY(4%); opacity: 0.85; } }
 @media (prefers-reduced-motion: reduce) { .story-motion { display: none; } }
 @media print { .story-motion { display: none; } }

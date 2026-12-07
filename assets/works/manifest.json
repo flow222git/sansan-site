@@ -2510,6 +2510,963 @@
         ],
         "source": "《無門關》"
       }
+    },
+    {
+      "id": "work-43-tea-zen",
+      "name": "茶禪一味",
+      "type": "茶道的說法（不是禪籍）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "碗的黑、茶的綠",
+      "alt": "暗色的木板上放著一只黑色的茶碗，碗身左邊有一道光，釉從碗口往下流了幾道。碗裡是起了細沫的綠色抹茶，冒著淡淡的熱氣。右邊立著一把竹茶筅。後面是一面淡土色的牆，左上有一片窗光。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "steam": [
+          47.5,
+          50
+        ],
+        "tone": {
+          "steam": "#fbf7ec"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "喝茶的時候，就喝茶。",
+        "story": [
+          "一碗茶放在面前，熱氣慢慢升起來。",
+          "茶禪一味這句話常被說成茶和禪是同一個味道。不必想得太玄：喝茶時心在茶上，就是這一碗。"
+        ],
+        "more": "這四個字在茶道裡流傳很廣，常配一個傳說：宋代圜悟克勤的墨跡傳到日本，交給了村田珠光。這比較像茶道界的傳說，不能當作史實。",
+        "sourceNote": "這四個字的來歷與那段傳說，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "43 茶禪一味",
+      "file": "assets/works/work-43-tea-zen.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "日常"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-44-three-bowls",
+      "name": "三碗",
+      "type": "延伸〈吃茶去〉的意思",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "米白、黑、赭黃",
+      "alt": "一塊長木板上排著三只茶碗：左邊一只米白的，碗身帶點橘色的斑；中間一只黑色的高一點；右邊一只赭黃色的矮而寬，碗身有細細的開片。三只碗裡都是起沫的綠茶。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "steam": [
+          50,
+          48
+        ],
+        "tone": {
+          "steam": "#ffffff"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "誰來，都是一碗茶。",
+        "story": [
+          "三只碗，三個人。有人來過，有人沒來過，有人剛到。",
+          "趙州對他們都說同一句：喝茶去。碗不一樣，茶是一樣的。"
+        ],
+        "more": "這幅延伸 01〈吃茶去〉的意思：趙州問來的僧人到過這裡沒有，到過、沒到過，都叫他喝茶去。這裡只畫三只碗，不是那一則的場景。",
+        "sourceNote": "〈吃茶去〉的字句與出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "44 三碗",
+      "file": "assets/works/work-44-three-bowls.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "日常"
+        ],
+        "people": [
+          "趙州"
+        ],
+        "source": null
+      }
+    },
+    {
+      "id": "work-45-kettle",
+      "name": "煮水",
+      "type": "參參的靜景（茶道的作息）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "鐵的黑、炭的紅",
+      "alt": "榻榻米中間的方爐，黑漆的爐框裡是灰白的灰，灰上幾塊炭透著紅光，上面架著一只圓胖的黑鐵釜。釜身上布滿一顆顆小小的凸點，兩側有環耳，青銅色的蓋子上一顆小鈕，蓋邊冒出白色的水氣。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "steam": [
+          47,
+          29
+        ],
+        "glow": [
+          [
+            45,
+            80.6,
+            9
+          ],
+          [
+            55,
+            81.8,
+            9
+          ],
+          [
+            50,
+            84.6,
+            6
+          ]
+        ],
+        "tone": {
+          "steam": "#ffffff",
+          "glow": "#ff7a3a"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "水快開了，聽。",
+        "story": [
+          "爐裡的炭紅著，釜裡的水慢慢熱起來。",
+          "茶道的人說，水將開時釜的聲音像風吹過松林。什麼都不必做，坐著聽就好。"
+        ],
+        "more": "這幅沒有文字出處。釜聲像松風是茶道的說法，不是禪籍。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "45 煮水",
+      "file": "assets/works/work-45-kettle.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-46-roji",
+      "name": "露地",
+      "type": "茶道語（不是禪籍）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "苔的綠、石的灰",
+      "alt": "雨後的茶庭小徑。青苔深深淺淺，一顆顆灰色的飛石從眼前彎彎地往裡排，石面溼溼的發亮。右邊一盞石燈籠，左右長著蕨，右上伸進一枝紅葉，苔上也落了幾片。後面是一道竹籬。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "fall": [
+          [
+            72,
+            12
+          ],
+          [
+            84,
+            8
+          ]
+        ],
+        "tone": {
+          "leaf": "#b24a2c"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "一步一顆石。",
+        "story": [
+          "雨剛停，飛石還溼著。",
+          "走進茶室之前，要先走過這一段路。一步踩一顆石，走慢一點，外面的事就留在外面。"
+        ],
+        "more": "露地是茶室外的庭院小徑，是茶道的用語，不是禪籍。",
+        "sourceNote": "露地一詞的用法，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "46 露地",
+      "file": "assets/works/work-46-roji.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-47-low-door",
+      "name": "躙口",
+      "type": "茶道的傳說（不是禪籍）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "土牆的黃、門的暗",
+      "alt": "茶室的外牆。上方是深色的屋簷，土黃色的土牆裡露著一點點稻草。牆下方開著一扇很小、很低的方門，木板門拉開了一半，裡面是暗的。門前一塊平平的踏石，石邊長著青苔，石上並排放著一雙草鞋，鞋帶是黑的。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "進門，要先低頭。",
+        "story": [
+          "茶室的門很低，誰都得彎下身，膝行進去。",
+          "門外的身分、刀與名字，都放在門外。進到裡面，每個人都一樣高。"
+        ],
+        "more": "一般說躙口是千利休的設計，用意是讓人人在茶室裡平等。這是茶道的傳說，不能當作史實。",
+        "sourceNote": "這個傳說的來歷，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "47 躙口",
+      "file": "assets/works/work-47-low-door.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "自己是誰"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-48-one-stroke",
+      "name": "一筆",
+      "type": "禪僧墨跡的傳統（參參的靜景）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "墨的黑、紙的白",
+      "alt": "一幅橫的掛軸，淡褐的錦邊裹著白紙。紙上從左到右只有一筆粗粗的濃墨：起筆的地方墨積得最黑，往右越走越乾，收筆拖出一絲一絲的白。左邊濺了幾點小墨。右下角一方紅色的小印，印裡只有幾道不成字的刻痕。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "一筆下去，不能改。",
+        "story": [
+          "紙上只有一筆。起筆重，越走越乾，收筆拖出白絲。",
+          "這一筆寫下去就不能改了。快一點、慢一點，心在哪裡，墨就留在哪裡。"
+        ],
+        "more": "禪僧的墨跡在茶室裡常被掛起來看。這幅沒有寫字，印裡也沒有字，只畫一筆。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "48 一筆",
+      "file": "assets/works/work-48-one-stroke.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "言與默"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-49-alcove",
+      "name": "床之間",
+      "type": "茶道（茶室掛禪僧的字）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "牆的土色、墨的黑",
+      "alt": "茶室的壁龕。淡土色的牆上有窗格透進來的淡影，牆上掛著一幅直長的掛軸，錦邊上下各有兩條細帶垂著，紙上是幾筆濃淡不一的墨，看不出字。右邊一根帶著樹皮紋的木柱。龕的木板上放著一只黑色的小花器，插著一枝開了兩朵白花的枝條。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "進門先看這裡。",
+        "story": [
+          "茶室裡有一個壁龕，掛一幅字，放一枝花。",
+          "客人進門，先在這裡停一下，看今天主人想說什麼。話不多，就這兩樣。"
+        ],
+        "more": "茶室壁龕常掛禪僧的字，這是茶道的做法。畫裡的掛軸只有幾筆墨，看不出字。",
+        "sourceNote": "茶室掛字的傳統，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "49 床之間",
+      "file": "assets/works/work-49-alcove.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "言與默"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-50-one-flower",
+      "name": "一輪",
+      "type": "茶道的傳說（利休的朝顏）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "山茶的紅、竹的黃",
+      "alt": "淡土色的牆前，左邊有一道窗光。一塊深色木板上立著一截竹筒做的花器，竹面有細細的直紋和一道竹節，牆上落著它淡淡的影子。竹筒裡只插著一朵層層花瓣的紅山茶，中間一圈金黃的蕊，旁邊兩片油亮的深綠葉子。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "只留一朵。",
+        "story": [
+          "竹筒裡只插一朵山茶。",
+          "有一個傳說：千利休把滿園的花都剪了，只在茶室裡留一朵給客人看。一朵，比一園更看得見。"
+        ],
+        "more": "這是千利休與牽牛花的傳說，是茶道界流傳的故事，不能當作史實；這幅改畫成山茶。",
+        "sourceNote": "這個傳說的出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "50 一輪",
+      "file": "assets/works/work-50-one-flower.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-51-incense",
+      "name": "一炷香",
+      "type": "禪堂的作息",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "銅的青、香頭的紅",
+      "alt": "很暗的屋裡，一點光照著一只三腳的銅香爐，爐身泛著青綠的鏽，兩側有耳。爐裡是細細的白灰，灰裡插著一支香，已經燒了一半，頂端一點紅，掉下的一截香灰彎在灰上。一縷細煙往上飄。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "steam": [
+          50,
+          38
+        ],
+        "glow": [
+          [
+            50,
+            40,
+            3
+          ]
+        ],
+        "tone": {
+          "steam": "#d9d4c8",
+          "glow": "#ff8a40"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "一炷香，坐一次。",
+        "story": [
+          "香插在灰裡，一點紅慢慢往下走。",
+          "禪堂裡常用一炷香來計坐的時間。香燒完了，這一次就坐完了。不必數，香在數。"
+        ],
+        "more": "用香計時是寺院的作息，各地做法不同。這幅沒有文字出處。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "51 一炷香",
+      "file": "assets/works/work-51-incense.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "修行與期待"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-52-borrowed-view",
+      "name": "借景",
+      "type": "日本庭園的手法（不是禪籍）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "山的淡藍、籬的綠",
+      "alt": "從簷廊往外看。近處是木板的簷廊與一根柱子，往外是耙出直紋的白砂，砂上兩顆石。中間一道修剪得圓圓的綠樹籬橫過畫面，樹籬外沒有牆，遠處一座淡藍的山，一層薄霧，好像也是庭院的一部分。上方伸進深色的屋簷。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "牆外的山，也是庭院。",
+        "story": [
+          "樹籬外沒有牆，遠處的山就像在院子裡。",
+          "庭院沒有把山圍起來，山也沒有被誰擁有。看得到的，就借來看。"
+        ],
+        "more": "借景是東亞庭園的手法，日本禪寺的庭園常用。它是造園與美學，不是教義。",
+        "sourceNote": "借景的用法，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "52 借景",
+      "file": "assets/works/work-52-borrowed-view.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-53-one-leaf",
+      "name": "一葉",
+      "type": "茶道的傳說（利休掃落葉）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "苔的綠、葉的紅",
+      "alt": "深淺不一的青苔庭院，中間一片土色的地剛掃過，留著一扇一扇掃帚的弧紋。地上落著一片紅色的楓葉，葉脈看得見。右邊靠著一把竹枝紮的掃帚。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "fall": [
+          [
+            58,
+            4
+          ]
+        ],
+        "tone": {
+          "leaf": "#c23a24"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "掃乾淨了，又落一片。",
+        "story": [
+          "小徑剛掃過，乾乾淨淨。",
+          "有一個傳說：千利休的弟子把庭院掃得一片葉子都沒有，利休搖了搖樹，讓幾片落下來。乾淨不是什麼都沒有。"
+        ],
+        "more": "這是千利休掃庭的傳說，有好幾種講法，不能當作史實。",
+        "sourceNote": "這個傳說的出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "53 一葉",
+      "file": "assets/works/work-53-one-leaf.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "日常",
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-54-tenzo",
+      "name": "典座",
+      "type": "禪寺的職務（道元《典座教訓》）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "水的青、米的白",
+      "alt": "從上往下看一只圓木桶，桶身一片片木板拼成，用竹圈箍著。桶裡是清水和白色的米粒，水面有光。兩隻手從下方深藍的袖口伸進水裡，正在洗米，手邊一圈一圈的水紋。木桶外是深色的木地板。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "ripple": [
+          [
+            43,
+            68
+          ],
+          [
+            57,
+            68
+          ]
+        ],
+        "tone": {
+          "ripple": "#eef4f2"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "洗米，也是修行。",
+        "story": [
+          "兩隻手在木桶裡洗米。",
+          "寺裡管伙食的僧人叫典座。道元記過他在宋朝遇見一位老典座，大熱天自己曬菌子；問他為什麼不叫別人做，他說別人不是我。"
+        ],
+        "more": "道元《典座教訓》記了他在宋朝遇見老典座的事。這裡是轉述，不是原文。",
+        "sourceNote": "《典座教訓》裡那段事的細節，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "54 典座",
+      "file": "assets/works/work-54-tenzo.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "日常",
+          "修行與期待"
+        ],
+        "people": [
+          "道元"
+        ],
+        "source": null
+      }
+    },
+    {
+      "id": "work-55-nested-bowls",
+      "name": "應量器",
+      "type": "禪寺的食器",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "漆的黑、裡的紅",
+      "alt": "深色的木地板上攤開一塊藍灰的布，布有折痕。布中間疊著幾只外黑裡紅的漆缽，一只套一只，漆面反著一點光。旁邊一塊折好的白巾，一雙木筷和一支木匙。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "吃多少，盛多少。",
+        "story": [
+          "幾只缽一只套一只，疊在布上。",
+          "禪寺吃飯用一套缽，吃多少盛多少，吃完洗淨、擦乾、疊好、包起來。一頓飯，從頭到尾都在裡面。"
+        ],
+        "more": "應量器是禪寺的食器，各宗各寺的做法不同。這幅沒有文字出處。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "55 應量器",
+      "file": "assets/works/work-55-nested-bowls.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "日常"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-56-kintsugi",
+      "name": "金繼",
+      "type": "日本修補器物的做法（不是教義）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "碗的白、裂的金",
+      "alt": "深色的背景裡，一道光照著木板上的一只碗。碗是暖白色的，帶著細細的斑點，碗身與碗裡有幾道曲折的裂痕，裂痕都用金補了起來，金線有粗有細，從碗口一路彎到碗腳。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "裂過的地方，補成金。",
+        "story": [
+          "碗裂了，沒有丟，用漆把它黏回去，裂痕上撒金。",
+          "裂痕沒有藏起來，反而看得最清楚。這只碗的來歷，都在這幾道金裡。"
+        ],
+        "more": "金繼是日本修補陶瓷的工藝，常被和侘寂一起談。它是工藝與美學，不是禪宗的教義。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "56 金繼",
+      "file": "assets/works/work-56-kintsugi.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-57-wabi-bowl",
+      "name": "侘",
+      "type": "美學（不是教義）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "陶的褐、釉的灰白",
+      "alt": "一只深褐色的粗陶碗放在草蓆上，左邊有光。碗口不是正圓，一邊高一邊低，碗身有幾道手捏的凹面，布滿砂粒和小坑。一道灰白的釉從碗口不規則地流下來，流到一半就停了。碗腳露出橘褐的土。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": null,
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "不圓，也好。",
+        "story": [
+          "碗口不是正圓，碗身有手捏的凹痕，釉流到一半就停了。",
+          "它不完美，也沒有想要完美。看久了，會覺得這樣剛剛好。"
+        ],
+        "more": "侘寂是美學方向，不等於禪宗的教義。這幅沒有文字出處。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "57 侘",
+      "file": "assets/works/work-57-wabi-bowl.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
+    },
+    {
+      "id": "work-58-charcoal",
+      "name": "炭",
+      "type": "茶道的炭點前（參參的靜景）",
+      "size": [
+        1600,
+        1000
+      ],
+      "node": null,
+      "kind": "work",
+      "category": "illustration",
+      "author": "Claude Code／參參",
+      "source": "參參專案原創；tools/koan-works-f.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "license": "參參專案內部使用",
+      "aiGenerated": true,
+      "reviewStatus": "adopted",
+      "label": "參參原創意象，據茶、花、器與禪寺生活構圖，非歷史場景重建",
+      "medium": "炭的黑、火的紅",
+      "alt": "從上往下看榻榻米裡的方爐。黑漆的爐框圍著一爐灰白的灰，灰面上耙出一道道細紋。灰中間交疊著幾根黑炭，切口有一圈放射的細紋，像菊花；其中一根是塗白的枝炭。炭底下的邊緣發著紅光。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "motion": {
+        "glow": [
+          [
+            45.6,
+            52.4,
+            12
+          ],
+          [
+            55,
+            60,
+            12
+          ]
+        ],
+        "tone": {
+          "glow": "#ff6a2a"
+        }
+      },
+      "copy": {
+        "author": "Claude Code",
+        "credit": "參參轉述（出處憑記憶，待查）",
+        "copyStatus": "drafted",
+        "sourceStatus": "draft",
+        "deliveredAt": "2026-12-08",
+        "line": "火在灰下面。",
+        "story": [
+          "灰耙得平平的，幾根炭交疊著，底下透著紅。",
+          "茶道裡添炭也是一套做法，每一根放在哪裡都有講究。看得見的是黑炭，熱是從看不見的地方來的。"
+        ],
+        "more": "炭點前是茶道的添炭做法。這幅沒有文字出處。",
+        "sourceNote": "沒有文字出處，是參參自己的靜景。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sources": []
+      },
+      "placeholder": false,
+      "title": "58 炭",
+      "file": "assets/works/work-58-charcoal.svg",
+      "adoptedBy": "賽門 2026-12-08：「茶禪一味之類的主題是否也很多可以發揮」「蠻適合的，請發展吧」（43–58 十六幅）",
+      "group": "arts",
+      "tags": {
+        "themes": [
+          "茶",
+          "眼前"
+        ],
+        "people": [],
+        "source": null
+      }
     }
   ]
 }
