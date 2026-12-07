@@ -15,12 +15,15 @@ const ok = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n 
 
 const HEX = /^#[0-9a-f]{6}$/;
 const tone = (svg, color) => (HEX.test(color ?? '') ? svg.replaceAll(INK, color) : svg);
+const SNOW = `<svg class="sm sm--snow" viewBox="0 0 10 10" style="left:%X%;top:%Y%"><circle cx="5" cy="5" r="4" fill="${INK}"/></svg>`;
+const FLUTTER = `<svg class="sm sm--flutter" viewBox="0 0 112 80" style="left:%X%;top:%Y%"><path d="M0 48C40 80 88 76 112 40C80 48 44 32 20 0Z" fill="${INK}"/></svg>`;
 const DUST = `<svg class="sm sm--dust" viewBox="0 0 10 10" style="left:%X%;top:%Y%"><circle cx="5" cy="5" r="4" fill="${INK}"/></svg>`;
 
 /**
  * 疊在公案作品上的那一層（決策 E98；賽門 2026-12-07：「請作微動態並上線」）。規矩和上面一樣。
- * motion：{ steam: [x, y], leaves: [[x, y, 角度], …], dust: [x, y], tone: { leaf, dust } }，都可以沒有。
- * 茶氣是墨色；葉子與磚屑用作品自己的顏色。形狀是這裡寫死的，沒有卡片或訪客的文字。
+ * motion：{ steam: [x, y], leaves: [[x, y, 角度], …], dust: [x, y], snow: [[x, y], …], flutter: [x, y], tone: { leaf, dust, snow, flutter } }，都可以沒有。
+ * 茶氣是墨色；葉子、磚屑（或筆尾的朱點）、雪、幡尾用作品自己的顏色。形狀是這裡寫死的，沒有卡片或訪客的文字。
+ * 幡尾（flutter）是照著圖上的幡尾再疊一片，繞著接點輕輕擺，停下來時和圖上的那一片重合。
  */
 export function workMotionLayer(motion) {
   const parts = [];
@@ -31,6 +34,11 @@ export function workMotionLayer(motion) {
     parts.push(tone(at(LEAF, leaf), motion.tone?.leaf).replace('<path', `<path transform="rotate(${turn} 0 5)"`));
   }
   if (ok(motion?.dust)) for (const [dx, dy] of [[0, 0], [2.5, -2], [-1.5, -3.5], [4.5, -5], [1, -7]]) parts.push(tone(at(DUST, [motion.dust[0], motion.dust[1] + dy], dx), motion.tone?.dust));
+  // 雪：每一點各自慢慢落；錯開的時間寫在各自身上
+  (Array.isArray(motion?.snow) ? motion.snow : []).slice(0, 8).forEach((spot, i) => {
+    if (ok(spot)) parts.push(tone(at(SNOW, spot), motion.tone?.snow).replace('style="', `style="animation-delay:${(1 + i * 1.3).toFixed(1)}s;`));
+  });
+  if (ok(motion?.flutter)) parts.push(tone(at(FLUTTER, motion.flutter), motion.tone?.flutter));
   return parts.length ? `<span class="story-motion" aria-hidden="true">${parts.join('')}</span>` : '';
 }
 

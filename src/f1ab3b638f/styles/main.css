@@ -849,6 +849,10 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .story-motion .sm--dust:nth-of-type(3) { animation-delay: 6s; }
 .story-motion .sm--dust:nth-of-type(4) { animation-delay: 7.5s; }
 .story-motion .sm--dust:nth-of-type(5) { animation-delay: 9s; }
+.story-motion .sm--snow { width: 0.55%; animation: sm-snow 10s linear 1s 17 both; }
+@keyframes sm-snow { from { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.9; } 80% { opacity: 0.7; } to { transform: translate(-250%, 2600%); opacity: 0; } }
+.story-motion .sm--flutter { width: 7%; transform-origin: 12% 45%; animation: sm-flutter 7s ease-in-out 3s 24 both; }
+@keyframes sm-flutter { from, to { transform: rotate(0deg); opacity: 1; } 50% { transform: rotate(8deg) translateY(4%); opacity: 1; } }
 @keyframes sm-dust { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.7; } to { transform: translate(900%, -1400%); opacity: 0; } }
 /* 公案作品（決策 E98）：卡片頁最上面的一幅，比一般卡圖寬。動靜用上面同一層。 */
 .card-page__work { max-width: 46rem; margin: var(--space-3) 0; }

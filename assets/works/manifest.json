@@ -136,7 +136,15 @@
           "hex": "#8a2414"
         }
       ],
-      "motion": null,
+      "motion": {
+        "dust": [
+          84,
+          26
+        ],
+        "tone": {
+          "dust": "#b2381f"
+        }
+      },
       "category": "illustration",
       "file": "assets/works/work-02-linji-shout.svg",
       "copy": {
@@ -305,7 +313,45 @@
           "hex": "#c2b28a"
         }
       ],
-      "motion": null,
+      "motion": {
+        "snow": [
+          [
+            62,
+            22
+          ],
+          [
+            70,
+            18
+          ],
+          [
+            78,
+            26
+          ],
+          [
+            66,
+            36
+          ],
+          [
+            74,
+            42
+          ],
+          [
+            82,
+            34
+          ],
+          [
+            64,
+            50
+          ],
+          [
+            76,
+            54
+          ]
+        ],
+        "tone": {
+          "snow": "#f4f0e6"
+        }
+      },
       "category": "illustration",
       "file": "assets/works/work-04-bodhidharma-calm.svg",
       "copy": {
@@ -457,7 +503,15 @@
           "hex": "#6f8ba6"
         }
       ],
-      "motion": null,
+      "motion": {
+        "flutter": [
+          62.5,
+          71.2
+        ],
+        "tone": {
+          "flutter": "#284766"
+        }
+      },
       "category": "illustration",
       "file": "assets/works/work-06-wind-banner.svg",
       "copy": {
