@@ -45,7 +45,7 @@ const piece = (w) =>
     ),
   });
 
-export async function koanWorks(ctx) {
+export async function koanWorks(ctx, route = { query: {} }) {
   const works = usableWorks(ctx.visuals ? await ctx.visuals() : null);
   const known = new Set(WORK_GROUPS.map((g) => g.id));
   // 舊清單（沒有 group）配新程式時：全部照原順序排在第一組下面，不整頁空白
@@ -75,6 +75,9 @@ export async function koanWorks(ctx) {
     status.replaceChildren(...(pick ? [`「${pick.name}」${shown} 幅　`, h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
   };
   const facets = tagCounts(works);
+  // 從「參」那一頁點主題進來：網址帶 ?tag=<主題>。只認清單裡寫死的主題，別的一律當作沒有（網址裡不會有訪客輸入的東西）。
+  const asked = facets[0]?.tags.find((t) => t.name === route?.query?.tag);
+  if (asked) pick = { facet: facets[0].id, name: asked.name };
   const filter = facets.length
     ? h(
         'section',
@@ -100,6 +103,7 @@ export async function koanWorks(ctx) {
     );
   }
 
+  if (pick) apply();
   return view(
     'koan-works',
     '畫與故事',

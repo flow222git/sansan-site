@@ -4,6 +4,8 @@
 import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
 import { href } from '../router.js';
 import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
+import { tagCounts } from './koan-works.js';
+import { usableWorks } from './work-piece.js';
 import { visualForNode } from '../visual/for-node.js';
 import { storyMotionLayer } from '../visual/story-motion.js';
 
@@ -36,10 +38,20 @@ export async function paths(ctx) {
   const exhibits = inOrder(all.filter((p) => p.exhibit), (await ctx.fetchJson(EXHIBITS_DATA).catch(() => null))?.order);
   const others = all.filter((p) => !p.exhibit);
   const covers = await Promise.all(exhibits.map((p) => ctx.repo.asset(p.exhibit.cover)));
+  // 畫與故事的主題標籤（賽門 2026-12-07：「參單元標籤選單我沒看到？」——原本入口只是頁尾一行字，標籤在點進去之後才有）
+  const works = usableWorks(ctx.visuals ? await ctx.visuals().catch(() => null) : null);
+  const themes = tagCounts(works)[0]?.tags ?? [];
   return view(
     'paths',
     '參',
     h('h1', { class: 'page-title' }, '參'),
+    // 畫與故事（決策 E98）：入口在最上面，主題標籤直接可以點，點了進去就是那個主題的幾幅
+    h(
+      'nav',
+      { class: 'exhibits-koans', 'aria-label': '畫與故事' },
+      h('p', { class: 'exhibits-koans__head' }, h('a', { href: href('koans') }, '畫與故事'), h('span', { class: 'small muted' }, `　${works.length ? `${['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'][works.length] ?? works.length}件` : '十八件'}，各一幅畫、一段故事`)),
+      themes.length > 0 && h('div', { class: 'chips exhibits-koans__tags' }, themes.map((t) => h('a', { class: 'btn', href: href('koans', { tag: t.name }) }, t.name, h('small', null, String(t.n))))),
+    ),
     h(
       'ul',
       { class: 'exhibits', role: 'list' },
@@ -53,8 +65,6 @@ export async function paths(ctx) {
         ),
       ),
     ),
-    // 公案六作（決策 E98）：六則公案各一幅畫、一段故事
-    h('p', { class: 'exhibits-koans' }, h('a', { href: href('koans') }, '畫與故事'), h('span', { class: 'small muted' }, '　十八件，各一幅畫、一段故事')),
     // 參只放展覽（決策 E71）：沒有說明文字，也不再從這裡連去「遇」。遇的網址還在。
     others.length > 0 &&
       h(

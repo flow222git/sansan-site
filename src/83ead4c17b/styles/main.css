@@ -558,6 +558,10 @@ a.badge--link:hover { color: var(--text-link); }
 .zen__frame { background: #fff; border: 1px solid #111; }
 .zen__picture { display: block; width: 100%; height: auto; animation: zen-in 0.6s ease; }
 @keyframes zen-in { from { opacity: 0; } to { opacity: 1; } }
+/* 坐著看的畫：和景同一個框；出處一行小字，靜觀時收起來 */
+.zen__picture[hidden], .zen__painting-note[hidden] { display: none; }
+.zen__painting-note { margin: 0.3rem 0 0; }
+.view--master[data-still] .zen__painting-note { display: none; }
 .zen__scene-bar { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: center; margin-top: 0.4rem; color: var(--text-soft); letter-spacing: 0.12em; }
 .zen__scene-name { margin-right: auto; }
 .view--master .btn { min-height: 2.75rem; }
@@ -900,7 +904,9 @@ body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) 
 .work-piece__type { margin: 0.3em 0 0; letter-spacing: 0.08em; }
 .work-piece__title { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.18em; font-weight: 500; }
 .work-piece__title a { color: inherit; }
-.exhibits-koans { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line-soft); letter-spacing: 0.12em; }
+.exhibits-koans { margin: var(--space-3) 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); letter-spacing: 0.12em; }
+.exhibits-koans__head { margin: 0 0 0.6rem; }
+.exhibits-koans__tags .btn { min-height: 2.4rem; font-size: 0.85rem; text-decoration: none; }
 .work-piece__story { max-width: var(--measure); margin-top: var(--space-2); }
 .work-piece__story p { margin: 0 0 0.9em; line-height: 2.05; }
 .work-piece__credit { margin: 0; letter-spacing: 0.12em; }

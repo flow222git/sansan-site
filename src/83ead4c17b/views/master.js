@@ -2,6 +2,7 @@
 // - 畫面只透過 ctx.engine 對談與收束；沒有接 AI 時是示範引擎，畫面上明標。
 // - 對話只存在這個頁面的記憶體中，離開即消失，不寫入儲存。示範引擎不送出任何東西；
 //   接上後端時（HTTP 引擎）第一次送出前會告知並取得同意，只問一次。
+// - 景後面接著幾幅「畫與故事」的畫（賽門 2026-12-07；名單在 src/zen/sit-works.js）：一樣自己換，畫是靜的、不帶動靜。
 // - 景由使用者自己換（只記住選了哪一景）；程式不依對談內容換景，不自動輪播，沒有聲音，不要求等待或呼吸。
 // - 「靜觀」把介面收起來只留景，隨時可以回來，對談還在。
 // - 「今日至此」（Issue #13）：一個動作收束這一次對談——一句話，加上一件作品，由收束的一方決定是詩、畫還是庭。
@@ -15,10 +16,12 @@ import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { ambientMarks } from '../zen/ambient.js';
-import { SCENES, SCENE_BOX, nextScene, sceneMarks, sceneOrDefault } from '../zen/scenes.js';
+import { SCENES, SCENE_BOX, sceneMarks } from '../zen/scenes.js';
+import { nextSit, sitOrDefault, sitWorks } from '../zen/sit-works.js';
 import { needsCare } from '../zen/closing.js';
 import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
+import { usableWorks } from './work-piece.js';
 
 export async function master(ctx, route = { query: {} }) {
   const fromId = sitSource(route.query?.from);
@@ -36,10 +39,28 @@ export async function master(ctx, route = { query: {} }) {
   const talkOpen = !demo || remote;
 
   // ---- 景
-  let scene = sceneOrDefault(await ctx.prefs.get('zenScene', null));
+  // 作品清單讀不到時就只有原本的景
+  const paintings = sitWorks(usableWorks(await ctx.visuals().catch(() => null)));
+  let scene = sitOrDefault(await ctx.prefs.get('zenScene', null), paintings);
   const picture = svg('svg', { class: 'zen__picture', viewBox: `0 0 ${SCENE_BOX.w} ${SCENE_BOX.h}`, role: 'img' });
+  // 畫：一張圖，和景共用同一個框。圖讀不出來就回到第一景。
+  const painting = h('img', { class: 'zen__picture zen__painting', alt: '', hidden: true, decoding: 'async', onError: () => { scene = sitOrDefault(null, paintings); drawScene(); } });
+  const paintingNote = h('p', { class: 'small muted zen__painting-note', hidden: true });
   const sceneName = h('span', { class: 'zen__scene-name' });
   function drawScene() {
+    const work = paintings.find((w) => w.id === scene);
+    picture.toggleAttribute('hidden', !!work);
+    painting.hidden = !work;
+    paintingNote.hidden = !work;
+    if (work) {
+      picture.replaceChildren();
+      painting.src = work.file;
+      painting.alt = work.alt ?? work.name ?? '';
+      if (work.size) { painting.width = work.size[0]; painting.height = work.size[1]; }
+      sceneName.textContent = `畫：${work.name ?? ''}`;
+      paintingNote.replaceChildren(`${work.label ?? '參參原創'}　`, h('a', { href: href('koans') }, '畫與故事'));
+      return;
+    }
     // 景，加上一點小動靜（一隻鳥、一片葉、一縷雲……動一陣就靜下來；決策 E75）
     picture.replaceChildren(...[...sceneMarks(scene), ...ambientMarks(scene)].map(fromMark));
     picture.setAttribute('aria-label', `禪境：${SCENES[scene].alt}`);
@@ -51,7 +72,7 @@ export async function master(ctx, route = { query: {} }) {
       class: 'btn btn--plain',
       type: 'button',
       onClick: async () => {
-        scene = nextScene(scene);
+        scene = nextSit(scene, paintings);
         drawScene();
         try {
           await ctx.prefs.set('zenScene', scene);
@@ -418,8 +439,9 @@ export async function master(ctx, route = { query: {} }) {
     h(
       'figure',
       { class: 'zen__scene' },
-      h('div', { class: 'zen__frame paper' }, picture),
+      h('div', { class: 'zen__frame paper' }, picture, painting),
       h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, !carried && stillBtn, backBtn),
+      paintingNote,
       question,
     ),
     !talkOpen &&
