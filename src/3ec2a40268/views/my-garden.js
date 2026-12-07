@@ -1,14 +1,15 @@
-// 我的一方庭：自己擺石、選砂紋、添苔。可選的互動原型（Issue #4）。
+// 我的一方庭：自己擺石與物件、選砂紋、添苔；觀庭時可以俯看，也可以坐在緣側看（決策 E89）。可選的互動原型（Issue #4）。
 // 沒有分數、沒有境界判定，也不是正式的禪修。配置只存在這台裝置上（和收藏放在一起，可匯出、可刪除）。
 // 石形是點點的原創素材，有六種風格可選（src/garden/atlas.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
 import { config } from '../config.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
-import { MOSS, STYLES, isMonochrome, sandStroke, stoneArt } from '../garden/atlas.js';
+import { MOSS, STYLES, isMonochrome, sandStroke } from '../garden/atlas.js';
 import { SCENES, atmosphere, stoneTransform } from '../garden/atmosphere.js';
 import { CANVAS } from '../garden/compose.js';
 import { FRAMES, frameLayer } from '../garden/frames.js';
-import { ANGLE_STEP, BLEED, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, VIEWPOINTS, nextViewpoint, standFor, ownSandAround, ownSandHand, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
+import { ANGLE_STEP, BLEED, MAX_STONES, MOVE, SANDS, SAND_DENSITIES, SAND_DIRECTIONS, SIZE, describeStone, ownSandAround, ownSandHand, ownSandTransform, reduce, sanitize, toSaved } from '../garden/own.js';
+import { PROPS, SETTINGS, pieceArt } from '../garden/props.js';
 import { STONE_SHAPES } from '../garden/shapes.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -37,7 +38,7 @@ function atmo(node, state, spread = null) {
 /** 一組石的每一塊：先墊一圈紙色（耙線不會穿過石頭），再畫石面、刻面、細刻。 */
 function stoneBodies(style, st) {
   const { paper } = STYLES[style];
-  return stoneArt(style, st.shape).map((body) =>
+  return pieceArt(style, st.shape).map((body) =>
     s('g', { transform: body.transform }, mark(body.outline, { fill: paper, stroke: paper, 'stroke-width': 22 }), mark(body.rock), body.cut.map((m) => mark(m)), body.grain.map((m) => mark(m))),
   );
 }
@@ -52,9 +53,7 @@ const RIDGE_DASH = '60 14 130 22 36 30';
  * moving 為真才畫雨絲（靜止的細雨只有濕石與水圈）；雪片靜止時也在。
  * framed 為真畫完整的框（觀庭、拾起來的圖）；否則只畫一圈虛線，石頭照樣拿得到。
  */
-export function drawGarden(state, { interactive = true, moving = false, framed = !interactive, bleed = false, stand = 1 } = {}) {
-  // stand：換了視角時石要拉高幾倍（決策 E87）。只影響畫面，不進存檔。
-  if (stand > 1) state = { ...state, stones: state.stones.map((st) => ({ ...st, stand })) };
+export function drawGarden(state, { interactive = true, moving = false, framed = !interactive, bleed = false } = {}) {
   // bleed：觀庭滿螢幕時，紙與砂一直鋪到畫布外面（決策 E73）
   const sheet = bleed ? { x: -BLEED, y: -BLEED, width: CANVAS.w + BLEED * 2, height: CANVAS.h + BLEED * 2 } : { width: CANVAS.w, height: CANVAS.h };
   const { paper, ink, sand } = STYLES[state.style];
@@ -162,6 +161,8 @@ export async function myGarden(ctx) {
 
   const btn = (label, onClick, extra = {}) => h('button', { class: 'btn', type: 'button', onClick, ...extra }, label);
   const addBtns = Object.entries(STONE_SHAPES).map(([shape, def]) => btn(def.label, () => act({ type: 'add', shape }, `放了一組${def.label}。`)));
+  // 庭裡的物件（決策 E89）：和石一樣放、一樣移，算在同一個上限裡。
+  const propBtns = Object.entries(PROPS).map(([shape, def]) => btn(def.label, () => act({ type: 'add', shape }, `放了一${shape === 'pine' ? '株' : '座'}${def.label}。`)));
   const stoneBtns = [
     btn('放大', () => act({ type: 'resize', by: SIZE.step })),
     btn('縮小', () => act({ type: 'resize', by: -SIZE.step })),
@@ -199,6 +200,12 @@ export async function myGarden(ctx) {
     b.dataset.direction = direction;
     return b;
   });
+  // 周遭（決策 E89）：坐看時庭外的牆與風景，一組一組選。俯看時看不到。
+  const settingBtns = Object.entries(SETTINGS).map(([setting, label]) => {
+    const b = btn(label, () => act({ type: 'setting', setting }, `周遭：${label}。按「觀」再換到坐看，就看得到。`));
+    b.dataset.setting = setting;
+    return b;
+  });
   const frameBtns = Object.entries(FRAMES).map(([frame, label]) => {
     const b = btn(label, () => act({ type: 'frame', frame }, frame === 'none' ? '框：無。' : `框：${label}。虛線是框的位置；按「觀」看框起來的樣子。`));
     b.dataset.frame = frame;
@@ -226,48 +233,47 @@ export async function myGarden(ctx) {
   let root = null;
   const watchBtn = btn('觀', () => setWatching(true));
   const backBtn = btn('回來', () => setWatching(false));
-  // 立體的觀（決策 E77）：按了「觀」才去載入立體的那一份（src/garden/view3d.js，連同 three.js）。
-  // 還沒載好、載不到、或這台裝置開不了，看到的就是原本平面的庭。旁邊的按鈕可以在立體與平面之間換。
-  let solid = null; // 開著的立體庭
+  // 視角（決策 E89，取代 E77 與 E87）：觀庭時可以換——俯看是這張平面的庭；坐看是坐在緣側往庭裡看，可以上下左右看一定範圍。
+  // 換到坐看才去載入立體的那一份（src/garden/view3d.js，連同 three.js）。載不到或這台裝置開不了，就留在俯看，說一句。
+  let solid = null; // 開著的坐看
   let wantSolid = false;
-  const flatBtn = btn('平面', () => (solid ? closeSolid() : openSolid()), { hidden: true });
   async function openSolid() {
     wantSolid = true;
+    viewBtn.disabled = true;
     let opened = null;
     try {
       const { openGarden3d } = await import('../garden/view3d.js');
       if (!wantSolid || solid) return;
       opened = await openGarden3d(state.frame === 'none' ? root : stage, state);
     } catch {
-      flatBtn.hidden = true; // 開不了：留在平面，不多說
+      wantSolid = false;
+      say('這台裝置開不了坐看，留在俯看。');
       return;
+    } finally {
+      viewBtn.disabled = false;
     }
     if (!wantSolid || solid) return opened.dispose();
     solid = opened;
     root.classList.add('is-3d');
-    flatBtn.hidden = false;
-    flatBtn.textContent = '平面';
     draw();
+    say('視角：坐看。拖曳或用方向鍵可以上下左右看。');
   }
-  function closeSolid({ leaving = false } = {}) {
+  function closeSolid() {
     wantSolid = false;
-    solid?.dispose();
+    if (!solid) return;
+    solid.dispose();
     solid = null;
     root.classList.remove('is-3d');
-    if (leaving) flatBtn.hidden = true;
-    else flatBtn.textContent = '立體';
     draw();
   }
-  // 視角（決策 E87）：觀庭時可以換——俯看、坐看、近看。同一座庭往後傾，石立起來；怎麼傾寫在樣式裡。
-  // 有框的時候不換（框是眼前的窗，不該跟著地面倒下去）；立體開著的時候也不換。
-  let viewpoint = 'top';
   const viewBtn = btn('視角：俯看', () => {
-    viewpoint = nextViewpoint(viewpoint);
-    draw();
     wake();
-    say(`視角：${VIEWPOINTS[viewpoint].label}。`);
+    if (solid) {
+      closeSolid();
+      say('視角：俯看。');
+    } else openSolid();
   });
-  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn, viewBtn, flatBtn);
+  const watchBar = h('p', { class: 'own__watchbar', hidden: true }, backBtn, viewBtn);
   // 滿螢幕（決策 E73）：觀庭時「回來」過幾秒自己收起來（樣式裡的一段動畫，不用計時器）；
   // 碰一下螢幕或按任何鍵，它再出來一下。Esc 隨時可以回來。
   function wake() {
@@ -281,10 +287,8 @@ export async function myGarden(ctx) {
       draw();
     }
     root.classList.toggle('is-watching', on);
-    if (!on) viewpoint = 'top';
-    if (!on) closeSolid({ leaving: true });
+    if (!on) closeSolid();
     draw(); // 觀庭才畫完整的框
-    if (on && config.garden3d) openSolid(); // 現在是關著的（決策 E79）：觀就是平面的庭
     watchBar.hidden = !on;
     if (on) wake();
     (on ? backBtn : watchBtn).focus({ preventScroll: true });
@@ -310,7 +314,7 @@ export async function myGarden(ctx) {
     if (!root?.isConnected) return document.removeEventListener('keydown', onKey);
     if (!root.classList.contains('is-watching')) return;
     if (e.key === 'Escape') return setWatching(false);
-    const turn = solid && { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 4], ArrowDown: [0, -4] }[e.key];
+    const turn = solid && { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key];
     if (turn) {
       e.preventDefault();
       return solid.turn(...turn);
@@ -343,17 +347,19 @@ export async function myGarden(ctx) {
 
   function draw({ refocus = false } = {}) {
     const watching = Boolean(root?.classList.contains('is-watching'));
-    // 立體的庭開著的時候，平面這一張只留框（從窗裡看出去）；沒有框就是空的
-    if (solid) svg.replaceChildren(...frameLayer(state.style, state.frame).map((node) => atmo(node, state)));
-    const canTilt = watching && !solid && state.frame === 'none';
-    const view = canTilt ? viewpoint : 'top';
-    if (root) root.dataset.view = view;
-    viewBtn.hidden = !canTilt;
-    viewBtn.textContent = `視角：${VIEWPOINTS[view].label}`;
-    if (!solid) svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none', stand: standFor(view) }).flat(Infinity).filter(Boolean));
+    // 坐看開著的時候，平面這一張只留最前面的東西：動起來的雨絲與雪片、框（從窗裡看出去）
+    if (solid) {
+      const front = atmosphere(state).front.filter((node) => moving || node.attrs.class !== 'atmo-rain');
+      svg.replaceChildren(...[...front, ...frameLayer(state.style, state.frame)].map((node) => atmo(node, state)));
+    }
+    // 坐看要不要開放，由 config.garden3d 決定
+    viewBtn.hidden = !watching || !config.garden3d;
+    viewBtn.textContent = `視角：${solid ? '坐看' : '俯看'}`;
+    if (!solid) svg.replaceChildren(...drawGarden(state, { moving, framed: watching, bleed: watching && state.frame === 'none' }).flat(Infinity).filter(Boolean));
     // 庭以外的地方：有框是牆的墨色，沒有框是紙色（砂已經鋪出去了）
     root?.style.setProperty('--watch-bg', state.frame !== 'none' ? STYLES[state.style].ink : STYLES[state.style].paper);
     for (const b of frameBtns) b.setAttribute('aria-pressed', String(b.dataset.frame === state.frame));
+    for (const b of settingBtns) b.setAttribute('aria-pressed', String(b.dataset.setting === state.setting));
     stage.classList.toggle('is-moving', moving);
     falling = moving ? svg.querySelectorAll('.atmo-rain path, .atmo-snow circle').length : 0;
     for (const b of sceneBtns) b.setAttribute('aria-pressed', String(b.dataset.scene === state.scene));
@@ -365,7 +371,7 @@ export async function myGarden(ctx) {
     const sel = state.stones.find((st) => st.id === state.selected);
     for (const b of [...stoneBtns, mossBtn, removeBtn]) b.disabled = !sel;
     mossBtn.setAttribute('aria-pressed', String(Boolean(sel?.moss)));
-    for (const b of addBtns) b.disabled = state.stones.length >= MAX_STONES;
+    for (const b of [...addBtns, ...propBtns]) b.disabled = state.stones.length >= MAX_STONES;
     for (const b of sandBtns) b.setAttribute('aria-pressed', String(b.dataset.sand === state.sand));
     // 素砂沒有線可以調；繞石的圈沒有方向
     for (const b of densityBtns) { b.setAttribute('aria-pressed', String(b.dataset.density === state.density)); b.disabled = state.sand === 'plain'; }
@@ -477,14 +483,15 @@ export async function myGarden(ctx) {
     '自己擺的庭',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
-    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以換一個境、選一個框，或只是看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
+    h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以放一座石燈籠、換一個境、選一個框，或按「觀」坐下來看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     // 兩個標籤拿掉了（決策 E72）。存在哪裡，頁尾那行「每動一下都會存在這台裝置上」有說；素材的作者與 AI 生成登錄在素材清單。
     !ctx.store.persistent && h('p', { class: 'pick__private' }, h('span', { class: 'small muted' }, '這個瀏覽器目前不允許儲存，關閉頁面後不會留下。')),
     watchBar,
     stage,
     status,
     group('放一組石', ...addBtns, count),
-    group('這組石', ...stoneBtns, mossBtn, removeBtn),
+    group('放一樣物件', ...propBtns),
+    group('選中的這一組', ...stoneBtns, mossBtn, removeBtn),
     h('p', { class: 'own__selected' }, selectedLabel),
     group('砂紋', ...sandBtns),
     group('砂紋的疏密', ...densityBtns),
@@ -492,6 +499,7 @@ export async function myGarden(ctx) {
     group('風格', ...styleBtns),
     group('境', ...sceneBtns, moveBtn),
     group('框', ...frameBtns),
+    group('周遭（坐看時）', ...settingBtns),
     group('整座庭', watchBtn, clearBtn, pickBtn),
     h(
       'p',

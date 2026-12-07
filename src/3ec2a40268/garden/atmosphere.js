@@ -2,7 +2,8 @@
 // 境只是「怎麼看」：不動石的位置、大小、角度，也不動砂紋與風格。
 // 影、雪、濕全部從石的輪廓來，貼著石形；不在整個畫面上套一層顏色當效果。
 // 黑白的三種風格只用黑與白（沒有灰、沒有透明度）：影是斜刻線，雪讓砂紋斷續；有色的三種風格才用淡墨與暖色。
-import { STYLES, isMonochrome, sandStroke, stoneArt } from './atlas.js';
+import { STYLES, isMonochrome, sandStroke } from './atlas.js';
+import { pieceArt } from './props.js';
 import { CANVAS } from './compose.js';
 
 export const SCENES = { none: '無', morning: '晨光', rain: '細雨', snow: '初雪' };
@@ -39,15 +40,12 @@ function rng(seed) {
   };
 }
 
-/** 石腳大約在石心下面多遠（以石的大小為單位）。拉高時以石腳為準，石才不會往下沉。 */
-const FOOT = 0.26;
-// stand（選填，決策 E87）：換了視角、地面往後傾時，石往上拉高幾倍。影、雪、濕都用這個位置，所以會跟著石。
-export const stoneTransform = (st) => `translate(${st.x} ${st.stand > 1 ? n(st.y - (st.stand - 1) * st.size * FOOT) : st.y})${st.stand > 1 ? ` scale(1 ${st.stand})` : ''} rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
+export const stoneTransform = (st) => `translate(${st.x} ${st.y}) rotate(${st.angle}) scale(${st.size / 100}) translate(-50 -50)`;
 
 /** 一組石裡每一塊的輪廓，連同它在畫布上的位置。 */
 export function silhouettes(style, st) {
   const rad = (st.angle * Math.PI) / 180;
-  return stoneArt(style, st.shape).map((body, i) => {
+  return pieceArt(style, st.shape).map((body, i) => {
     const [, bx, by] = /translate\(([\d.-]+) ([\d.-]+)\)/.exec(body.transform).map(Number);
     const ry = Number(/scale\(([\d.]+) ([\d.]+)\)/.exec(body.transform)[2]);
     const k = st.size / 100;

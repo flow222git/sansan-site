@@ -4,7 +4,8 @@ import { DEFAULT_STYLE, STYLES, sandStroke } from './atlas.js';
 import { DEFAULT_SCENE, knownScene } from './atmosphere.js';
 import { DEFAULT_FRAME, knownFrame } from './frames.js';
 import { CANVAS } from './compose.js';
-import { STONE_SHAPES, handRakePaths, handRingPaths, linePaths, ringPaths, wavePaths } from './shapes.js';
+import { DEFAULT_SETTING, PIECES, SETTINGS, knownSetting } from './props.js';
+import { handRakePaths, handRingPaths, linePaths, ringPaths, wavePaths } from './shapes.js';
 
 export const MAX_STONES = 12;
 export const SIZE = { min: 60, max: 260, step: 20, initial: 130 };
@@ -20,11 +21,11 @@ export const SAND_DIRECTIONS = { across: '橫', slant: '斜', down: '縱' };
 const TURN = { across: 0, slant: -24, down: 90 };
 const known = (table, key) => typeof key === 'string' && Object.hasOwn(table, key);
 
-/** 存檔的版本。1（沒有這個欄位的舊檔）：風格、砂紋、石。2：多了境，後來又多了框（選填）。舊檔照樣讀得進來，境與框都當作「無」。 */
-export const GARDEN_VERSION = 2;
-export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', density: 'mid', direction: 'across', scene: DEFAULT_SCENE, frame: DEFAULT_FRAME, stones: [], selected: null });
+/** 存檔的版本。1（沒有這個欄位的舊檔）：風格、砂紋、石。2：多了境，後來又多了框（選填）。3：多了周遭，清單裡可以有石以外的物件（決策 E89）。舊檔照樣讀得進來。 */
+export const GARDEN_VERSION = 3;
+export const emptyGarden = () => ({ style: DEFAULT_STYLE, sand: 'lines', density: 'mid', direction: 'across', scene: DEFAULT_SCENE, frame: DEFAULT_FRAME, setting: DEFAULT_SETTING, stones: [], selected: null });
 /** 要存起來的部分（選中哪一組不存）。 */
-export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, frame: state.frame, density: state.density, direction: state.direction, stones: state.stones });
+export const toSaved = (state) => ({ version: GARDEN_VERSION, style: state.style, sand: state.sand, scene: state.scene, frame: state.frame, setting: state.setting, density: state.density, direction: state.direction, stones: state.stones });
 const knownStyle = (style) => typeof style === 'string' && Object.hasOwn(STYLES, style);
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -49,12 +50,12 @@ export function sanitize(raw) {
   const seen = new Set();
   for (const s of Array.isArray(raw.stones) ? raw.stones : []) {
     if (stones.length >= MAX_STONES) break;
-    if (!s || !STONE_SHAPES[s.shape] || typeof s.id !== 'string' || seen.has(s.id)) continue;
+    if (!s || !Object.hasOwn(PIECES, s.shape ?? '') || typeof s.id !== 'string' || seen.has(s.id)) continue;
     if (![s.x, s.y, s.size, s.angle].every(Number.isFinite)) continue;
     seen.add(s.id);
     stones.push({ id: s.id, shape: s.shape, ...place(s.x, s.y), size: clamp(Math.round(s.size), SIZE.min, SIZE.max), angle: turn(s.angle), moss: Boolean(s.moss) });
   }
-  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: known(SANDS, raw.sand) ? raw.sand : base.sand, density: known(SAND_DENSITIES, raw.density) ? raw.density : base.density, direction: known(SAND_DIRECTIONS, raw.direction) ? raw.direction : base.direction, scene: knownScene(raw.scene) ? raw.scene : base.scene, frame: knownFrame(raw.frame) ? raw.frame : base.frame, stones, selected: seen.has(raw.selected) ? raw.selected : null };
+  return { style: knownStyle(raw.style) ? raw.style : base.style, sand: known(SANDS, raw.sand) ? raw.sand : base.sand, density: known(SAND_DENSITIES, raw.density) ? raw.density : base.density, direction: known(SAND_DIRECTIONS, raw.direction) ? raw.direction : base.direction, scene: knownScene(raw.scene) ? raw.scene : base.scene, frame: knownFrame(raw.frame) ? raw.frame : base.frame, setting: knownSetting(raw.setting) ? raw.setting : base.setting, stones, selected: seen.has(raw.selected) ? raw.selected : null };
 }
 
 function nextId(stones) {
@@ -64,7 +65,7 @@ function nextId(stones) {
 
 /**
  * 動作：
- * add{shape}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、density{density}、direction{direction}、style{style}、scene{scene}、frame{frame}。
+ * add{shape}（石組或物件）、setting{setting}、select{id}、move{dx,dy}、moveTo{x,y}、resize{by}、rotate{by}、moss、remove、clear、sand{sand}、density{density}、direction{direction}、style{style}、scene{scene}、frame{frame}。
  * scene 只換「境」（晨光、細雨、初雪），石、砂紋、風格都不動。
  * style 只換畫法與顏色，石的位置、大小、角度、苔與砂紋都不動。
  * move／moveTo／resize／rotate／moss／remove 都作用在選中的那組石；可帶 id 指定另一組。
@@ -76,7 +77,7 @@ export function reduce(state, action) {
   const patch = (change) => ({ ...state, selected: id, stones: state.stones.map((s) => (s.id === id ? { ...s, ...change(s) } : s)) });
   switch (action.type) {
     case 'add': {
-      if (!STONE_SHAPES[action.shape] || state.stones.length >= MAX_STONES) return state;
+      if (typeof action.shape !== 'string' || !Object.hasOwn(PIECES, action.shape) || state.stones.length >= MAX_STONES) return state;
       const [x, y] = freeSpot(state.stones);
       const stone = { id: nextId(state.stones), shape: action.shape, x, y, size: SIZE.initial, angle: 0, moss: false };
       return { ...state, stones: [...state.stones, stone], selected: stone.id };
@@ -108,6 +109,8 @@ export function reduce(state, action) {
       return knownStyle(action.style) && action.style !== state.style ? { ...state, style: action.style } : state;
     case 'frame':
       return knownFrame(action.frame) && action.frame !== state.frame ? { ...state, frame: action.frame } : state;
+    case 'setting':
+      return knownSetting(action.setting) && action.setting !== state.setting ? { ...state, setting: action.setting } : state;
     case 'scene':
       return knownScene(action.scene) && action.scene !== state.scene ? { ...state, scene: action.scene } : state;
     default:
@@ -132,20 +135,6 @@ export function ownSandAround(state) {
     holes: each.map((r) => ({ cx: r.cx, cy: r.cy, rx: Math.round(r.rx + r.gap * 0.6), ry: Math.round((r.rx + r.gap * 0.6) * SQUASH) })),
   };
 }
-
-/**
- * 觀庭的視角（決策 E87）：俯看是原本的樣子；坐看、近看是把同一座庭往後傾，像坐在緣側看出去。
- * tilt 是往後傾幾度。庭還是同一張畫（砂紋、境都一樣），只有石頭會「立起來」——
- * 地面往後傾了，石若跟著躺平就不像石了，所以照傾的角度把它拉高回來（standFor）。
- */
-export const VIEWPOINTS = { top: { label: '俯看', tilt: 0 }, sit: { label: '坐看', tilt: 50 }, near: { label: '近看', tilt: 63 } };
-export const knownViewpoint = (key) => typeof key === 'string' && Object.hasOwn(VIEWPOINTS, key);
-export function nextViewpoint(key) {
-  const keys = Object.keys(VIEWPOINTS);
-  return keys[(keys.indexOf(knownViewpoint(key) ? key : 'top') + 1) % keys.length];
-}
-/** 這個視角下，石要拉高幾倍才像立著的。 */
-export const standFor = (key) => Math.round(100 / Math.cos(((VIEWPOINTS[knownViewpoint(key) ? key : 'top'].tilt) * Math.PI) / 180)) / 100;
 
 /** 觀庭滿螢幕時，砂往畫布外面多鋪多遠（畫布座標）。夠蓋住很寬或很高的螢幕。 */
 export const BLEED = 1600;
@@ -193,7 +182,7 @@ function ownSandSpan(state, { bleed = false } = {}) {
 /**
  * 有手感的砂紋（決策 E85）：位置、條數、疏密、方向都和 ownSandPaths 一樣，只是線是手耙的——
  * 一耙幾條一起晃、耙與耙略錯開、溝旁有一道淺淺的砂脊，石邊的圈也略有起伏。
- * 回傳 { main, ridge, rows, rings }；rings 是石邊（遇石繞開）或繞石的圈。畫面用這個；立體與輸出仍用 ownSandPaths。
+ * 回傳 { main, ridge, rows, rings }；rings 是石邊（遇石繞開）或繞石的圈。畫面與坐看用這個；輸出仍用 ownSandPaths。
  */
 export function ownSandHand(state, { bleed = false } = {}) {
   const density = DENSITY[state.density] ?? DENSITY.mid;
@@ -213,6 +202,8 @@ const rakeCache = new Map();
 
 /** 給螢幕報讀與狀態列用的一句話。 */
 export function describeStone(stone) {
-  const shape = STONE_SHAPES[stone.shape]?.label ?? '石';
+  const shape = PIECES[stone.shape]?.label ?? '石';
   return `${shape}${stone.moss ? '（有苔）' : ''}，位置 ${stone.x}、${stone.y}，大小 ${stone.size}，角度 ${stone.angle} 度`;
 }
+
+export { SETTINGS };

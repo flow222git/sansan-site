@@ -732,6 +732,8 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 .view--own.is-watching > :not(.own__stage):not(.own__watchbar):not(.own__3d) { display: none; }
 /* 立體的觀（決策 E77）：沒有框時畫布鋪滿整個螢幕；有框時畫布在庭的那一塊裡，上面蓋著框。 */
 .own__3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+/* 有框時坐看的畫面放在庭那一塊裡：往內收一點，框才蓋得住它的邊。 */
+.own__stage > .own__3d { inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); }
 .view--own.is-3d .own__stage { pointer-events: none; }
 .view--own.is-3d .own__stage .own__3d { pointer-events: auto; }
 .view--own.is-3d .own__svg { position: relative; }
@@ -739,17 +741,13 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 /* 直拿的手機：庭是橫的，轉九十度才鋪得滿；把手機橫過來看。 */
 @media (orientation: portrait) and (max-width: 48rem) {
   .view--own.is-watching .own__stage { width: min(100vh, calc(100vw * 1000 / 720)); width: min(100dvh, calc(100vw * 1000 / 720)); transform: translate(-50%, -50%) rotate(90deg); }
+  /* 坐看是眼前的景，不跟著轉：框照直的螢幕擺。 */
+  .view--own.is-watching.is-3d .own__stage { width: 100vw; transform: translate(-50%, -50%); }
 }
 .view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
 /* 觀庭時砂鋪到庭的外面，紙也要跟著鋪滿整個畫面（決策 E88）：庭那一塊的紙收起來，改蓋在整頁上。 */
 .view--own.is-watching .own__stage.paper::after { display: none; }
 .view--own.is-watching::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper-texture) 0 0 / 320px 320px; mix-blend-mode: multiply; pointer-events: none; }
-/* 視角（決策 E87）：同一座庭往後傾，像坐在緣側看出去。只有觀庭、沒有框的時候。石在畫裡另外拉高（src/garden/own.js 的 standFor）。 */
-.view--own.is-watching .own__stage { perspective: 1400px; perspective-origin: 50% 34%; }
-.view--own.is-watching .own__svg { transform-origin: 50% 62%; transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
-.view--own.is-watching[data-view="sit"] .own__svg { transform: rotateX(50deg) scale(1.32); }
-.view--own.is-watching[data-view="near"] .own__svg { transform: translateY(6%) rotateX(63deg) scale(1.7); }
-@media (prefers-reduced-motion: reduce) { .view--own.is-watching .own__svg { transition: none; } }
 body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }
 
 /* ---- 景裡的小動靜（決策 E75）：每一景多一樣很小的東西，動一陣（約三分鐘）就靜下來。
