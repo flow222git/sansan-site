@@ -560,6 +560,9 @@ a.badge--link:hover { color: var(--text-link); }
 @keyframes zen-in { from { opacity: 0; } to { opacity: 1; } }
 /* 坐著看的畫：和景同一個框；出處一行小字，靜觀時收起來 */
 .zen__picture[hidden], .zen__painting-note[hidden] { display: none; }
+/* 坐一會兒的畫：外框由 .zen__frame 畫，裡面的作品框不再加一圈 */
+.zen__painting .card-page__work-frame { border: 0; }
+.zen__painting .card-page__work-frame > img:first-child { display: block; width: 100%; height: auto; }
 .zen__painting-note { margin: 0.3rem 0 0; }
 .view--master[data-still] .zen__painting-note { display: none; }
 .zen__scene-bar { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: center; margin-top: 0.4rem; color: var(--text-soft); letter-spacing: 0.12em; }
@@ -1039,3 +1042,32 @@ body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .t
 @media print { .story-motion { display: none; } }
 /* 有 hidden 的就真的不顯示（.btn、.btn-row 自己設了 display，會蓋掉 hidden） */
 .rest__actions [hidden], .view--breath [hidden], .own__watchbar [hidden] { display: none; }
+
+/* ---- 坐一會兒的畫一直動（決策 E104；賽門 2026-12-08：「像景一樣一直動」「兩邊都要」）：坐一會兒的十六幅在坐一會兒與畫與故事頁都不停。
+   只動位置與濃淡，一輪至少 6 秒。不停的動畫只在這一段與「坐一會兒的景」；這一段要放在 .story-motion 各條之後（同樣的權重，後寫的蓋過有限次數）。
+   「減少動態」與列印時整層不出現的規則在上面「一幅圖、一個故事」那一段。 */
+.story-motion .sm--mist { filter: blur(10px); animation: sm-mist 70s ease-in-out 0s 3 alternate both; }
+@keyframes sm-mist { from { transform: translateX(-8%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(8%); opacity: 0.6; } }
+.story-motion .sm--shimmer { width: 2.2%; margin-left: -1.1%; animation: sm-shimmer 7s ease-in-out 0s 25 both; }
+@keyframes sm-shimmer { from, to { transform: translateX(-20%) scaleX(0.7); opacity: 0.1; } 50% { transform: translateX(20%) scaleX(1.1); opacity: 0.8; } }
+.story-motion .sm--drip { width: 0.8%; margin-left: -0.4%; animation: sm-drip 9s ease-in 2s 20 both; }
+@keyframes sm-drip { from { transform: translateY(0); opacity: 0; } 8% { opacity: 0.9; } 60% { transform: translateY(1500%); opacity: 0.9; } 66%, to { transform: translateY(1700%); opacity: 0; } }
+.story-motion .sm--rings { width: 10%; margin: -5% 0 0 -5%; animation: sm-rings 9s ease-out 1s 20 both; }
+@keyframes sm-rings { from { transform: scale(0.15); opacity: 0; } 10% { opacity: 0.55; } to { transform: scale(2.4); opacity: 0; } }
+.story-motion .sm--bird { width: 1.6%; animation: sm-bird 48s ease-in-out 0s 4 alternate both; }
+@keyframes sm-bird { from { transform: translate(0, 0); opacity: 0.6; } 50% { transform: translate(400%, -60%); opacity: 0.7; } to { transform: translate(800%, 20%); opacity: 0.6; } }
+.story-motion .sm--light { filter: blur(24px); animation: sm-light 40s ease-in-out 0s 5 alternate both; }
+@keyframes sm-light { from { transform: translate(0, 0); opacity: 0.25; } 50% { opacity: 0.5; } to { transform: translate(var(--dx), var(--dy)); opacity: 0.25; } }
+.story-motion .sm--breathe { animation: sm-breathe 12s ease-in-out 0s 15 both; }
+@keyframes sm-breathe { from, to { transform: scale(0.97); opacity: 0.05; } 50% { transform: scale(1.04); opacity: 0.35; } }
+.story-motion.story-motion--loop svg { animation-iteration-count: infinite; }
+/* 重畫的那一塊：疊在底圖上，同樣大小，繞 transform-origin 慢慢擺。停下來時（減少動態、列印）回到原位，畫面和完整的那張一樣。 */
+.work-part { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.work-part--rotate { animation: wp-rotate 9s ease-in-out 0s infinite alternate both; }
+@keyframes wp-rotate { from { transform: rotate(calc(var(--deg) * -1)); } to { transform: rotate(var(--deg)); } }
+.work-part--skew { animation: wp-skew 7s ease-in-out 0s infinite alternate both; }
+@keyframes wp-skew { from { transform: skewX(calc(var(--deg) * -1)); } to { transform: skewX(var(--deg)); } }
+.work-part--flicker { animation: wp-flicker 6s ease-in-out 0s infinite both; }
+@keyframes wp-flicker { from, to { transform: skewX(0deg) scaleY(1); opacity: 1; } 30% { transform: skewX(var(--deg)) scaleY(1.06); opacity: 0.92; } 55% { transform: skewX(calc(var(--deg) * -0.6)) scaleY(0.97); opacity: 1; } 80% { transform: skewX(calc(var(--deg) * 0.4)) scaleY(1.03); opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) { .work-part { animation: none; } }
+@media print { .work-part { animation: none; } }

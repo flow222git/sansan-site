@@ -27,7 +27,7 @@ import { sitOrder, sitOrDefault, sitWorks } from '../zen/sit-works.js';
 import { needsCare } from '../zen/closing.js';
 import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
-import { usableWorks } from './work-piece.js';
+import { workFrame, usableWorks } from './work-piece.js';
 
 export async function master(ctx, route = { query: {} }) {
   const fromId = sitSource(route.query?.from);
@@ -75,8 +75,8 @@ export async function master(ctx, route = { query: {} }) {
     picture.setAttribute('aria-label', `禪境：${SCENES[scene].alt}`);
   }
   let drawing = 0;
-  // 畫：一張圖，和景共用同一個框。圖讀不出來就回到第一景。
-  const painting = h('img', { class: 'zen__picture zen__painting', alt: '', hidden: true, decoding: 'async', onError: () => { scene = sitOrDefault(null, paintings); drawScene(); } });
+  // 畫：和景共用同一個框；圖、要動的那一塊、疊層由 workFrame 組（決策 E104）。圖讀不出來就回到預設的景。
+  const painting = h('div', { class: 'zen__picture zen__painting', hidden: true });
   const paintingNote = h('p', { class: 'small muted zen__painting-note', hidden: true });
   const sceneName = h('span', { class: 'zen__scene-name' });
   function drawScene() {
@@ -85,14 +85,13 @@ export async function master(ctx, route = { query: {} }) {
     picture.toggleAttribute('hidden', true);
     painting.hidden = !work;
     paintingNote.hidden = !work;
+    if (!work) painting.replaceChildren();
     for (const b of chooser.querySelectorAll('.zen__choice')) b.setAttribute('aria-pressed', String(b.dataset.id === scene));
     if (work) {
       picture.replaceChildren();
       live.hidden = true;
       live.replaceChildren();
-      painting.src = work.file;
-      painting.alt = work.alt ?? work.name ?? '';
-      if (work.size) { painting.width = work.size[0]; painting.height = work.size[1]; }
+      painting.replaceChildren(workFrame(work, { onError: () => { scene = sitOrDefault(null, paintings); drawScene(); } }));
       sceneName.textContent = `畫：${work.name ?? ''}`;
       paintingNote.replaceChildren(`${work.label ?? '參參原創'}　`, h('a', { href: href('koans') }, '畫與故事'));
       return;

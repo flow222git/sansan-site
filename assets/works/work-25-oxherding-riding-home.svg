@@ -10,8 +10,9 @@
 <path d="M-156 -118C-150 -178 -66 -196 0 -184C58 -196 118 -190 150 -158C172 -164 200 -176 222 -150C240 -128 232 -96 206 -86C190 -80 170 -86 158 -100C150 -66 124 -52 104 -52L110 0L84 0L72 -54C30 -42 -40 -42 -86 -54L-92 0L-118 0L-120 -62C-152 -76 -164 -100 -156 -118Z"/>
 <path d="M40 -50L50 0L26 0L14 -50Z"/><path d="M-36 -50L-28 0L-54 0L-60 -52Z"/>
 <path d="M190 -164C190 -196 214 -214 238 -204C220 -198 210 -182 210 -162Z"/><path d="M172 -166C166 -190 148 -200 132 -194C148 -190 156 -178 158 -164Z"/>
-<path d="M-152 -124C-184 -108 -192 -64 -182 -26" fill="none" stroke="#3a312a" stroke-width="9" stroke-linecap="round"/><ellipse cx="-181" cy="-18" rx="9" ry="16"/>
+
 </g></g>
+<g id="tail" filter="url(#r2)"><g transform="translate(820 850) rotate(0) scale(1.6 1.6)" fill="#3a312a"><path d="M-152 -124C-184 -108 -192 -64 -182 -26" fill="none" stroke="#3a312a" stroke-width="9" stroke-linecap="round"/><ellipse cx="-181" cy="-18" rx="9" ry="16"/></g></g>
 <g id="rider" filter="url(#r2)"><g fill="#2a231d"><g transform="translate(800 566) scale(0.78)"><path d="M-64 0C-60 -62 -32 -100 0 -112C32 -100 60 -62 64 0Z"/><circle cx="0" cy="-136" r="23"/></g></g><path d="M796 474L912 452" stroke="#2a231d" stroke-width="7" stroke-linecap="round"/><path d="M770 500L800 470M836 494L858 462" stroke="#2a231d" stroke-width="9" stroke-linecap="round"/></g>
 <g id="shadow"><ellipse cx="830" cy="862" rx="330" ry="20" fill="#2a231d" opacity=".25" filter="url(#w)"/></g>
 <rect width="1600" height="1000" filter="url(#p)"/>

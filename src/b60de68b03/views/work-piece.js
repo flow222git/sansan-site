@@ -1,22 +1,32 @@
 // 一件公案作品與它的故事（決策 E98）。公案卡頁與「公案六作」那一頁共用。
 // 圖是參參原創（程式繪製）；故事是參參據禪籍的轉述（點點 2026-12-07 交付），不是原典引文，畫面上各自標明。
-// 圖上的一點動靜另外疊一層，自己停、沒有按鈕（src/visual/story-motion.js）；圖讀不出來時整塊圖拿掉。
+// 圖上的動靜另外疊一層（src/visual/story-motion.js）：一般作品自己停、沒有按鈕；坐一會兒的十六幅一直動（決策 E104）。圖讀不出來時整塊圖拿掉。
 import { h } from '../ui/dom.js';
-import { workClothLayer, workMotionLayer } from '../visual/story-motion.js';
+import { workClothLayer, workMotionLayer, workPartLayer } from '../visual/story-motion.js';
 
 const FILE = /^assets\/works\/[a-z0-9-]+\.svg$/;
 
 /** 清單裡可以上頁面的作品（檔名不合規矩的不要）。 */
 export const usableWorks = (visuals) => (visuals?.works ?? []).filter((w) => FILE.test(w.file ?? ''));
 
+/**
+ * 一幅作品的圖框：底圖、要動的那一塊（幡或重畫的部分）、疊層。作品頁與坐一會兒共用（決策 E104）。
+ * 有那一塊時底圖用拿掉那一塊的 baseFile（減少動態時那一塊還在，只是不動）；讀不到圖時呼叫 onError。
+ */
+export function workFrame(work, { onError, lazy } = {}) {
+  const cloth = workClothLayer(work.motion);
+  const part = workPartLayer(work);
+  const layered = cloth || part;
+  const src = layered && FILE.test(work.baseFile ?? '') ? work.baseFile : work.file;
+  const frame = h('div', { class: `card-page__work-frame${work.motion?.shout ? ' card-page__work-frame--shout' : ''}` }, h('img', { src, alt: work.alt, width: work.size?.[0], height: work.size?.[1], loading: lazy ? 'lazy' : undefined, decoding: 'async', onError }));
+  if (src !== work.file) frame.insertAdjacentHTML?.('beforeend', layered);
+  frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
+  return frame;
+}
+
 export function workPiece(work, { heading = null } = {}) {
   const figure = h('figure', { class: 'card-page__work' });
-  // 幡整片飄的那一件：底圖用不畫幡的那一張，幡另外疊（減少動態時幡還在，只是不動）
-  const cloth = workClothLayer(work.motion);
-  const src = cloth && FILE.test(work.baseFile ?? '') ? work.baseFile : work.file;
-  const frame = h('div', { class: `card-page__work-frame${work.motion?.shout ? ' card-page__work-frame--shout' : ''}` }, h('img', { src, alt: work.alt, width: work.size?.[0], height: work.size?.[1], loading: heading ? 'lazy' : undefined, decoding: 'async', onError: () => figure.remove() }));
-  if (src !== work.file) frame.insertAdjacentHTML?.('beforeend', cloth);
-  frame.insertAdjacentHTML?.('beforeend', workMotionLayer(work.motion));
+  const frame = workFrame(work, { onError: () => figure.remove(), lazy: Boolean(heading) });
   figure.append(frame, h('figcaption', { class: 'small muted' }, [work.label ?? '參參原創', work.captionNote].filter(Boolean).join('・')));
   const copy = work.copy;
   const hasStory = Array.isArray(copy?.story) && copy.story.length > 0;

@@ -51,6 +51,7 @@
         }
       ],
       "motion": {
+        "loop": true,
         "steam": [
           45,
           54
@@ -72,6 +73,14 @@
             35
           ]
         ],
+        "sway": {
+          "origin": [
+            96,
+            2
+          ],
+          "deg": 2,
+          "mode": "rotate"
+        },
         "tone": {
           "leaf": "#6d7763"
         }
@@ -104,7 +113,9 @@
           "趙州"
         ],
         "source": "《四家錄》"
-      }
+      },
+      "baseFile": "assets/works/work-01-zhaozhou-tea-base.svg",
+      "partFile": "assets/works/work-01-zhaozhou-tea-part.svg"
     },
     {
       "author": "Claude Code／參參",
@@ -241,6 +252,7 @@
         }
       ],
       "motion": {
+        "loop": true,
         "fall": [
           [
             72,
@@ -279,8 +291,15 @@
             30
           ]
         ],
+        "mist": [
+          [
+            70,
+            0.5
+          ]
+        ],
         "tone": {
-          "leaf": "#2f5d50"
+          "leaf": "#2f5d50",
+          "mist": "#f4f1e8"
         }
       },
       "category": "illustration",
@@ -672,7 +691,24 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "rings": [
+          64,
+          55
+        ],
+        "sway": {
+          "origin": [
+            86,
+            100
+          ],
+          "deg": 1.5,
+          "mode": "skew"
+        },
+        "tone": {
+          "rings": "#fff8e6"
+        }
+      },
       "motionNote": "留白的漣漪一圈一圈盪開、淡掉，隔很久一次。",
       "copy": {
         "author": "點點",
@@ -704,7 +740,9 @@
           "香嚴"
         ],
         "source": "《景德傳燈錄》"
-      }
+      },
+      "baseFile": "assets/works/work-08-xiangyan-bamboo-base.svg",
+      "partFile": "assets/works/work-08-xiangyan-bamboo-part.svg"
     },
     {
       "id": "work-09-deshan-staff",
@@ -956,7 +994,41 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "mist": [
+          [
+            66,
+            0.55
+          ],
+          [
+            40,
+            0.35
+          ]
+        ],
+        "shimmer": [
+          [
+            20,
+            88
+          ],
+          [
+            42,
+            92
+          ],
+          [
+            63,
+            86
+          ],
+          [
+            80,
+            94
+          ]
+        ],
+        "tone": {
+          "mist": "#f2f0ea",
+          "shimmer": "#ffffff"
+        }
+      },
       "motionNote": "水面極慢地晃；山不動。",
       "copy": {
         "author": "點點",
@@ -1013,7 +1085,26 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "mist": [
+          [
+            52,
+            0.5
+          ]
+        ],
+        "sway": {
+          "origin": [
+            50,
+            100
+          ],
+          "deg": 2,
+          "mode": "skew"
+        },
+        "tone": {
+          "mist": "#eee9dc"
+        }
+      },
       "motionNote": "草極輕地擺。",
       "copy": {
         "author": "點點",
@@ -1045,7 +1136,9 @@
         ],
         "people": [],
         "source": "十牛圖"
-      }
+      },
+      "baseFile": "assets/works/work-15-oxherding-seeking-base.svg",
+      "partFile": "assets/works/work-15-oxherding-seeking-part.svg"
     },
     {
       "id": "work-21-oxherding-traces",
@@ -1292,7 +1385,37 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "mist": [
+          [
+            26,
+            0.4
+          ]
+        ],
+        "birds": [
+          [
+            60,
+            22
+          ],
+          [
+            88,
+            30
+          ]
+        ],
+        "sway": {
+          "origin": [
+            36.1,
+            65.2
+          ],
+          "deg": 10,
+          "mode": "rotate"
+        },
+        "tone": {
+          "mist": "#f6e2c0",
+          "birds": "#2a231d"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參據十牛圖的次第轉述",
@@ -1322,7 +1445,9 @@
         ],
         "people": [],
         "source": "十牛圖"
-      }
+      },
+      "baseFile": "assets/works/work-25-oxherding-riding-home-base.svg",
+      "partFile": "assets/works/work-25-oxherding-riding-home-part.svg"
     },
     {
       "id": "work-26-oxherding-ox-forgotten",
@@ -1402,7 +1527,9 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參據十牛圖的次第轉述",
@@ -1457,7 +1584,57 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "fall": [
+          [
+            12,
+            18
+          ],
+          [
+            24,
+            22
+          ],
+          [
+            36,
+            26
+          ],
+          [
+            48,
+            32
+          ],
+          [
+            20,
+            14
+          ],
+          [
+            42,
+            30
+          ]
+        ],
+        "mist": [
+          [
+            46,
+            0.45
+          ],
+          [
+            76,
+            0.35
+          ]
+        ],
+        "sway": {
+          "origin": [
+            0,
+            12
+          ],
+          "deg": 1.2,
+          "mode": "rotate"
+        },
+        "tone": {
+          "leaf": "#d9796f",
+          "mist": "#eef1ec"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參據十牛圖的次第轉述",
@@ -1487,7 +1664,9 @@
         ],
         "people": [],
         "source": "十牛圖"
-      }
+      },
+      "baseFile": "assets/works/work-28-oxherding-return-to-source-base.svg",
+      "partFile": "assets/works/work-28-oxherding-return-to-source-part.svg"
     },
     {
       "id": "work-16-oxherding-market",
@@ -1626,7 +1805,30 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "drip": [
+          44.5,
+          56
+        ],
+        "ripple": [
+          [
+            43.5,
+            82
+          ]
+        ],
+        "mist": [
+          [
+            30,
+            0.45
+          ]
+        ],
+        "tone": {
+          "drip": "#3b5a78",
+          "ripple": "#5b7894",
+          "mist": "#f2f4f6"
+        }
+      },
       "motionNote": "水珠隔很久落一滴，水面盪一圈。",
       "copy": {
         "author": "點點",
@@ -1952,7 +2154,53 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "shimmer": [
+          [
+            28,
+            60
+          ],
+          [
+            44,
+            62
+          ],
+          [
+            66,
+            58
+          ],
+          [
+            60,
+            66
+          ],
+          [
+            72,
+            70
+          ],
+          [
+            86,
+            72
+          ],
+          [
+            36,
+            82
+          ],
+          [
+            58,
+            88
+          ]
+        ],
+        "mist": [
+          [
+            55,
+            0.3
+          ]
+        ],
+        "tone": {
+          "shimmer": "#fdf6e0",
+          "mist": "#9aa7ba"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
@@ -2164,7 +2412,27 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "glow": [
+          [
+            50,
+            56,
+            18
+          ]
+        ],
+        "sway": {
+          "origin": [
+            50,
+            58
+          ],
+          "deg": 4,
+          "mode": "flicker"
+        },
+        "tone": {
+          "glow": "#f2d9a2"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
@@ -2192,7 +2460,9 @@
         ],
         "people": [],
         "source": "《六祖壇經》"
-      }
+      },
+      "baseFile": "assets/works/work-36-one-lamp-base.svg",
+      "partFile": "assets/works/work-36-one-lamp-part.svg"
     },
     {
       "id": "work-37-cold-mountain-path",
@@ -2323,7 +2593,29 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "breathe": [
+          52,
+          53,
+          44
+        ],
+        "light": {
+          "from": [
+            30,
+            30
+          ],
+          "to": [
+            70,
+            34
+          ],
+          "size": 50
+        },
+        "tone": {
+          "breathe": "#6c6a63",
+          "light": "#ffffff"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
@@ -2375,7 +2667,86 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "snow": [
+          [
+            8,
+            4
+          ],
+          [
+            18,
+            10
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            44,
+            3
+          ],
+          [
+            52,
+            12
+          ],
+          [
+            61,
+            5
+          ],
+          [
+            70,
+            9
+          ],
+          [
+            79,
+            2
+          ],
+          [
+            88,
+            7
+          ],
+          [
+            95,
+            13
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            57,
+            22
+          ],
+          [
+            74,
+            26
+          ],
+          [
+            91,
+            21
+          ]
+        ],
+        "glow": [
+          [
+            76.5,
+            70,
+            6
+          ]
+        ],
+        "tone": {
+          "snow": "#ffffff",
+          "glow": "#f4c86a"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
@@ -2535,6 +2906,7 @@
         "y": 50
       },
       "motion": {
+        "loop": true,
         "steam": [
           47.5,
           50
@@ -2962,7 +3334,25 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "breathe": [
+          60,
+          24,
+          22
+        ],
+        "sway": {
+          "origin": [
+            50.5,
+            42
+          ],
+          "deg": 1.5,
+          "mode": "rotate"
+        },
+        "tone": {
+          "breathe": "#6b5a40"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
@@ -2989,7 +3379,9 @@
         ],
         "people": [],
         "source": null
-      }
+      },
+      "baseFile": "assets/works/work-50-one-flower-base.svg",
+      "partFile": "assets/works/work-50-one-flower-part.svg"
     },
     {
       "id": "work-51-incense",
@@ -3370,7 +3762,23 @@
         "x": 50,
         "y": 50
       },
-      "motion": null,
+      "motion": {
+        "loop": true,
+        "light": {
+          "from": [
+            30,
+            52
+          ],
+          "to": [
+            70,
+            52
+          ],
+          "size": 30
+        },
+        "tone": {
+          "light": "#fff6e0"
+        }
+      },
       "copy": {
         "author": "Claude Code",
         "credit": "參參轉述（出處憑記憶，待查）",
