@@ -607,6 +607,107 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .view--master[data-still] .zen__question-actions, .view--master[data-still] .zen__question-from { display: none; }
 .view--master[data-still] .zen__question { max-width: 56rem; margin-inline: auto; border-left: 0; padding-left: 0; text-align: center; }
 
+/* ---- 全部的景（賽門 2026-12-08）：景與畫都列出來，自己挑。靜觀時收起來。 */
+.zen__choose { margin-top: var(--space-3); }
+.zen__choose[hidden] { display: none; }
+.zen__choose-title { margin: var(--space-2) 0 0.4rem; color: var(--text-soft); letter-spacing: 0.2em; }
+.zen__choices { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.8rem 0.6rem; }
+.zen__choice { display: grid; gap: 0.3rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.zen__choice img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); background: #fff; }
+.zen__choice[aria-pressed="true"] img { outline: 2px solid var(--ink); outline-offset: 2px; }
+.zen__choice:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zen__choice-name { font-size: var(--step--1); letter-spacing: 0.06em; line-height: 1.5; }
+.view--master[data-still] .zen__choose { display: none; }
+@media (min-width: 62rem) {
+  .view--master:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { position: static; }
+}
+
+/* ---- 坐一會兒的景（賽門 2026-12-08）：精繪的圖嵌進頁面才會動（縮圖是靜的）。
+   動得很慢，大半時間是靜的；沒有閃、沒有聲音。「停住動態」讓它停，「減少動態」時完全不動。
+   這裡的動畫是循環的（使用者要求「能有動態就有動態」），其他地方仍然不用不停重複的動畫。 */
+.zen__live { aspect-ratio: 16 / 10; }
+.zen__live[hidden] { display: none; }
+.zen__art { display: block; width: 100%; height: 100%; }
+.zen__live .sit-m { transform-box: view-box; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zen__frame[data-paused] .sit-m { animation-play-state: paused; }
+.zen__motion[hidden] { display: none; }
+/* 石：樹冠輕輕晃，漏下的光慢慢移，紅葉偶爾落下來、躺在砂上，過一陣淡去 */
+.zen__live .sit-m--canopy { animation-name: sit-sway; animation-duration: 23s; animation-direction: alternate; }
+.zen__live .sit-m--dapple { animation-name: sit-dapple; animation-duration: 70s; animation-direction: alternate; }
+.zen__live .sit-m--leaf { transform-box: fill-box; transform-origin: center; animation-name: sit-leaf; animation-duration: 90s; animation-timing-function: linear; }
+.zen__live .sit-m--leaf1 { animation-delay: 0s; }
+.zen__live .sit-m--leaf2 { animation-delay: -30s; }
+.zen__live .sit-m--leaf3 { animation-delay: -60s; }
+/* 砂紋：雲影走過，蜻蜓停停飛飛 */
+.zen__live .sit-m--cloudshade { animation-name: sit-cloudshade; animation-duration: 150s; animation-timing-function: linear; }
+.zen__live .sit-m--dragonfly { transform-box: fill-box; transform-origin: center; animation-name: sit-dragonfly; animation-duration: 80s; }
+/* 月：雲過月，月影明暗，蘆葦擺 */
+.zen__live .sit-m--cloud { animation-name: sit-drift; animation-duration: 140s; animation-direction: alternate; }
+.zen__live .sit-m--g1 { animation-name: sit-glint; animation-duration: 6s; animation-direction: alternate; }
+.zen__live .sit-m--g2 { animation-name: sit-glint; animation-duration: 8.5s; animation-direction: alternate; animation-delay: -3s; }
+.zen__live .sit-m--g3 { animation-name: sit-glint; animation-duration: 11s; animation-direction: alternate; animation-delay: -5s; }
+.zen__live .sit-m--g4 { animation-name: sit-glint; animation-duration: 13.5s; animation-direction: alternate; animation-delay: -9s; }
+.zen__live .sit-m--reeds { animation-name: sit-reeds; animation-duration: 9s; animation-direction: alternate; }
+.zen__live .sit-m--reeds2 { animation-duration: 11s; animation-delay: -4s; }
+/* 茶：熱氣一縷一縷，炭火微亮，障子上的光慢慢變 */
+.zen__live .sit-m--steam { transform-box: fill-box; transform-origin: 50% 100%; animation-name: sit-steam; animation-duration: 10s; animation-timing-function: ease-out; }
+.zen__live .sit-m--s1 { animation-delay: 0s; }
+.zen__live .sit-m--s2 { animation-duration: 12s; animation-delay: -4s; }
+.zen__live .sit-m--s3 { animation-duration: 9s; animation-delay: -7s; }
+.zen__live .sit-m--s4 { animation-duration: 11s; animation-delay: -2s; }
+.zen__live .sit-m--s5 { animation-duration: 13s; animation-delay: -8s; }
+.zen__live .sit-m--ember { animation-name: sit-ember; animation-duration: 6s; animation-direction: alternate; }
+.zen__live .sit-m--shojilight { animation-name: sit-light; animation-duration: 47s; animation-direction: alternate; }
+/* 窗：竹子擺，竹葉飄落，牆上的影子移，板上的光變 */
+.zen__live .sit-m--bamboo { animation-name: sit-bamboo; animation-duration: 12s; animation-direction: alternate; }
+.zen__live .sit-m--b1 { animation-delay: 0s; }
+.zen__live .sit-m--b2 { animation-duration: 14s; animation-delay: -5s; }
+.zen__live .sit-m--b3 { animation-duration: 16s; animation-delay: -9s; }
+.zen__live .sit-m--bamboofall { transform-box: fill-box; transform-origin: center; animation-name: sit-bamboofall; animation-duration: 75s; animation-timing-function: linear; }
+.zen__live .sit-m--shadow { animation-name: sit-shadow; animation-duration: 13s; animation-direction: alternate; }
+.zen__live .sit-m--pool { animation-name: sit-light; animation-duration: 41s; animation-direction: alternate; }
+@keyframes sit-sway { from { transform: rotate(-0.25deg); } to { transform: rotate(0.25deg); } }
+@keyframes sit-dapple { from { transform: translate(-24px, 6px); opacity: 0.55; } to { transform: translate(30px, -8px); opacity: 1; } }
+@keyframes sit-leaf {
+  0% { transform: translate(var(--x), var(--y)) rotate(0deg); opacity: 0; }
+  2% { opacity: 1; }
+  6% { transform: translate(calc(var(--x) * 0.7), calc(var(--y) * 0.72)) rotate(140deg); }
+  10% { transform: translate(calc(var(--x) * 0.25), calc(var(--y) * 0.34)) rotate(260deg); }
+  15%, 92% { transform: translate(0, 0) rotate(360deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes sit-cloudshade { from { transform: translate(-1300px, -60px); } to { transform: translate(1500px, 80px); } }
+@keyframes sit-dragonfly {
+  0%, 38% { transform: translate(0, 0) rotate(0deg); }
+  42%, 70% { transform: translate(330px, 320px) rotate(40deg); }
+  74%, 96% { transform: translate(-560px, 380px) rotate(-30deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes sit-drift { from { transform: translate(-260px, 0); } to { transform: translate(320px, -10px); } }
+@keyframes sit-glint { from { stroke-opacity: 0.35; } to { stroke-opacity: 1; } }
+@keyframes sit-reeds { from { transform: rotate(-0.8deg); } to { transform: rotate(0.6deg); } }
+@keyframes sit-steam {
+  0% { transform: translateY(12px) scaleX(0.9); opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { transform: translateY(-70px) scaleX(1.25); opacity: 0; }
+}
+@keyframes sit-ember { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes sit-light { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes sit-bamboo { from { transform: rotate(-0.5deg); } to { transform: rotate(0.5deg); } }
+@keyframes sit-bamboofall {
+  0% { transform: translate(140px, -430px) rotate(-30deg); opacity: 0; }
+  2% { opacity: 1; }
+  7% { transform: translate(60px, -260px) rotate(40deg); }
+  12% { transform: translate(-20px, -90px) rotate(-10deg); }
+  16%, 92% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+}
+@keyframes sit-shadow { from { transform: translate(-10px, 0) skewX(-2deg); } to { transform: translate(12px, 4px) skewX(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .zen__live .sit-m { animation: none; }
+  .zen__motion { display: none; }
+}
+
 /* ---- 今日至此（Issue #13）：收束時只留景、一句話、一件作品。 */
 .zen__invite { margin: 0 0 var(--space-3); padding-left: 1rem; border-left: 1px solid var(--ink); color: var(--text-soft); letter-spacing: 0.1em; }
 .zen__consent { margin: 0; }

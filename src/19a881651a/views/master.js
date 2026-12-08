@@ -3,6 +3,10 @@
 // - 對話只存在這個頁面的記憶體中，離開即消失，不寫入儲存。示範引擎不送出任何東西；
 //   接上後端時（HTTP 引擎）第一次送出前會告知並取得同意，只問一次。
 // - 景後面接著幾幅「畫與故事」的畫（賽門 2026-12-07；名單在 src/zen/sit-works.js）：一樣自己換，畫是靜的、不帶動靜。
+// - 五個景是精繪、會慢慢動的圖（賽門 2026-12-08，src/zen/sit-scenes.js）：嵌進頁面才會動，
+//   動得很慢、大半時間是靜的，沒有閃、沒有聲音；「停住動態」可以讓它停（記住），「減少動態」時不動。
+// - 「全部的景」把景與畫全部列出來讓人自己挑（賽門 2026-12-08：「坐一會兒的情境都列出來讓使用者自己選擇」）。
+//   第一次來時是打開的；挑了一個就收起來。「換一景」照舊。
 // - 景由使用者自己換（只記住選了哪一景）；程式不依對談內容換景，不自動輪播，沒有聲音，不要求等待或呼吸。
 // - 「靜觀」把介面收起來只留景，隨時可以回來，對談還在。
 // - 「今日至此」（Issue #13）：一個動作收束這一次對談——一句話，加上一件作品，由收束的一方決定是詩、畫還是庭。
@@ -17,7 +21,8 @@ import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { ambientMarks } from '../zen/ambient.js';
 import { SCENES, SCENE_BOX, sceneMarks } from '../zen/scenes.js';
-import { nextSit, sitOrDefault, sitWorks } from '../zen/sit-works.js';
+import { cleanSvg, sitScene } from '../zen/sit-scenes.js';
+import { nextSit, sitOrder, sitOrDefault, sitWorks } from '../zen/sit-works.js';
 import { needsCare } from '../zen/closing.js';
 import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
@@ -41,19 +46,50 @@ export async function master(ctx, route = { query: {} }) {
   // ---- 景
   // 作品清單讀不到時就只有原本的景
   const paintings = sitWorks(usableWorks(await ctx.visuals().catch(() => null)));
-  let scene = sitOrDefault(await ctx.prefs.get('zenScene', null), paintings);
+  const saved = await ctx.prefs.get('zenScene', null);
+  let scene = sitOrDefault(saved, paintings);
   const picture = svg('svg', { class: 'zen__picture', viewBox: `0 0 ${SCENE_BOX.w} ${SCENE_BOX.h}`, role: 'img' });
+  // 精繪的景：讀一次原文就記著，每次換回來重新嵌一份
+  const live = h('div', { class: 'zen__live', hidden: true });
+  const sceneText = new Map();
+  async function sceneArt(id) {
+    const art = sitScene(id);
+    if (!art) return null;
+    try {
+      if (!sceneText.has(id)) sceneText.set(id, await ctx.fetchText(art.file));
+      const el = cleanSvg(sceneText.get(id), (text) => new DOMParser().parseFromString(text, 'image/svg+xml'));
+      if (!el) return null;
+      el.setAttribute('class', 'zen__picture zen__art');
+      el.setAttribute('aria-label', `禪境：${art.alt}`);
+      return document.importNode(el, true);
+    } catch {
+      return null;
+    }
+  }
+  function drawWoodcut() {
+    // 景，加上一點小動靜（一隻鳥、一片葉、一縷雲……動一陣就靜下來；決策 E75）。精繪的圖讀不到時才用。
+    live.hidden = true;
+    picture.toggleAttribute('hidden', false);
+    picture.replaceChildren(...[...sceneMarks(scene), ...ambientMarks(scene)].map(fromMark));
+    picture.setAttribute('aria-label', `禪境：${SCENES[scene].alt}`);
+  }
+  let drawing = 0;
   // 畫：一張圖，和景共用同一個框。圖讀不出來就回到第一景。
   const painting = h('img', { class: 'zen__picture zen__painting', alt: '', hidden: true, decoding: 'async', onError: () => { scene = sitOrDefault(null, paintings); drawScene(); } });
   const paintingNote = h('p', { class: 'small muted zen__painting-note', hidden: true });
   const sceneName = h('span', { class: 'zen__scene-name' });
   function drawScene() {
+    const turn = ++drawing;
     const work = paintings.find((w) => w.id === scene);
-    picture.toggleAttribute('hidden', !!work);
+    picture.toggleAttribute('hidden', true);
     painting.hidden = !work;
     paintingNote.hidden = !work;
+    for (const b of chooser.querySelectorAll('.zen__choice')) b.setAttribute('aria-pressed', String(b.dataset.id === scene));
     if (work) {
       picture.replaceChildren();
+      live.hidden = true;
+      live.replaceChildren();
+      motionBtn.hidden = true;
       painting.src = work.file;
       painting.alt = work.alt ?? work.name ?? '';
       if (work.size) { painting.width = work.size[0]; painting.height = work.size[1]; }
@@ -61,11 +97,84 @@ export async function master(ctx, route = { query: {} }) {
       paintingNote.replaceChildren(`${work.label ?? '參參原創'}　`, h('a', { href: href('koans') }, '畫與故事'));
       return;
     }
-    // 景，加上一點小動靜（一隻鳥、一片葉、一縷雲……動一陣就靜下來；決策 E75）
-    picture.replaceChildren(...[...sceneMarks(scene), ...ambientMarks(scene)].map(fromMark));
-    picture.setAttribute('aria-label', `禪境：${SCENES[scene].alt}`);
     sceneName.textContent = `景：${SCENES[scene].label}`;
+    // 先留出圖的位置（不跳動），讀到了才放進去；讀不到退回黑白版畫
+    live.hidden = false;
+    live.replaceChildren();
+    motionBtn.hidden = false;
+    const id = scene;
+    sceneArt(id).then((el) => {
+      if (turn !== drawing) return;
+      if (el) live.replaceChildren(el);
+      else {
+        motionBtn.hidden = true;
+        drawWoodcut();
+      }
+    });
   }
+  // ---- 動態：只有精繪的景會動；可以停住（記住），「減少動態」時本來就不動
+  let paused = (await ctx.prefs.get('zenMotionPaused', false)) === true;
+  const frame = h('div', { class: 'zen__frame paper' }, picture, painting, live);
+  const motionBtn = h('button', { class: 'btn btn--plain zen__motion', type: 'button', hidden: true, onClick: () => setPaused(!paused) });
+  async function setPaused(on) {
+    paused = on;
+    frame.toggleAttribute('data-paused', on);
+    motionBtn.setAttribute('aria-pressed', String(on));
+    motionBtn.textContent = on ? '讓它動' : '停住動態';
+    try {
+      await ctx.prefs.set('zenMotionPaused', on);
+    } catch {
+      /* 存不進去時，只是下次不記得 */
+    }
+  }
+  frame.toggleAttribute('data-paused', paused);
+  motionBtn.setAttribute('aria-pressed', String(paused));
+  motionBtn.textContent = paused ? '讓它動' : '停住動態';
+
+  // ---- 全部的景：五個景與名單上的畫都列出來，自己挑
+  async function choose(id) {
+    scene = id;
+    drawScene();
+    showChooser(false);
+    frame.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    try {
+      await ctx.prefs.set('zenScene', scene);
+    } catch {
+      /* 存不進去時，只是下次不記得選了哪一景 */
+    }
+  }
+  const choice = (id) => {
+    const work = paintings.find((w) => w.id === id);
+    const src = work ? work.file : sitScene(id)?.file;
+    return h(
+      'li',
+      {},
+      h(
+        'button',
+        { class: 'zen__choice', type: 'button', 'data-id': id, 'aria-pressed': String(id === scene), onClick: () => choose(id) },
+        src && h('img', { src, alt: '', loading: 'lazy', decoding: 'async', width: 160, height: 100 }),
+        h('span', { class: 'zen__choice-name' }, work ? work.name ?? '' : SCENES[id].label),
+      ),
+    );
+  };
+  const order = sitOrder(paintings);
+  const sceneIds = order.filter((id) => !paintings.some((w) => w.id === id));
+  const workIds = order.filter((id) => paintings.some((w) => w.id === id));
+  const chooser = h(
+    'div',
+    { class: 'zen__choose', id: 'zen-choose', hidden: true },
+    h('p', { class: 'zen__choose-title small' }, '景'),
+    h('ul', { class: 'zen__choices' }, ...sceneIds.map(choice)),
+    workIds.length > 0 && h('p', { class: 'zen__choose-title small' }, '畫'),
+    workIds.length > 0 && h('ul', { class: 'zen__choices' }, ...workIds.map(choice)),
+  );
+  const allBtn = h('button', { class: 'btn btn--plain', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'zen-choose', onClick: () => showChooser(chooser.hidden) }, '全部的景');
+  function showChooser(on) {
+    chooser.hidden = !on;
+    allBtn.setAttribute('aria-expanded', String(on));
+  }
+  // 第一次來（還沒選過）時打開，讓人知道有哪些可以挑；帶著一問進來時不打開
+  showChooser(saved == null && !carried);
   const changeBtn = h(
     'button',
     {
@@ -439,9 +548,10 @@ export async function master(ctx, route = { query: {} }) {
     h(
       'figure',
       { class: 'zen__scene' },
-      h('div', { class: 'zen__frame paper' }, picture, painting),
-      h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, !carried && stillBtn, backBtn),
+      frame,
+      h('figcaption', { class: 'zen__scene-bar small' }, sceneName, changeBtn, allBtn, motionBtn, !carried && stillBtn, backBtn),
       paintingNote,
+      chooser,
       question,
     ),
     !talkOpen &&

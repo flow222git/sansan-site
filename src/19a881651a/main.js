@@ -46,6 +46,14 @@ async function fetchJson(url, init) {
   return res.json();
 }
 
+// 站內的文字檔（坐一會兒的景要嵌進頁面才會動，所以讀原文）。只讀站內的相對路徑。
+async function fetchText(url) {
+  if (/^[a-z]+:|^\/\//i.test(url)) throw new Error(`只讀站內檔案：${url}`);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`讀取失敗：${url}（${res.status}）`);
+  return res.text();
+}
+
 function pickAdapter() {
   try {
     return new LocalStorageAdapter(window.localStorage);
@@ -73,6 +81,7 @@ const store = createPersonalStore(pickAdapter());
 const ctx = {
   config,
   fetchJson,
+  fetchText,
   repo: createRepository({ fetchJson }),
   store,
   favorites: createFavorites(store),
