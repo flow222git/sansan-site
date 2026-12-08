@@ -221,13 +221,13 @@ async function front(ctx, { at }) {
     'div',
     { class: 'visit__front' },
     allTemples.length > 0 &&
-      block('temples', '寺院與建築', brief(temples, (t) => place(t.temple)), h('p', null, h('a', { href: href('temples/list') }, `看全部 ${allTemples.length} 座寺院`))),
+      block('temples', '場域', brief(temples, (t) => place(t.temple)), h('p', null, h('a', { href: href('temples/list') }, `看全部 ${allTemples.length} 座寺院`))),
     allGardens.length > 0 &&
       block('gardens', '庭園', brief(gardens, (g) => g.at?.title ?? ''), h('p', null, h('a', { href: href('temples/gardens') }, `看全部 ${allGardens.length} 座枯山水`))),
     works.length > 0 &&
       block(
         'works',
-        '書畫與器物',
+        '文物',
         h('ul', { class: 'node-list' }, works.filter((w) => !w.artwork.linkOnly).map((w) => workItem(w, ownArt(visuals, w)))),
         h('p', { class: 'small muted' }, '圖是館方提供的影像，照原樣顯示。這些是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。'),
         // 影像沒有開放授權的名品：只有文字與官方頁面的連結，不放圖、不仿作。
@@ -247,13 +247,13 @@ export async function temples(ctx, route) {
   const jump = h(
     'nav',
     { class: 'visit__jump', 'aria-label': '這一頁的三段' },
-    h('a', { href: href('temples/list') }, '寺院與建築'),
+    h('a', { href: href('temples/list') }, '場域'),
     h('a', { href: href('temples/gardens') }, '庭園'),
-    h('a', { href: href('temples/works') }, '書畫與器物'),
+    h('a', { href: href('temples/works') }, '文物'),
   );
   const page = view(
     'temples',
-    atGardens ? '枯山水・場' : route.params.tab === 'works' ? '書畫與器物・場' : '場',
+    atGardens ? '枯山水・場' : route.params.tab === 'works' ? '文物・場' : '場',
     h('h1', { class: 'page-title' }, '場'),
     h('p', { class: 'lede' }, '沿著寺院、庭園、書畫與器物，慢慢走近禪。'),
     jump,
