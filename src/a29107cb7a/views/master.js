@@ -158,8 +158,9 @@ export async function master(ctx, route = { query: {} }) {
     chooser.hidden = !on;
     allBtn.setAttribute('aria-expanded', String(on));
   }
-  // 第一次來（還沒選過）時打開，讓人知道有哪些可以挑；帶著一問進來時不打開
-  showChooser(saved == null && !carried);
+  // 第一次來（還沒選過）時打開，讓人知道有哪些可以挑；帶著一問進來時不打開。
+  // 試玩對談時不打開：景是主角、對談不被推到下面（賽門 2026-12-08：「聊天的時候上面的圖是大圖，才有情境」）
+  showChooser(saved == null && !carried && !trial);
 
   // ---- 靜觀：只留景。對談不會消失。
   const stillBtn = h('button', { class: carried ? 'btn btn--primary' : 'btn btn--plain', type: 'button', 'aria-pressed': 'false', onClick: () => setStill(true) }, '靜觀');
@@ -503,6 +504,15 @@ export async function master(ctx, route = { query: {} }) {
     multi,
   );
 
+  const sceneFigure = h(
+    'figure',
+    { class: 'zen__scene' },
+    frame,
+    h('figcaption', { class: 'zen__scene-bar small' }, sceneName, allBtn, !carried && stillBtn, backBtn),
+    paintingNote,
+    chooser,
+    question,
+  );
   const root = view(
     'master',
     '禪室',
@@ -513,15 +523,7 @@ export async function master(ctx, route = { query: {} }) {
       h('h1', { class: 'page-title' }, '坐一會兒'),
       h('p', { class: 'lede' }, talkOpen || trial ? '可以看著這一景，什麼都不做；也可以說說話。' : '看著這一景，什麼都不做。'),
     ),
-    h(
-      'figure',
-      { class: 'zen__scene' },
-      frame,
-      h('figcaption', { class: 'zen__scene-bar small' }, sceneName, allBtn, !carried && stillBtn, backBtn),
-      paintingNote,
-      chooser,
-      question,
-    ),
+    sceneFigure,
     trial,
     !trial &&
       !talkOpen &&
@@ -552,6 +554,14 @@ export async function master(ctx, route = { query: {} }) {
     ),
     closingSlot,
   );
+  if (trial) {
+    // 試玩對談：景放大、手機上固定在上方（樣式掛在 data-trial 底下）。
+    // 量景的高度給樣式，捲動時最新一則與輸入框才不會落在景的後面。
+    root.dataset.trial = 'on';
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(() => root.style.setProperty('--zen-scene-h', `${Math.ceil(sceneFigure.getBoundingClientRect().height)}px`)).observe(sceneFigure);
+    }
+  }
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.dataset.still) setStill(false);
   });

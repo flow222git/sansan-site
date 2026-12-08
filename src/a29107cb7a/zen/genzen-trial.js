@@ -31,6 +31,7 @@ export const TRIAL_COPY = {
     '和你對談的是 AI，不是禪師，也不是老師。',
   ],
   agree: '我知道了',
+  needConsent: '送出前，請先看過這段說明，按「我知道了」。',
   empty: '這裡很安靜。想說什麼，就說；不說也可以。',
   you: '你',
   them: 'Gen Zen・AI',

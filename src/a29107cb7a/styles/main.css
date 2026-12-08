@@ -625,6 +625,30 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
   .view--master:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { position: static; }
 }
 
+/* ---- Gen Zen 對談試玩版（決策 E105）：談話時景是主角，一直看得到
+   （賽門 2026-12-08：「我想在聊天的時候上面的圖是大圖，才有情境」）。只掛在 data-trial 底下，試玩關閉時什麼都不變。
+   景是固定比例的畫，只靠寬度放大，不裁切、不變形。--zen-scene-h 由頁面量好景的高度。 */
+@media (max-width: 61.99rem) {
+  /* 手機：景滿版、固定在畫面上方，對談在下面捲動；頁首照常捲走 */
+  .view--master[data-trial]:not([data-still]) > .zen__scene {
+    position: sticky; top: 0; z-index: 5;
+    max-width: none; margin-inline: -1.2rem; padding-bottom: 0.1rem;
+    background-color: var(--washi); border-bottom: 1px solid var(--line-soft);
+  }
+  .view--master[data-trial]:not([data-still]) > .zen__scene > .zen__frame { border-inline: 0; max-width: min(100%, calc(55svh * 1.6)); margin-inline: auto; }
+  .view--master[data-trial]:not([data-still]) > .zen__scene > :not(.zen__frame) { padding-inline: 1.2rem; }
+  /* 景的清單打開、或帶著一問進來時不固定 */
+  .view--master[data-trial]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene,
+  .view--master[data-trial]:not([data-still]) > .zen__scene:has(.zen__question) { position: static; }
+  /* 捲到告知、最新一則、輸入框時，落在景的下方 */
+  .view--master[data-trial] .zen__body--trial :is(.zen__consent, .zen__turn, .zen__form, textarea) { scroll-margin-top: calc(var(--zen-scene-h, min(62.5vw, 55svh) + 3.5rem) + 0.75rem); }
+}
+@media (min-width: 62rem) {
+  /* 桌機：沿用雙欄，景那一欄放大（約 3:2），照舊固定；畫面矮時縮到整張看得到 */
+  .view--master[data-trial]:not([data-still]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .view--master[data-trial]:not([data-still]) > .zen__scene { max-width: min(60rem, calc((100vh - 7rem) * 1.6)); }
+}
+
 /* ---- 坐一會兒的景（賽門 2026-12-08）：精繪的圖嵌進頁面才會動（縮圖是靜的）。
    動得很慢，大半時間是靜的；沒有閃、沒有聲音。「減少動態」時完全不動。
    這裡的動畫是循環的（使用者要求「能有動態就有動態」），其他地方仍然不用不停重複的動畫。 */
