@@ -19,23 +19,33 @@ export const TRIAL_MAX_REPLY = 6000;
 export const TRIAL_PARAM = 'trial';
 
 // 試玩版的文案集中在這裡（畫面在 src/views/genzen-trial.js）。
+// 對使用者，Gen Zen 叫「阿仍」（賽門 2026-12-08：「仍然的仍，有一種人世間很多疑惑辛苦但大家仍然很努力的感覺，
+// 也是 zen 的諧音」；第一次介紹時寫「阿仍（zen）」）。程式內部的命名照舊是 genzenTrial。
 export const TRIAL_COPY = {
   badge: '試驗中',
-  intro: 'Gen Zen 對談。回應由 AI 產生，不是禪師，也不是老師；這一席談話不保存，離開這一頁就消失。',
-  care: '若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
+  /** 同意前那一段介紹，分段顯示；最後一段是小字。 */
+  intro: [
+    '阿仍（zen）在這裡陪你坐。',
+    '阿仍是 AI。名字取「仍然」的仍，也是 zen 的諧音：世間有很多疑惑和辛苦，大家仍然努力過著日子。',
+    '想說什麼就說，不說也可以。阿仍不替你打分數，也不催你談出什麼。',
+  ],
+  introSmall: '阿仍不是禪師，也不是老師。這一席談話不保存，離開這一頁就消失。若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
+  /** 進了對談版面後一直看得到的一行小字（介紹那一段不在畫面上了） */
+  aside: '阿仍是 AI，不是禪師。談話不保存。',
   consentLabel: '開始談之前，請先知道',
   consent: [
-    '每次送出，會把這一席到目前為止的對談，連同你剛打的字，經 Cloudflare 轉給 Anthropic 的 Claude（一個 AI 模型）來回應。',
+    '每次送出，會把這一席到目前為止的對談，連同你剛打的字，經 Cloudflare 轉給 Anthropic 的 Claude（阿仍背後的 AI 模型）來回應。',
     '不會送出你在參參的其他資料：收藏、足跡、作品、選的景都不送。Cloudflare 會看到你的網路位址，用來限制每天的次數。',
     '對談不保存：不存在這台裝置，也不進任何匯出；離開這一頁就消失。',
-    '和你對談的是 AI，不是禪師，也不是老師。',
+    '阿仍是 AI，不是禪師，也不是老師。',
   ],
   agree: '我知道了',
   needConsent: '送出前，請先看過這段說明，按「我知道了」。',
-  empty: '這裡很安靜。想說什麼，就說；不說也可以。',
+  empty: '這裡很安靜。想跟阿仍說什麼，就說；不說也可以。',
+  inputLabel: '想跟阿仍說的',
   you: '你',
-  them: 'Gen Zen・AI',
-  waiting: '正在回應……',
+  them: '阿仍',
+  waiting: '阿仍在聽。',
   full: '這一席談到這裡了。想再談，可以重新開始。',
   restart: '重新開始',
   tooLong: `一次最多 ${TRIAL_MAX_INPUT} 字。`,
@@ -115,6 +125,60 @@ export function createTrialEngine({ endpoint, fetchImpl = (url, init) => globalT
       return content;
     },
   };
+}
+
+// ---- 對談版面（第一百一十三輪）：版面跟著可見範圍走；捲動只動對談紀錄本身。
+// 這裡只放算數字的小函式，畫面在 src/views/genzen-trial.js 呼叫。
+
+/** 手機上景最多佔可見高度的幾成；超過時景裁成一條橫幅（鍵盤打開時）。 */
+export const TALK_SCENE_SHARE = 0.32;
+/** 手機上景最低多高（px）：鍵盤開著也不消失。 */
+export const TALK_SCENE_MIN = 72;
+/** 桌機：可見高度扣掉景的那一列與上下留白，剩下的給景（px）。 */
+export const TALK_WIDE_RESERVE = 130;
+
+/** 可見高度低於這個（px，多半是手機鍵盤開著）時輸入列收緊：標籤只留給報讀、輸入框矮一點。 */
+export const TALK_LOW_H = 560;
+export const lowView = (viewHeight) => Number.isFinite(viewHeight) && viewHeight > 0 && viewHeight < TALK_LOW_H;
+
+/**
+ * 景的高度上限（px）。手機：可見高度的 TALK_SCENE_SHARE，至少 TALK_SCENE_MIN；
+ * 桌機：可見高度扣掉 TALK_WIDE_RESERVE（景整張縮小放得下，不裁）。
+ */
+export function sceneCap(viewHeight, wide = false) {
+  const h = Number(viewHeight);
+  if (!Number.isFinite(h) || h <= 0) return null;
+  if (wide) return Math.max(160, Math.floor(h - TALK_WIDE_RESERVE));
+  return Math.max(TALK_SCENE_MIN, Math.floor(h * TALK_SCENE_SHARE));
+}
+
+/**
+ * 從 window.visualViewport 算出版面要的幾個 CSS 變數（可見高度、可見範圍的上緣、景的高度上限）。
+ * 沒有 visualViewport 時回 null，樣式退回 100dvh／100vh。
+ */
+export function viewportVars(vv, wide = false) {
+  if (!vv || !Number.isFinite(vv.height) || vv.height <= 0) return null;
+  const top = Number.isFinite(vv.offsetTop) ? Math.max(0, vv.offsetTop) : 0;
+  return {
+    '--zen-vv-h': `${Math.round(vv.height)}px`,
+    '--zen-vv-top': `${Math.round(top)}px`,
+    '--zen-scene-cap': `${sceneCap(vv.height, wide)}px`,
+  };
+}
+
+/**
+ * 回覆出現時，對談紀錄要捲到哪裡：這一則回覆的開頭貼齊紀錄區上緣（留一點空 gap）；
+ * 回覆短、紀錄不夠長時就捲到底。turnTop 是那一則在紀錄內容裡的位置（相對於捲動內容的頂端）。
+ */
+export function replyScrollTop({ turnTop, scrollHeight, clientHeight, gap = 8 }) {
+  const bottom = Math.max(0, scrollHeight - clientHeight);
+  const want = Math.max(0, Math.floor(turnTop - gap));
+  return Math.min(want, bottom);
+}
+
+/** 送出當下：捲到底，剛送出的那一則與「阿仍在聽。」看得到。 */
+export function bottomScrollTop({ scrollHeight, clientHeight }) {
+  return Math.max(0, scrollHeight - clientHeight);
 }
 
 /**

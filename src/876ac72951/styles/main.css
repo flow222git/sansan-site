@@ -625,28 +625,100 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
   .view--master:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { position: static; }
 }
 
-/* ---- Gen Zen 對談試玩版（決策 E105）：談話時景是主角，一直看得到
-   （賽門 2026-12-08：「我想在聊天的時候上面的圖是大圖，才有情境」）。只掛在 data-trial 底下，試玩關閉時什麼都不變。
-   景是固定比例的畫，只靠寬度放大，不裁切、不變形。--zen-scene-h 由頁面量好景的高度。 */
-@media (max-width: 61.99rem) {
-  /* 手機：景滿版、固定在畫面上方，對談在下面捲動；頁首照常捲走 */
-  .view--master[data-trial]:not([data-still]) > .zen__scene {
-    position: sticky; top: 0; z-index: 5;
-    max-width: none; margin-inline: -1.2rem; padding-bottom: 0.1rem;
-    background-color: var(--washi); border-bottom: 1px solid var(--line-soft);
-  }
-  .view--master[data-trial]:not([data-still]) > .zen__scene > .zen__frame { border-inline: 0; max-width: min(100%, calc(55svh * 1.6)); margin-inline: auto; }
-  .view--master[data-trial]:not([data-still]) > .zen__scene > :not(.zen__frame) { padding-inline: 1.2rem; }
-  /* 景的清單打開、或帶著一問進來時不固定 */
-  .view--master[data-trial]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene,
-  .view--master[data-trial]:not([data-still]) > .zen__scene:has(.zen__question) { position: static; }
-  /* 捲到告知、最新一則、輸入框時，落在景的下方 */
-  .view--master[data-trial] .zen__body--trial :is(.zen__consent, .zen__turn, .zen__form, textarea) { scroll-margin-top: calc(var(--zen-scene-h, min(62.5vw, 55svh) + 3.5rem) + 0.75rem); }
-}
+/* ---- Gen Zen 對談試玩版（決策 E105；對使用者叫「阿仍」）。只掛在 data-trial 底下，試玩關閉時什麼都不變。
+   按「我知道了」之前是一般捲動的頁面（標題、阿仍的介紹、告知）。按了之後是對談版面（data-talking，第一百一十三輪）：
+   佔滿可見範圍的固定版面，頁面本身不捲——景在上、對談紀錄在中間自己捲、輸入列在最下面
+   （賽門 2026-12-08：回應出現時要往上捲才看到開頭；手機鍵盤一出來，上面的景就被推掉了）。
+   --zen-vv-h／--zen-vv-top／--zen-scene-cap 由頁面跟著 visualViewport 寫進來；沒有時退回 100dvh／100vh。 */
+.view--master[data-trial] .zen__trial-intro { display: grid; gap: 0.5rem; }
+.view--master[data-trial] .zen__trial-intro .small { color: var(--text-soft); }
+.view--master[data-trial] :is(.zen__exit, .zen__trial-aside, .zen__pending) { display: none; }
+.view--master[data-trial] .zen__pending { color: var(--text-soft); letter-spacing: 0.12em; }
 @media (min-width: 62rem) {
-  /* 桌機：沿用雙欄，景那一欄放大（約 3:2），照舊固定；畫面矮時縮到整張看得到 */
+  /* 桌機（同意前）：沿用雙欄，景那一欄放大（約 3:2），照舊固定 */
   .view--master[data-trial]:not([data-still]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .view--master[data-trial]:not([data-still]) > .zen__scene { max-width: min(60rem, calc((100vh - 7rem) * 1.6)); }
+}
+
+/* 對談版面：整個坐一會兒固定在可見範圍裡 */
+.view--master[data-trial][data-talking]:not([data-still]) {
+  position: fixed; z-index: 50; left: 0; right: 0; top: var(--zen-vv-top, 0px);
+  height: var(--zen-vv-h, 100vh);
+  margin: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+@supports (height: 100dvh) {
+  .view--master[data-trial][data-talking]:not([data-still]) { height: var(--zen-vv-h, 100dvh); }
+}
+body:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
+html:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
+body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-header, .site-footer, .to-top) { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) > :is(.zen__head, .zen__closing-slot) { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__trial-intro { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__exit { display: inline-flex; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__trial-aside { display: block; margin: 0.4rem 0 0; letter-spacing: 0.08em; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__pending { display: block; }
+/* 景：高度不超過上限；超過時上下裁成一條橫幅（置中裁），太扁時寬度收窄置中 */
+.view--master[data-trial][data-talking]:not([data-still]) > .zen__scene { flex: none; margin: 0; max-width: none; position: static; display: flex; flex-direction: column; min-height: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__frame {
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  width: 100%; max-height: var(--zen-scene-cap, 32vh); margin-inline: auto;
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__frame > * { flex: none; width: 100%; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-bar { flex-wrap: nowrap; gap: 0 0.3rem; margin-top: 0.2rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-bar .btn { flex: none; padding-inline: 0.6rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__painting-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 帶著一問進來：那一問留兩行，按鈕一列 */
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question { margin-top: 0.3rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-text { font-size: var(--step-0); line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-from { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-actions { margin-top: 0.3rem; }
+/* 對談：紀錄自己捲，輸入列在最下面 */
+.view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial { flex: 1 1 auto; min-height: 0; max-width: none; margin: 0; display: flex; flex-direction: column; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial > .zen__log {
+  flex: 1 1 auto; min-height: 3rem; margin: 0.3rem 0 0; padding-block: 0.4rem 0.8rem;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  align-content: start; border-top: 1px solid var(--line-soft);
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form {
+  flex: none; gap: 0.3rem 0.5rem; padding-block: 0.4rem max(0.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > :not(.field, .btn-row) { grid-column: 1 / -1; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .zen__status:empty { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .zen__status { min-height: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form label { font-size: var(--step--1); color: var(--text-soft); letter-spacing: 0.1em; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form textarea { min-height: 2.75rem; height: 4.2rem; resize: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .btn-row { flex-direction: column; flex-wrap: nowrap; gap: 0.3rem; margin: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form:has(.field[hidden]) > .btn-row { grid-column: 1 / -1; flex-direction: row; }
+/* 可見範圍很矮（多半是鍵盤開著，data-low）：輸入框的標籤只留給報讀，輸入框矮一點，紀錄多留幾行 */
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form textarea { height: 2.9rem; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form > .btn-row { flex-direction: row; }
+/* 「重新開始」在鍵盤收起後回來；到上限（輸入框收起）時照舊看得到 */
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form:not(:has(.field[hidden])) > .btn-row .btn--plain { display: none; }
+/* 境：清單佔掉對談那一塊，自己捲；選了就收起 */
+.view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { flex: 1 1 auto; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__choose:not([hidden]) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0.3rem; padding-bottom: 1rem; }
+@media (max-width: 61.99rem) {
+  /* 手機：景滿寬；景的列、紀錄、輸入列左右留白 */
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__frame { border-inline: 0; border-top: 0; max-width: calc(var(--zen-scene-cap, 32vh) * 3.2); }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__scene > :not(.zen__frame) { padding-inline: 1rem; }
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial { padding-inline: 1rem; }
+  .view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) .zen__body--trial { display: none; }
+}
+@media (min-width: 62rem) {
+  /* 桌機：左右兩欄佔滿視窗高度。左邊景（整張縮小放得下，不裁），右邊紀錄與欄底的輸入列 */
+  .view--master[data-trial][data-talking]:not([data-still]) {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--space-5); padding: 1.2rem max(1.6rem, calc((100% - 80rem) / 2));
+  }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__scene { grid-column: 1; grid-row: 1; align-self: center; max-height: 100%; }
+  .view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { align-self: stretch; }
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__frame { max-width: calc(var(--zen-scene-cap, calc(100vh - 130px)) * 1.6); }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__body--trial { grid-column: 2; grid-row: 1; height: 100%; }
 }
 
 /* ---- 坐一會兒的景（賽門 2026-12-08）：精繪的圖嵌進頁面才會動（縮圖是靜的）。

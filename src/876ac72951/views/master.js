@@ -18,6 +18,8 @@
 // - 一問多參（Issue #15，選用）：得到回應之後，可以請另外幾位的視角就同一句話各回一句。
 //   這些回應只並列在旁邊，不進對談、不影響收束；照護情境不提供。示範引擎回的是固定擬寫，畫面明標。
 // - Gen Zen 對談試玩版（決策 E105，旗標關閉）：只有開過本機開關的瀏覽器，對談區換成 src/views/genzen-trial.js。
+//   對使用者叫「阿仍」。按了「我知道了」進對談版面（data-talking，第一百一十三輪）：佔滿可見範圍的固定版面，
+//   跟著 visualViewport 走（手機鍵盤出來時景仍在最上面、輸入列貼在鍵盤上方）。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
@@ -30,7 +32,7 @@ import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/
 import { closingPanel, closingWorks } from './closing-view.js';
 import { workFrame, usableWorks } from './work-piece.js';
 import { createTrialSession } from '../zen/genzen-trial.js';
-import { trialTalk } from './genzen-trial.js';
+import { followViewport, trialTalk } from './genzen-trial.js';
 
 export async function master(ctx, route = { query: {} }) {
   const fromId = sitSource(route.query?.from);
@@ -48,7 +50,14 @@ export async function master(ctx, route = { query: {} }) {
   const talkOpen = !demo || remote;
   // Gen Zen 對談試玩版（決策 E105）：只有開過本機開關的瀏覽器，ctx.genzenTrial 才有東西。
   // 開著時對談區換成試玩版（每次進來新開一席，只在記憶體）；沒開時這一頁和原本一模一樣。
-  const trial = ctx.genzenTrial?.engine ? trialTalk(createTrialSession(ctx.genzenTrial.engine)) : null;
+  const trialView = ctx.genzenTrial?.engine ? trialTalk(createTrialSession(ctx.genzenTrial.engine), { onTalk: () => startTalking() }) : null;
+  const trial = trialView?.el ?? null;
+  // 對談版面：按了「我知道了」之後。頁面本身不捲，紀錄區自己捲；離開這一頁就停。
+  function startTalking() {
+    if (root.dataset.talking) return;
+    root.dataset.talking = 'on';
+    followViewport(root, trialView.input);
+  }
 
   // ---- 景
   // 作品清單讀不到時就只有原本的景
@@ -121,7 +130,11 @@ export async function master(ctx, route = { query: {} }) {
     scene = id;
     drawScene();
     showChooser(false);
+    if (root.dataset.talking) return saveScene(); // 對談版面：景本來就在最上面，不捲整頁
     frame.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    await saveScene();
+  }
+  async function saveScene() {
     try {
       await ctx.prefs.set('zenScene', scene);
     } catch {
@@ -212,6 +225,7 @@ export async function master(ctx, route = { query: {} }) {
     stillBtn.setAttribute('aria-pressed', String(on));
     (on ? backBtn : stillBtn).focus({ preventScroll: true });
     if (on) root.scrollIntoView({ block: 'start' });
+    else if (root.dataset.talking) trialView.toBottom(); // 靜觀回來：還在對談版面，對談還在
   }
 
   // ---- 選用：指定一位禪師的視角（次要，不是入口）
@@ -508,7 +522,16 @@ export async function master(ctx, route = { query: {} }) {
     'figure',
     { class: 'zen__scene' },
     frame,
-    h('figcaption', { class: 'zen__scene-bar small' }, sceneName, allBtn, !carried && stillBtn, backBtn),
+    h(
+      'figcaption',
+      { class: 'zen__scene-bar small' },
+      sceneName,
+      allBtn,
+      !carried && stillBtn,
+      backBtn,
+      // 對談版面裡頁首收起來了，回到「息」的出口放在這一列（只在對談版面顯示）
+      trial && h('a', { class: 'btn btn--plain zen__exit', href: href('rest') }, '← 息'),
+    ),
     paintingNote,
     chooser,
     question,
@@ -554,14 +577,8 @@ export async function master(ctx, route = { query: {} }) {
     ),
     closingSlot,
   );
-  if (trial) {
-    // 試玩對談：景放大、手機上固定在上方（樣式掛在 data-trial 底下）。
-    // 量景的高度給樣式，捲動時最新一則與輸入框才不會落在景的後面。
-    root.dataset.trial = 'on';
-    if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(() => root.style.setProperty('--zen-scene-h', `${Math.ceil(sceneFigure.getBoundingClientRect().height)}px`)).observe(sceneFigure);
-    }
-  }
+  // 試玩對談：樣式掛在 data-trial 底下；按了「我知道了」再加 data-talking（對談版面，見 startTalking）
+  if (trial) root.dataset.trial = 'on';
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.dataset.still) setStill(false);
   });
