@@ -20,6 +20,16 @@
       "license": "參參專案原創，僅供本站使用",
       "aiGenerated": "同上",
       "usage": "分頁小圖示"
+    },
+    {
+      "id": "sansan-touch-icon",
+      "file": "sansan-touch-icon.png",
+      "alt": "參參",
+      "author": "同上；Claude Code 把標誌放在和紙色（#F2EEE4）的正方形底上，四周留白，輸出 180 × 180 PNG，圖形未動",
+      "source": "assets/brand/sansan-touch-icon.svg（由 assets/brand/sansan-favicon.svg 改畫布）",
+      "license": "參參專案原創，僅供本站使用",
+      "aiGenerated": "同上",
+      "usage": "加到手機主畫面時的圖示（apple-touch-icon）"
     }
   ]
 }
