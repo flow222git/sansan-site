@@ -3,6 +3,7 @@ import { createRepository } from './data/repository.js';
 import { createPersonalStore, LocalStorageAdapter, MemoryAdapter } from './personal/store.js';
 import { createFavorites, createFootprints, createHistory, createPrefs } from './personal/collections.js';
 import { createEngine, probeEngine } from './zen/engine.js';
+import { applyTrialSwitch, createTrialEngine, trialOn } from './zen/genzen-trial.js';
 import { parseHash } from './router.js';
 import { h, notFound, view } from './ui/dom.js';
 import { home } from './views/home.js';
@@ -77,6 +78,18 @@ document.querySelector('.skip-link').addEventListener('click', (event) => {
   main.focus();
 });
 
+// Gen Zen 對談試玩版（決策 E105）的本機開關：網址帶 ?trial=genzen 打開、?trial=off 收回（# 之前那一段）。
+// 瀏覽器不讓用 localStorage 時當作沒開。
+function trialStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+const trialConfig = config.zen.genzenTrial;
+applyTrialSwitch(window.location.search, trialStorage(), trialConfig?.trialKey);
+
 const store = createPersonalStore(pickAdapter());
 const ctx = {
   config,
@@ -91,6 +104,8 @@ const ctx = {
   prefs: createPrefs(store),
   // 只有在本機開發時才問後端在不在（npm start 帶 ZEN_PROVIDER 才有）；公開的靜態網站一律是示範引擎，不發任何請求。
   engine: ['localhost', '127.0.0.1'].includes(window.location.hostname) ? await probeEngine(config.zen) : createEngine(config.zen),
+  // 只有開過本機開關（或設定打開）時才有；坐一會兒看到它才換成試玩版的對談。沒開時不建、不發任何請求。
+  genzenTrial: trialOn(trialConfig, trialStorage()) ? { engine: createTrialEngine(trialConfig) } : null,
   artEngine: createArtEngine(),
   artworks: createArtworks(store),
   visuals: loadVisuals,

@@ -17,6 +17,7 @@
 //   那張卡若是在入庭時走近石組讀到的，另有「回到庭中」直接回原本那座庭（Issue #15）。
 // - 一問多參（Issue #15，選用）：得到回應之後，可以請另外幾位的視角就同一句話各回一句。
 //   這些回應只並列在旁邊，不進對談、不影響收束；照護情境不提供。示範引擎回的是固定擬寫，畫面明標。
+// - Gen Zen 對談試玩版（決策 E105，旗標關閉）：只有開過本機開關的瀏覽器，對談區換成 src/views/genzen-trial.js。
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
@@ -28,6 +29,8 @@ import { needsCare } from '../zen/closing.js';
 import { arrivedFromCard, gardenOrigin, markReturning, sitSource } from '../zen/sit.js';
 import { closingPanel, closingWorks } from './closing-view.js';
 import { workFrame, usableWorks } from './work-piece.js';
+import { createTrialSession } from '../zen/genzen-trial.js';
+import { trialTalk } from './genzen-trial.js';
 
 export async function master(ctx, route = { query: {} }) {
   const fromId = sitSource(route.query?.from);
@@ -43,6 +46,9 @@ export async function master(ctx, route = { query: {} }) {
   // 對談只在接上後端時開放。沒有後端的示範引擎（公開的靜態網站）只會回固定的句子，
   // 對認真說話的人沒有用處，所以那時禪室只留靜觀（決策 E50）。本機接測試服務時仍然開放，方便開發。
   const talkOpen = !demo || remote;
+  // Gen Zen 對談試玩版（決策 E105）：只有開過本機開關的瀏覽器，ctx.genzenTrial 才有東西。
+  // 開著時對談區換成試玩版（每次進來新開一席，只在記憶體）；沒開時這一頁和原本一模一樣。
+  const trial = ctx.genzenTrial?.engine ? trialTalk(createTrialSession(ctx.genzenTrial.engine)) : null;
 
   // ---- 景
   // 作品清單讀不到時就只有原本的景
@@ -505,7 +511,7 @@ export async function master(ctx, route = { query: {} }) {
       { class: 'zen__head' },
       h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
       h('h1', { class: 'page-title' }, '坐一會兒'),
-      h('p', { class: 'lede' }, talkOpen ? '可以看著這一景，什麼都不做；也可以說說話。' : '看著這一景，什麼都不做。'),
+      h('p', { class: 'lede' }, talkOpen || trial ? '可以看著這一景，什麼都不做；也可以說說話。' : '看著這一景，什麼都不做。'),
     ),
     h(
       'figure',
@@ -516,14 +522,17 @@ export async function master(ctx, route = { query: {} }) {
       chooser,
       question,
     ),
-    !talkOpen &&
+    trial,
+    !trial &&
+      !talkOpen &&
       h(
         'p',
         { class: 'small muted zen__closed' },
         '對談還沒有開放。接上 AI 之後才會出現；到時候回應的也是 AI 的模擬，不是任何一位禪師本人。',
         '若你正經歷明顯的身心不適，請尋求適當的老師或專業協助。',
       ),
-    talkOpen &&
+    !trial &&
+      talkOpen &&
       h(
       'div',
       { class: 'zen__body' },

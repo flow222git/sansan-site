@@ -61,12 +61,26 @@ const RETRY_STATUS = new Set([502, 503, 504]);
  * 逾時（timeoutMs）會中止；網路錯誤、逾時與 502／503／504 會再試 retries 次；
  * 呼叫端可以用 signal 取消，取消後不再重試。任何失敗都只丟出錯誤，不動呼叫端的對談。
  * isDemo：後端接的是測試服務（不是真的模型）時為 true，畫面仍然標成示範。
+ * validate：送出前檢查對談格式的函式（預設 validMessages）；Gen Zen 試玩版另有自己的規則（src/zen/genzen-trial.js）。
+ * 後端回非 2xx 時，丟出的錯誤訊息仍是「禪室服務回應 <狀態碼>」，另外帶 status 與後端 { error } 的文字（detail）。
  */
-export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch, timeoutMs = 30000, retries = 1, isDemo = false }) {
+export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch, timeoutMs = 30000, retries = 1, isDemo = false, validate = validMessages }) {
   const base = endpoint.replace(/\/chat$/, '');
 
+  async function failure(res) {
+    const error = new Error(`禪室服務回應 ${res.status}`);
+    error.status = res.status;
+    try {
+      const data = await res.json();
+      if (typeof data?.error === 'string' && data.error.trim()) error.detail = data.error.trim().slice(0, 200);
+    } catch {
+      /* 回應不是 JSON：只有狀態碼 */
+    }
+    return error;
+  }
+
   async function post(url, { masterId, messages }, signal) {
-    if (!validMessages(messages)) throw new Error('對談的格式不對，沒有送出');
+    if (!validate(messages)) throw new Error('對談的格式不對，沒有送出');
     const body = JSON.stringify({ masterId: masterId ?? null, messages: messages.map(({ role, content }) => ({ role, content })) });
     for (let attempt = 0; ; attempt += 1) {
       if (signal?.aborted) throw new Error('已取消');
@@ -81,7 +95,7 @@ export function createHttpEngine({ endpoint, fetchImpl = globalThis.fetch, timeo
       try {
         const res = await fetchImpl(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal });
         if (res.ok) return await res.json();
-        if (!(RETRY_STATUS.has(res.status) && attempt < retries)) throw new Error(`禪室服務回應 ${res.status}`);
+        if (!(RETRY_STATUS.has(res.status) && attempt < retries)) throw await failure(res);
       } catch (error) {
         if (signal?.aborted) throw new Error('已取消');
         if (/^禪室服務回應/.test(error.message)) throw error;

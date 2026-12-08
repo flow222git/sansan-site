@@ -719,6 +719,9 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 .zen__invite { margin: 0 0 var(--space-3); padding-left: 1rem; border-left: 1px solid var(--ink); color: var(--text-soft); letter-spacing: 0.1em; }
 .zen__consent { margin: 0; }
 .zen__consent .btn-row { margin-top: 0.6rem; }
+/* Gen Zen 對談試玩版（決策 E105）：告知的幾條與到上限的那一句 */
+.zen__trial-terms { margin: 0.4rem 0 0; padding-left: 1.2em; line-height: 1.9; }
+.zen__trial-full { color: var(--text-soft); }
 .zen__closing { max-width: 40rem; margin-top: var(--space-4); display: grid; gap: var(--space-3); justify-items: start; }
 .zen__closing-line { font-size: var(--step-2); line-height: 2; letter-spacing: 0.1em; color: var(--ink); max-width: 22em; }
 .zen__closing-line:focus { outline: none; }
