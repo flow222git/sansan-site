@@ -1,5 +1,5 @@
 {
-  "note": "館藏作品的館方影像。由 tools/import-artworks.mjs 產生，不手改。影像是館方提供的檔案，逐位元複製，沒有裁切、改色或重繪；顯示時不疊紙紋。",
+  "note": "館藏作品的影像。由 tools/import-artworks.mjs 產生，不手改。第一、二批是館方提供的檔案，逐位元複製；第三批是原圖縮小後的檔（modification 記明，原圖只留收據）。都沒有裁切、改色或重繪；顯示時不疊紙紋。",
   "version": 1,
   "assets": [
     {
@@ -243,6 +243,193 @@
         "x": 50,
         "y": 50
       }
+    },
+    {
+      "id": "asset-art-liang-kai-splashed-ink-immortal",
+      "node": "art-liang-kai-splashed-ink-immortal",
+      "category": "museum",
+      "file": "assets/artworks/art-liang-kai-splashed-ink-immortal.jpg",
+      "alt": "故宮《名畫琳瑯》冊的一個對開頁。右頁是梁楷《潑墨仙人》：大片濃淡潑墨成為仙人的身體與衣袍，只有頭臉用細筆勾出，五官擠在一起；上方有幾行題詩與印章。左頁滿是後人的題跋小字，左側邊緣有館方攝影時放的色票與比例尺。",
+      "author": "梁楷；影像：國立故宮博物院（CC0）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%A2%81%E6%A5%B7%E6%BD%91%E5%A2%A8%E4%BB%99%E4%BA%BA%EF%BC%88%E5%90%8D%E7%95%AB%E7%90%B3%E7%91%AF%E5%86%8A02%EF%BC%89.jpg",
+      "license": "CC0-1.0（國立故宮博物院 100 萬像素開放圖檔）",
+      "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 1048
+      },
+      "sha256": "0263e073cbd3104ec4fd0251a4c206d216a923c855acec6353bd4556ef58349b",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 1416×1060 to 1400×1048 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-sesshu-haboku-landscape-1495",
+      "node": "art-sesshu-haboku-landscape-1495",
+      "category": "museum",
+      "file": "assets/artworks/art-sesshu-haboku-landscape-1495.jpg",
+      "alt": "雪舟《破墨山水圖》館方影像。細長的直幅，上方大半是密密的題字與朱印；下方是淡墨遠山與濃墨潑出的近景，山腳有一間小屋和水邊的小舟。",
+      "author": "雪舟等楊；影像：ColBase（東京國立博物館）",
+      "source": "https://colbase.nich.go.jp/collection_items/tnm/A-282?locale=ja",
+      "license": "ColBase 利用規約（政府標準利用規約 2.0；相容 CC BY 4.0）",
+      "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/A-282）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 311,
+        "h": 1400
+      },
+      "sha256": "6429277f1d8916651990b9aa76552179e69297efa70c27848374a15c7d6b57e5",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 662×2979 to 311×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-liang-kai-shakyamuni",
+      "node": "art-liang-kai-shakyamuni",
+      "category": "museum",
+      "file": "assets/artworks/art-liang-kai-shakyamuni.jpg",
+      "alt": "梁楷《出山釋迦圖》館方影像。暗褐的絹上，左側一道斜出的山崖與枯樹枝；崖下站著一位瘦削、長鬚的僧人，身披紅衣，一手按在胸前，赤足站在雪坡上。",
+      "author": "梁楷；影像：ColBase（東京國立博物館）",
+      "source": "https://colbase.nich.go.jp/collection_items/tnm/TA-617?locale=ja",
+      "license": "ColBase 利用規約（政府標準利用規約 2.0；相容 CC BY 4.0）",
+      "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/TA-617）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 619,
+        "h": 1400
+      },
+      "sha256": "8a9576de64461cd0909ef610d839dc2ec99273c52e38a39ac6eae2e0ecee5569",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 1327×3000 to 619×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-yuanwu-certificate",
+      "node": "art-yuanwu-certificate",
+      "category": "museum",
+      "file": "assets/artworks/art-yuanwu-certificate.jpg",
+      "alt": "圜悟克勤《流れ圜悟》館方影像。褐色的紙上，二十多行行書由右往左寫滿整面，字有大有小，墨色濃淡不一，紙面有細碎的修補痕。",
+      "author": "圜悟克勤；影像：ColBase（東京國立博物館）",
+      "source": "https://colbase.nich.go.jp/collection_items/tnm/TB-1171?locale=ja",
+      "license": "ColBase 利用規約（政府標準利用規約 2.0；相容 CC BY 4.0）",
+      "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/TB-1171）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 1186
+      },
+      "sha256": "48656688c17d073598b617ce53171c60f6ad03505757c0b2263fa484b8b7a7de",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 3000×2542 to 1400×1186 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-ikkyu-portrait",
+      "node": "art-ikkyu-portrait",
+      "category": "museum",
+      "file": "assets/artworks/art-ikkyu-portrait.jpg",
+      "alt": "《一休和尚像》館方影像。上半是七行草書題字，左下一方紅印；下半是一位老僧的胸像：頭髮短而蓬亂，滿臉皺紋與鬍渣，眼睛斜看向畫外，身穿褐色僧衣。",
+      "author": "畫者的著錄不一；贊：没倫紹等（墨齋）；影像：ColBase（東京國立博物館）",
+      "source": "https://colbase.nich.go.jp/collection_items/tnm/A-10137?locale=ja",
+      "license": "ColBase 利用規約（政府標準利用規約 2.0；相容 CC BY 4.0）",
+      "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/A-10137）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 834,
+        "h": 1400
+      },
+      "sha256": "777576531ab6808e8e51d0a04d2a3b5e14212fb55d0612d43c424a3f44ce26f4",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 1787×3000 to 834×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-josetsu-hyonen",
+      "node": "art-josetsu-hyonen",
+      "category": "museum",
+      "file": "assets/artworks/art-josetsu-hyonen.jpg",
+      "alt": "如拙《瓢鮎圖》的舊圖錄圖版。上半是滿滿的方格題詩，有許多朱印；下半是淡墨的遠山與水邊，一個人站在岸上，雙手捧著葫蘆，看著水中游動的一條鯰魚，左邊有幾株竹子。",
+      "author": "如拙；影像：Japanese Old Fine Paintings（審美書院，1941 年）圖版；經 Wikimedia Commons 取得",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/203339",
+      "license": "公眾領域：作品本身早已過保護期；照片於 1957 年以前在日本發表，依日本舊著作權法的照片保護期已消滅（Commons：PD-Japan-oldphoto）",
+      "credit": "Japanese Old Fine Paintings（審美書院，1941 年）圖版；經 Wikimedia Commons 取得",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 958,
+        "h": 1400
+      },
+      "sha256": "147040a62f4edb79da920a3b0c2ff7c20d9eac77ac56671eef484a7be1799667",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "imageLabel": "舊圖錄圖版",
+      "modification": "resized from 2434×3556 to 958×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-inaba-tenmoku",
+      "node": "art-inaba-tenmoku",
+      "category": "museum",
+      "file": "assets/artworks/art-inaba-tenmoku.jpg",
+      "alt": "曜變天目茶碗（稻葉天目）的舊圖錄圖版，從正上方往碗裡看。深黑的碗底與碗壁上，散布著一群群褐色的圓斑，斑點四周泛著藍綠色的光暈。",
+      "author": "作者不詳（官方登錄未列）；影像：《世界陶磁全集》第 10 卷（座右寶刊行會，1955 年）圖版；經 Wikimedia Commons 取得",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/203619",
+      "license": "公眾領域：作品本身早已過保護期；照片於 1957 年以前在日本發表，依日本舊著作權法的照片保護期已消滅（Commons：PD-Japan-oldphoto）",
+      "credit": "《世界陶磁全集》第 10 卷（座右寶刊行會，1955 年）圖版；經 Wikimedia Commons 取得",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1360,
+        "h": 1400
+      },
+      "sha256": "b9b9ee0f92ea16e8b182a6459124d1e9f239be9f7f8e8eb62e3ccd1c6ad758d1",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "imageLabel": "舊圖錄圖版",
+      "modification": "resized from 1388×1429 to 1360×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-kizaemon-ido",
+      "node": "art-kizaemon-ido",
+      "category": "museum",
+      "file": "assets/artworks/art-kizaemon-ido.jpg",
+      "alt": "井戶茶碗「喜左衛門」的舊圖錄圖版，從側面看。碗身是帶灰粉的枇杷色，表面有細密的開片與褐色斑點，碗口有一道裂痕；圈足較高，足邊的釉縮成一顆顆白色的釉珠。",
+      "author": "作者不詳（官方登錄未列）；影像：Portfolio of National Treasures 第 1 輯（文化財協會，1952 年）圖版；經 Wikimedia Commons 取得",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/148398",
+      "license": "公眾領域：作品本身早已過保護期；照片於 1957 年以前在日本發表，依日本舊著作權法的照片保護期已消滅（Commons：PD-Japan-oldphoto）",
+      "credit": "Portfolio of National Treasures 第 1 輯（文化財協會，1952 年）圖版；經 Wikimedia Commons 取得",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 972
+      },
+      "sha256": "a869074f823958bf4952dc99c53741bcc2118a412cdadaac93a02b347fdc4a67",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "imageLabel": "舊圖錄圖版",
+      "modification": "resized from 2127×1476 to 1400×972 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
     }
   ]
 }

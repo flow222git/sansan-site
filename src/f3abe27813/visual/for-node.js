@@ -58,7 +58,7 @@ export function visualForNode({ registry, nodeMap }, entry, { dedicatedOnly = fa
   // 「暫用」「審查中」的字樣依決策 E74 收起來了；placeholder 仍然回傳，資料沒有變。
   const alt = isMotifArt ? `${MOTIFS[motif].label}（示意圖）` : described;
   const museum = isMuseum(asset);
-  const label = museum ? '館方影像' : site && !isMotifArt ? '策展示意・不是實景' : null;
+  const label = museum ? asset.imageLabel ?? '館方影像' : site && !isMotifArt ? '策展示意・不是實景' : null;
   return { asset, picture, alt, placeholder, motif, seed, site, museum, label };
 }
 

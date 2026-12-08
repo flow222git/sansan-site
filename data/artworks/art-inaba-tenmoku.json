@@ -11,12 +11,12 @@
   "original": null,
   "sources": [
     {
-      "work": "靜嘉堂（連結為文化廳「文化遺產線上」） 官方頁面：曜変天目茶碗",
+      "work": "文化廳「文化遺產線上」國寶登錄：曜変天目茶碗",
       "edition": null,
       "locator": null,
       "url": "https://online.bunka.go.jp/db/heritages/detail/203619",
       "checkedAt": "2026-12-08",
-      "verificationScope": "official_page_record_only",
+      "verificationScope": "museum_record_and_image_rights_only",
       "citationType": "paraphrase"
     }
   ],
@@ -25,11 +25,13 @@
     "medium": "",
     "deep": ""
   },
-  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
   "interpretations": [],
   "inquiry": "黑的碗裡有光，光是從哪裡來的？",
   "relations": [],
-  "assets": [],
+  "assets": [
+    "asset-art-inaba-tenmoku"
+  ],
   "reviewStatus": "draft",
   "provenance": [
     "claude-draft"
@@ -37,7 +39,6 @@
   "artwork": {
     "kind": "object",
     "order": 18,
-    "linkOnly": true,
     "artist": "作者不詳（官方登錄未列）",
     "artistOfficial": null,
     "date": "南宋",
@@ -45,13 +46,14 @@
     "titleOfficial": "曜変天目茶碗",
     "institution": "靜嘉堂（連結為文化廳「文化遺產線上」）",
     "objectNumber": null,
-    "designation": "國寶",
     "url": "https://online.bunka.go.jp/db/heritages/detail/203619",
-    "credit": null,
-    "license": null,
-    "licenseUrl": null,
-    "policyUrl": null,
+    "credit": "《世界陶磁全集》第 10 卷（座右寶刊行會，1955 年）圖版；經 Wikimedia Commons 取得",
+    "license": "公眾領域（日本 1957 年以前發表的照片）",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-Japan-oldphoto",
+    "policyUrl": "https://commons.wikimedia.org/wiki/File:Y%C5%8Dhen_Tenmoku_(Seikad%C5%8D_Bunko_Art_Museum).jpg",
     "display": null,
-    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+    "imageNote": "1955 年《世界陶磁全集》的圖版，經 Wikimedia Commons 取得。印刷品的顏色和實物會有差距，曜變的光在照片裡也看不全。",
+    "designation": "國寶",
+    "policyLabel": "Commons 說明頁"
   }
 }

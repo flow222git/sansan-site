@@ -220,16 +220,16 @@ export function validateAccounts(accounts, where, errors) {
 export function validateArtwork(a, where, errors) {
   if (a == null || typeof a !== 'object') return errors.push(`${where}: 館藏作品節點需要 artwork 欄位`);
   if (!ARTWORK_KINDS[a.kind]) errors.push(`${where}: artwork.kind 不合法 ${a.kind}`);
-  // 著錄要追得回去：作者、年代、媒材、典藏單位、館藏編號、館方頁面、credit 都必填。
+  // 著錄要追得回去：作者、年代、媒材、典藏單位、館方頁面、credit 都必填。館藏編號有就寫；寺院收藏的國寶，官方登錄常沒有編號，留空。
   // 只放連結的（linkOnly）沒有圖，也就沒有影像授權與 credit；館藏編號官方頁面沒寫就留空。為什麼不放圖寫在 imageNote。
   if (a.linkOnly != null && a.linkOnly !== true) errors.push(`${where}: artwork.linkOnly 只能是 true 或不寫`);
   const linkOnly = a.linkOnly === true;
-  for (const key of linkOnly ? ['artist', 'date', 'medium', 'institution', 'imageNote'] : ['artist', 'date', 'medium', 'institution', 'objectNumber', 'credit', 'license']) {
+  for (const key of linkOnly ? ['artist', 'date', 'medium', 'institution', 'imageNote'] : ['artist', 'date', 'medium', 'institution', 'credit', 'license']) {
     if (!isText(a[key])) errors.push(`${where}: artwork 缺少 ${key}`);
   }
   for (const key of linkOnly ? ['url'] : ['url', 'licenseUrl', 'policyUrl']) if (!isHttpUrl(a[key])) errors.push(`${where}: artwork.${key} 需為網址`);
   if (linkOnly && [a.license, a.licenseUrl, a.policyUrl, a.credit].some((v) => v != null)) errors.push(`${where}: 只放連結的作品不能有影像授權欄位`);
-  for (const key of ['artistOfficial', 'titleOfficial', 'imageNote', 'objectNumber', 'designation']) if (!optionalText(a[key])) errors.push(`${where}: artwork.${key} 需為文字或 null`);
+  for (const key of ['artistOfficial', 'titleOfficial', 'imageNote', 'objectNumber', 'designation', 'policyLabel']) if (!optionalText(a[key])) errors.push(`${where}: artwork.${key} 需為文字或 null`);
   if (a.order != null && !Number.isInteger(a.order)) errors.push(`${where}: artwork.order 需為整數`);
   // 展出狀態會變：有寫就必須帶查核日期。
   if (a.display != null && !(DISPLAY_STATUS[a.display.status] && isDate(a.display.checkedAt))) errors.push(`${where}: artwork.display 需有合法的 status 與查核日期`);

@@ -11,12 +11,12 @@
   "original": null,
   "sources": [
     {
-      "work": "京都大德寺孤篷庵（連結為文化廳「文化遺產線上」） 官方頁面：井戸茶碗〈銘喜左衛門／〉",
+      "work": "文化廳「文化遺產線上」國寶登錄：井戸茶碗〈銘喜左衛門／〉",
       "edition": null,
       "locator": null,
       "url": "https://online.bunka.go.jp/db/heritages/detail/148398",
       "checkedAt": "2026-12-08",
-      "verificationScope": "official_page_record_only",
+      "verificationScope": "museum_record_and_image_rights_only",
       "citationType": "paraphrase"
     }
   ],
@@ -25,11 +25,13 @@
     "medium": "",
     "deep": ""
   },
-  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
   "interpretations": [],
   "inquiry": "一只碗被叫作名品以前，它是什麼？",
   "relations": [],
-  "assets": [],
+  "assets": [
+    "asset-art-kizaemon-ido"
+  ],
   "reviewStatus": "draft",
   "provenance": [
     "claude-draft"
@@ -37,7 +39,6 @@
   "artwork": {
     "kind": "object",
     "order": 19,
-    "linkOnly": true,
     "artist": "作者不詳（官方登錄未列）",
     "artistOfficial": null,
     "date": "朝鮮時代（官方登錄寫「李朝」）",
@@ -45,13 +46,14 @@
     "titleOfficial": "井戸茶碗〈銘喜左衛門／〉",
     "institution": "京都大德寺孤篷庵（連結為文化廳「文化遺產線上」）",
     "objectNumber": null,
-    "designation": "國寶",
     "url": "https://online.bunka.go.jp/db/heritages/detail/148398",
-    "credit": null,
-    "license": null,
-    "licenseUrl": null,
-    "policyUrl": null,
+    "credit": "Portfolio of National Treasures 第 1 輯（文化財協會，1952 年）圖版；經 Wikimedia Commons 取得",
+    "license": "公眾領域（日本 1957 年以前發表的照片）",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-Japan-oldphoto",
+    "policyUrl": "https://commons.wikimedia.org/wiki/File:Ido_chawan_Kizaemon.jpg",
     "display": null,
-    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+    "imageNote": "1952 年國寶圖錄的彩色圖版，經 Wikimedia Commons 取得（Commons 上的是書頁翻拍），參參縮小了尺寸。",
+    "designation": "國寶",
+    "policyLabel": "Commons 說明頁"
   }
 }

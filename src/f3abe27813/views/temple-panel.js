@@ -100,7 +100,7 @@ export function artworkFacts(node) {
       row('指定', a.designation),
       row(a.linkOnly ? '官方頁面' : '館方頁面', ext(a.url, a.titleOfficial ?? '在官方網站看')),
       // 只放連結的：影像沒有開放授權，參參不放圖，也不仿作。
-      row('影像', a.linkOnly ? ['參參不放圖：', a.imageNote, '要看作品，請到官方頁面。'] : [ext(a.licenseUrl, a.license), '，依', ext(a.policyUrl, '館方開放取用政策'), '。', a.imageNote]),
+      row('影像', a.linkOnly ? ['參參不放圖：', a.imageNote, '要看作品，請到官方頁面。'] : [ext(a.licenseUrl, a.license), '，依', ext(a.policyUrl, a.policyLabel ?? '館方開放取用政策'), '。', a.imageNote]),
       row('Credit', a.credit),
     ),
     h(

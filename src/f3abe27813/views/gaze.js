@@ -68,7 +68,7 @@ export async function gaze(ctx, route) {
                     artFrame(w.visual, h('img', { src: w.visual.asset.source.path, alt: '', ...artSize(w.visual, { w: 300, h: 200 }), loading: 'lazy', decoding: 'async' })),
                     h('span', { class: 'gaze__list-title' }, w.node.title),
                   ),
-                  h('span', { class: 'small muted' }, `${w.label}${w.visual.site ? '・策展示意' : w.visual.museum ? '・館方影像' : ''}`),
+                  h('span', { class: 'small muted' }, `${w.label}${w.visual.site ? '・策展示意' : w.visual.museum ? `・${w.visual.label}` : ''}`),
                 ),
               ),
             ),

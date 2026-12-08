@@ -11,12 +11,12 @@
   "original": null,
   "sources": [
     {
-      "work": "國立故宮博物院（臺北） 官方頁面：名畫琳瑯　冊　宋梁楷潑墨仙人",
+      "work": "國立故宮博物院典藏資料檢索：名畫琳瑯　冊　宋梁楷潑墨仙人（故畫001292N000000002）",
       "edition": null,
       "locator": "故畫001292N000000002",
       "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14658?dep=P",
       "checkedAt": "2026-12-08",
-      "verificationScope": "official_page_record_only",
+      "verificationScope": "museum_record_and_image_rights_only",
       "citationType": "paraphrase"
     }
   ],
@@ -25,33 +25,34 @@
     "medium": "",
     "deep": ""
   },
-  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
   "interpretations": [],
   "inquiry": "筆這麼少，你覺得他少了什麼？",
   "relations": [],
-  "assets": [],
+  "assets": [
+    "asset-art-liang-kai-splashed-ink-immortal"
+  ],
   "reviewStatus": "draft",
   "provenance": [
     "claude-draft"
   ],
   "artwork": {
     "kind": "painting",
-    "order": 15,
-    "linkOnly": true,
+    "order": 12,
     "artist": "梁楷",
-    "artistOfficial": null,
+    "artistOfficial": "梁楷",
     "date": "南宋",
     "medium": "紙本，冊頁（收在《名畫琳瑯》冊）",
     "titleOfficial": "名畫琳瑯　冊　宋梁楷潑墨仙人",
     "institution": "國立故宮博物院（臺北）",
     "objectNumber": "故畫001292N000000002",
-    "designation": null,
     "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14658?dep=P",
-    "credit": null,
-    "license": null,
-    "licenseUrl": null,
-    "policyUrl": null,
+    "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
     "display": null,
-    "imageNote": "故宮有開放授權的版本（低解析 CC0、中解析 CC BY 4.0），這一輪還沒有取用檔案，先只放連結。"
+    "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。圖是整個對開頁：右頁是畫，左頁是後人的題跋；色票與比例尺是館方攝影時放的，照原樣保留。",
+    "policyLabel": "故宮開放圖檔"
   }
 }

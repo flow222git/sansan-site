@@ -2,7 +2,7 @@
   "id": "art-liang-kai-shakyamuni",
   "type": "artwork",
   "title": "出山釋迦圖",
-  "summary": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，衣服垂著，手攏在袖裡。梁楷畫。官方頁面把它和兩幅雪景山水圖放在一起，三幅合為一件國寶；館藏編號頁面沒有分開寫，這裡不錄。",
+  "summary": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，紅衣垂著，一手按在胸前。身後是斜出的山崖和枯樹。梁楷畫。官方把它和兩幅雪景山水圖合為一件國寶；ColBase 把出山釋迦圖單獨著錄為 TA-617。",
   "era": "南宋",
   "attribution": null,
   "facets": [
@@ -11,47 +11,49 @@
   "original": null,
   "sources": [
     {
-      "work": "東京國立博物館 官方頁面：出山釈迦図・雪景山水図",
+      "work": "ColBase（國立文化財機構）館藏著錄：出山釈迦図（TA-617）",
       "edition": null,
-      "locator": null,
-      "url": "https://emuseum.nich.go.jp/detail?langId=ja&webView=0&content_base_id=100217&content_part_id=0&content_pict_id=0",
+      "locator": "TA-617",
+      "url": "https://colbase.nich.go.jp/collection_items/tnm/TA-617?locale=ja",
       "checkedAt": "2026-12-08",
-      "verificationScope": "official_page_record_only",
+      "verificationScope": "museum_record_and_image_rights_only",
       "citationType": "paraphrase"
     }
   ],
   "reading": {
-    "short": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，衣服垂著，手攏在袖裡。梁楷畫。官方頁面把它和兩幅雪景山水圖放在一起，三幅合為一件國寶；館藏編號頁面沒有分開寫，這裡不錄。",
+    "short": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，紅衣垂著，一手按在胸前。身後是斜出的山崖和枯樹。梁楷畫。官方把它和兩幅雪景山水圖合為一件國寶；ColBase 把出山釋迦圖單獨著錄為 TA-617。",
     "medium": "",
     "deep": ""
   },
-  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
   "interpretations": [],
   "inquiry": "他是悟了才出山，還是出山以後才悟？",
   "relations": [],
-  "assets": [],
+  "assets": [
+    "asset-art-liang-kai-shakyamuni"
+  ],
   "reviewStatus": "draft",
   "provenance": [
     "claude-draft"
   ],
   "artwork": {
     "kind": "painting",
-    "order": 21,
-    "linkOnly": true,
+    "order": 14,
     "artist": "梁楷",
-    "artistOfficial": null,
+    "artistOfficial": "梁楷筆",
     "date": "南宋",
     "medium": "絹本墨畫淡彩",
-    "titleOfficial": "出山釈迦図・雪景山水図",
+    "titleOfficial": "出山釈迦図",
     "institution": "東京國立博物館",
-    "objectNumber": null,
-    "designation": "國寶（和兩幅雪景山水圖合為一件）",
-    "url": "https://emuseum.nich.go.jp/detail?langId=ja&webView=0&content_base_id=100217&content_part_id=0&content_pict_id=0",
-    "credit": null,
-    "license": null,
-    "licenseUrl": null,
-    "policyUrl": null,
+    "objectNumber": "TA-617",
+    "url": "https://colbase.nich.go.jp/collection_items/tnm/TA-617?locale=ja",
+    "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/TA-617）；參參縮小尺寸",
+    "license": "CC BY 4.0 相容",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "policyUrl": "https://colbase.nich.go.jp/pages/term?locale=ja",
     "display": null,
-    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+    "imageNote": "ColBase 的影像，只有畫心（不含裝裱），參參縮小了尺寸（原圖 1327 × 3000）。",
+    "designation": "國寶（和兩幅雪景山水圖合為一件）",
+    "policyLabel": "ColBase 利用規約"
   }
 }

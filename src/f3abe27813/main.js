@@ -89,7 +89,7 @@ const ctx = {
 };
 
 const VIEWS = { koans: koanWorks, home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, action, breath, breathe: breath, works: hut, start, rest };
-// 遇（隨意相遇、卡片、賞畫）收在「參」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
+// 遇（隨意相遇、卡片、賞畫）收在「念」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
 const NAV = { koans: 'paths', wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
 let firstRender = true;
 // 卡片與賞畫亮哪一格跟著來路走（src/views/origin.js）；其他頁照上面的表。

@@ -1,7 +1,7 @@
 // 來路（點點 2026-12-07 回覆，Issue #15）：卡片與賞畫要記得是從哪裡進來的，主導覽亮哪一格跟著來路走。
-// - 從「訪」進來：網址帶 from=visit，亮「訪」。
-// - 從展覽或禪徑進來：網址帶 path，維持「參」。
-// - 沒有來路（直接開連結）：寺院、庭園、館藏預設「訪」，其他（公案、詩、概念…）維持「參」。
+// - 從「場」進來：網址帶 from=visit，亮「場」。
+// - 從展覽或禪徑進來：網址帶 path，維持「念」。
+// - 沒有來路（直接開連結）：寺院、庭園、館藏預設「場」，其他（公案、詩、概念…）維持「念」。
 // 卡片與賞畫互跳時把來路帶著走。同一張卡只有一個 ID，不因來路分成兩張。
 // 網址裡只有固定的字（from=visit）或展覽的固定 ID，沒有訪客輸入的東西。
 const VISIT_TYPES = new Set(['temple', 'garden', 'artwork']);
@@ -13,12 +13,12 @@ export function carry(query) {
   return undefined;
 }
 
-/** 這張卡（或這幅畫）的頁面，主導覽亮哪一格：'temples'（訪）或 'paths'（參）。 */
+/** 這張卡（或這幅畫）的頁面，主導覽亮哪一格：'temples'（場）或 'paths'（念）。 */
 export function cardNav(query, node) {
   if (query?.from === 'visit') return 'temples';
   if (query?.path) return 'paths';
   return VISIT_TYPES.has(node?.type) ? 'temples' : 'paths';
 }
 
-/** 從訪頁連出去的卡片連結都帶這個。 */
+/** 從場頁連出去的卡片連結都帶這個。 */
 export const FROM_VISIT = { from: 'visit' };

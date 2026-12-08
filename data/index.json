@@ -1182,17 +1182,15 @@
       "id": "art-ikkyu-portrait",
       "type": "artwork",
       "title": "一休和尚像",
-      "summary": "一休宗純的肖像。鬍子沒刮，眼睛斜看，不像一般莊嚴的高僧像。e國寶只寫贊者是没倫紹等（也就是墨齋）；文化廳的資料則說是墨齋所畫。兩邊寫的不一樣，這裡照錄，不替它定。",
+      "summary": "一休宗純的肖像。頭髮蓬亂，鬍子沒刮，眼睛斜看，不像一般莊嚴的高僧像。館方說這原本可能是畫正式肖像前的底稿，所以畫得很直。上方的字是弟子墨齋抄下的一休自贊。ColBase 只寫贊者是没倫紹等（墨齋）；文化廳的資料則說畫也是墨齋所畫。兩邊寫的不一樣，這裡照錄，不替它定。",
       "reviewStatus": "draft",
       "file": "artworks/art-ikkyu-portrait.json",
       "artwork": {
         "kind": "painting",
-        "order": 23,
+        "order": 16,
         "artist": "畫者的著錄不一；贊：没倫紹等（墨齋）",
         "date": "室町時代，15 世紀",
-        "medium": "紙本墨畫淡彩",
-        "linkOnly": true,
-        "institution": "東京國立博物館"
+        "medium": "紙本墨畫淡彩"
       }
     },
     {
@@ -1207,9 +1205,7 @@
         "order": 18,
         "artist": "作者不詳（官方登錄未列）",
         "date": "南宋",
-        "medium": "茶碗 1 口",
-        "linkOnly": true,
-        "institution": "靜嘉堂（連結為文化廳「文化遺產線上」）"
+        "medium": "茶碗 1 口"
       }
     },
     {
@@ -1224,9 +1220,7 @@
         "order": 17,
         "artist": "如拙",
         "date": "室町時代",
-        "medium": "紙本墨畫淡彩",
-        "linkOnly": true,
-        "institution": "妙心寺退藏院（連結為文化廳「文化遺產線上」）"
+        "medium": "紙本墨畫淡彩"
       }
     },
     {
@@ -1256,26 +1250,22 @@
         "order": 19,
         "artist": "作者不詳（官方登錄未列）",
         "date": "朝鮮時代（官方登錄寫「李朝」）",
-        "medium": "茶碗 1 口",
-        "linkOnly": true,
-        "institution": "京都大德寺孤篷庵（連結為文化廳「文化遺產線上」）"
+        "medium": "茶碗 1 口"
       }
     },
     {
       "id": "art-liang-kai-shakyamuni",
       "type": "artwork",
       "title": "出山釋迦圖",
-      "summary": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，衣服垂著，手攏在袖裡。梁楷畫。官方頁面把它和兩幅雪景山水圖放在一起，三幅合為一件國寶；館藏編號頁面沒有分開寫，這裡不錄。",
+      "summary": "釋迦在山中修行多年，走出山來的樣子：很瘦，鬍鬚長，紅衣垂著，一手按在胸前。身後是斜出的山崖和枯樹。梁楷畫。官方把它和兩幅雪景山水圖合為一件國寶；ColBase 把出山釋迦圖單獨著錄為 TA-617。",
       "reviewStatus": "draft",
       "file": "artworks/art-liang-kai-shakyamuni.json",
       "artwork": {
         "kind": "painting",
-        "order": 21,
+        "order": 14,
         "artist": "梁楷",
         "date": "南宋",
-        "medium": "絹本墨畫淡彩",
-        "linkOnly": true,
-        "institution": "東京國立博物館"
+        "medium": "絹本墨畫淡彩"
       }
     },
     {
@@ -1287,12 +1277,10 @@
       "file": "artworks/art-liang-kai-splashed-ink-immortal.json",
       "artwork": {
         "kind": "painting",
-        "order": 15,
+        "order": 12,
         "artist": "梁楷",
         "date": "南宋",
-        "medium": "紙本，冊頁（收在《名畫琳瑯》冊）",
-        "linkOnly": true,
-        "institution": "國立故宮博物院（臺北）"
+        "medium": "紙本，冊頁（收在《名畫琳瑯》冊）"
       }
     },
     {
@@ -1304,7 +1292,7 @@
       "file": "artworks/art-muqi-chestnuts.json",
       "artwork": {
         "kind": "painting",
-        "order": 13,
+        "order": 21,
         "artist": "傳牧谿",
         "date": "南宋",
         "medium": "紙本墨畫",
@@ -1321,7 +1309,7 @@
       "file": "artworks/art-muqi-six-persimmons.json",
       "artwork": {
         "kind": "painting",
-        "order": 12,
+        "order": 20,
         "artist": "傳牧谿",
         "date": "南宋",
         "medium": "紙本墨畫",
@@ -1408,17 +1396,15 @@
       "id": "art-sesshu-haboku-landscape-1495",
       "type": "artwork",
       "title": "破墨山水圖",
-      "summary": "雪舟 1495 年的作品。墨一層一層潑上去、破開來，就成了山、樹和水邊的人家。e國寶的日文著錄記上方有雪舟的自序與月翁周鏡等六位禪僧的贊。",
+      "summary": "雪舟 76 歲的作品，1495 年。墨一層一層潑上去、破開來，就成了山、樹和水邊的人家。上方的題字很長：最下一段是雪舟的自序，寫這幅是應弟子宗淵所求而畫；再上面是月翁周鏡等六位禪僧的詩。",
       "reviewStatus": "draft",
       "file": "artworks/art-sesshu-haboku-landscape-1495.json",
       "artwork": {
         "kind": "painting",
-        "order": 14,
+        "order": 13,
         "artist": "雪舟等楊",
         "date": "1495 年（室町時代・明應 4 年）",
-        "medium": "紙本墨畫掛軸",
-        "linkOnly": true,
-        "institution": "東京國立博物館"
+        "medium": "紙本墨畫掛軸"
       }
     },
     {
@@ -1430,7 +1416,7 @@
       "file": "artworks/art-sesshu-huike.json",
       "artwork": {
         "kind": "painting",
-        "order": 16,
+        "order": 22,
         "artist": "雪舟",
         "date": "1496 年（室町時代）",
         "medium": "紙本墨畫淡彩",
@@ -1462,7 +1448,7 @@
       "file": "artworks/art-wuzhun-portrait.json",
       "artwork": {
         "kind": "painting",
-        "order": 22,
+        "order": 23,
         "artist": "作者不詳（官方登錄未列）",
         "date": "1238 年（南宋）",
         "medium": "絹本著色",
@@ -1489,17 +1475,15 @@
       "id": "art-yuanwu-certificate",
       "type": "artwork",
       "title": "圜悟克勤墨蹟（流れ圜悟）",
-      "summary": "《碧巖錄》的圜悟克勤寫給弟子的印可狀，就是證明弟子已經得法的一紙文書。傳說它裝在桐筒裡，漂流到薩摩的海邊被人撿到，所以叫「流れ圜悟」（漂流來的圜悟）。這是傳說。",
+      "summary": "《碧巖錄》的圜悟克勤 1124 年寫給弟子虎丘紹隆的印可狀，就是證明弟子已經得法的一紙文書。館方說這是前半部：後來被切成兩段，後半傳在伊達家。傳說它裝在桐筒裡，漂流到薩摩的海邊被人撿到，所以叫「流れ圜悟」（漂流來的圜悟）。這是傳說。",
       "reviewStatus": "draft",
       "file": "artworks/art-yuanwu-certificate.json",
       "artwork": {
         "kind": "calligraphy",
-        "order": 20,
+        "order": 15,
         "artist": "圜悟克勤",
         "date": "1124 年（北宋・宣和 6 年）",
-        "medium": "紙本墨書",
-        "linkOnly": true,
-        "institution": "東京國立博物館"
+        "medium": "紙本墨書"
       }
     }
   ],

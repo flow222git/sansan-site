@@ -43,8 +43,8 @@ export async function paths(ctx) {
   const themes = tagCounts(works)[0]?.tags ?? [];
   return view(
     'paths',
-    '參',
-    h('h1', { class: 'page-title' }, '參'),
+    '念',
+    h('h1', { class: 'page-title' }, '念'),
     // 畫與故事（決策 E98）：入口在最上面，主題標籤直接可以點，點了進去就是那個主題的幾幅
     h(
       'nav',

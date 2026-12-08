@@ -1,4 +1,4 @@
-// 訪：寺院與建築、庭園、書畫與器物在同一頁（訪第一批，Issue #15；點點 2026-12-07 的整合稿）。
+// 場：寺院與建築、庭園、書畫與器物在同一頁（訪第一批，Issue #15；點點 2026-12-07 的整合稿）。
 // 頁面前段先讓三種內容都看得到：寺院與庭園各引三座、書畫與器物三件全列；完整的寺院清單與枯山水在後面，一座都沒有少。
 // 舊網址 #/temples/gardens 仍然可用：同一頁，焦點落在「枯山水」那一段。#/temples/list、#/temples/works 落在寺院清單與書畫器物。
 // 還沒有的內容（展覽、活動）不放空的入口。
@@ -253,8 +253,8 @@ export async function temples(ctx, route) {
   );
   const page = view(
     'temples',
-    atGardens ? '枯山水・訪' : route.params.tab === 'works' ? '書畫與器物・訪' : '訪',
-    h('h1', { class: 'page-title' }, '訪'),
+    atGardens ? '枯山水・場' : route.params.tab === 'works' ? '書畫與器物・場' : '場',
+    h('h1', { class: 'page-title' }, '場'),
     h('p', { class: 'lede' }, '沿著寺院、庭園、書畫與器物，慢慢走近禪。'),
     jump,
     await front(ctx, { at: route.params.tab === 'works' ? 'works' : null }),

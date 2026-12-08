@@ -56,6 +56,8 @@ export function normalizeAsset(raw, defaults = {}) {
     // 館藏影像才有：原圖的寬高（照比例顯示用）與館方要求保留的 credit。
     ...(Number.isInteger(a.size?.w) && Number.isInteger(a.size?.h) && a.size.w > 0 && a.size.h > 0 && { size: { w: a.size.w, h: a.size.h } }),
     ...(typeof a.credit === 'string' && a.credit.trim() && { credit: a.credit.trim() }),
+    // 不是館方拍的（舊圖錄的圖版）：畫面上不叫「館方影像」。只認這一種寫法。
+    ...(a.category === 'museum' && a.imageLabel === '舊圖錄圖版' && { imageLabel: a.imageLabel }),
   };
 }
 
