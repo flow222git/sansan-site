@@ -141,10 +141,16 @@ async function render() {
     if (y) requestAnimationFrame(() => window.scrollTo(0, y));
     // 讓鍵盤與螢幕報讀使用者落在新內容；畫面可以用 data-return-focus 指定回來時該落在哪個控制項。
     const target = node.querySelector('[data-return-focus]');
-    if (target) target.focus({ preventScroll: Boolean(y) });
-    // 直接開某一段的網址：把那一段的標題放到畫面上緣
-    if (firstRender && target) target.scrollIntoView();
-    else main.focus({ preventScroll: true });
+    if (target) {
+      target.focus({ preventScroll: true });
+      // 要落在某一段（例如「看全部 31 座寺院」連到同一頁下方的清單）：自己把那一段捲到畫面上緣。
+      // 不能靠 focus() 順便捲：iPhone 的 Safari 對標題這類元素 focus 時不捲動，畫面會停在原地，看起來像點了沒反應。
+      // 回到上一頁（有記住的捲動位置 y）時不捲，留在原來的位置。
+      if (!y) {
+        const r = target.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) target.scrollIntoView();
+      }
+    } else main.focus({ preventScroll: true });
   }
   firstRender = false;
 }

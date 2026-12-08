@@ -17,6 +17,8 @@ export const SCENES = {
   moon: { label: '月', alt: '白月浮在微微缺刻的暗色夜幕，近處有擦過岸邊的水光', visual: 'moon', motif: 'moon' },
   tea: { label: '茶', alt: '厚沿粗陶碗偏坐在桌影中，碗腹有刀痕，熱氣斷續上升', visual: 'tea', motif: null },
   window: { label: '窗', alt: '暗牆的一扇略偏心圓窗，枝影從窗緣橫過', visual: 'window', motif: 'circle' },
+  // 賽門 2026-12-08：「幫我做一個山在有無間」
+  mountain: { label: '山在有無間', alt: '山的稜線，雲氣從山腰橫過', visual: 'mountain', motif: 'mountain' },
 };
 export const SCENE_IDS = Object.keys(SCENES);
 export const DEFAULT_SCENE = 'stone';
