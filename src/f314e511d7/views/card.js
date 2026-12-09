@@ -246,7 +246,7 @@ export async function card(ctx, route) {
   );
 }
 
-// 與生活（決策 E111）：參參的當代詮釋與一個做不做都可以的小動作；標明是策展提案。
+// 與生活（決策 E112）：參參的當代詮釋與一個做不做都可以的小動作；標明是策展提案。
 function lifeBlock(life) {
   const theme = life && ARTWORK_LIFE_THEMES[life.theme];
   if (!theme) return null;

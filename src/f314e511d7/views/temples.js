@@ -250,7 +250,7 @@ function worksBody(works, linked, visuals) {
     .filter(Boolean);
   const linkedSection = linked.length ? section('名品，只附官方連結', linked, (w) => (w.artwork.trace ? ownArt(visuals, w) : null)) : null;
 
-  // 篩選兩排：主題（畫了什麼）與生活（E111，跟生活有什麼關係）。一次只選一個，再點一次或按「看全部」回到全部。
+  // 篩選兩排：主題（畫了什麼）與生活（E112，跟生活有什麼關係）。一次只選一個，再點一次或按「看全部」回到全部。
   const tagCounts = new Map();
   for (const w of works) for (const t of w.artwork.tags ?? []) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
   const lifeCounts = new Map();

@@ -86,7 +86,7 @@ export const ARTWORK_KINDS = { painting: '繪畫', calligraphy: '書法', object
 /** 文物的主題標籤（篩選用）。只用這一組，不臨時自創，免得標籤越長越亂。 */
 export const ARTWORK_TAGS = ['祖師', '達磨', '布袋', '寒山拾得', '十牛', '圓相', '公案', '山水', '花鳥', '墨蹟', '茶', '坐禪', '羅漢', '觀音', '黃檗', '五山', '宋元禪畫'];
 /**
- * 文物與生活的七個方向（決策 E111，研究底稿：點點〈108 件文物生命策展盤點〉2026-12-09）。
+ * 文物與生活的七個方向（決策 E112，研究底稿：點點〈108 件文物生命策展盤點〉2026-12-09）。
  * 是參參的當代策展提案，不是宗門的分類；每件只掛一個主方向，用來篩選。名字之後可以改，id 不改。
  */
 export const ARTWORK_LIFE_THEMES = {
@@ -256,7 +256,7 @@ export function validateArtwork(a, where, errors) {
     if (!linkOnly) errors.push(`${where}: 只有只放連結的作品可以有臨摹`);
     if (!isText(a.trace?.asset) || !isText(a.trace?.note)) errors.push(`${where}: artwork.trace 需有 asset 與 note`);
   }
-  // 與生活（E111）：參參的當代詮釋，一個主方向、一段詮釋、一個做不做都可以的小動作。
+  // 與生活（E112）：參參的當代詮釋，一個主方向、一段詮釋、一個做不做都可以的小動作。
   if (a.life != null && !(ARTWORK_LIFE_THEMES[a.life.theme] && isText(a.life.text) && isText(a.life.takeHome))) errors.push(`${where}: artwork.life 需有合法的 theme、text 與 takeHome`);
   // 展出狀態會變：有寫就必須帶查核日期。
   if (a.display != null && !(DISPLAY_STATUS[a.display.status] && isDate(a.display.checkedAt))) errors.push(`${where}: artwork.display 需有合法的 status 與查核日期`);
