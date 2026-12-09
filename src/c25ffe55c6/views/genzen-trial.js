@@ -164,7 +164,7 @@ export function trialTalk(session, { onTalk } = {}) {
     h(
       'div',
       { class: 'notice zen__trial-intro' },
-      h('p', null, h('span', { class: 'badge badge--quiet' }, TRIAL_COPY.badge), ' ', first),
+      h('p', null, first),
       rest.map((line) => h('p', null, line)),
       h('p', { class: 'small' }, TRIAL_COPY.introSmall),
     ),

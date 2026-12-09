@@ -179,6 +179,20 @@ a.badge--link:hover { color: var(--text-link); }
 .encounter__more-body > p { margin: 0 0 var(--space-1); line-height: 1.9; }
 .encounter__inquiry small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
 
+/* 首頁輪播（決策 E109）：插畫是 16:10，放進框裡等比蓋滿、置中，疊層跟著圖走；換幅時淡出淡入。 */
+.encounter__image-wrap--work { container-type: size; }
+.encounter__image-wrap--work .card-page__work-frame {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: max(100cqw, 160cqh); border: 0;
+}
+.encounter__image-wrap--work .card-page__work-frame > img:first-child { display: block; width: 100%; height: auto; object-fit: initial; }
+.encounter :is(.encounter__image-wrap, .encounter__words, .encounter__caption > span:first-child) { transition: opacity 0.6s ease; }
+.encounter.is-fading :is(.encounter__image-wrap, .encounter__words, .encounter__caption > span:first-child) { opacity: 0; }
+.encounter__dots { display: inline-flex; gap: 0.45em; margin-left: auto; }
+.encounter__dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+.encounter__dots i.is-on { background: var(--text-soft); }
+@media (prefers-reduced-motion: reduce) { .encounter :is(.encounter__image-wrap, .encounter__words, .encounter__caption > span:first-child) { transition: none; } }
+
 /* 靜靜看：只留下圖 */
 .view--home[data-pure] .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure"; }
 .view--home[data-pure] :is(.encounter__words, .encounter__more, .first-door) { display: none; }

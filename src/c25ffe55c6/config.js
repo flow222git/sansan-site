@@ -14,10 +14,10 @@ export const config = {
     timeoutMs: 30000, // 一次請求最多等多久
     retries: 1, // 逾時、連不上、502／503／504 時再試幾次
     // Gen Zen 對談試玩版（決策 E105，賽門 2026-12-08「你幫我把Gen Zen放去參參試試看」「同意，照建議做」）。
-    // enabled 維持 false：一般訪客看到的坐一會兒不變。只有在網址帶過 ?trial=genzen 的瀏覽器
-    // （localStorage[trialKey] = '1'）才看得到；?trial=off 收回。後端是練息場的 Worker，金鑰與提示詞都在那邊。
+    // 賽門 2026-12-09「阿仍可以直接上坐一會兒了」：enabled 打開，每位訪客的坐一會兒都是阿仍（決策 E110）。
+    // 改回 false 就回到只有網址帶過 ?trial=genzen 的瀏覽器看得到。後端是練息場的 Worker，金鑰與提示詞都在那邊；每個 IP 每天 100 次。
     genzenTrial: {
-      enabled: false,
+      enabled: true,
       endpoint: 'https://calm-sunset-97f8.simon-ec6.workers.dev/sansan',
       trialKey: 'sansan_genzen_trial',
     },

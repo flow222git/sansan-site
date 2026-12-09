@@ -3,7 +3,7 @@
 //
 // - 只在坐一會兒；不指定禪師（masterId 一律 null），八位禪師的視角、一問多參、今日至此都不出現。
 // - 後端是練息場的 Cloudflare Worker（參參專用路徑），提示詞與金鑰都在那邊，不在這個 repo。
-// - 旗標關閉：config.zen.genzenTrial.enabled 是 false；只有網址帶過 ?trial=genzen 的瀏覽器看得到。
+// - 旗標：config.zen.genzenTrial.enabled 是 true 時所有訪客都看得到（E110）；false 時只有網址帶過 ?trial=genzen 的瀏覽器看得到。
 // - 對談只在記憶體：這個檔案不寫任何儲存。離開坐一會兒就沒了。
 // - 本機的照護攔截（needsCare：攔下不送、改回固定的照護句）在這條路上刻意不用：照護交給 Gen Zen 的守則在模型端處理，
 //   這是為了實測 Gen Zen 本身（見 HANDOFF 第一百一十一輪）。
@@ -24,7 +24,6 @@ export const TRIAL_PARAM = 'trial';
 // 對使用者，Gen Zen 叫「阿仍」（賽門 2026-12-08：「仍然的仍，有一種人世間很多疑惑辛苦但大家仍然很努力的感覺，
 // 也是 zen 的諧音」；第一次介紹時寫「阿仍（zen）」）。程式內部的命名照舊是 genzenTrial。
 export const TRIAL_COPY = {
-  badge: '試驗中',
   /** 同意前那一段介紹，分段顯示；最後一段是小字。 */
   intro: [
     '阿仍（zen）在這裡陪你坐。',
