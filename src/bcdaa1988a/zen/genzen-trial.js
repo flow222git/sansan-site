@@ -5,8 +5,10 @@
 // - 後端是練息場的 Cloudflare Worker（參參專用路徑），提示詞與金鑰都在那邊，不在這個 repo。
 // - 旗標關閉：config.zen.genzenTrial.enabled 是 false；只有網址帶過 ?trial=genzen 的瀏覽器看得到。
 // - 對談只在記憶體：這個檔案不寫任何儲存。離開坐一會兒就沒了。
-// - 本機的照護攔截（CARE_PATTERN／needsCare）在這條路上刻意不用：照護交給 Gen Zen 的守則在模型端處理，
+// - 本機的照護攔截（needsCare：攔下不送、改回固定的照護句）在這條路上刻意不用：照護交給 Gen Zen 的守則在模型端處理，
 //   這是為了實測 Gen Zen 本身（見 HANDOFF 第一百一十一輪）。
+//   只借 CARE_PATTERN 這個字詞表做一件事：以感謝收束時（Issue #22），選哪一句收束語。照樣送出、照樣對談。
+import { CARE_PATTERN } from './closing.js';
 import { createHttpEngine } from './engine.js';
 
 /** 一段對談（含回覆）最多幾則。Worker 一次最多收 15 則、最後一則是使用者，所以回完第 8 輪就到頂。 */
@@ -46,8 +48,23 @@ export const TRIAL_COPY = {
   you: '你',
   them: '阿仍',
   waiting: '阿仍在聽。',
-  full: '這一席談到這裡了。想再談，可以重新開始。',
+  /** 到上限：是服務的則數上限，不是阿仍送客（Issue #22） */
+  full: '這一席已到服務的則數上限（8 個來回），不是阿仍要結束。可以謝謝阿仍收束這一席、往上回看，或重新開始另起一席。',
   restart: '重新開始',
+  // ---- 以感謝收束（Issue #22）：由來訪者決定何時結束這一席，阿仍不宣告完成。
+  // 收束語是固定的介面文案，不送出、不呼叫模型；不給結論、不反問、不勸練習、不說「隨時再來」。
+  thank: '謝謝阿仍',
+  /** 按鈕的報讀名稱：讓人知道按下去會結束這一席 */
+  thankLabel: '謝謝阿仍，結束這一席對話',
+  thankHint: '帶著這一席對話，回到生活。',
+  closingLabel: '阿仍・收束語',
+  closing: '也謝謝你，與我共坐這一會兒。慢慢走。',
+  /** 這一席說過危機相關的字詞（CARE_PATTERN）：不用祝福假裝問題已解決，留下求助資訊（電話與 engine.js 的照護文案一致） */
+  closingCare: '謝謝你來坐。你剛才說的事還在，請不要一個人撐著；臺灣可撥 1925 安心專線，緊急時撥 119。',
+  closedNote: '這一席已收束。上面是參參固定的收束語，不是阿仍依這次對談寫的。對談留在這一頁可以回看，離開就消失。',
+  again: '再開一席',
+  againNote: '再開一席會清掉這一席的對談。',
+  home: '回到參參',
   tooLong: `一次最多 ${TRIAL_MAX_INPUT} 字。`,
   limitDefault: '今天的對談次數已達上限，明天再來。',
   failed: '這一次沒有得到回應。你打的字還在，可以再送一次。',
@@ -184,12 +201,18 @@ export function bottomScrollTop({ scrollHeight, clientHeight }) {
 /**
  * 一席對談的狀態，只在記憶體。畫面每次進坐一會兒都新開一個，離開就丟掉。
  * 還沒按「我知道了」之前什麼都不送；失敗時已有的對談不動；重新開始就清空，不追問、不總結。
+ *
+ * 以感謝收束（Issue #22）：只由 close() 觸發——來訪者按「謝謝阿仍」。不因沉默、輪數、輸入「謝謝」、到上限或錯誤自動收束。
+ * close() 不呼叫 engine、不碰儲存、不動 messages（對談留在記憶體可回看）；收束語不放進 messages（不是模型回覆，也不會被送出）。
+ * 收束之後不再送；restart() 清掉收束。
  */
 export function createTrialSession(engine) {
   let messages = [];
   let consented = false;
   let busy = false;
   let round = 0;
+  let closed = false;
+  let care = false; // 這一席說過危機相關的字詞（送出成功與否都算：那是使用者說過的話）
   return {
     get messages() {
       return messages.map((m) => ({ ...m }));
@@ -204,16 +227,37 @@ export function createTrialSession(engine) {
     get full() {
       return messages.length + 2 > TRIAL_MAX_MESSAGES;
     },
+    get closed() {
+      return closed;
+    },
+    /** 可以以感謝收束：已同意、至少一輪完整來回、沒在等回覆、還沒收束。到上限、送出失敗之後照樣可以。 */
+    get canClose() {
+      return consented && messages.length >= 2 && !busy && !closed;
+    },
+    /** 收束之後的那一句（固定文案）；還沒收束時是 null */
+    get closing() {
+      if (!closed) return null;
+      return { content: care ? TRIAL_COPY.closingCare : TRIAL_COPY.closing, care };
+    },
     agree() {
       consented = true;
+    },
+    close() {
+      if (closed) return { ok: false, reason: 'closed' }; // 重複按：什麼都不變
+      if (!this.canClose) return { ok: false, reason: 'not-yet' };
+      closed = true;
+      return { ok: true };
     },
     async say(text) {
       const content = typeof text === 'string' ? text.trim() : '';
       if (!consented) return { ok: false, reason: 'consent' };
+      if (closed) return { ok: false, reason: 'closed' };
       if (busy) return { ok: false, reason: 'busy' };
       if (!content) return { ok: false, reason: 'empty' };
       if (content.length > TRIAL_MAX_INPUT) return { ok: false, reason: 'long', error: TRIAL_COPY.tooLong };
       if (this.full) return { ok: false, reason: 'full', error: TRIAL_COPY.full };
+      // 只記下來，收束時選收束語用；不攔、照樣送出
+      if (CARE_PATTERN.test(content)) care = true;
       const asked = [...messages, { role: 'user', content }];
       const mine = round;
       busy = true;
@@ -233,6 +277,8 @@ export function createTrialSession(engine) {
       messages = [];
       round += 1;
       busy = false;
+      closed = false;
+      care = false;
     },
   };
 }

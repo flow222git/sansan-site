@@ -699,6 +699,17 @@ body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-he
 .view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form > .btn-row { flex-direction: row; }
 /* 「重新開始」在鍵盤收起後回來；到上限（輸入框收起）時照舊看得到 */
 .view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form:not(:has(.field[hidden])) > .btn-row .btn--plain { display: none; }
+/* 以感謝收束（Issue #22）：輸入列下面一行小字加安靜的「謝謝阿仍」，靠左，和右邊的「重新開始」分開。
+   鍵盤開著而且正在打字（data-low 且輸入框有焦點）時收起，不擠壓輸入；輸入框一失焦就回來，矮螢幕也看得到。 */
+.view--master[data-trial] .zen__thank-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; }
+.view--master[data-trial] .zen__thank-hint { margin: 0; color: var(--text-soft); letter-spacing: 0.08em; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form:has(textarea:focus) > .zen__thank-row { display: none; }
+/* 收束之後：說明、兩個出口（回到參參、再開一席）與一行「會清掉」的小字 */
+.view--master[data-trial] .zen__closed-box:not([hidden]) { display: grid; gap: 0.3rem; }
+.view--master[data-trial] .zen__closed-box > .btn-row { margin: 0; }
+.view--master[data-trial] :is(.zen__closed-note, .zen__again-note) { margin: 0; color: var(--text-soft); letter-spacing: 0.06em; }
+/* 說明只是收束後焦點的落點（tabindex="-1"，不能按），不畫焦點框 */
+.view--master[data-trial] .zen__closed-note:focus { outline: none; }
 /* 境：清單佔掉對談那一塊，自己捲；選了就收起 */
 .view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { flex: 1 1 auto; }
 .view--master[data-trial][data-talking]:not([data-still]) .zen__choose:not([hidden]) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0.3rem; padding-bottom: 1rem; }
