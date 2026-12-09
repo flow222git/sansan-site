@@ -85,6 +85,19 @@ export const GARDEN_ELEMENTS = {
 export const ARTWORK_KINDS = { painting: '繪畫', calligraphy: '書法', object: '器物', book: '刻本', sculpture: '雕塑', print: '版畫', textile: '織品', ritual: '法器' };
 /** 文物的主題標籤（篩選用）。只用這一組，不臨時自創，免得標籤越長越亂。 */
 export const ARTWORK_TAGS = ['祖師', '達磨', '布袋', '寒山拾得', '十牛', '圓相', '公案', '山水', '花鳥', '墨蹟', '茶', '坐禪', '羅漢', '觀音', '黃檗', '五山', '宋元禪畫'];
+/**
+ * 文物與生活的七個方向（決策 E111，研究底稿：點點〈108 件文物生命策展盤點〉2026-12-09）。
+ * 是參參的當代策展提案，不是宗門的分類；每件只掛一個主方向，用來篩選。名字之後可以改，id 不改。
+ */
+export const ARTWORK_LIFE_THEMES = {
+  daily: { name: '日用與行持', question: '平常生活就是可以實踐的地方，不必先離開生活。' },
+  seeing: { name: '知見與鬆動', question: '有些作品不給答案，而是讓提問與觀看的方式鬆動一點。' },
+  sensing: { name: '感知與留白', question: '從筆墨、時間、聲音與空白，重新看見事物。' },
+  practice: { name: '行持與求道', question: '修行的持續、轉折、迷失與回來；不美化苦行。' },
+  lineage: { name: '傳承與關係', question: '禪怎麼在師徒、群體與跨文化的往來中傳下來。' },
+  form: { name: '形貌與真實', question: '不把價值鎖在體面、完美或唯一正確的樣子。' },
+  compassion: { name: '慈悲與共處', question: '看見別人的苦與不同，也不把慈悲誤當成無限承擔。' },
+};
 /** 館藏不等於正在展出。展出狀態只記館方頁面在查核那一天寫的，畫面上要連日期一起說。 */
 export const DISPLAY_STATUS = { not_on_view: '未展出' };
 
@@ -243,6 +256,8 @@ export function validateArtwork(a, where, errors) {
     if (!linkOnly) errors.push(`${where}: 只有只放連結的作品可以有臨摹`);
     if (!isText(a.trace?.asset) || !isText(a.trace?.note)) errors.push(`${where}: artwork.trace 需有 asset 與 note`);
   }
+  // 與生活（E111）：參參的當代詮釋，一個主方向、一段詮釋、一個做不做都可以的小動作。
+  if (a.life != null && !(ARTWORK_LIFE_THEMES[a.life.theme] && isText(a.life.text) && isText(a.life.takeHome))) errors.push(`${where}: artwork.life 需有合法的 theme、text 與 takeHome`);
   // 展出狀態會變：有寫就必須帶查核日期。
   if (a.display != null && !(DISPLAY_STATUS[a.display.status] && isDate(a.display.checkedAt))) errors.push(`${where}: artwork.display 需有合法的 status 與查核日期`);
 }

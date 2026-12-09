@@ -2,7 +2,7 @@
 // 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
 // 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
 import { config } from '../config.js';
-import { ARTWORK_KINDS, NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
+import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
 import { artFrame, artSize } from './art-frame.js';
@@ -143,8 +143,9 @@ export async function card(ctx, route) {
     medium: node.type === 'artwork' && !node.reading.medium ? null : h(
       'details',
       { class: 'layer layer--fold', open: openTo >= 1 },
-      h('summary', null, '白話與脈絡'),
+      h('summary', null, node.artwork?.life ? '怎麼看・與生活' : '白話與脈絡'),
       h('div', { class: 'prose' }, node.reading.medium ? paragraphs(node.reading.medium) : h('p', null, '這一層還沒有內容。')),
+      lifeBlock(node.artwork?.life),
       node.readingNote && h('p', { class: 'small muted', style: 'margin-top:0.8rem' }, `※ ${node.readingNote}`),
     ),
     deep: h(
@@ -242,5 +243,18 @@ export async function card(ctx, route) {
       // 頁尾只有一個去處：從一展進來的，回到那一展；其餘的，再遇見別的。
       h('p', { class: 'onward__back' }, exhibit ? h('a', { href: href(`path/${exhibit.id}`) }, `回到「${exhibit.title}」`) : h('a', { href: href('wander') }, '再遇見別的')),
     ),
+  );
+}
+
+// 與生活（決策 E111）：參參的當代詮釋與一個做不做都可以的小動作；標明是策展提案。
+function lifeBlock(life) {
+  const theme = life && ARTWORK_LIFE_THEMES[life.theme];
+  if (!theme) return null;
+  return h(
+    'div',
+    { class: 'artwork-life prose' },
+    h('h3', null, '與生活', h('small', { class: 'muted' }, `　${theme.name}・參參的當代詮釋`)),
+    h('p', null, life.text),
+    h('p', { class: 'artwork-life__take' }, h('small', null, '帶回生活（可選）'), life.takeHome),
   );
 }

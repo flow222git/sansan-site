@@ -5,7 +5,7 @@
 // 寺院是知識圖譜裡的卡（type: temple）。各寺院的故事在它自己的卡片上；去過的紀錄在山房。
 // 寺院圖鑑與枯山水是圖文並列的：每一座配上它自己的版畫（經登錄表與節點對應，和卡片頁、隨意逛逛同一幅）。
 // 這些圖是依卡片文字做的策展示意，不是實景，每一張圖旁與清單上方都標明。
-import { ARTWORK_KINDS, ARTWORK_TAGS, COUNTRIES, GARDEN_STYLES } from '../data/schema.js';
+import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, ARTWORK_TAGS, COUNTRIES, GARDEN_STYLES } from '../data/schema.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
@@ -250,10 +250,15 @@ function worksBody(works, linked, visuals) {
     .filter(Boolean);
   const linkedSection = linked.length ? section('名品，只附官方連結', linked, (w) => (w.artwork.trace ? ownArt(visuals, w) : null)) : null;
 
-  // 主題標籤：只列實際用到的；一次選一個，再點一次或按「看全部」回到全部。
-  const counts = new Map();
-  for (const w of works) for (const t of w.artwork.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
-  const tags = ARTWORK_TAGS.filter((t) => counts.has(t));
+  // 篩選兩排：主題（畫了什麼）與生活（E111，跟生活有什麼關係）。一次只選一個，再點一次或按「看全部」回到全部。
+  const tagCounts = new Map();
+  for (const w of works) for (const t of w.artwork.tags ?? []) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  const lifeCounts = new Map();
+  for (const w of works) if (w.artwork.life) lifeCounts.set(w.artwork.life.theme, (lifeCounts.get(w.artwork.life.theme) ?? 0) + 1);
+  const rows = [
+    { name: '主題', options: ARTWORK_TAGS.filter((t) => tagCounts.has(t)).map((t) => ({ key: `tag:${t}`, label: t, count: tagCounts.get(t), has: (w) => (w.artwork.tags ?? []).includes(t) })) },
+    { name: '生活', options: Object.entries(ARTWORK_LIFE_THEMES).filter(([id]) => lifeCounts.has(id)).map(([id, th]) => ({ key: `life:${id}`, label: th.name, count: lifeCounts.get(id), note: th.question, has: (w) => w.artwork.life?.theme === id })) },
+  ].filter((r) => r.options.length);
   let pick = null;
   const buttons = [];
   const status = h('p', { class: 'work-filter__status small muted', role: 'status' });
@@ -262,7 +267,7 @@ function worksBody(works, linked, visuals) {
     for (const s of [...sections, linkedSection].filter(Boolean)) {
       let n = 0;
       for (const { w, el } of s.items) {
-        const on = !pick || (w.artwork.tags ?? []).includes(pick);
+        const on = !pick || pick.has(w);
         el.hidden = !on;
         if (on) n += 1;
       }
@@ -270,22 +275,24 @@ function worksBody(works, linked, visuals) {
       s.count.textContent = `（${n} 件）`;
       total += n;
     }
-    for (const b of buttons) b.el.setAttribute('aria-pressed', String(pick === b.name));
-    status.replaceChildren(...(pick ? [`「${pick}」${total} 件　`, h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
+    for (const b of buttons) b.el.setAttribute('aria-pressed', String(pick?.key === b.key));
+    status.replaceChildren(...(pick ? [`「${pick.label}」${total} 件　`, pick.note ? `${pick.note}　` : '', h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
   };
-  const filter = tags.length
+  const filter = rows.length
     ? h(
         'section',
-        { class: 'work-filter', 'aria-label': '用主題看文物' },
-        h(
-          'div',
-          { class: 'work-filter__row' },
-          h('span', { class: 'work-filter__name small muted' }, '主題'),
-          h('div', { class: 'chips' }, tags.map((t) => {
-            const el = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onClick: () => { pick = pick === t ? null : t; apply(); } }, t, h('small', null, String(counts.get(t))));
-            buttons.push({ el, name: t });
-            return el;
-          })),
+        { class: 'work-filter', 'aria-label': '用主題或生活看文物' },
+        rows.map((r) =>
+          h(
+            'div',
+            { class: 'work-filter__row' },
+            h('span', { class: 'work-filter__name small muted' }, r.name),
+            h('div', { class: 'chips' }, r.options.map((o) => {
+              const el = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', onClick: () => { pick = pick?.key === o.key ? null : o; apply(); } }, o.label, h('small', null, String(o.count)));
+              buttons.push({ el, key: o.key });
+              return el;
+            })),
+          ),
         ),
         status,
       )

@@ -1189,3 +1189,10 @@ body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .t
 @keyframes wp-flicker { from, to { transform: skewX(0deg) scaleY(1); opacity: 1; } 30% { transform: skewX(var(--deg)) scaleY(1.06); opacity: 0.92; } 55% { transform: skewX(calc(var(--deg) * -0.6)) scaleY(0.97); opacity: 1; } 80% { transform: skewX(calc(var(--deg) * 0.4)) scaleY(1.03); opacity: 0.95; } }
 @media (prefers-reduced-motion: reduce) { .work-part { animation: none; } }
 @media print { .work-part { animation: none; } }
+
+/* ---- 文物與生活（決策 E111）：卡片上「怎麼看・與生活」裡的一段，標明是參參的當代詮釋 */
+.artwork-life { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line-soft); }
+.artwork-life h3 { margin: 0 0 var(--space-1); font-size: var(--step-1); }
+.artwork-life h3 small { font-size: 0.78rem; letter-spacing: 0.08em; font-weight: normal; }
+.artwork-life__take { padding-left: var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); }
+.artwork-life__take small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
