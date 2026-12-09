@@ -1,0 +1,61 @@
+{
+  "id": "art-nanyuan-weizheng-ox",
+  "type": "artwork",
+  "title": "政黃牛圖",
+  "summary": "館方著錄：上方題詩是黃檗宗僧人南源性派所寫，他 1654 年從中國東渡日本；畫者山口雪溪是京都畫家，以佛教題材著名。畫的是宋代僧人惟政，人稱「政黃牛」，倒騎水牛、手裡讀著書。題詩末句是「石人拍掌須彌舞」。",
+  "era": "江戶，1687",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Weizheng Riding on an Ox（1973.86）",
+      "edition": null,
+      "locator": "1973.86",
+      "url": "https://clevelandart.org/art/1973.86",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：上方題詩是黃檗宗僧人南源性派所寫，他 1654 年從中國東渡日本；畫者山口雪溪是京都畫家，以佛教題材著名。畫的是宋代僧人惟政，人稱「政黃牛」，倒騎水牛、手裡讀著書。題詩末句是「石人拍掌須彌舞」。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "倒著騎牛，看的是走過的路，你覺得他知道牛往哪裡走嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-nanyuan-weizheng-ox"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 46,
+    "artist": "山口雪溪畫，南源性派題",
+    "artistOfficial": "Yamaguchi Sekkei (Japanese, 1644–1732); Inscription by: Nanyuan Xingpai (Chinese, 1631–1692)",
+    "date": "江戶，1687",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Weizheng Riding on an Ox",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1973.86",
+    "url": "https://clevelandart.org/art/1973.86",
+    "credit": "The Cleveland Museum of Art, Gift of Nisaburo Mizutani 1973.86",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 116.5 × 39 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "黃檗"
+    ]
+  }
+}

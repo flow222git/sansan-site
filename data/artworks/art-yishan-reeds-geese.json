@@ -1,0 +1,61 @@
+{
+  "id": "art-yishan-reeds-geese",
+  "type": "artwork",
+  "title": "蘆雁圖",
+  "summary": "館方著錄：畫者沒有落款，幾乎可以確定是一位業餘作畫的日本禪僧；上方是從中國東渡的名僧一山一寧的題詩、署名與印，在當時比畫本身更受看重。這幅是日本現存最早的蘆雁水墨之一。一隻雁回頭，蘆葦從上方垂下。",
+  "era": "鎌倉，1314–17",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Reeds and Geese（2015.464）",
+      "edition": null,
+      "locator": "2015.464",
+      "url": "https://clevelandart.org/art/2015.464",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：畫者沒有落款，幾乎可以確定是一位業餘作畫的日本禪僧；上方是從中國東渡的名僧一山一寧的題詩、署名與印，在當時比畫本身更受看重。這幅是日本現存最早的蘆雁水墨之一。一隻雁回頭，蘆葦從上方垂下。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "畫的人沒留名字，題字的人留了，你比較想認識哪一位？",
+  "relations": [],
+  "assets": [
+    "asset-art-yishan-reeds-geese"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 43,
+    "artist": "佚名畫，一山一寧題",
+    "artistOfficial": "Inscription by: Yishan Yining [Issan Ichinei] (Chinese, 1247–1317)",
+    "date": "鎌倉，1314–17",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Reeds and Geese",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2015.464",
+    "url": "https://clevelandart.org/art/2015.464",
+    "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.464",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 80.4 × 32.2 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "花鳥"
+    ]
+  }
+}

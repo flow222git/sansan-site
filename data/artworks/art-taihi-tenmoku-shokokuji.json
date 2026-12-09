@@ -1,0 +1,66 @@
+{
+  "id": "art-taihi-tenmoku-shokokuji",
+  "type": "artwork",
+  "title": "玳玻天目茶碗",
+  "summary": "南宋的茶碗，國寶，藏相國寺。官方說明：先上黑飴色的天目釉，再撒上失透的藁灰釉做出花樣；碗內只在花紋處不上藁灰釉，配了十五個團花，外圍一圈唐草紋；口緣有黃銅覆輪。江戶中期傳為松平不昧所得，當作大名物珍愛。",
+  "era": "南宋",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "相國寺（連結為文化廳「文化遺產線上」） 官方頁面：玳玻天目茶碗",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/125777",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "南宋的茶碗，國寶，藏相國寺。官方說明：先上黑飴色的天目釉，再撒上失透的藁灰釉做出花樣；碗內只在花紋處不上藁灰釉，配了十五個團花，外圍一圈唐草紋；口緣有黃銅覆輪。江戶中期傳為松平不昧所得，當作大名物珍愛。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "花紋是「沒有上釉」的地方，你覺得這是畫上去的，還是留下來的？",
+  "relations": [],
+  "assets": [
+    "asset-art-taihi-tenmoku-shokokuji-trace"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "object",
+    "order": 108,
+    "linkOnly": true,
+    "artist": "作者不詳（官方登錄未列）",
+    "artistOfficial": null,
+    "date": "南宋",
+    "medium": "茶碗 1 口（高 6.7、口徑 11.8、高台徑 3.5 公分）",
+    "titleOfficial": "玳玻天目茶碗",
+    "institution": "相國寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/125777",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "官方影像沒有開放授權，參參不下載、不內嵌館方的圖。原作是公眾領域的古作，所以參參依它的構圖另畫了一張臨摹示意（2026-12-09 賽門：「非常具代表性的作品沒有開放授權，就臨摹再設定超連結出去」）；那張不是原作影像，原作請到官方頁面看。",
+    "tags": [
+      "茶"
+    ],
+    "trace": {
+      "asset": "asset-art-taihi-tenmoku-shokokuji-trace",
+      "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+    }
+  }
+}

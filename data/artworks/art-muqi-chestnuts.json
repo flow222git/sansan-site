@@ -36,7 +36,7 @@
   ],
   "artwork": {
     "kind": "painting",
-    "order": 21,
+    "order": 97,
     "linkOnly": true,
     "artist": "傳牧谿",
     "artistOfficial": null,
@@ -52,6 +52,9 @@
     "licenseUrl": null,
     "policyUrl": null,
     "display": null,
-    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。",
+    "tags": [
+      "宋元禪畫"
+    ]
   }
 }

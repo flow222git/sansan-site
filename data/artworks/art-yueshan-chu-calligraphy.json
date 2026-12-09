@@ -1,0 +1,62 @@
+{
+  "id": "art-yueshan-chu-calligraphy",
+  "type": "artwork",
+  "title": "「初」龍吟初夜後，虎嘯五更前",
+  "summary": "悅山道宗從福建東渡日本，在黃檗宗本山萬福寺任職，後來成為第七代住持。館方著錄：開頭一個大字「初」，接著兩句「龍吟初夜後，虎嘯五更前」。字形圓轉，筆畫和字連成一氣；這種奔放的書風是黃檗僧人的特色。印文之一是「臨濟正宗」。",
+  "era": "清，約 1660–1709",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Calligraphy in Semi-Cursive Style (xing-caoshu)（2003.353）",
+      "edition": null,
+      "locator": "2003.353",
+      "url": "https://clevelandart.org/art/2003.353",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "悅山道宗從福建東渡日本，在黃檗宗本山萬福寺任職，後來成為第七代住持。館方著錄：開頭一個大字「初」，接著兩句「龍吟初夜後，虎嘯五更前」。字形圓轉，筆畫和字連成一氣；這種奔放的書風是黃檗僧人的特色。印文之一是「臨濟正宗」。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "先寫一個「初」，再寫龍與虎，你讀的時候在哪裡停了一下？",
+  "relations": [],
+  "assets": [
+    "asset-art-yueshan-chu-calligraphy"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 27,
+    "artist": "悅山道宗",
+    "artistOfficial": "Yueshan Daozong (Chinese, 1629–1709)",
+    "date": "清，約 1660–1709",
+    "medium": "紙本墨書，掛軸",
+    "titleOfficial": "Calligraphy in Semi-Cursive Style (xing-caoshu)",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2003.353",
+    "url": "https://clevelandart.org/art/2003.353",
+    "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. Robert T. Gow 2003.353",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍字心與上下錦條；字心 28.6 × 64.1 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "墨蹟",
+      "黃檗"
+    ]
+  }
+}

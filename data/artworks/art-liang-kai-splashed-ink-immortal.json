@@ -53,6 +53,9 @@
     "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
     "display": null,
     "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。圖是整個對開頁：右頁是畫，左頁是後人的題跋；色票與比例尺是館方攝影時放的，照原樣保留。",
-    "policyLabel": "故宮開放圖檔"
+    "policyLabel": "故宮開放圖檔",
+    "tags": [
+      "宋元禪畫"
+    ]
   }
 }

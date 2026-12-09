@@ -1,0 +1,61 @@
+{
+  "id": "art-ming-hanshan-recluse",
+  "type": "artwork",
+  "title": "寒山像",
+  "summary": "館方題名「詩人與隱者寒山」，明代十五世紀的絹本設色大幅，館方頁面沒有另附說明。這裡只寫看得到的：寒山頭髮蓬亂，低頭看著手裡的一卷東西，衣帶被風吹起；身後是樹幹、岩石和垂下的枝條。人物畫得很大，幾乎頂滿畫面下半。",
+  "era": "明，十五世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Poet and Recluse Hanshan（1991.117）",
+      "edition": null,
+      "locator": "1991.117",
+      "url": "https://clevelandart.org/art/1991.117",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「詩人與隱者寒山」，明代十五世紀的絹本設色大幅，館方頁面沒有另附說明。這裡只寫看得到的：寒山頭髮蓬亂，低頭看著手裡的一卷東西，衣帶被風吹起；身後是樹幹、岩石和垂下的枝條。人物畫得很大，幾乎頂滿畫面下半。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他低頭看的那一卷，你猜寫了什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-ming-hanshan-recluse"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 25,
+    "artist": "佚名（明）",
+    "artistOfficial": null,
+    "date": "明，十五世紀",
+    "medium": "絹本設色，掛軸",
+    "titleOfficial": "Poet and Recluse Hanshan",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1991.117",
+    "url": "https://clevelandart.org/art/1991.117",
+    "credit": "The Cleveland Museum of Art, Seventy-fifth anniversary gift of Leighton R. Longhi 1991.117",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心與一圈邊框；畫心 143.5 × 71.8 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "寒山拾得"
+    ]
+  }
+}

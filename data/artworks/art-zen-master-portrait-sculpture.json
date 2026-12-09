@@ -1,0 +1,61 @@
+{
+  "id": "art-zen-master-portrait-sculpture",
+  "type": "artwork",
+  "title": "禪師像（木雕）",
+  "summary": "館方題名是「一位禪師的肖像」，室町時代 15 世紀的木雕，表面上漆，眼睛嵌了水晶。館方沒有寫是哪一位禪師。他盤腿正坐，雙手在腹前相疊，寬大的僧衣從膝上垂到座前。可以先看那雙嵌水晶的眼睛，再看衣褶怎麼一層層落下。",
+  "era": "室町時代，15 世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Portrait of a Zen Master（63.65）",
+      "edition": null,
+      "locator": "object 44898",
+      "url": "https://www.metmuseum.org/art/collection/search/44898",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名是「一位禪師的肖像」，室町時代 15 世紀的木雕，表面上漆，眼睛嵌了水晶。館方沒有寫是哪一位禪師。他盤腿正坐，雙手在腹前相疊，寬大的僧衣從膝上垂到座前。可以先看那雙嵌水晶的眼睛，再看衣褶怎麼一層層落下。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一位沒有留下名字的禪師，你從他的臉上讀到什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-zen-master-portrait-sculpture"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 71,
+    "artist": "作者不詳（館方未列）",
+    "artistOfficial": null,
+    "date": "室町時代，15 世紀",
+    "medium": "木造漆塗，眼嵌水晶",
+    "titleOfficial": "Portrait of a Zen Master",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "63.65",
+    "url": "https://www.metmuseum.org/art/collection/search/44898",
+    "credit": "Purchase, John D. Rockefeller 3rd Gift, 1963",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（495 × 625），逐位元保存，沒有縮放；只拍正面。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

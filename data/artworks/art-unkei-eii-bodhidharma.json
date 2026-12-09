@@ -1,0 +1,61 @@
+{
+  "id": "art-unkei-eii-bodhidharma",
+  "type": "artwork",
+  "title": "達磨像",
+  "summary": "雲溪永怡畫的半身達磨，袍子幾筆粗墨帶過，臉卻畫得細，眼睛瞪向一側。上方題字稱他「東土初祖」，又說「這野狐精謾誑梁主」。館方著錄：題字署名大德寺的春浦宗熙，但沒有慣用的印，字跡也不像，可能是偽託。",
+  "era": "室町，十六世紀前半至中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Bodhidharma（2015.472）",
+      "edition": null,
+      "locator": "2015.472",
+      "url": "https://clevelandart.org/art/2015.472",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "雲溪永怡畫的半身達磨，袍子幾筆粗墨帶過，臉卻畫得細，眼睛瞪向一側。上方題字稱他「東土初祖」，又說「這野狐精謾誑梁主」。館方著錄：題字署名大德寺的春浦宗熙，但沒有慣用的印，字跡也不像，可能是偽託。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "題字罵他是「野狐精」，你看他的眼神像在生氣嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-unkei-eii-bodhidharma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 36,
+    "artist": "雲溪永怡",
+    "artistOfficial": "Unkei Eii (Japanese, active c. 1504–1555)",
+    "date": "室町，十六世紀前半至中葉",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Bodhidharma",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2015.472",
+    "url": "https://clevelandart.org/art/2015.472",
+    "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.472",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心與窄邊；畫心 56.6 × 25.9 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "達磨"
+    ]
+  }
+}

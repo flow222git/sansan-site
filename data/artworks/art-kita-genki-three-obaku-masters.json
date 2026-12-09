@@ -1,0 +1,62 @@
+{
+  "id": "art-kita-genki-three-obaku-masters",
+  "type": "artwork",
+  "title": "黃檗三禪師像（隱元、木庵、即非）",
+  "summary": "喜多元規 1679 年畫的群像，館方題名寫明是黃檗宗的三位禪師：隱元、木庵、即非。三人各坐一張椅子，中間的一位白鬚、穿黃袍、拄著長杖，兩旁兩位穿深色僧衣、披紅袈裟。臉用細密的暈染，衣服則畫得較平。上方有一段題字與印章。館方 2026 年購藏。",
+  "era": "1679 年（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Group Portrait of Three Ōbaku Zen Masters: Yinyuan (Ingen), Mu’an (Mokuan), and Jifei (Sokuhi)（2026.590）",
+      "edition": null,
+      "locator": "object 937012",
+      "url": "https://www.metmuseum.org/art/collection/search/937012",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "喜多元規 1679 年畫的群像，館方題名寫明是黃檗宗的三位禪師：隱元、木庵、即非。三人各坐一張椅子，中間的一位白鬚、穿黃袍、拄著長杖，兩旁兩位穿深色僧衣、披紅袈裟。臉用細密的暈染，衣服則畫得較平。上方有一段題字與印章。館方 2026 年購藏。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "三位師父坐在一起，你的眼睛先停在誰身上？",
+  "relations": [],
+  "assets": [
+    "asset-art-kita-genki-three-obaku-masters"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 75,
+    "artist": "喜多元規",
+    "artistOfficial": "Kita Genki",
+    "date": "1679 年（江戶時代）",
+    "medium": "紙本著色",
+    "titleOfficial": "Group Portrait of Three Ōbaku Zen Masters: Yinyuan (Ingen), Mu’an (Mokuan), and Jifei (Sokuhi)",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2026.590",
+    "url": "https://www.metmuseum.org/art/collection/search/937012",
+    "credit": "Purchase, Mary and Cheney Cowles Gift, 2026",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（453 × 624），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "黃檗",
+      "祖師"
+    ]
+  }
+}

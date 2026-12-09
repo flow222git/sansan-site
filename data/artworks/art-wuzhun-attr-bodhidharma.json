@@ -1,0 +1,62 @@
+{
+  "id": "art-wuzhun-attr-bodhidharma",
+  "type": "artwork",
+  "title": "達摩圖像",
+  "summary": "館方題名「達摩圖像」，著錄為「傳無準師範」，年代卻定在 14 世紀元代，晚於無準（1178–1249），可見只是傳稱。淡墨畫出半身的達摩：濃眉、深目、絡腮鬍，衣紋只用幾道粗而乾的墨拖出。館方主題標為禪宗、達摩，曾在禪的特展中展出。",
+  "era": "14 世紀（元代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Portrait of Bodhidharma 達摩圖像（F1906.261）",
+      "edition": null,
+      "locator": "F1906.261",
+      "url": "https://asia.si.edu/object/F1906.261/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「達摩圖像」，著錄為「傳無準師範」，年代卻定在 14 世紀元代，晚於無準（1178–1249），可見只是傳稱。淡墨畫出半身的達摩：濃眉、深目、絡腮鬍，衣紋只用幾道粗而乾的墨拖出。館方主題標為禪宗、達摩，曾在禪的特展中展出。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "衣紋只有幾筆，臉卻畫得很細，你覺得畫家把力氣放在哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-wuzhun-attr-bodhidharma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 53,
+    "artist": "傳無準師範",
+    "artistOfficial": "Traditionally attributed to Wuzhun Shifan (傳) 無準師範 (1178-1249)",
+    "date": "14 世紀（元代）",
+    "medium": "絹本墨畫",
+    "titleOfficial": "Portrait of Bodhidharma 達摩圖像",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1906.261",
+    "url": "https://asia.si.edu/object/F1906.261/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1906.261）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。大致只有畫心，不含掛軸裱裝。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "達磨",
+      "宋元禪畫"
+    ]
+  }
+}

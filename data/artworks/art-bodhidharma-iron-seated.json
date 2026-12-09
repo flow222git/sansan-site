@@ -1,0 +1,62 @@
+{
+  "id": "art-bodhidharma-iron-seated",
+  "type": "artwork",
+  "title": "達磨坐像（鐵鑄）",
+  "summary": "館方題名「坐禪中的菩提達磨」，明代的鑄鐵像，高約 91 公分，館方沒有列作者與確切年代。頭上披巾垂到肩上，袈裟斜披，雙手在腹前相疊，坐在高高的台座上。鐵是很重的材料，這尊像卻很安靜。看看頭巾、衣領的線條，和台座正面那兩個漩渦紋。",
+  "era": "明代（館方未列確切年代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Bodhidharma Seated in Meditation（1975.413）",
+      "edition": null,
+      "locator": "object 61821",
+      "url": "https://www.metmuseum.org/art/collection/search/61821",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「坐禪中的菩提達磨」，明代的鑄鐵像，高約 91 公分，館方沒有列作者與確切年代。頭上披巾垂到肩上，袈裟斜披，雙手在腹前相疊，坐在高高的台座上。鐵是很重的材料，這尊像卻很安靜。看看頭巾、衣領的線條，和台座正面那兩個漩渦紋。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "同樣是坐著，鐵做的坐和人的坐，有什麼不一樣？",
+  "relations": [],
+  "assets": [
+    "asset-art-bodhidharma-iron-seated"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 72,
+    "artist": "作者不詳（館方未列）",
+    "artistOfficial": null,
+    "date": "明代（館方未列確切年代）",
+    "medium": "鑄鐵",
+    "titleOfficial": "Bodhidharma Seated in Meditation",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "1975.413",
+    "url": "https://www.metmuseum.org/art/collection/search/61821",
+    "credit": "Gift of Fong Chow, in memory of his grandparents, Sir Shouson and Lady Yip Chow, 1975",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（426 × 625），逐位元保存，沒有縮放；是黑白照片。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "達磨",
+      "坐禪"
+    ]
+  }
+}

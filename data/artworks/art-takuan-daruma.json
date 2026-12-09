@@ -1,0 +1,62 @@
+{
+  "id": "art-takuan-daruma",
+  "type": "artwork",
+  "title": "達磨圖",
+  "summary": "館方著錄的作者是禪僧澤庵（1573–1645），紙本墨畫，沒有另寫說明。達磨只畫在最下方，幾筆淡墨勾出頭巾、側臉和攏著的手；畫的上方是幾行題字，右上可以看到「初祖」二字。館方沒有釋讀題字全文，這裡也不猜。看看人和字之間那一大段空白。",
+  "era": "16–17 世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Portrait of Daruma（1985.606）",
+      "edition": null,
+      "locator": "1985.606",
+      "url": "https://www.artic.edu/artworks/104472",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄的作者是禪僧澤庵（1573–1645），紙本墨畫，沒有另寫說明。達磨只畫在最下方，幾筆淡墨勾出頭巾、側臉和攏著的手；畫的上方是幾行題字，右上可以看到「初祖」二字。館方沒有釋讀題字全文，這裡也不猜。看看人和字之間那一大段空白。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "字在上，人在下，中間空著的那一段，你會怎麼讀？",
+  "relations": [],
+  "assets": [
+    "asset-art-takuan-daruma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 52,
+    "artist": "澤庵（館方著錄 Takuan Boô，1573–1645）",
+    "artistOfficial": "Takuan Boô / Japanese, 1573-1645",
+    "date": "16–17 世紀",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Portrait of Daruma",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1985.606",
+    "url": "https://www.artic.edu/artworks/104472",
+    "credit": "The Art Institute of Chicago, Gift of Mr. & Mrs. Samuel R. Rosenthal（1985.606）；Open Access（CC0）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像（館方檔寬 791 px，取原寬），參參縮小了尺寸。照片含掛軸裱裝。（791 × 2725 → 406 × 1400）",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "達磨",
+      "墨蹟"
+    ]
+  }
+}

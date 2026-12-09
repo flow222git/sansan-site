@@ -1,0 +1,61 @@
+{
+  "id": "art-masanobu-daruma-leaf",
+  "type": "artwork",
+  "title": "達磨乘葉渡海",
+  "summary": "奧村政信的墨摺版畫，十二枚一組中的第七枚，館方題名是「達磨乘葉渡海」。畫裡的達磨披著頭巾，躺在一片大葉上；葉的後段卻站著兩個穿華麗衣裳、撐著長篙的年輕人。館方沒有說明這種配置；把古代題材換上當代人物，是浮世繪常見的「見立」手法，這裡只是草稿判讀。",
+  "era": "約 1708 年（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Daruma crossing the sea on a leaf, no. 7 from a series of 12 prints（1925.1851）",
+      "edition": null,
+      "locator": "1925.1851",
+      "url": "https://www.artic.edu/artworks/19528",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "奧村政信的墨摺版畫，十二枚一組中的第七枚，館方題名是「達磨乘葉渡海」。畫裡的達磨披著頭巾，躺在一片大葉上；葉的後段卻站著兩個穿華麗衣裳、撐著長篙的年輕人。館方沒有說明這種配置；把古代題材換上當代人物，是浮世繪常見的「見立」手法，這裡只是草稿判讀。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "達磨躺著，撐篙的是別人——這樣還算「渡」嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-masanobu-daruma-leaf"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "print",
+    "order": 56,
+    "artist": "奧村政信",
+    "artistOfficial": "Okumura Masanobu  / Japanese, 1686-1764",
+    "date": "約 1708 年（江戶時代）",
+    "medium": "木版墨摺繪（大判），十二枚一組之第七枚",
+    "titleOfficial": "Daruma crossing the sea on a leaf, no. 7 from a series of 12 prints",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1925.1851",
+    "url": "https://www.artic.edu/artworks/19528",
+    "credit": "The Art Institute of Chicago, Clarence Buckingham Collection（1925.1851）；Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），逐位元保存。紙的下緣有館方的鉛筆編號。",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "達磨"
+    ]
+  }
+}

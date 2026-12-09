@@ -1,0 +1,67 @@
+{
+  "id": "art-yintuoluo-danxia-burning-buddha",
+  "type": "artwork",
+  "title": "禪機圖斷簡（丹霞燒佛圖）",
+  "summary": "元代因陀羅的《禪機圖》斷簡之一，副題「丹霞燒佛圖」，國寶，藏石橋財團。傳說唐代禪僧丹霞天然在寒冬燒了寺裡的木佛取暖，這是禪門的公案，不是史實的紀錄。文化廳資料庫裡同名的斷簡還有好幾件（寒山拾得、智常禪師、布袋等），分藏各處。",
+  "era": "元代",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "石橋財團（連結為文化廳「文化遺產線上」） 官方頁面：紙本墨画禅機図断簡〈因陀羅筆／（丹霞焼仏図）〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/148188",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "元代因陀羅的《禪機圖》斷簡之一，副題「丹霞燒佛圖」，國寶，藏石橋財團。傳說唐代禪僧丹霞天然在寒冬燒了寺裡的木佛取暖，這是禪門的公案，不是史實的紀錄。文化廳資料庫裡同名的斷簡還有好幾件（寒山拾得、智常禪師、布袋等），分藏各處。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "燒一尊木佛取暖，你覺得他燒掉的是什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-yintuoluo-danxia-burning-buddha-trace"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 106,
+    "linkOnly": true,
+    "artist": "因陀羅",
+    "artistOfficial": null,
+    "date": "元代",
+    "medium": "紙本墨畫",
+    "titleOfficial": "紙本墨画禅機図断簡〈因陀羅筆／（丹霞焼仏図）〉",
+    "institution": "石橋財團（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/148188",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "官方影像沒有開放授權，參參不下載、不內嵌館方的圖。原作是公眾領域的古作，所以參參依它的構圖另畫了一張臨摹示意（2026-12-09 賽門：「非常具代表性的作品沒有開放授權，就臨摹再設定超連結出去」）；那張不是原作影像，原作請到官方頁面看。",
+    "tags": [
+      "公案",
+      "宋元禪畫"
+    ],
+    "trace": {
+      "asset": "asset-art-yintuoluo-danxia-burning-buddha-trace",
+      "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+    }
+  }
+}

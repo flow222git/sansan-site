@@ -1,0 +1,62 @@
+{
+  "id": "art-zhiweng-yaoshan-li-ao",
+  "type": "artwork",
+  "title": "藥山李翱問答圖",
+  "summary": "館方題名「藥山與李翱相見」，傳為直翁所畫，1256 年以前。藥山惟儼是唐代禪僧，李翱是唐代文人。原畫是橫幅，這張預覽影像只拍到其中一段：一個人坐在石上，一手抬起向上指，身形只用極淡的線勾出，四周是幾團濕墨的草木。淡得幾乎看不見的人，和濃重的墨團放在一起。",
+  "era": "1256 年以前（宋代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Meeting between Yaoshan and Li Ao（1982.2.1）",
+      "edition": null,
+      "locator": "object 40278",
+      "url": "https://www.metmuseum.org/art/collection/search/40278",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「藥山與李翱相見」，傳為直翁所畫，1256 年以前。藥山惟儼是唐代禪僧，李翱是唐代文人。原畫是橫幅，這張預覽影像只拍到其中一段：一個人坐在石上，一手抬起向上指，身形只用極淡的線勾出，四周是幾團濕墨的草木。淡得幾乎看不見的人，和濃重的墨團放在一起。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "淡淡的人和濃濃的墨，你的眼睛先停在哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-zhiweng-yaoshan-li-ao"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 78,
+    "artist": "傳直翁（館方：Attributed to Zhiweng）",
+    "artistOfficial": "Attributed to Zhiweng",
+    "date": "1256 年以前（宋代）",
+    "medium": "紙本墨畫（橫幅，裝成掛軸）",
+    "titleOfficial": "Meeting between Yaoshan and Li Ao",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "1982.2.1",
+    "url": "https://www.metmuseum.org/art/collection/search/40278",
+    "credit": "Edward Elliott Family Collection, Purchase, The Dillon Fund Gift, 1982",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（469 × 625），逐位元保存，沒有縮放；原畫是約 32 × 85 公分的橫幅，這張預覽只拍到其中一段，不是全圖。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "公案",
+      "宋元禪畫"
+    ]
+  }
+}

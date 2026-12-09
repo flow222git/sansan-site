@@ -1,0 +1,61 @@
+{
+  "id": "art-gakuo-zokyu-landscape",
+  "type": "artwork",
+  "title": "山水圖",
+  "summary": "岳翁藏丘（約 1500 年活動）的山水立軸，紙本墨畫淡彩。館方著錄只有題名「山水：山、溪與屋舍」，曾在「Mind Over Matter: Zen in Medieval Japan」等展覽展出。高聳的峰巒疊在上方，被霧氣一段段隔開；下方是水邊的院落和松樹。",
+  "era": "16 世紀初（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Landscape: mountains, stream and houses（F1905.268）",
+      "edition": null,
+      "locator": "F1905.268",
+      "url": "https://asia.si.edu/object/F1905.268/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "岳翁藏丘（約 1500 年活動）的山水立軸，紙本墨畫淡彩。館方著錄只有題名「山水：山、溪與屋舍」，曾在「Mind Over Matter: Zen in Medieval Japan」等展覽展出。高聳的峰巒疊在上方，被霧氣一段段隔開；下方是水邊的院落和松樹。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "霧把山切成了幾段？",
+  "relations": [],
+  "assets": [
+    "asset-art-gakuo-zokyu-landscape"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 68,
+    "artist": "岳翁藏丘",
+    "artistOfficial": "Gakuo Zokyu (active ca. 1500)",
+    "date": "16 世紀初（室町時代）",
+    "medium": "紙本墨畫淡彩",
+    "titleOfficial": "Landscape: mountains, stream and houses",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1905.268",
+    "url": "https://asia.si.edu/object/F1905.268/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1905.268）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "山水"
+    ]
+  }
+}

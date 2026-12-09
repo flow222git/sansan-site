@@ -1,0 +1,61 @@
+{
+  "id": "art-chijue-shakyamuni-emerging",
+  "type": "artwork",
+  "title": "出山釋迦圖",
+  "summary": "南宋紙本，釋迦苦行多年後走出山來。上方是禪僧癡絕道沖 1244 年寫的贊：「入山太枯瘦，雪上帶霜寒。冷眼得一星，何再出人間。」館方著錄：這個釋迦也可以讀成已經開悟、再回到人間弘法；贊裡冷眼一瞥明星，暗示不執著。",
+  "era": "南宋，1244 年贊",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Shakyamuni Emerging from the Mountains（1970.2）",
+      "edition": null,
+      "locator": "1970.2",
+      "url": "https://clevelandart.org/art/1970.2",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "南宋紙本，釋迦苦行多年後走出山來。上方是禪僧癡絕道沖 1244 年寫的贊：「入山太枯瘦，雪上帶霜寒。冷眼得一星，何再出人間。」館方著錄：這個釋迦也可以讀成已經開悟、再回到人間弘法；贊裡冷眼一瞥明星，暗示不執著。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他是剛要出山，還是已經回來了？你從哪裡看出來？",
+  "relations": [],
+  "assets": [
+    "asset-art-chijue-shakyamuni-emerging"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 28,
+    "artist": "佚名（南宋），癡絕道沖贊",
+    "artistOfficial": null,
+    "date": "南宋，1244 年贊",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Shakyamuni Emerging from the Mountains",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1970.2",
+    "url": "https://clevelandart.org/art/1970.2",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1970.2",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 70.7 × 30.3 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "宋元禪畫"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "art-anon-luohan-head-lacquer",
+  "type": "artwork",
+  "title": "羅漢頭像",
+  "summary": "館方說明：羅漢是靠自身苦修證悟的弟子；從 9 世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。這件用乾漆夾紵做成：浸過漆的粗布一層層貼在泥胎上，塑出五官，再掏去泥胎，眼睛嵌入有色的珠子。表面的彩繪已經剝落，館方說神情仍在。",
+  "era": "約 11 世紀（北宋、遼或金）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Head of a Luohan（1928.259）",
+      "edition": null,
+      "locator": "1928.259",
+      "url": "https://www.artic.edu/artworks/88724",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：羅漢是靠自身苦修證悟的弟子；從 9 世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。這件用乾漆夾紵做成：浸過漆的粗布一層層貼在泥胎上，塑出五官，再掏去泥胎，眼睛嵌入有色的珠子。表面的彩繪已經剝落，館方說神情仍在。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他的眼睛看向哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-luohan-head-lacquer"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 59,
+    "artist": "中國工匠（佚名）",
+    "artistOfficial": "China",
+    "date": "約 11 世紀（北宋、遼或金）",
+    "medium": "夾紵乾漆",
+    "titleOfficial": "Head of a Luohan",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1928.259",
+    "url": "https://www.artic.edu/artworks/88724",
+    "credit": "The Art Institute of Chicago, Gift of the Orientals（1928.259）；Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），逐位元保存。",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

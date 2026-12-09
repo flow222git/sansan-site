@@ -1,0 +1,61 @@
+{
+  "id": "art-unpo-kanzan-scroll",
+  "type": "artwork",
+  "title": "寒山展卷",
+  "summary": "室町時代的寒山像，館方只著錄題名與落款「Unpo」，沒有說明。這裡只寫看得到的：寒山頭髮蓬亂，咧嘴笑著，雙手把一長卷紙橫拉開來，像要給人看；衣服下擺用濕墨大片抹過，上身卻只有淡線。",
+  "era": "室町，十五世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Kanzan Holding a Scroll（2015.499）",
+      "edition": null,
+      "locator": "2015.499",
+      "url": "https://clevelandart.org/art/2015.499",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "室町時代的寒山像，館方只著錄題名與落款「Unpo」，沒有說明。這裡只寫看得到的：寒山頭髮蓬亂，咧嘴笑著，雙手把一長卷紙橫拉開來，像要給人看；衣服下擺用濕墨大片抹過，上身卻只有淡線。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他拉開的紙上什麼也沒畫，你覺得他要你看什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-unpo-kanzan-scroll"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 41,
+    "artist": "Unpo Shūkū（室町畫家，館方只錄羅馬拼音）",
+    "artistOfficial": "Unpo Shūkū (Japanese, active 1400s)",
+    "date": "室町，十五世紀",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Kanzan Holding a Scroll",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2015.499",
+    "url": "https://clevelandart.org/art/2015.499",
+    "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.499",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含窄邊；全幅 71.8 × 24.8 公分。館方題名為 Kanzan Holding a Scroll，中文題名是參參意譯。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "寒山拾得"
+    ]
+  }
+}

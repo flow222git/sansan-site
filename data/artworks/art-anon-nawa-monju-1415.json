@@ -1,0 +1,61 @@
+{
+  "id": "art-anon-nawa-monju-1415",
+  "type": "artwork",
+  "title": "繩衣文殊像",
+  "summary": "館方說明：文殊菩薩的道場相傳在中國五台山，朝山的人說曾見祂化成各種平凡的模樣。11 世紀呂惠卿的記載裡，文殊化成一個衣著古怪的少年，說佛法本來簡明，是繁瑣的注疏把它遮住了。畫上有 1415 年僧人的題贊，館方說可見禪林對文殊的喜愛：禪宗本來就不看重死讀書。",
+  "era": "1415 年（題贊年）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Monju Dressed in a Robe of Braided Grass (Nawa Monju)（1929.68）",
+      "edition": null,
+      "locator": "1929.68",
+      "url": "https://www.artic.edu/artworks/90437",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：文殊菩薩的道場相傳在中國五台山，朝山的人說曾見祂化成各種平凡的模樣。11 世紀呂惠卿的記載裡，文殊化成一個衣著古怪的少年，說佛法本來簡明，是繁瑣的注疏把它遮住了。畫上有 1415 年僧人的題贊，館方說可見禪林對文殊的喜愛：禪宗本來就不看重死讀書。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "長髮、草繩編的衣——你從哪裡看出這不是一個普通的少年？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-nawa-monju-1415"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 63,
+    "artist": "日本畫家（佚名）；僧人 Godaichi Shûgaku 題贊（館方羅馬字，漢字未查）",
+    "artistOfficial": "Japanese",
+    "date": "1415 年（題贊年）",
+    "medium": "紙本著色，掛軸",
+    "titleOfficial": "Monju Dressed in a Robe of Braided Grass (Nawa Monju)",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1929.68",
+    "url": "https://www.artic.edu/artworks/90437",
+    "credit": "The Art Institute of Chicago, Samuel M. Nickerson Fund（1929.68）；Open Access（CC0）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），參參縮小了尺寸。照片含掛軸裱裝。（843 × 1847 → 639 × 1400）",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "墨蹟"
+    ]
+  }
+}

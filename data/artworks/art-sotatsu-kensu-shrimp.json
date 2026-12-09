@@ -1,0 +1,61 @@
+{
+  "id": "art-sotatsu-kensu-shrimp",
+  "type": "artwork",
+  "title": "蜆子和尚",
+  "summary": "俵屋宗達的另一幅禪門人物，館方題名「蜆子，拿著蝦的僧人」，沒有另附說明。這裡只寫看得到的：畫面右下一個圓胖的人，舉起手捏著一隻小蝦，抬頭看它；衣服用不勾輪廓的濃淡墨塊疊成。左邊有落款與圓印，其餘全是空白。",
+  "era": "江戶，約 1600–1640",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Kenshu, Monk with Shrimp（1992.388）",
+      "edition": null,
+      "locator": "1992.388",
+      "url": "https://clevelandart.org/art/1992.388",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "俵屋宗達的另一幅禪門人物，館方題名「蜆子，拿著蝦的僧人」，沒有另附說明。這裡只寫看得到的：畫面右下一個圓胖的人，舉起手捏著一隻小蝦，抬頭看它；衣服用不勾輪廓的濃淡墨塊疊成。左邊有落款與圓印，其餘全是空白。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一隻小蝦被舉得這麼高，你覺得他在看蝦，還是在看別的？",
+  "relations": [],
+  "assets": [
+    "asset-art-sotatsu-kensu-shrimp"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 45,
+    "artist": "俵屋宗達",
+    "artistOfficial": "Tawaraya Sōtatsu (Japanese, c. 1570–c. 1640)",
+    "date": "江戶，約 1600–1640",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Kenshu, Monk with Shrimp",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1992.388",
+    "url": "https://clevelandart.org/art/1992.388",
+    "credit": "The Cleveland Museum of Art, Bequest of Maud Eells Corning 1992.388",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 93 × 36.4 公分。館方題名為 Kenshu, Monk with Shrimp。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

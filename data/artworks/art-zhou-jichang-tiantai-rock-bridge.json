@@ -1,0 +1,61 @@
+{
+  "id": "art-zhou-jichang-tiantai-rock-bridge",
+  "type": "artwork",
+  "title": "天台石橋圖",
+  "summary": "館方說明：天台山在浙江寧波附近，山中的天然石橋相傳是通往五百羅漢天上寺院的路，但橋的盡頭被巨石擋住。畫的是僧人曇猷想過橋，祈禱斷食多日，羅漢才為他開了門。前景三位羅漢立在雲上，上方另有兩位在雲中巡行。和《羅漢洗濯圖》同屬大德寺舊藏的五百羅漢圖。",
+  "era": "1178 年（南宋）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：The Rock Bridge at Mount Tiantai 天台石橋圖（F1907.139）",
+      "edition": null,
+      "locator": "F1907.139",
+      "url": "https://asia.si.edu/object/F1907.139/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：天台山在浙江寧波附近，山中的天然石橋相傳是通往五百羅漢天上寺院的路，但橋的盡頭被巨石擋住。畫的是僧人曇猷想過橋，祈禱斷食多日，羅漢才為他開了門。前景三位羅漢立在雲上，上方另有兩位在雲中巡行。和《羅漢洗濯圖》同屬大德寺舊藏的五百羅漢圖。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "橋那麼窄，你會走過去嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-zhou-jichang-tiantai-rock-bridge"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 61,
+    "artist": "周季常",
+    "artistOfficial": "Zhou Jichang 周季常 (active late 12th century)",
+    "date": "1178 年（南宋）",
+    "medium": "絹本著色",
+    "titleOfficial": "The Rock Bridge at Mount Tiantai 天台石橋圖",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1907.139",
+    "url": "https://asia.si.edu/object/F1907.139/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.139）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

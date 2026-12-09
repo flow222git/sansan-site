@@ -1,0 +1,61 @@
+{
+  "id": "art-liu-songnian-arhat-barbarian-king",
+  "type": "artwork",
+  "title": "劉松年畫羅漢（蠻王獻寶）",
+  "summary": "劉松年是南宋畫院的待詔。故宮藏他的羅漢三幅，都署款「開禧丁卯」（1207）。這一幅：羅漢持竿坐在石上，一位蠻王手捧珊瑚、寶珠來供養。故宮說明，畫中的羅漢斜視蠻王，張口而喝；身後的山石用小斧劈皴層層皴染。先看羅漢的嘴，再看蠻王手裡捧的東西。",
+  "era": "1207 年（南宋開禧三年）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "國立故宮博物院典藏資料檢索：宋劉松年畫羅漢　軸（故畫000101N000000000）",
+      "edition": null,
+      "locator": "故畫000101N000000000",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/936?dep=P",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "劉松年是南宋畫院的待詔。故宮藏他的羅漢三幅，都署款「開禧丁卯」（1207）。這一幅：羅漢持竿坐在石上，一位蠻王手捧珊瑚、寶珠來供養。故宮說明，畫中的羅漢斜視蠻王，張口而喝；身後的山石用小斧劈皴層層皴染。先看羅漢的嘴，再看蠻王手裡捧的東西。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "有人捧寶物來，他卻張口一喝，你覺得他喝的是什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-liu-songnian-arhat-barbarian-king"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 95,
+    "artist": "劉松年",
+    "artistOfficial": "劉松年",
+    "date": "1207 年（南宋開禧三年）",
+    "medium": "絹本設色，掛軸",
+    "titleOfficial": "宋劉松年畫羅漢　軸",
+    "institution": "國立故宮博物院（臺北）",
+    "objectNumber": "故畫000101N000000000",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/936?dep=P",
+    "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
+    "display": null,
+    "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。拍的是整軸連裝裱，畫心只佔中間；色票是館方攝影時放的。",
+    "policyLabel": "故宮開放圖檔",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

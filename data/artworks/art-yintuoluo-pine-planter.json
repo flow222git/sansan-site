@@ -1,0 +1,62 @@
+{
+  "id": "art-yintuoluo-pine-planter",
+  "type": "artwork",
+  "title": "栽松道者再來（四祖與小孩）",
+  "summary": "因陀羅的手卷殘段，後來改裝成掛軸。館方題名作「五祖的再來」。館方著錄：學者認為畫的是禪宗四祖道信，與一個由老僧「栽松道者」轉生的小孩相見；小孩隨著母親，向老僧合掌。右邊是元代僧人楚石梵琦的題詩，末句是「兩世都如夢一場」。",
+  "era": "元，約十四世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：The Second Coming of the Fifth Patriarch（1967.211）",
+      "edition": null,
+      "locator": "1967.211",
+      "url": "https://clevelandart.org/art/1967.211",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "因陀羅的手卷殘段，後來改裝成掛軸。館方題名作「五祖的再來」。館方著錄：學者認為畫的是禪宗四祖道信，與一個由老僧「栽松道者」轉生的小孩相見；小孩隨著母親，向老僧合掌。右邊是元代僧人楚石梵琦的題詩，末句是「兩世都如夢一場」。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "同一個人走了兩世來見面，你覺得哪一個是他？",
+  "relations": [],
+  "assets": [
+    "asset-art-yintuoluo-pine-planter"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 22,
+    "artist": "因陀羅，楚石梵琦題詩",
+    "artistOfficial": "Yintuoluo (Chinese, c. 1285-c. 1355)",
+    "date": "元，約十四世紀中葉",
+    "medium": "紙本墨畫，手卷殘段改裝為掛軸",
+    "titleOfficial": "The Second Coming of the Fifth Patriarch",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1967.211",
+    "url": "https://clevelandart.org/art/1967.211",
+    "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1967.211",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心與上下錦條；畫心 32.7 × 44.6 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "祖師",
+      "宋元禪畫"
+    ]
+  }
+}

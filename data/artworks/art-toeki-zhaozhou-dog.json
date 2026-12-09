@@ -1,0 +1,62 @@
+{
+  "id": "art-toeki-zhaozhou-dog",
+  "type": "artwork",
+  "title": "趙州狗子圖・雁・八哥（三幅對）",
+  "summary": "雲谷等益的三幅一組，館方題名「趙州和尚與狗，配雁與八哥」。中幅一位老僧坐在地上，看著方台上的一隻小白狗，地上橫放一件細長的器物；左幅八哥停在枯木上，右幅兩隻雁站在蘆葦下。趙州與狗，常讓人想到「狗子有沒有佛性」那則公案。",
+  "era": "17 世紀前半（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Monk Zhaozhou and Dog, with Geese and Mynah（2021.398.14a–c）",
+      "edition": null,
+      "locator": "object 853200",
+      "url": "https://www.metmuseum.org/art/collection/search/853200",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "雲谷等益的三幅一組，館方題名「趙州和尚與狗，配雁與八哥」。中幅一位老僧坐在地上，看著方台上的一隻小白狗，地上橫放一件細長的器物；左幅八哥停在枯木上，右幅兩隻雁站在蘆葦下。趙州與狗，常讓人想到「狗子有沒有佛性」那則公案。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一則公案配上兩幅花鳥，你覺得它們在說同一件事嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-toeki-zhaozhou-dog"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 84,
+    "artist": "雲谷等益",
+    "artistOfficial": "Unkoku Tōeki",
+    "date": "17 世紀前半（江戶時代）",
+    "medium": "紙本墨畫，三幅",
+    "titleOfficial": "Monk Zhaozhou and Dog, with Geese and Mynah",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2021.398.14a–c",
+    "url": "https://www.metmuseum.org/art/collection/search/853200",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2021",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（600 × 381），逐位元保存，沒有縮放；三幅只拍畫心並排。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "公案",
+      "花鳥"
+    ]
+  }
+}

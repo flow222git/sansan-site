@@ -1,0 +1,61 @@
+{
+  "id": "art-ikkyu-rush-sandal-chen",
+  "type": "artwork",
+  "title": "陳蒲鞋圖（一休宗純贊）",
+  "summary": "館方題名「陳蒲鞋」，上方是一休宗純的題贊，畫者館方沒有列。陳蒲鞋通說是唐代禪僧睦州道明，傳說他編蒲鞋奉養母親。畫面下方一個人伏身在水邊，手邊是蒲草；左邊幾片長葉斜斜垂下；上方一休的題字佔了畫面近一半。",
+  "era": "15 世紀後半（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Rush-Sandal Chen (Chen Puxie)（2021.398.10）",
+      "edition": null,
+      "locator": "object 853191",
+      "url": "https://www.metmuseum.org/art/collection/search/853191",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「陳蒲鞋」，上方是一休宗純的題贊，畫者館方沒有列。陳蒲鞋通說是唐代禪僧睦州道明，傳說他編蒲鞋奉養母親。畫面下方一個人伏身在水邊，手邊是蒲草；左邊幾片長葉斜斜垂下；上方一休的題字佔了畫面近一半。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一個伏在地上編草鞋的人，為什麼值得題這麼長的字？",
+  "relations": [],
+  "assets": [
+    "asset-art-ikkyu-rush-sandal-chen"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 83,
+    "artist": "畫者館方未列；一休宗純題贊（館方：Inscription by Ikkyū Sōjun）",
+    "artistOfficial": "Inscription by Ikkyū Sōjun",
+    "date": "15 世紀後半（室町時代）",
+    "medium": "紙本墨畫",
+    "titleOfficial": "Rush-Sandal Chen (Chen Puxie)",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2021.398.10",
+    "url": "https://www.metmuseum.org/art/collection/search/853191",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2021",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（322 × 625），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

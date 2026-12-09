@@ -1,0 +1,61 @@
+{
+  "id": "art-kuncan-mountains-high-waters-long",
+  "type": "artwork",
+  "title": "髡殘山高水長圖",
+  "summary": "故宮說明：石谿（髡殘）27 歲剃度為僧，在南京皈依覺浪道盛，住過大報恩寺與牛首山幽棲寺，與漸江、石濤、八大並稱清初四大畫僧。這幅畫黃山天都峰：峰插青天，泉掛霓虹，兩人在茅亭裡閒坐，雲氣在群山間穿流。張群先生捐贈。",
+  "era": "清代，17 世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "國立故宮博物院典藏資料檢索：清髠殘山高水長圖　軸（贈畫000119N000000000）",
+      "edition": null,
+      "locator": "贈畫000119N000000000",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19372?dep=P",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "故宮說明：石谿（髡殘）27 歲剃度為僧，在南京皈依覺浪道盛，住過大報恩寺與牛首山幽棲寺，與漸江、石濤、八大並稱清初四大畫僧。這幅畫黃山天都峰：峰插青天，泉掛霓虹，兩人在茅亭裡閒坐，雲氣在群山間穿流。張群先生捐贈。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "山畫得這麼滿，你在哪裡找到可以喘口氣的地方？",
+  "relations": [],
+  "assets": [
+    "asset-art-kuncan-mountains-high-waters-long"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 94,
+    "artist": "髡殘（石谿）",
+    "artistOfficial": "髠殘",
+    "date": "清代，17 世紀",
+    "medium": "紙本，掛軸（本幅 332.1 × 127.8 公分）",
+    "titleOfficial": "清髠殘山高水長圖　軸",
+    "institution": "國立故宮博物院（臺北）",
+    "objectNumber": "贈畫000119N000000000",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19372?dep=P",
+    "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
+    "display": null,
+    "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。左側的色票是館方攝影時放的。原畫高三公尺多，縮小後細節很難看清。",
+    "policyLabel": "故宮開放圖檔",
+    "tags": [
+      "山水"
+    ]
+  }
+}

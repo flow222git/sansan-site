@@ -1,0 +1,61 @@
+{
+  "id": "art-wu-bin-arhats",
+  "type": "artwork",
+  "title": "吳彬畫羅漢",
+  "summary": "吳彬 1601 年的作品，畫上自題「施於棲霞禪寺中供奉」。故宮說明：文獻記載吳彬為棲霞寺畫五百羅漢軸，畫了數十軸後就成了別人的收藏，這一幅應是其中之一。水邊山崖上散坐六位羅漢，岸邊兩人仰看雲端的龍；上方穿紅袍持瓶的，應是以神通讓龍現身的羅漢。",
+  "era": "1601 年（明萬曆二十九年）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "國立故宮博物院典藏資料檢索：明吳彬畫羅漢　軸（故畫000599N000000000）",
+      "edition": null,
+      "locator": "故畫000599N000000000",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/3390?dep=P",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "吳彬 1601 年的作品，畫上自題「施於棲霞禪寺中供奉」。故宮說明：文獻記載吳彬為棲霞寺畫五百羅漢軸，畫了數十軸後就成了別人的收藏，這一幅應是其中之一。水邊山崖上散坐六位羅漢，岸邊兩人仰看雲端的龍；上方穿紅袍持瓶的，應是以神通讓龍現身的羅漢。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "龍出現了，每一位羅漢的反應都不一樣，你看見了幾種？",
+  "relations": [],
+  "assets": [
+    "asset-art-wu-bin-arhats"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 93,
+    "artist": "吳彬",
+    "artistOfficial": "吳彬",
+    "date": "1601 年（明萬曆二十九年）",
+    "medium": "紙本設色，掛軸",
+    "titleOfficial": "明吳彬畫羅漢　軸",
+    "institution": "國立故宮博物院（臺北）",
+    "objectNumber": "故畫000599N000000000",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/3390?dep=P",
+    "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
+    "display": null,
+    "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。影像不是全幅：畫高 151 公分，這張只拍了下方大半，上方雲中的龍只露出一部分。",
+    "policyLabel": "故宮開放圖檔",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "art-ikkyu-willow-swallows",
+  "type": "artwork",
+  "title": "柳燕詩",
+  "summary": "一休宗純的詩書，旁邊配了淡墨的柳枝。館方著錄：當時的書法講究字與字風格一致，一休卻寫著寫著，從楷書滑到近乎速記的草體，墨也忽濃忽淡。詩說燕子自在，富貴權勢都比不上；春天來了，繞著「愚僧」的草庵飛。",
+  "era": "室町，十五世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Calligraphy with Willow and Swallows（2015.463）",
+      "edition": null,
+      "locator": "2015.463",
+      "url": "https://clevelandart.org/art/2015.463",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "一休宗純的詩書，旁邊配了淡墨的柳枝。館方著錄：當時的書法講究字與字風格一致，一休卻寫著寫著，從楷書滑到近乎速記的草體，墨也忽濃忽淡。詩說燕子自在，富貴權勢都比不上；春天來了，繞著「愚僧」的草庵飛。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "字從端正寫到潦草，你覺得是哪一個字開始放開的？",
+  "relations": [],
+  "assets": [
+    "asset-art-ikkyu-willow-swallows"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 34,
+    "artist": "一休宗純",
+    "artistOfficial": "Ikkyū Sōjun (Japanese, 1394–1481)",
+    "date": "室町，十五世紀",
+    "medium": "紙本墨書，掛軸",
+    "titleOfficial": "Calligraphy with Willow and Swallows",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2015.463",
+    "url": "https://clevelandart.org/art/2015.463",
+    "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.463",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍字心與窄邊；全幅 104 × 34.8 公分。館方題名為 Calligraphy with Willow and Swallows，中文題名是參參意譯。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "墨蹟"
+    ]
+  }
+}

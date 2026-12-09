@@ -1,0 +1,62 @@
+{
+  "id": "art-ingen-udumbara-plaque",
+  "type": "artwork",
+  "title": "隱元隆琦書「優曇華」匾額",
+  "summary": "寺院的匾額，三個金色大字「優曇華」。館方著錄字是隱元隆琦的，匾刻成於 1741 年；隱元 1673 年已經過世，可見是後來依他的字刻成的。黑底金字，外框赭紅，描著雲紋。優曇華是佛經裡說很難得一見的花。",
+  "era": "1741 年刻（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：“Udumbara Flowers” (Udonge) Temple Plaque（2023.584）",
+      "edition": null,
+      "locator": "object 903523",
+      "url": "https://www.metmuseum.org/art/collection/search/903523",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "寺院的匾額，三個金色大字「優曇華」。館方著錄字是隱元隆琦的，匾刻成於 1741 年；隱元 1673 年已經過世，可見是後來依他的字刻成的。黑底金字，外框赭紅，描著雲紋。優曇華是佛經裡說很難得一見的花。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "字寫成七十年後才刻成匾，你覺得它還是隱元的字嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-ingen-udumbara-plaque"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "object",
+    "order": 91,
+    "artist": "隱元隆琦（字）（館方：Inscription by Yinyuan Longqi (Ingen Ryūki)）",
+    "artistOfficial": "Inscription by Yinyuan Longqi (Ingen Ryūki)",
+    "date": "1741 年刻（江戶時代）",
+    "medium": "木刻，漆、彩色、金",
+    "titleOfficial": "“Udumbara Flowers” (Udonge) Temple Plaque",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2023.584",
+    "url": "https://www.metmuseum.org/art/collection/search/903523",
+    "credit": "Gift of Kurt A. Gitter and Alice Yelen Gitter, from the Gitter-Yelen Foundation",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（600 × 450），逐位元保存，沒有縮放。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "黃檗",
+      "墨蹟"
+    ]
+  }
+}

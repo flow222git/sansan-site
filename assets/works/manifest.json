@@ -2000,9 +2000,9 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《無門關》第十九則〈平常是道〉無門慧開頌",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "四季都是好時節。",
         "story": [
@@ -2010,8 +2010,19 @@
           "心上沒有掛著閒事的時候，哪一季都是好時節。不必等到哪一天才對。"
         ],
         "more": "一般說這是《無門關》第十九則〈平常是道〉後面無門慧開的頌，寫春花、夏風、秋月、冬雪。",
-        "sourceNote": "頌的字句與則數，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《無門關》（T48 no.2005）：第十九則〈平常是道〉後的頌寫春花、秋月、夏風、冬雪，則數與字句相符。故事是白話轉述，不是頌的引文。",
+        "sources": [
+          {
+            "work": "無門關",
+            "edition": "大正藏 T48 no.2005，CBETA API 5.18.22",
+            "locator": "第十九則〈平常是道〉頌；T48 p.295b",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T2005&juan=1",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "春有百花秋有月，夏有涼風冬有雪"
+          }
+        ]
       },
       "placeholder": false,
       "title": "29 春花秋月",
@@ -2052,18 +2063,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "蘇軾〈贈東林總長老〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "溪在說，山在聽。",
         "story": [
           "夜裡聽溪水的聲音，看山的影子。",
           "有一首宋詩把溪聲說成佛在說法，把山色說成佛的身。不必另外找一部經來讀，眼前就在講。"
         ],
-        "more": "一般說出自蘇軾寫給東林常總禪師的詩。這裡是轉述，不是原句。",
-        "sourceNote": "詩題與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "出自蘇軾〈贈東林總長老〉，東林總長老就是廬山東林寺的常總禪師。這裡是轉述，不是原句。",
+        "sourceNote": "Claude Code 2026-12-09 對過維基文庫所收蘇軾〈贈東林總長老〉：溪聲是廣長舌、山色是清淨身，作者與詩題相符。故事是白話轉述，不是原句。",
+        "sources": [
+          {
+            "work": "贈東林總長老",
+            "edition": "維基文庫所收本（題蘇軾，收錄於《東坡全集》）",
+            "locator": null,
+            "url": "https://zh.wikisource.org/wiki/%E8%B4%88%E6%9D%B1%E6%9E%97%E7%B8%BD%E9%95%B7%E8%80%81",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "溪聲便是廣長舌，山色豈非清凈身"
+          }
+        ]
       },
       "placeholder": false,
       "title": "30 溪聲山色",
@@ -2105,18 +2127,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《五燈會元》卷十六・天衣義懷禪師",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "雁飛過，水不留影。",
         "story": [
           "一行雁飛過天空，影子落在水上，一下就過去了。",
           "雁沒有想留下什麼，水也沒有想留住什麼。事情來了就照，走了就讓它走。"
         ],
-        "more": "一般說這幾句是宋代天衣義懷禪師說的，見於後來的燈錄。這裡是轉述。",
-        "sourceNote": "說話的人與燈錄卷數，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "這幾句是宋代天衣義懷禪師上堂時說的，見於《五燈會元》卷十六。這裡是轉述。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《五燈會元》卷十六（X80 no.1565）：天衣義懷禪師上堂說雁過長空、影沉寒水，雁無遺蹤之意、水無留影之心。說話的人與字句相符。故事是白話轉述。",
+        "sources": [
+          {
+            "work": "五燈會元",
+            "edition": "卍續藏 X80 no.1565，CBETA API 5.18.22",
+            "locator": "卷十六，越州天衣義懷禪師章，上堂語；X80 p.328c",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=X1565&juan=16",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "鴈過長空。影沉寒水。鴈無遺蹤之意。水無留影之心。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "31 雁過長空",
@@ -2203,18 +2236,29 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "宋代禪語，見《建中靖國續燈錄》卷十二",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "一個月亮，千片水。",
         "story": [
           "天上只有一個月亮，地上每一片水裡都有一個。",
           "月亮沒有分成很多個，也沒有特別去照哪一片。水在，就有月。"
         ],
-        "more": "這兩句宋代以來在禪籍裡常被引用，最早出自哪裡還要查。",
-        "sourceNote": "最早的出處，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "這句宋代以來在禪籍裡常被引用；北宋《建中靖國續燈錄》裡已經可以看到，下一句各家接得不一樣。最早出自哪裡，這裡不下斷語。",
+        "sourceNote": "Claude Code 2026-12-09 在 CBETA 檢索「千江有水千江月」，宋到清的禪籍裡有幾十處；打開讀過的是北宋《建中靖國續燈錄》卷十二（X78 no.1556），廬山圓通圓璣禪師答僧問時說了這句，下一句是萬里孤舟萬里身。這是查到的宋代用例，不斷定是最早的出處。",
+        "sources": [
+          {
+            "work": "建中靖國續燈錄",
+            "edition": "卍續藏 X78 no.1556，CBETA API 5.18.22",
+            "locator": "卷十二，廬山圓通圓璣禪師章；X78 p.718c",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=X1556&juan=12",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "千江有水千江月，萬里孤舟萬里身。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "32 千江月",
@@ -2256,18 +2300,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "宋代禪語，見《密菴和尚語錄》",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "影子掃過，塵不動。",
         "story": [
           "竹子的影子一遍一遍掃過石階，石階上的塵一點也沒動。",
           "心裡的念頭也是這樣來來去去。看著它掃過去就好，不必每一道都當真。"
         ],
-        "more": "這是常被寫成對聯的禪語，下句說月亮穿過潭底，水面沒有痕跡。",
-        "sourceNote": "語句的來處，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "這兩句見於宋代禪籍，例如南宋《密菴和尚語錄》；下句說月亮穿過潭底，水面沒有痕跡。",
+        "sourceNote": "Claude Code 2026-12-09 在 CBETA 檢索「竹影掃階塵不動」，打開讀過南宋《密菴和尚語錄》（T47 no.1999）：密菴舉文殊前三三後三三的話，良久說竹影掃階塵不動，月穿潭底水無痕。這是查到的宋代用例，不斷定是最早的出處；常被寫成對聯一說沒有查。",
+        "sources": [
+          {
+            "work": "密菴和尚語錄",
+            "edition": "大正藏 T47 no.1999，CBETA API 5.18.22",
+            "locator": "全一卷；T47 p.961b",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T1999&juan=1",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "竹影掃階塵不動，月穿潭底水無痕。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "33 竹影掃階",
@@ -2309,18 +2364,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "于良史〈春山夜月〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "捧起水，月就在手裡。",
         "story": [
           "一個人跪在水邊，兩手捧起一捧水，手裡就有一個月亮。",
           "不必爬到天上去拿。它本來就照在這裡，捧起來就看見了。"
         ],
-        "more": "一般說出自唐代于良史〈春山夜月〉，常被禪門借用。這不是禪師的話。",
-        "sourceNote": "作者與詩題，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "出自唐代于良史〈春山夜月〉，後來宋代禪師的語錄裡也借用這句。這不是禪師的話。",
+        "sourceNote": "Claude Code 2026-12-09 對過維基文庫所收于良史〈春山夜月〉（《全唐詩》卷二百七十五）：掬水月在手，弄花香滿衣，作者與詩題相符。在 CBETA 檢索這句，宋代禪師語錄裡也有用例（只看了檢索結果，沒有逐條讀）。",
+        "sources": [
+          {
+            "work": "春山夜月",
+            "edition": "維基文庫所收本（《全唐詩》卷二百七十五）",
+            "locator": null,
+            "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E5%B1%B1%E5%A4%9C%E6%9C%88",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "掬水月在手，弄花香滿衣。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "34 掬水月在手",
@@ -2362,18 +2428,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "王維〈終南別業〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "走到水盡，坐下看雲。",
         "story": [
           "沿著溪往裡走，走到溪水沒了。",
           "路斷了，沒有懊惱。就坐下來，看雲從山谷裡一團一團升起來。以為到了盡頭的地方，正好開始看見別的。"
         ],
-        "more": "一般說出自唐代王維〈終南別業〉。王維親近禪門，但這是詩，不是公案。",
-        "sourceNote": "詩題與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "出自唐代王維〈終南別業〉。王維親近禪門，但這是詩，不是公案。",
+        "sourceNote": "Claude Code 2026-12-09 對過維基文庫所收王維〈終南別業〉（《全唐詩》卷一百二十六）：行到水窮處，坐看雲起時，作者、詩題與字句相符。故事是白話轉述。",
+        "sources": [
+          {
+            "work": "終南別業",
+            "edition": "維基文庫所收本（《全唐詩》卷一百二十六）",
+            "locator": null,
+            "url": "https://zh.wikisource.org/wiki/%E7%B5%82%E5%8D%97%E5%88%A5%E6%A5%AD",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "行到水窮處，坐看雲起時。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "35 水窮雲起",
@@ -2435,18 +2512,29 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《六祖大師法寶壇經》〈懺悔第六〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "一盞燈，就不暗了。",
         "story": [
           "一間屋子暗了很久，點起一盞燈，就亮了。",
           "暗了一千年和暗了一天，點燈的時候都一樣。不必先把暗趕走，也不必先等夠久。"
         ],
-        "more": "《六祖壇經》講般若的地方有一燈能除千年暗的比喻。這裡是轉述。",
-        "sourceNote": "品名與字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "《六祖壇經》（宗寶本）〈懺悔品〉講圓滿報身的地方，有一燈能除千年闇、一智能滅萬年愚的比喻。這裡是轉述。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《六祖大師法寶壇經》（宗寶本，T48 no.2008）：這個比喻在〈懺悔第六〉講圓滿報身的地方，不在〈般若第二〉。原本憑記憶寫成講般若的地方，已更正。故事是白話轉述。",
+        "sources": [
+          {
+            "work": "六祖大師法寶壇經",
+            "edition": "宗寶本，大正藏 T48 no.2008，CBETA API 5.18.22",
+            "locator": "〈懺悔第六〉，說圓滿報身處；T48 p.354c",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T2008&juan=1",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "譬如一燈能除千年闇，一智能滅萬年愚。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "36 一燈",
@@ -2490,18 +2578,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "寒山詩〈人問寒山道〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "路被雪蓋住了。",
         "story": [
-          "有人問去寒山的路怎麼走。山路彎彎曲曲往上，走到半山就被雪蓋住了。",
-          "寒山詩裡說，這條路是走不通的。要到那裡，得換一種走法。"
+          "有人問去寒山的路怎麼走。山路彎彎曲曲往上，到了夏天冰還沒化，太陽出來了霧還很濃。",
+          "寒山詩裡說，這條路是走不通的。問路的人的心和他不一樣；心若像他，就到得了。"
         ],
-        "more": "一般說出自寒山詩，寒山是唐代的隱者，他的詩後來很受禪門喜愛。這裡是轉述。",
-        "sourceNote": "詩句與版本，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "出自寒山的詩〈人問寒山道〉。寒山是唐代的隱者，他的詩後來很受禪門喜愛。這裡是轉述。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA 所收《寒山子詩集》（嘉興藏 J20 no.B103）：人問寒山道，寒山路不通，夏天冰未釋，詩末說君心若似我，還得到其中。原本轉述說要換一種走法，已照原詩改成心的說法。故事是白話轉述。",
+        "sources": [
+          {
+            "work": "寒山子詩集",
+            "edition": "嘉興藏 J20 no.B103（明刻），CBETA API 5.18.22",
+            "locator": "卷一，〈人問寒山道〉；J20 p.655b",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=JB103&juan=1",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "人問寒山道：寒山路不通，夏天冰未釋"
+          }
+        ]
       },
       "placeholder": false,
       "title": "37 寒山道",
@@ -2543,18 +2642,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《碧巖錄》第四十六則",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "外面是什麼聲音？",
         "story": [
           "屋簷下，雨一滴一滴落在芭蕉葉上。",
           "有一則問答，老師問門外是什麼聲音，學生說是雨聲。老師說，眾生顛倒，迷己逐物。聽雨的時候，是誰在聽？"
         ],
-        "more": "一般說這是《碧巖錄》第四十六則〈鏡清雨滴聲〉。這幅只借它的意思畫一個靜景，不是那一則的場景。",
-        "sourceNote": "則數與問答的字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "這是《碧巖錄》第四十六則，一般稱〈鏡清雨滴聲〉。這幅只借它的意思畫一個靜景，不是那一則的場景。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《碧巖錄》（T48 no.2003）卷五第四十六則：鏡清問僧門外是什麼聲，僧說雨滴聲，鏡清說眾生顛倒，迷己逐物。則數與問答相符。〈鏡清雨滴聲〉是後人慣用的則名，原書這一則沒有標題。",
+        "sources": [
+          {
+            "work": "佛果圜悟禪師碧巖錄",
+            "edition": "大正藏 T48 no.2003，CBETA API 5.18.22",
+            "locator": "卷五，第四十六則；T48 p.182b",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T2003&juan=5",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "僧云：「雨滴聲。」清云：「眾生顛倒，迷己逐物。」"
+          }
+        ]
       },
       "placeholder": false,
       "title": "38 聽雨",
@@ -2618,7 +2728,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-07",
@@ -2749,7 +2859,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-07",
@@ -2801,7 +2911,7 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-07",
@@ -2854,18 +2964,29 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《無門關》第七則〈趙州洗鉢〉",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
         "line": "吃完了，碗洗好了。",
         "story": [
           "一只碗洗好了，倒扣在布上，還有兩三滴水。",
           "有個新來的僧人請趙州指點，趙州問他吃過粥沒有，他說吃過了。趙州說，那就去洗碗吧。"
         ],
-        "more": "一般說這是《無門關》第七則〈趙州洗缽〉。這幅只畫洗好的碗，不是那一則的場景。",
-        "sourceNote": "則數與問答的字句，出處是 Claude Code 憑記憶寫的，還沒有對過原書與版本，不能當作已查核的引文。Claude Code 2026-12-07 的草稿（賽門：「你可以發展完整的內容了」），待點點核對。",
-        "sources": []
+        "more": "這是《無門關》第七則〈趙州洗鉢〉。這幅只畫洗好的碗，不是那一則的場景。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《無門關》（T48 no.2005）第七則〈趙州洗鉢〉：新來的僧人請指示，趙州問喫粥了沒，說喫了，趙州說洗鉢盂去。則數與問答相符。故事是白話轉述。",
+        "sources": [
+          {
+            "work": "無門關",
+            "edition": "大正藏 T48 no.2005，CBETA API 5.18.22",
+            "locator": "第七則〈趙州洗鉢〉；T48 p.293c",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T2005&juan=1",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "「喫粥了也未？」僧云：「喫粥了也。」州云：「洗鉢盂去。」"
+          }
+        ]
       },
       "placeholder": false,
       "title": "42 空碗",
@@ -2927,7 +3048,7 @@
           "茶禪一味這句話常被說成茶和禪是同一個味道。不必想得太玄：喝茶時心在茶上，就是這一碗。"
         ],
         "more": "這四個字在茶道裡流傳很廣，常配一個傳說：宋代圜悟克勤的墨跡傳到日本，交給了村田珠光。這比較像茶道界的傳說，不能當作史實。",
-        "sourceNote": "這四個字的來歷與那段傳說，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 在 CBETA 檢索「茶禪一味」沒有結果（0 筆），圜悟墨跡傳給村田珠光的傳說也沒有找到可線上核對的一手來源。這四個字的來歷與那段傳說，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -2978,18 +3099,39 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "《五燈會元》卷四・趙州從諗禪師",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-08",
         "line": "誰來，都是一碗茶。",
         "story": [
-          "三只碗，三個人。有人來過，有人沒來過，有人剛到。",
+          "三只碗，三個人。有人來過，有人沒來過，還有一位是寺裡的院主。",
           "趙州對他們都說同一句：喝茶去。碗不一樣，茶是一樣的。"
         ],
-        "more": "這幅延伸 01〈吃茶去〉的意思：趙州問來的僧人到過這裡沒有，到過、沒到過，都叫他喝茶去。這裡只畫三只碗，不是那一則的場景。",
-        "sourceNote": "〈吃茶去〉的字句與出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
-        "sources": []
+        "more": "這幅延伸 01〈吃茶去〉的意思：趙州問來的僧人到過這裡沒有，到過、沒到過，都叫他喝茶去；院主問為什麼，趙州叫了他一聲，也說喝茶去。這裡只畫三只碗，不是那一則的場景。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《五燈會元》卷四（X80 no.1565）與《古尊宿語錄》卷十四（X68 no.1315）：趙州問新到的僧人曾到此間否，曾到、不曾到都說喫茶去；院主問為什麼，趙州叫他，也說喫茶去。原本轉述說第三人是剛到的，原文是寺裡的院主，已改。",
+        "sources": [
+          {
+            "work": "五燈會元",
+            "edition": "卍續藏 X80 no.1565，CBETA API 5.18.22",
+            "locator": "卷四，趙州觀音院從諗禪師章；X80 p.93b",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=X1565&juan=4",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "師問新到。曾到此間麼。曰。曾到。師曰。喫茶去。"
+          },
+          {
+            "work": "古尊宿語錄",
+            "edition": "卍續藏 X68 no.1315，CBETA API 5.18.22",
+            "locator": "卷十四，趙州真際禪師語錄之餘；X68 p.88a",
+            "url": "https://cbdata.dila.edu.tw/stable/juans?work=X1315&juan=14",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "院主問：和尚不曾到，教伊喫茶去即且置，曾到為什麼教伊喫茶去？"
+          }
+        ]
       },
       "placeholder": false,
       "title": "44 三碗",
@@ -3059,7 +3201,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3136,7 +3278,7 @@
           "走進茶室之前，要先走過這一段路。一步踩一顆石，走慢一點，外面的事就留在外面。"
         ],
         "more": "露地是茶室外的庭院小徑，是茶道的用語，不是禪籍。",
-        "sourceNote": "露地一詞的用法，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：露地是茶道用語，CBETA 不收茶書（檢索「露地」只見律典等處露天之地的用法，不是茶室庭院的意思），沒有找到可線上核對的茶道一手來源。露地一詞的用法，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3189,7 +3331,7 @@
           "門外的身分、刀與名字，都放在門外。進到裡面，每個人都一樣高。"
         ],
         "more": "一般說躙口是千利休的設計，用意是讓人人在茶室裡平等。這是茶道的傳說，不能當作史實。",
-        "sourceNote": "這個傳說的來歷，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：CBETA 檢索「躙口」沒有結果，也沒有找到可線上核對、記載千利休設計躙口的一手來源。這個傳說的來歷，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3232,7 +3374,7 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3294,7 +3436,7 @@
           "客人進門，先在這裡停一下，看今天主人想說什麼。話不多，就這兩樣。"
         ],
         "more": "茶室壁龕常掛禪僧的字，這是茶道的做法。畫裡的掛軸只有幾筆墨，看不出字。",
-        "sourceNote": "茶室掛字的傳統，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：茶室壁龕掛禪僧墨跡是茶道的做法，不在禪籍裡，沒有找到可線上核對的一手來源。茶室掛字的傳統，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3365,7 +3507,7 @@
           "有一個傳說：千利休把滿園的花都剪了，只在茶室裡留一朵給客人看。一朵，比一園更看得見。"
         ],
         "more": "這是千利休與牽牛花的傳說，是茶道界流傳的故事，不能當作史實；這幅改畫成山茶。",
-        "sourceNote": "這個傳說的出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：千利休與牽牛花的傳說不在禪籍裡，沒有找到可線上核對的一手來源。這個傳說的出處，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3425,7 +3567,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3487,7 +3629,7 @@
           "庭院沒有把山圍起來，山也沒有被誰擁有。看得到的，就借來看。"
         ],
         "more": "借景是東亞庭園的手法，日本禪寺的庭園常用。它是造園與美學，不是教義。",
-        "sourceNote": "借景的用法，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：借景是造園手法，不在禪籍裡，沒有找到可線上核對的一手來源。借景的用法，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3549,7 +3691,7 @@
           "有一個傳說：千利休的弟子把庭院掃得一片葉子都沒有，利休搖了搖樹，讓幾片落下來。乾淨不是什麼都沒有。"
         ],
         "more": "這是千利休掃庭的傳說，有好幾種講法，不能當作史實。",
-        "sourceNote": "這個傳說的出處，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
+        "sourceNote": "Claude Code 2026-12-09 查核：千利休掃庭的傳說不在禪籍裡，沒有找到可線上核對的一手來源。這個傳說的出處，仍是 Claude Code 憑記憶寫的說法，不能當作已查核；待點點核對。",
         "sources": []
       },
       "placeholder": false,
@@ -3606,18 +3748,29 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "道元《典座教訓》",
         "copyStatus": "drafted",
-        "sourceStatus": "draft",
+        "sourceStatus": "verified",
         "deliveredAt": "2026-12-08",
         "line": "洗米，也是修行。",
         "story": [
           "兩隻手在木桶裡洗米。",
-          "寺裡管伙食的僧人叫典座。道元記過他在宋朝遇見一位老典座，大熱天自己曬菌子；問他為什麼不叫別人做，他說別人不是我。"
+          "寺裡管伙食的僧人叫典座。道元記過他在宋朝天童山遇見一位六十八歲的典座，大熱天自己在佛殿前曬苔；問他為什麼不叫別人做，他說別人不是我。"
         ],
-        "more": "道元《典座教訓》記了他在宋朝遇見老典座的事。這裡是轉述，不是原文。",
-        "sourceNote": "《典座教訓》裡那段事的細節，是 Claude Code 憑記憶寫的，還沒有對過原書與版本。Claude Code 2026-12-08 的草稿（賽門：「蠻適合的，請發展吧」），待點點核對。",
-        "sources": []
+        "more": "道元《典座教訓》記了他在宋朝天童山遇見老典座的事。這裡是轉述，不是原文。",
+        "sourceNote": "Claude Code 2026-12-09 對過 SAT 大藏經資料庫所收《永平元禪師清規》卷上〈典座教訓〉（T82 no.2584）：道元在天童山遇見六十八歲的典座，大熱天在佛殿前曬苔，問他為何不叫行者人工，他說他不是吾。原本憑記憶寫成曬菌子，原文是苔，已改。CBETA 檢索不到這部書。",
+        "sources": [
+          {
+            "work": "典座教訓（收於《永平元禪師清規》卷上）",
+            "edition": "大正藏 T82 no.2584，SAT大藏經テキストデータベース2018",
+            "locator": "T82 p.321a",
+            "url": "https://21dzk.l.u-tokyo.ac.jp/SAT2018/satdb2018pre.php?mode=detail&ob=1&mode2=2&mode4=&useid=2584_,82",
+            "checkedAt": "2026-12-09",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "座云。他不是吾。山僧云。老人家如法。天日且恁熱。"
+          }
+        ]
       },
       "placeholder": false,
       "title": "54 典座",
@@ -3661,7 +3814,7 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3713,7 +3866,7 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3781,7 +3934,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",
@@ -3849,7 +4002,7 @@
       },
       "copy": {
         "author": "Claude Code",
-        "credit": "參參轉述（出處憑記憶，待查）",
+        "credit": "參參的靜景（沒有文字出處）",
         "copyStatus": "drafted",
         "sourceStatus": "draft",
         "deliveredAt": "2026-12-08",

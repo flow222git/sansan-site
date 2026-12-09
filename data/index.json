@@ -1134,6 +1134,266 @@
       }
     },
     {
+      "id": "art-anon-bodhidharma-reed-song",
+      "type": "artwork",
+      "title": "達磨折蘆渡江圖",
+      "summary": "館方題名是「達磨乘蘆渡長江」，定為 13 世紀初的宋畫，主題標為禪宗、達磨。淡墨畫的達磨披著頭巾，雙手攏在袖裡，立在水上；上方有幾行題字，館方沒有釋讀。舊藏者是日本的秋元子爵，曾在「Zen, Tea, and Chinese Art in Medieval Japan」等展覽展出。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-anon-bodhidharma-reed-song.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 54,
+        "artist": "中國畫家（佚名）",
+        "date": "13 世紀初（宋代）",
+        "medium": "絹本墨畫",
+        "tags": [
+          "達磨",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-anon-daruma-1550",
+      "type": "artwork",
+      "title": "達磨像",
+      "summary": "館方說明：禪宗重視師徒相傳，祖師像特別受尊崇；傳說中的開創者達磨來自南印度，在少林寺面壁九年。這幅達磨的五官是印度人的樣子，頭上覆著衣，合乎南印度僧人的裝束。畫的背面有題記，說它原是岡山縣少林寺的舊藏。紅衣佔去下半，上方留了一大片空絹。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-anon-daruma-1550.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 51,
+        "artist": "日本畫家（佚名）",
+        "date": "約 1550 年（室町時代）",
+        "medium": "絹本著色、金泥，掛軸",
+        "tags": [
+          "達磨",
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-anon-luohan-head-lacquer",
+      "type": "artwork",
+      "title": "羅漢頭像",
+      "summary": "館方說明：羅漢是靠自身苦修證悟的弟子；從 9 世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。這件用乾漆夾紵做成：浸過漆的粗布一層層貼在泥胎上，塑出五官，再掏去泥胎，眼睛嵌入有色的珠子。表面的彩繪已經剝落，館方說神情仍在。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-anon-luohan-head-lacquer.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 59,
+        "artist": "中國工匠（佚名）",
+        "date": "約 11 世紀（北宋、遼或金）",
+        "medium": "夾紵乾漆",
+        "tags": [
+          "羅漢"
+        ]
+      }
+    },
+    {
+      "id": "art-anon-nawa-monju-1415",
+      "type": "artwork",
+      "title": "繩衣文殊像",
+      "summary": "館方說明：文殊菩薩的道場相傳在中國五台山，朝山的人說曾見祂化成各種平凡的模樣。11 世紀呂惠卿的記載裡，文殊化成一個衣著古怪的少年，說佛法本來簡明，是繁瑣的注疏把它遮住了。畫上有 1415 年僧人的題贊，館方說可見禪林對文殊的喜愛：禪宗本來就不看重死讀書。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-anon-nawa-monju-1415.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 63,
+        "artist": "日本畫家（佚名）；僧人 Godaichi Shûgaku 題贊（館方羅馬字，漢字未查）",
+        "date": "1415 年（題贊年）",
+        "medium": "紙本著色，掛軸",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-anon-shide-muromachi",
+      "type": "artwork",
+      "title": "拾得圖",
+      "summary": "館方題名把拾得稱作「道教仙人」，主題標為拾得、道教仙人，這裡照錄。禪畫裡拾得常和寒山並稱，這一幅只畫他一人：雙手高舉一把掃帚，衣袍幾筆濃墨就交代完。右上有落款與印，館方沒有著錄作者，也沒有釋讀。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-anon-shide-muromachi.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 58,
+        "artist": "日本畫家（館方未著錄作者）",
+        "date": "15 世紀末至 16 世紀初（室町時代）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-bodhidharma-iron-seated",
+      "type": "artwork",
+      "title": "達磨坐像（鐵鑄）",
+      "summary": "館方題名「坐禪中的菩提達磨」，明代的鑄鐵像，高約 91 公分，館方沒有列作者與確切年代。頭上披巾垂到肩上，袈裟斜披，雙手在腹前相疊，坐在高高的台座上。鐵是很重的材料，這尊像卻很安靜。看看頭巾、衣領的線條，和台座正面那兩個漩渦紋。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-bodhidharma-iron-seated.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 72,
+        "artist": "作者不詳（館方未列）",
+        "date": "明代（館方未列確切年代）",
+        "medium": "鑄鐵",
+        "tags": [
+          "達磨",
+          "坐禪"
+        ]
+      }
+    },
+    {
+      "id": "art-chan-master-riding-mule",
+      "type": "artwork",
+      "title": "騎騾禪師圖",
+      "summary": "館方題名「騎騾的禪師」，南宋，作者不詳，館方把年代定在 1249 年以前。一位長鬚的僧人側身坐在騾背上，手握韁繩，騾子豎著耳朵往前走。衣服只用幾道粗細不一的墨線，臉和鬍子卻畫得細。左上角有兩行題字與署名。館方沒有寫這位禪師是誰，這裡也不猜。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-chan-master-riding-mule.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 77,
+        "artist": "作者不詳（館方：Unidentified artist）",
+        "date": "1249 年以前（南宋）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "宋元禪畫",
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-chijue-shakyamuni-emerging",
+      "type": "artwork",
+      "title": "出山釋迦圖",
+      "summary": "南宋紙本，釋迦苦行多年後走出山來。上方是禪僧癡絕道沖 1244 年寫的贊：「入山太枯瘦，雪上帶霜寒。冷眼得一星，何再出人間。」館方著錄：這個釋迦也可以讀成已經開悟、再回到人間弘法；贊裡冷眼一瞥明星，暗示不執著。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-chijue-shakyamuni-emerging.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 28,
+        "artist": "佚名（南宋），癡絕道沖贊",
+        "date": "南宋，1244 年贊",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-choyo-hotetsu-monk",
+      "type": "artwork",
+      "title": "朝陽補綴圖",
+      "summary": "一個僧人坐在崖下，迎著早晨的太陽補衣服。館方著錄：這幅畫表現禪宗在生活每一刻修心的理想，補衣也是一種靜定的功夫；「朝陽補綴」常和「對月讀經」配成一對。畫上的「可翁」「仁賀」兩印，館方說是後來加的。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-choyo-hotetsu-monk.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 37,
+        "artist": "佚名（南北朝），有「可翁」「仁賀」印",
+        "date": "南北朝，約 1350",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "坐禪"
+        ]
+      }
+    },
+    {
+      "id": "art-daito-portrait-1330",
+      "type": "artwork",
+      "title": "大燈國師像（元德二年自贊）",
+      "summary": "大燈國師宗峰妙超的肖像，官方登錄寫明上有元德二年（1330）的自贊，絹本著色，重要文化財，藏妙心寺。有自贊，表示畫成時他本人看過並題了字。站上另有春叢紹珠的《乞食大燈》，是後人想像他的樣子；這一幅是他生前的正式肖像。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-daito-portrait-1330.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 102,
+        "artist": "畫者不詳（官方登錄未列）",
+        "date": "1330 年（鎌倉時代）",
+        "medium": "絹本著色",
+        "linkOnly": true,
+        "institution": "妙心寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-duli-xingyi-portrait",
+      "type": "artwork",
+      "title": "獨立性易像",
+      "summary": "黃檗宗僧人獨立性易的肖像，他在 1671 年、去世前一年親自題上詩句。館方著錄：他出身今天的杭州一帶，1653 年東渡日本出家，擅長書法與篆刻；畫家喜多元規在長崎學了中國畫法，又融入西洋技法來畫他的臉。他坐在草蓆上，手持如意。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-duli-xingyi-portrait.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 47,
+        "artist": "喜多元規畫，獨立性易自題",
+        "date": "江戶，1671",
+        "medium": "紙本設色，掛軸",
+        "tags": [
+          "黃檗",
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-feiyin-zen-meditation-poem",
+      "type": "artwork",
+      "title": "費隱通容詩軸（談禪坐）",
+      "summary": "明末禪僧費隱通容（1593–1661）的詩軸，館方題名「談禪坐的漢詩」。橫幅，八行草書由右往左，字與字常連在一起，最左是落款與兩方印。館方把時代寫成「明代、江戶時代」，地點寫「中國／日本」，沒有說是在哪裡寫的，這裡照錄。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-feiyin-zen-meditation-poem.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 89,
+        "artist": "費隱通容",
+        "date": "17 世紀中葉",
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟",
+          "坐禪"
+        ]
+      }
+    },
+    {
+      "id": "art-gakuo-water-moon-kannon",
+      "type": "artwork",
+      "title": "水月觀音",
+      "summary": "館方著錄：這幅水月觀音傳為岳翁藏丘所畫，他是以水墨畫著名的禪僧。觀音低頭看著水裡的月影，那是無常的象徵；手持柳枝與淨瓶，象徵療癒與潔淨。身後一輪大圓月，四周是竹林。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-gakuo-water-moon-kannon.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 48,
+        "artist": "傳 岳翁藏丘",
+        "date": "室町，約 1500",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "觀音"
+        ]
+      }
+    },
+    {
+      "id": "art-gakuo-zokyu-landscape",
+      "type": "artwork",
+      "title": "山水圖",
+      "summary": "岳翁藏丘（約 1500 年活動）的山水立軸，紙本墨畫淡彩。館方著錄只有題名「山水：山、溪與屋舍」，曾在「Mind Over Matter: Zen in Medieval Japan」等展覽展出。高聳的峰巒疊在上方，被霧氣一段段隔開；下方是水邊的院落和松樹。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-gakuo-zokyu-landscape.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 68,
+        "artist": "岳翁藏丘",
+        "date": "16 世紀初（室町時代）",
+        "medium": "紙本墨畫淡彩",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
       "id": "art-hakuin-bodhidharma",
       "type": "artwork",
       "title": "達磨像",
@@ -1145,7 +1405,11 @@
         "order": 5,
         "artist": "白隱慧鶴",
         "date": "18 世紀中葉",
-        "medium": "紙本水墨掛軸"
+        "medium": "紙本水墨掛軸",
+        "tags": [
+          "達磨",
+          "祖師"
+        ]
       }
     },
     {
@@ -1160,7 +1424,10 @@
         "order": 1,
         "artist": "白隱慧鶴",
         "date": "1750 年代",
-        "medium": "紙本墨彩掛軸"
+        "medium": "紙本墨彩掛軸",
+        "tags": [
+          "觀音"
+        ]
       }
     },
     {
@@ -1175,7 +1442,102 @@
         "order": 4,
         "artist": "白隱慧鶴",
         "date": "18 世紀中葉",
-        "medium": "紙本水墨掛軸"
+        "medium": "紙本水墨掛軸",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-hotto-kokushi-portrait-sculpture",
+      "type": "artwork",
+      "title": "法燈圓明國師（心地覺心）像",
+      "summary": "法燈圓明國師是禪僧心地覺心（1203–1298）死後由後醍醐天皇所賜的稱號，意思大約是「法燈圓明的國師」。館方著錄：這尊像是「鎌倉寫實」的好例子，身體刻得簡略，臉卻忠實刻出本人的樣貌。他坐在長椅上，雙手在腹前相疊。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-hotto-kokushi-portrait-sculpture.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 31,
+        "artist": "佚名（鎌倉）",
+        "date": "鎌倉，約 1295–1315",
+        "medium": "檜木，漆，金屬鋦釘與配件",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-huang-tingjian-hanshan-pang-poems",
+      "type": "artwork",
+      "title": "黃庭堅書寒山子龐居士詩（卷首一段）",
+      "summary": "故宮說明：黃庭堅謫居戎州時，在「任運堂」試筆，寫唐代僧人寒山子與龐居士的詩；寒山詩第三首後半與龐居士詩已佚。說明又說此卷反映參禪修行對他的深刻影響，是晚年重要的大字行書。卷首隔水上有乾隆題字，說它是雙鉤偽本；故宮仍著錄為黃庭堅書。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-huang-tingjian-hanshan-pang-poems.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 92,
+        "artist": "黃庭堅",
+        "date": "北宋，約 1099–1100 年",
+        "medium": "紙本行書，手卷",
+        "tags": [
+          "墨蹟",
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-ike-taiga-hanshan-shide",
+      "type": "artwork",
+      "title": "寒山拾得",
+      "summary": "池大雅的寒山拾得。館方著錄：兩人是與禪有關的人物，約八世紀到九世紀初住在中國天台山；寒山是詩僧，在這裡展開自己的詩卷朗讀，拾得是寺裡的雜役，在一旁專心聽，身後放著掃帚。兩個人被畫成兩團圓圓的身形，一上一下。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ike-taiga-hanshan-shide.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 35,
+        "artist": "池大雅",
+        "date": "江戶，約 1745–76",
+        "medium": "紙本墨畫淡彩，掛軸",
+        "tags": [
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-ikkyu-foyan-admonition",
+      "type": "artwork",
+      "title": "佛眼禪師語",
+      "summary": "館方說這是一休宗純少見的墨蹟。窄長的紙上寫一首四字八句的偈，排成三行大字，左下兩行小字是署名「虛堂七世孫一休子宗純書」。館方著錄：內容出自禪宗史傳，是宋代禪師佛眼清遠的一段告誡，開頭一句意思是「人生如幻」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ikkyu-foyan-admonition.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 33,
+        "artist": "一休宗純",
+        "date": "室町，十五世紀",
+        "medium": "紙本墨書，掛軸",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-ikkyu-listening-to-pine-wind",
+      "type": "artwork",
+      "title": "山居僧聽松風",
+      "summary": "一休宗純自畫自題。館方著錄：詩題「山居僧聽松風」，提到唐代的臨濟與德山：何必在一座山住上三十年？公案工夫了結以後，就在長松風靜裡罷參而眠。題款說詩與畫都出自一休之手。畫面一個僧人坐在崖下，大半是空白。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ikkyu-listening-to-pine-wind.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 32,
+        "artist": "一休宗純",
+        "date": "室町，十五世紀",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "公案",
+          "墨蹟"
+        ]
       }
     },
     {
@@ -1190,7 +1552,46 @@
         "order": 16,
         "artist": "畫者的著錄不一；贊：没倫紹等（墨齋）",
         "date": "室町時代，15 世紀",
-        "medium": "紙本墨畫淡彩"
+        "medium": "紙本墨畫淡彩",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-ikkyu-rush-sandal-chen",
+      "type": "artwork",
+      "title": "陳蒲鞋圖（一休宗純贊）",
+      "summary": "館方題名「陳蒲鞋」，上方是一休宗純的題贊，畫者館方沒有列。陳蒲鞋通說是唐代禪僧睦州道明，傳說他編蒲鞋奉養母親。畫面下方一個人伏身在水邊，手邊是蒲草；左邊幾片長葉斜斜垂下；上方一休的題字佔了畫面近一半。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ikkyu-rush-sandal-chen.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 83,
+        "artist": "畫者館方未列；一休宗純題贊（館方：Inscription by Ikkyū Sōjun）",
+        "date": "15 世紀後半（室町時代）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-ikkyu-willow-swallows",
+      "type": "artwork",
+      "title": "柳燕詩",
+      "summary": "一休宗純的詩書，旁邊配了淡墨的柳枝。館方著錄：當時的書法講究字與字風格一致，一休卻寫著寫著，從楷書滑到近乎速記的草體，墨也忽濃忽淡。詩說燕子自在，富貴權勢都比不上；春天來了，繞著「愚僧」的草庵飛。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ikkyu-willow-swallows.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 34,
+        "artist": "一休宗純",
+        "date": "室町，十五世紀",
+        "medium": "紙本墨書，掛軸",
+        "tags": [
+          "墨蹟"
+        ]
       }
     },
     {
@@ -1205,7 +1606,102 @@
         "order": 18,
         "artist": "作者不詳（官方登錄未列）",
         "date": "南宋",
-        "medium": "茶碗 1 口"
+        "medium": "茶碗 1 口",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-ingen-udumbara-plaque",
+      "type": "artwork",
+      "title": "隱元隆琦書「優曇華」匾額",
+      "summary": "寺院的匾額，三個金色大字「優曇華」。館方著錄字是隱元隆琦的，匾刻成於 1741 年；隱元 1673 年已經過世，可見是後來依他的字刻成的。黑底金字，外框赭紅，描著雲紋。優曇華是佛經裡說很難得一見的花。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ingen-udumbara-plaque.json",
+      "artwork": {
+        "kind": "object",
+        "order": 91,
+        "artist": "隱元隆琦（字）（館方：Inscription by Yinyuan Longqi (Ingen Ryūki)）",
+        "date": "1741 年刻（江戶時代）",
+        "medium": "木刻，漆、彩色、金",
+        "tags": [
+          "黃檗",
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-jakushitsu-dahui-saying",
+      "type": "artwork",
+      "title": "寂室元光墨蹟（大慧宗杲語）",
+      "summary": "寂室元光（1290–1367）寫的一行字。館方題名說，內容是南宋禪僧大慧宗杲談時光流逝的話。一行行草由上而下，字不大，字距寬鬆，最後一個「人」字的撇捺張得很開。寂室是鎌倉末到南北朝時代的禪僧。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-jakushitsu-dahui-saying.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 86,
+        "artist": "寂室元光",
+        "date": "14 世紀中葉（南北朝時代）",
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-jian-tribute-teabowl",
+      "type": "artwork",
+      "title": "建窯黑釉茶碗（底刻「供御」）",
+      "summary": "福建建窯的黑釉茶碗，底部刻「供御」。館方著錄：刻字的茶碗很少見，這兩字表示它可能是地方每年進貢朝廷的器物；口沿的磨痕說明原本包過金屬邊。中國後來改喝泡茶，黑釉碗退了流行，在仍喝抹茶的日本卻繼續被珍視。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-jian-tribute-teabowl.json",
+      "artwork": {
+        "kind": "object",
+        "order": 30,
+        "artist": "建窯",
+        "date": "南宋，十二至十三世紀",
+        "medium": "黑褐釉炻器，建窯",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-jiun-cypress-koan",
+      "type": "artwork",
+      "title": "慈雲飲光墨蹟（柏樹子公案）",
+      "summary": "慈雲飲光（1718–1804）的墨蹟，館方題名「關於柏樹的禪宗公案」，通常指趙州和尚「庭前柏樹子」那一則。兩行大字用乾筆寫成，飛白很多，墨像被刷開，看得到一絲絲的紙色。右行上方的字最重，左行有一筆拉成長長的弧線。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-jiun-cypress-koan.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 88,
+        "artist": "慈雲飲光",
+        "date": "18 世紀後半（江戶時代）",
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟",
+          "公案"
+        ]
+      }
+    },
+    {
+      "id": "art-jonan-etetsu-budai",
+      "type": "artwork",
+      "title": "布袋圖",
+      "summary": "館方著錄：題詩的禪僧 Jonan Etetsu 是京都東福寺第一八三世住持，生平只能從幾件畫上的題字拼湊；這是兩件帶他自題的畫之一，畫者不明，館方說可能就是他。布袋挺著大肚、笑開了臉，扛著杖與布袋，上方是一整段題字。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-jonan-etetsu-budai.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 38,
+        "artist": "Jonan Etetsu 題（畫者不明）",
+        "date": "室町，十五世紀後半",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "布袋"
+        ]
       }
     },
     {
@@ -1220,7 +1716,47 @@
         "order": 17,
         "artist": "如拙",
         "date": "室町時代",
-        "medium": "紙本墨畫淡彩"
+        "medium": "紙本墨畫淡彩",
+        "tags": [
+          "公案"
+        ]
+      }
+    },
+    {
+      "id": "art-kannon-kanzan-jittoku-triptych",
+      "type": "artwork",
+      "title": "白衣觀音・寒山拾得圖（三幅對）",
+      "summary": "三幅一組：中間是白衣觀音，左右是寒山與拾得。館方說兩側的寒山拾得大約是 14 世紀，中間的觀音大約是 15 世紀，可見三幅不是同時畫的，是後來才配成一組。觀音坐在水邊的岩石上，頭後有圓光；寒山、拾得各站一幅，墨色很淡。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kannon-kanzan-jittoku-triptych.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 82,
+        "artist": "作者不詳（館方：Unidentified artist）",
+        "date": "寒山拾得大約 14 世紀，觀音大約 15 世紀（館方著錄）",
+        "medium": "絹本墨畫，三幅",
+        "tags": [
+          "觀音",
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-kano-tanyu-bodhidharma",
+      "type": "artwork",
+      "title": "達磨圖",
+      "summary": "狩野探幽（1602–1674）畫的達磨，紙本墨畫。館方主題標為禪宗、達磨，沒有另寫說明。細長的紙面上，達磨只佔下方一小塊：頭巾和肩膀是幾筆淡墨，臉用細線描出，其餘全是空白。左下有落款與朱印。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kano-tanyu-bodhidharma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 55,
+        "artist": "狩野探幽",
+        "date": "17 世紀（江戶時代）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "達磨"
+        ]
       }
     },
     {
@@ -1235,7 +1771,66 @@
         "order": 10,
         "artist": "烏丸光廣",
         "date": "約 1634 年",
-        "medium": "染紙水墨手卷，金銀泥型染紋樣"
+        "medium": "染紙水墨手卷，金銀泥型染紋樣",
+        "tags": [
+          "十牛"
+        ]
+      }
+    },
+    {
+      "id": "art-katsuzen-dowa-triptych",
+      "type": "artwork",
+      "title": "一行書三幅對",
+      "summary": "館方說明：17、18 世紀黃檗宗在日本興盛，喝禪道和（1634–1707）這樣的中國僧人隨之來到長崎；當地人想學中國的詩文、繪畫，尤其是書法。三幅各寫一句佛家語，館方英譯大意是金枝千年秀、優曇一葉開、玉葉萬年昌，合起來說生命的可貴。每一行都一路寫到底。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-katsuzen-dowa-triptych.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 64,
+        "artist": "喝禪道和",
+        "date": "17 世紀末至 18 世紀初",
+        "medium": "紙本墨書，掛軸三幅",
+        "tags": [
+          "黃檗",
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-kenko-shokei-yunmen-fayan",
+      "type": "artwork",
+      "title": "雲門文偃與法眼文益相見圖",
+      "summary": "室町畫僧賢江祥啓（館方標約 1480–約 1518）的作品，館方題名是唐末五代兩位禪宗祖師雲門文偃與法眼文益的相見。兩人站在松下水邊，一位穿綠衣合掌，一位穿紅衣、膚色較深。館方主題標為禪宗，也曾在禪的特展中展出。誰是誰，館方沒寫，這裡不指認。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kenko-shokei-yunmen-fayan.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 57,
+        "artist": "賢江祥啓",
+        "date": "1473–1523 年（室町時代）",
+        "medium": "紙本著色、金泥",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-kita-genki-three-obaku-masters",
+      "type": "artwork",
+      "title": "黃檗三禪師像（隱元、木庵、即非）",
+      "summary": "喜多元規 1679 年畫的群像，館方題名寫明是黃檗宗的三位禪師：隱元、木庵、即非。三人各坐一張椅子，中間的一位白鬚、穿黃袍、拄著長杖，兩旁兩位穿深色僧衣、披紅袈裟。臉用細密的暈染，衣服則畫得較平。上方有一段題字與印章。館方 2026 年購藏。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kita-genki-three-obaku-masters.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 75,
+        "artist": "喜多元規",
+        "date": "1679 年（江戶時代）",
+        "medium": "紙本著色",
+        "tags": [
+          "黃檗",
+          "祖師"
+        ]
       }
     },
     {
@@ -1250,7 +1845,111 @@
         "order": 19,
         "artist": "作者不詳（官方登錄未列）",
         "date": "朝鮮時代（官方登錄寫「李朝」）",
-        "medium": "茶碗 1 口"
+        "medium": "茶碗 1 口",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-kogetsu-bamboo-flower-container",
+      "type": "artwork",
+      "title": "竹二重切花入（銘「清涼」）",
+      "summary": "禪僧江月宗玩（1574–1643）作的竹花入，館方題名「二重切花入，銘『清涼』」。一節竹子切出上下兩個開口，可以插兩層花；竹面有細密的斑點。館方的尺寸欄還列了一件書法，應是附帶的題字，這張影像沒有拍到。這種竹花入常用在茶席。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kogetsu-bamboo-flower-container.json",
+      "artwork": {
+        "kind": "object",
+        "order": 90,
+        "artist": "江月宗玩",
+        "date": "17 世紀初（桃山至江戶時代）",
+        "medium": "竹，漆，金",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-kuncan-mountains-high-waters-long",
+      "type": "artwork",
+      "title": "髡殘山高水長圖",
+      "summary": "故宮說明：石谿（髡殘）27 歲剃度為僧，在南京皈依覺浪道盛，住過大報恩寺與牛首山幽棲寺，與漸江、石濤、八大並稱清初四大畫僧。這幅畫黃山天都峰：峰插青天，泉掛霓虹，兩人在茅亭裡閒坐，雲氣在群山間穿流。張群先生捐贈。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-kuncan-mountains-high-waters-long.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 94,
+        "artist": "髡殘（石谿）",
+        "date": "清代，17 世紀",
+        "medium": "紙本，掛軸（本幅 332.1 × 127.8 公分）",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
+      "id": "art-lanxi-daolong-portrait",
+      "type": "artwork",
+      "title": "蘭溪道隆像",
+      "summary": "建長寺所藏蘭溪道隆的肖像，官方登錄為絹本淡彩，1271 年，國寶。蘭溪道隆是從南宋渡海到日本的禪僧，建長寺的開山。禪門把這類禪師的正式肖像叫「頂相」。官方頁面沒有放作品照片，著錄只到時代與年份；畫上的贊通說是他自己寫的，這裡沒有核對。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-lanxi-daolong-portrait.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 100,
+        "artist": "畫者不詳（官方登錄未列）",
+        "date": "1271 年（鎌倉時代）",
+        "medium": "絹本淡彩",
+        "linkOnly": true,
+        "institution": "鎌倉建長寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "祖師",
+          "五山"
+        ],
+        "trace": {
+          "asset": "asset-art-lanxi-daolong-portrait-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-li-yaofu-bodhidharma-reed",
+      "type": "artwork",
+      "title": "達磨一葦渡江圖",
+      "summary": "館方題名「菩提達磨乘一根蘆葦渡長江」，元代李堯夫所畫，1317 年以前。達磨披著頭巾，站在一根蘆葦上，全身只用很淡的細線勾出，只有臉和鬍子比較濃。上方有幾行題字。一葦渡江是禪門流傳的故事，是傳說，不是史實的紀錄。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-li-yaofu-bodhidharma-reed.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 79,
+        "artist": "李堯夫",
+        "date": "1317 年以前（元代）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "達磨",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-liang-kai-budai",
+      "type": "artwork",
+      "title": "布袋圖（大川普濟贊）",
+      "summary": "官方登錄寫梁楷筆，上有南宋禪僧大川普濟的贊，紙本墨畫，重要文化財，藏香雪美術館。布袋是傳說中五代時的僧人，背著大布袋四處走，後世把他看作彌勒的化身，這是傳說。站上另有梁楷的《潑墨仙人》與《出山釋迦圖》，可以一起看。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-liang-kai-budai.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 107,
+        "artist": "梁楷（官方登錄寫「梁楷筆」）",
+        "date": "南宋",
+        "medium": "紙本墨畫",
+        "linkOnly": true,
+        "institution": "香雪美術館（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "布袋",
+          "宋元禪畫"
+        ]
       }
     },
     {
@@ -1265,7 +1964,10 @@
         "order": 14,
         "artist": "梁楷",
         "date": "南宋",
-        "medium": "絹本墨畫淡彩"
+        "medium": "絹本墨畫淡彩",
+        "tags": [
+          "宋元禪畫"
+        ]
       }
     },
     {
@@ -1280,7 +1982,137 @@
         "order": 12,
         "artist": "梁楷",
         "date": "南宋",
-        "medium": "紙本，冊頁（收在《名畫琳瑯》冊）"
+        "medium": "紙本，冊頁（收在《名畫琳瑯》冊）",
+        "tags": [
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-liaoan-reed-bodhidharma",
+      "type": "artwork",
+      "title": "蘆葉達磨",
+      "summary": "元代的紙本小幅。館方著錄：達磨見梁武帝，知道武帝不懂他的來意，便離開南京，踏一枝蘆葦渡過長江，北上少林寺。人只用幾筆淡墨勾出。上方是元代僧人了庵清欲的題詩與兩方印。四周大片留白，只有人和腳下一筆蘆葉。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-liaoan-reed-bodhidharma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 21,
+        "artist": "佚名（元），了庵清欲題詩",
+        "date": "元，十四世紀",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "達磨",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-lin-tinggui-luohan-laundering",
+      "type": "artwork",
+      "title": "羅漢洗濯圖",
+      "summary": "館方說明：這幅屬於一百幅一組的五百羅漢圖，1175 年由一位寺院住持發起，林庭桂與另一位畫家三年後完成。13 世紀傳到日本，後來歸京都大德寺；1894 年大德寺為籌修繕經費，把四十四幅借到波士頓展出，其中十幅售出。畫的是五位羅漢和一名侍者洗衣、晾衣。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-lin-tinggui-luohan-laundering.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 60,
+        "artist": "林庭桂",
+        "date": "1178 年（南宋）",
+        "medium": "絹本著色",
+        "tags": [
+          "羅漢"
+        ]
+      }
+    },
+    {
+      "id": "art-liu-songnian-arhat-barbarian-king",
+      "type": "artwork",
+      "title": "劉松年畫羅漢（蠻王獻寶）",
+      "summary": "劉松年是南宋畫院的待詔。故宮藏他的羅漢三幅，都署款「開禧丁卯」（1207）。這一幅：羅漢持竿坐在石上，一位蠻王手捧珊瑚、寶珠來供養。故宮說明，畫中的羅漢斜視蠻王，張口而喝；身後的山石用小斧劈皴層層皴染。先看羅漢的嘴，再看蠻王手裡捧的東西。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-liu-songnian-arhat-barbarian-king.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 95,
+        "artist": "劉松年",
+        "date": "1207 年（南宋開禧三年）",
+        "medium": "絹本設色，掛軸",
+        "tags": [
+          "羅漢"
+        ]
+      }
+    },
+    {
+      "id": "art-masanobu-daruma-leaf",
+      "type": "artwork",
+      "title": "達磨乘葉渡海",
+      "summary": "奧村政信的墨摺版畫，十二枚一組中的第七枚，館方題名是「達磨乘葉渡海」。畫裡的達磨披著頭巾，躺在一片大葉上；葉的後段卻站著兩個穿華麗衣裳、撐著長篙的年輕人。館方沒有說明這種配置；把古代題材換上當代人物，是浮世繪常見的「見立」手法，這裡只是草稿判讀。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-masanobu-daruma-leaf.json",
+      "artwork": {
+        "kind": "print",
+        "order": 56,
+        "artist": "奧村政信",
+        "date": "約 1708 年（江戶時代）",
+        "medium": "木版墨摺繪（大判），十二枚一組之第七枚",
+        "tags": [
+          "達磨"
+        ]
+      }
+    },
+    {
+      "id": "art-mincho-hotei",
+      "type": "artwork",
+      "title": "布袋圖",
+      "summary": "吉山明兆的布袋。館方頁面只有著錄，沒有說明，這裡只寫看得到的：布袋光頭、大肚，袒著胸，一手拎起衣角，赤腳走在水邊；頭頂一根松枝橫過，幾根細竿斜立。衣服用濃墨，皮膚和遠處用淡墨。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-mincho-hotei.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 39,
+        "artist": "吉山明兆",
+        "date": "室町，十四世紀末至十五世紀初",
+        "medium": "紙本墨畫略施淡彩，掛軸",
+        "tags": [
+          "布袋"
+        ]
+      }
+    },
+    {
+      "id": "art-ming-budai-wood-figure",
+      "type": "artwork",
+      "title": "布袋像（木雕）",
+      "summary": "明代的木雕布袋，高 68 公分。館方頁面只著錄題名、年代與材質，沒有另附說明。這裡只寫看得到的：他雙手高舉過頭，咧嘴大笑，圓圓的肚子露在外面；木頭表面還留著紅色顏料的痕跡。舉手的意思館方沒有說，留給你看。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ming-budai-wood-figure.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 29,
+        "artist": "佚名（明）",
+        "date": "明，十五至十六世紀",
+        "medium": "木",
+        "tags": [
+          "布袋"
+        ]
+      }
+    },
+    {
+      "id": "art-ming-hanshan-recluse",
+      "type": "artwork",
+      "title": "寒山像",
+      "summary": "館方題名「詩人與隱者寒山」，明代十五世紀的絹本設色大幅，館方頁面沒有另附說明。這裡只寫看得到的：寒山頭髮蓬亂，低頭看著手裡的一卷東西，衣帶被風吹起；身後是樹幹、岩石和垂下的枝條。人物畫得很大，幾乎頂滿畫面下半。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ming-hanshan-recluse.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 25,
+        "artist": "佚名（明）",
+        "date": "明，十五世紀",
+        "medium": "絹本設色，掛軸",
+        "tags": [
+          "寒山拾得"
+        ]
       }
     },
     {
@@ -1292,12 +2124,33 @@
       "file": "artworks/art-muqi-chestnuts.json",
       "artwork": {
         "kind": "painting",
-        "order": 21,
+        "order": 97,
         "artist": "傳牧谿",
         "date": "南宋",
         "medium": "紙本墨畫",
         "linkOnly": true,
-        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）"
+        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-muqi-dragon-tiger",
+      "type": "artwork",
+      "title": "龍虎圖（對幅）",
+      "summary": "牧谿的龍虎對幅。館方著錄：龍在層層浪與霧裡，發亮的頭從暗處探出；虎則拉近來看，低頭舔爪，尾巴捲在前景。在原本的禪宗脈絡裡，這對畫可能掛在一幅主尊（例如觀音）的兩側。畫上有足利義滿等人的鑑藏印。絹已變暗，要靠近看。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muqi-dragon-tiger.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 23,
+        "artist": "牧谿（法常）",
+        "date": "南宋，約 1250–79",
+        "medium": "絹本墨畫，對幅掛軸",
+        "tags": [
+          "宋元禪畫"
+        ]
       }
     },
     {
@@ -1309,12 +2162,113 @@
       "file": "artworks/art-muqi-six-persimmons.json",
       "artwork": {
         "kind": "painting",
-        "order": 20,
+        "order": 96,
         "artist": "傳牧谿",
         "date": "南宋",
         "medium": "紙本墨畫",
         "linkOnly": true,
-        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）"
+        "institution": "京都大德寺龍光院（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "宋元禪畫"
+        ],
+        "trace": {
+          "asset": "asset-art-muqi-six-persimmons-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-muromachi-crane-kettle",
+      "type": "artwork",
+      "title": "鶴紋鐵釜",
+      "summary": "室町時代的鐵釜，茶會時燒水用。館方著錄：前館長李雪曼（Sherman Lee）形容它鋸齒狀、破損的下緣「損壞得好看」，正好配上表面淡淡的紋樣；這種磨損、粗糙、對稱被打破的樣子，被茶人珍視為一種有力量的謙遜。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muromachi-crane-kettle.json",
+      "artwork": {
+        "kind": "object",
+        "order": 50,
+        "artist": "佚名（室町）",
+        "date": "室町",
+        "medium": "鐵",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-muso-abiding-nowhere",
+      "type": "artwork",
+      "title": "夢窗疎石墨蹟「應無所住而生其心」",
+      "summary": "夢窗疎石（1275–1351）的墨蹟。館方英文題名的意思是「無所住，而覺心生」，一般認為就是《金剛經》的「應無所住而生其心」。兩行草書大字，墨很濃，筆畫粗細變化很大，最後一筆向下拖得很長。夢窗是鎌倉末到南北朝時代的禪僧。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muso-abiding-nowhere.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 85,
+        "artist": "夢窗疎石",
+        "date": "14 世紀前半至中葉（鎌倉或南北朝時代）",
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟",
+          "五山"
+        ]
+      }
+    },
+    {
+      "id": "art-muso-portrait-muto-shui",
+      "type": "artwork",
+      "title": "夢窗國師像（無等周位筆）",
+      "summary": "夢窗疎石的肖像，官方登錄寫無等周位筆，南北朝時代，絹本著色，重要文化財，藏妙智院。站上另有夢窗本人的墨蹟「應無所住而生其心」，可以對照著看：一邊是他寫的字，一邊是別人眼中的他。官方資料庫裡的夢窗像不只這一幅，這裡選的是有畫者署名的一件。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-muso-portrait-muto-shui.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 101,
+        "artist": "無等周位",
+        "date": "南北朝時代",
+        "medium": "絹本著色",
+        "linkOnly": true,
+        "institution": "妙智院（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "祖師",
+          "五山"
+        ]
+      }
+    },
+    {
+      "id": "art-nanyuan-weizheng-ox",
+      "type": "artwork",
+      "title": "政黃牛圖",
+      "summary": "館方著錄：上方題詩是黃檗宗僧人南源性派所寫，他 1654 年從中國東渡日本；畫者山口雪溪是京都畫家，以佛教題材著名。畫的是宋代僧人惟政，人稱「政黃牛」，倒騎水牛、手裡讀著書。題詩末句是「石人拍掌須彌舞」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-nanyuan-weizheng-ox.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 46,
+        "artist": "山口雪溪畫，南源性派題",
+        "date": "江戶，1687",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "黃檗"
+        ]
+      }
+    },
+    {
+      "id": "art-ninsei-fan-teabowl",
+      "type": "artwork",
+      "title": "黑釉扇面紋茶碗",
+      "summary": "野野村仁清的茶碗，有「仁清」印。館方說明：美濃陶工發明了在釉剛融時用鐵鉗把茶碗夾出窯外的作法，得到光亮的黑釉；研究發現仁清也用同樣的方法，只是他的碗更薄、形狀更細緻，鉗痕幾乎看不見。黑釉上留出兩個扇形，扇面上用彩釉畫花。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ninsei-fan-teabowl.json",
+      "artwork": {
+        "kind": "object",
+        "order": 70,
+        "artist": "野野村仁清",
+        "date": "17 世紀中（江戶時代）",
+        "medium": "炻器，黑釉；白釉上加彩",
+        "tags": [
+          "茶"
+        ]
       }
     },
     {
@@ -1329,7 +2283,29 @@
         "order": 9,
         "artist": "隱元隆琦等",
         "date": "17 世紀中葉至 18 世紀中葉",
-        "medium": "紙本水墨，四十三紙裱成一對手卷"
+        "medium": "紙本水墨，四十三紙裱成一對手卷",
+        "tags": [
+          "墨蹟",
+          "黃檗"
+        ]
+      }
+    },
+    {
+      "id": "art-oxherding-verses-1278",
+      "type": "artwork",
+      "title": "十牛圖頌（卷）",
+      "summary": "1278 年的手卷，長六公尺多，館方題名「十牛圖頌」，作者不詳。十牛圖用一個人找牛、得牛的十個段落比喻修行，每段一幅圓形小畫，配上序與頌。這張影像是「第二 見跡」：圓框裡，穿紅衣的牧童拄著杖站在樹下水邊，還沒看見牛；右邊是端正的楷書序與頌。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-oxherding-verses-1278.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 80,
+        "artist": "作者不詳（館方未列）",
+        "date": "1278 年（鎌倉時代）",
+        "medium": "紙本著色，手卷",
+        "tags": [
+          "十牛"
+        ]
       }
     },
     {
@@ -1344,7 +2320,28 @@
         "order": 3,
         "artist": "樂道入",
         "date": "約 1650 年",
-        "medium": "黑釉樂燒陶"
+        "medium": "黑釉樂燒陶",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-reisai-fenggan-hanshan-shide",
+      "type": "artwork",
+      "title": "豐干・寒山拾得圖（雙幅之一）",
+      "summary": "靈彩畫的一對掛軸，15 世紀前半，館方題名「豐干、寒山與拾得」。三人都是傳說中天台山國清寺一帶的人物，禪畫常畫他們。預覽影像只有其中一幅：一個人坐在岩石上，背對著我們，肩上靠著長杖，頭頂是一大團淡墨雲霧，佔去畫面大半。館方沒有說這一幅畫的是誰，這裡不猜。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-reisai-fenggan-hanshan-shide.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 81,
+        "artist": "靈彩",
+        "date": "15 世紀前半（室町時代）",
+        "medium": "紙本墨畫淡彩，雙幅",
+        "tags": [
+          "寒山拾得"
+        ]
       }
     },
     {
@@ -1359,7 +2356,28 @@
         "order": 2,
         "artist": "良寬大愚",
         "date": "19 世紀初",
-        "medium": "紙本水墨"
+        "medium": "紙本水墨",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-ryozen-arhat-nakula",
+      "type": "artwork",
+      "title": "十六羅漢圖之諾矩羅尊者",
+      "summary": "館方說明：這是釋迦的十六位羅漢弟子之一諾矩羅（Nakula），頭後的圓光表示已經證悟、出離生死。整套十六幅加上中央的釋迦像，傳為良全所作；良全是京都禪宗大寺東福寺畫坊的主持者。佛利爾購入前，這套畫是漆藝家柴田是真的收藏。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-ryozen-arhat-nakula.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 62,
+        "artist": "傳良全",
+        "date": "14 世紀中（南北朝時代）",
+        "medium": "絹本著色",
+        "tags": [
+          "羅漢"
+        ]
       }
     },
     {
@@ -1374,7 +2392,10 @@
         "order": 7,
         "artist": "Gekijō 畫，誠拙周樗題",
         "date": "19 世紀初",
-        "medium": "紙本水墨掛軸"
+        "medium": "紙本水墨掛軸",
+        "tags": [
+          "墨蹟"
+        ]
       }
     },
     {
@@ -1389,7 +2410,10 @@
         "order": 11,
         "artist": "仙厓義梵（原作）",
         "date": "1894 年",
-        "medium": "木版印刷書，紙本"
+        "medium": "木版印刷書，紙本",
+        "tags": [
+          "墨蹟"
+        ]
       }
     },
     {
@@ -1404,7 +2428,10 @@
         "order": 13,
         "artist": "雪舟等楊",
         "date": "1495 年（室町時代・明應 4 年）",
-        "medium": "紙本墨畫掛軸"
+        "medium": "紙本墨畫掛軸",
+        "tags": [
+          "山水"
+        ]
       }
     },
     {
@@ -1416,12 +2443,129 @@
       "file": "artworks/art-sesshu-huike.json",
       "artwork": {
         "kind": "painting",
-        "order": 22,
+        "order": 98,
         "artist": "雪舟",
         "date": "1496 年（室町時代）",
         "medium": "紙本墨畫淡彩",
         "linkOnly": true,
-        "institution": "齊年寺（連結為文化廳「文化遺產線上」）"
+        "institution": "齊年寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "祖師",
+          "達磨"
+        ],
+        "trace": {
+          "asset": "asset-art-sesshu-huike-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-sesshu-landscape-screen",
+      "type": "artwork",
+      "title": "山水圖屏風",
+      "summary": "館方著錄寫作者雪舟等楊，紙本墨畫，題名就是「山水」，高約 1.8 公尺、寬約 3.8 公尺。館方把它列入「Mind Over Matter: Zen in Medieval Japan」的展品，1894 年也曾在波士頓展出。六扇橫展，右半是陡峭的山峰與樓閣，往左漸漸只剩水面和遠山。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sesshu-landscape-screen.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 66,
+        "artist": "雪舟等楊",
+        "date": "室町時代（館方年代欄寫雪舟生卒 1420–1506）",
+        "medium": "紙本墨畫，六曲屏風",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
+      "id": "art-sesson-four-seasons-screens",
+      "type": "artwork",
+      "title": "四季山水圖屏風",
+      "summary": "館方說明：雪村是禪僧畫家，在東日本遊歷中形成自己的畫風，似乎沒有到過京都。整組從右讀到左，四季由紅梅一路走到雪山；右隻有山寺，左隻有村落，中間的水灣有船往來。館方說，對禪宗信徒而言，理想化的山水是可以安心修學的樂土。這張照片只拍到一雙中的一隻。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sesson-four-seasons-screens.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 65,
+        "artist": "雪村周繼",
+        "date": "約 1560 年（室町時代）",
+        "medium": "紙本墨畫淡彩，六曲一雙屏風",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
+      "id": "art-sesson-moon-fan",
+      "type": "artwork",
+      "title": "山水圖扇面",
+      "summary": "館方題名是「山水：山、河、樓閣與月」，雪村周繼畫在一把摺扇上，紙本墨畫，寬約 57 公分。館方曾以它參加「Mind Over Matter: Zen in Medieval Japan」和兩次扇子主題的展覽。小小的扇面裡，山和水沿著扇的弧形排開。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sesson-moon-fan.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 67,
+        "artist": "雪村周繼",
+        "date": "16 世紀後期（室町時代）",
+        "medium": "紙本墨畫，摺扇",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
+      "id": "art-shoun-genkei-seated-arhat",
+      "type": "artwork",
+      "title": "羅漢坐像",
+      "summary": "松雲元慶 1688 到 1695 年間雕的羅漢，館方著錄寫「五百尊一組中的一尊」，高約 85 公分。木頭上漆，再上彩與金箔，現在多已剝落，露出深褐的底。他瞇眼咧嘴笑著，耳垂很長，雙手在腹前握著衣襟。五百尊各有各的臉，這是其中一張。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-shoun-genkei-seated-arhat.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 73,
+        "artist": "松雲元慶",
+        "date": "1688–95 年（江戶時代）",
+        "medium": "木造，漆、彩色、金箔",
+        "tags": [
+          "羅漢"
+        ]
+      }
+    },
+    {
+      "id": "art-shugetsu-haboku-landscape",
+      "type": "artwork",
+      "title": "潑墨山水",
+      "summary": "秋月等觀的潑墨山水。館方著錄：「潑墨」把有意的構圖藏在看似隨手的筆觸裡；近看才發現墨從濃濕到乾脆都有。禪僧畫家，不論業餘或職業，都喜歡用這種畫法練習「看」。畫面只有下方一團山石、樹和幾筆水岸，上面全空。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-shugetsu-haboku-landscape.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 49,
+        "artist": "秋月等觀",
+        "date": "室町，約 1510",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "山水"
+        ]
+      }
+    },
+    {
+      "id": "art-shunoku-myoha-portrait",
+      "type": "artwork",
+      "title": "春屋妙葩像",
+      "summary": "館方題名「春屋妙葩像」，約 1383 年，畫者不詳，絹本著色並用金。一位老僧坐在披著織錦的椅子上，身穿灰色小花紋的僧衣，外披藍與赭紅的袈裟，鞋子脫在前面的腳踏上。上方有淡淡的題字。禪門把這類禪師的正式肖像叫「頂相」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-shunoku-myoha-portrait.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 74,
+        "artist": "畫者不詳（館方：Unidentified artist）",
+        "date": "約 1383 年（南北朝時代）",
+        "medium": "絹本著色，用金",
+        "tags": [
+          "祖師",
+          "五山"
+        ]
       }
     },
     {
@@ -1436,7 +2580,275 @@
         "order": 6,
         "artist": "春叢紹珠",
         "date": "19 世紀初",
-        "medium": "紙本水墨掛軸"
+        "medium": "紙本水墨掛軸",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-song-bodhidharma-facing-cliff",
+      "type": "artwork",
+      "title": "達磨面壁圖",
+      "summary": "館方著錄：南宋的絹本掛軸，畫禪宗在中國的初祖達磨，在嵩山崖壁前坐禪，身後是第一位得他傳授的弟子慧可。畫上一方閻次平的印，館方判定是偽託的。人物只佔下方一小角，崖壁與樹佔去大半畫面。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-song-bodhidharma-facing-cliff.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 20,
+        "artist": "佚名（南宋）",
+        "date": "南宋，十三世紀後半",
+        "medium": "絹本墨畫，掛軸",
+        "tags": [
+          "達磨",
+          "祖師",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-sotatsu-birds-nest-chan-master",
+      "type": "artwork",
+      "title": "鳥窠禪師",
+      "summary": "俵屋宗達的鳥窠禪師。館方著錄：靈感來自 1602 年一本畫有中國高僧與仙人的書；鳥窠是住在樹頂的禪修者，從樹上為困惑的人指點。宗達以不勾輪廓、層層墨暈的「沒骨」畫法著名。人物縮在左上角的樹上，像在對樹下的人說話，其餘全是空白。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sotatsu-birds-nest-chan-master.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 44,
+        "artist": "俵屋宗達",
+        "date": "江戶，十七世紀前半至中葉",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-sotatsu-kensu-shrimp",
+      "type": "artwork",
+      "title": "蜆子和尚",
+      "summary": "俵屋宗達的另一幅禪門人物，館方題名「蜆子，拿著蝦的僧人」，沒有另附說明。這裡只寫看得到的：畫面右下一個圓胖的人，舉起手捏著一隻小蝦，抬頭看它；衣服用不勾輪廓的濃淡墨塊疊成。左邊有落款與圓印，其餘全是空白。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-sotatsu-kensu-shrimp.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 45,
+        "artist": "俵屋宗達",
+        "date": "江戶，約 1600–1640",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-taihi-tenmoku-shokokuji",
+      "type": "artwork",
+      "title": "玳玻天目茶碗",
+      "summary": "南宋的茶碗，國寶，藏相國寺。官方說明：先上黑飴色的天目釉，再撒上失透的藁灰釉做出花樣；碗內只在花紋處不上藁灰釉，配了十五個團花，外圍一圈唐草紋；口緣有黃銅覆輪。江戶中期傳為松平不昧所得，當作大名物珍愛。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-taihi-tenmoku-shokokuji.json",
+      "artwork": {
+        "kind": "object",
+        "order": 108,
+        "artist": "作者不詳（官方登錄未列）",
+        "date": "南宋",
+        "medium": "茶碗 1 口（高 6.7、口徑 11.8、高台徑 3.5 公分）",
+        "linkOnly": true,
+        "institution": "相國寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "茶"
+        ],
+        "trace": {
+          "asset": "asset-art-taihi-tenmoku-shokokuji-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-takatori-chaire",
+      "type": "artwork",
+      "title": "高取燒肩衝茶入",
+      "summary": "高取燒的肩衝茶入，館方描述為盛抹茶的茶入，配象牙蓋。釉色是酒紅、紫、褐、金交融，再潑上灰綠，底下是暗紅褐的鐵泥；底部有線切的痕跡，微凹。館方主題標為茶，曾在「The Tea Ceremony in Japan」展中展出。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-takatori-chaire.json",
+      "artwork": {
+        "kind": "object",
+        "order": 69,
+        "artist": "日本高取窯（佚名）",
+        "date": "1700–1860 年（江戶時代）",
+        "medium": "炻器，鐵泥、鐵釉與灰釉；象牙蓋",
+        "tags": [
+          "茶"
+        ]
+      }
+    },
+    {
+      "id": "art-takuan-daruma",
+      "type": "artwork",
+      "title": "達磨圖",
+      "summary": "館方著錄的作者是禪僧澤庵（1573–1645），紙本墨畫，沒有另寫說明。達磨只畫在最下方，幾筆淡墨勾出頭巾、側臉和攏著的手；畫的上方是幾行題字，右上可以看到「初祖」二字。館方沒有釋讀題字全文，這裡也不猜。看看人和字之間那一大段空白。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-takuan-daruma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 52,
+        "artist": "澤庵（館方著錄 Takuan Boô，1573–1645）",
+        "date": "16–17 世紀",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "達磨",
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-tanyu-sixth-patriarch",
+      "type": "artwork",
+      "title": "六祖開悟圖",
+      "summary": "狩野探幽 1635 到 1645 年間的作品，館方題名是「禪宗六祖開悟的那一刻」。六祖通常指慧能。細長的畫面，下方只有一叢細竹和一個用濃淡墨幾筆帶過的身影，中間大片留白，上方是幾行題字與印章。館方題名說的「那一刻」，畫家只用了這麼少的筆墨。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-tanyu-sixth-patriarch.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 76,
+        "artist": "狩野探幽",
+        "date": "1635–45 年（江戶時代）",
+        "medium": "紙本墨畫",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-terutada-hanshan-shide-fan",
+      "type": "artwork",
+      "title": "寒山拾得（扇面）",
+      "summary": "式部輝忠的扇面，原本是貼在屏風上的二十面之一，現在單獨裝成掛軸。館方著錄：畫的是寒山對著拾得朗誦自己的詩；兩人在禪寺的廚房做事，傳說是文殊與普賢的化身。金色底上，兩人在矮竹之間相對，笑得很開。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-terutada-hanshan-shide-fan.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 42,
+        "artist": "式部輝忠",
+        "date": "室町，十六世紀中葉",
+        "medium": "紙本墨畫金泥，扇面改裝為掛軸",
+        "tags": [
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-toeki-zhaozhou-dog",
+      "type": "artwork",
+      "title": "趙州狗子圖・雁・八哥（三幅對）",
+      "summary": "雲谷等益的三幅一組，館方題名「趙州和尚與狗，配雁與八哥」。中幅一位老僧坐在地上，看著方台上的一隻小白狗，地上橫放一件細長的器物；左幅八哥停在枯木上，右幅兩隻雁站在蘆葦下。趙州與狗，常讓人想到「狗子有沒有佛性」那則公案。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-toeki-zhaozhou-dog.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 84,
+        "artist": "雲谷等益",
+        "date": "17 世紀前半（江戶時代）",
+        "medium": "紙本墨畫，三幅",
+        "tags": [
+          "公案",
+          "花鳥"
+        ]
+      }
+    },
+    {
+      "id": "art-unkei-eii-bodhidharma",
+      "type": "artwork",
+      "title": "達磨像",
+      "summary": "雲溪永怡畫的半身達磨，袍子幾筆粗墨帶過，臉卻畫得細，眼睛瞪向一側。上方題字稱他「東土初祖」，又說「這野狐精謾誑梁主」。館方著錄：題字署名大德寺的春浦宗熙，但沒有慣用的印，字跡也不像，可能是偽託。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-unkei-eii-bodhidharma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 36,
+        "artist": "雲溪永怡",
+        "date": "室町，十六世紀前半至中葉",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "達磨"
+        ]
+      }
+    },
+    {
+      "id": "art-unpo-kanzan-scroll",
+      "type": "artwork",
+      "title": "寒山展卷",
+      "summary": "室町時代的寒山像，館方只著錄題名與落款「Unpo」，沒有說明。這裡只寫看得到的：寒山頭髮蓬亂，咧嘴笑著，雙手把一長卷紙橫拉開來，像要給人看；衣服下擺用濕墨大片抹過，上身卻只有淡線。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-unpo-kanzan-scroll.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 41,
+        "artist": "Unpo Shūkū（室町畫家，館方只錄羅馬拼音）",
+        "date": "室町，十五世紀",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "寒山拾得"
+        ]
+      }
+    },
+    {
+      "id": "art-wu-bin-arhats",
+      "type": "artwork",
+      "title": "吳彬畫羅漢",
+      "summary": "吳彬 1601 年的作品，畫上自題「施於棲霞禪寺中供奉」。故宮說明：文獻記載吳彬為棲霞寺畫五百羅漢軸，畫了數十軸後就成了別人的收藏，這一幅應是其中之一。水邊山崖上散坐六位羅漢，岸邊兩人仰看雲端的龍；上方穿紅袍持瓶的，應是以神通讓龍現身的羅漢。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-wu-bin-arhats.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 93,
+        "artist": "吳彬",
+        "date": "1601 年（明萬曆二十九年）",
+        "medium": "紙本設色，掛軸",
+        "tags": [
+          "羅漢"
+        ]
+      }
+    },
+    {
+      "id": "art-wuxue-zuyuan-verse-1279",
+      "type": "artwork",
+      "title": "無學祖元墨蹟（與長樂寺一翁偈語）",
+      "summary": "無學祖元寫給長樂寺一翁的偈語，官方登錄日期是弘安二年十一月一日（1279），時代寫「南宋～鎌倉」，國寶，藏相國寺。無學祖元是從南宋到日本的禪僧，這一年剛到日本不久。偈語的全文官方頁面沒有列，這裡不補。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-wuxue-zuyuan-verse-1279.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 104,
+        "artist": "無學祖元",
+        "date": "1279 年（弘安二年十一月一日）",
+        "medium": "墨蹟（官方頁面未寫質地）",
+        "linkOnly": true,
+        "institution": "相國寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "墨蹟"
+        ]
+      }
+    },
+    {
+      "id": "art-wuzhun-attr-bodhidharma",
+      "type": "artwork",
+      "title": "達摩圖像",
+      "summary": "館方題名「達摩圖像」，著錄為「傳無準師範」，年代卻定在 14 世紀元代，晚於無準（1178–1249），可見只是傳稱。淡墨畫出半身的達摩：濃眉、深目、絡腮鬍，衣紋只用幾道粗而乾的墨拖出。館方主題標為禪宗、達摩，曾在禪的特展中展出。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-wuzhun-attr-bodhidharma.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 53,
+        "artist": "傳無準師範",
+        "date": "14 世紀（元代）",
+        "medium": "絹本墨畫",
+        "tags": [
+          "達磨",
+          "宋元禪畫"
+        ]
       }
     },
     {
@@ -1448,12 +2860,77 @@
       "file": "artworks/art-wuzhun-portrait.json",
       "artwork": {
         "kind": "painting",
-        "order": 23,
+        "order": 99,
         "artist": "作者不詳（官方登錄未列）",
         "date": "1238 年（南宋）",
         "medium": "絹本著色",
         "linkOnly": true,
-        "institution": "京都東福寺（連結為文化廳「文化遺產線上」）"
+        "institution": "京都東福寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "祖師",
+          "宋元禪畫"
+        ],
+        "trace": {
+          "asset": "asset-art-wuzhun-portrait-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-xuechuang-bamboo-in-wind",
+      "type": "artwork",
+      "title": "風竹圖",
+      "summary": "雪窗普明是松江人，一生在蘇州為僧，1338 年主持虎丘雲巖寺。館方著錄：竹經得起雪壓與風吹而不折，在文人畫與禪宗裡都用來比喻不受世間誘惑的德性；他的畫在日本與朝鮮很受推崇。這幅一叢竹在微風裡輕輕彎著，旁邊一塊石頭和幾株蘭草。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-xuechuang-bamboo-in-wind.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 26,
+        "artist": "雪窗普明",
+        "date": "元，十四世紀",
+        "medium": "絹本墨畫，掛軸",
+        "tags": [
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-xutang-dharma-memorial-words",
+      "type": "artwork",
+      "title": "虛堂智愚墨蹟（達磨忌拈香語）",
+      "summary": "南宋禪僧虛堂智愚的墨蹟，官方登錄的副題是「達磨忌拈香語」，也就是在達磨忌日拈香時說的法語。國寶，藏大德寺。官方頁面只寫到時代；全文與書寫年份沒有列出，這裡不補。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-xutang-dharma-memorial-words.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 103,
+        "artist": "虛堂智愚",
+        "date": "南宋",
+        "medium": "墨蹟 1 幅（官方頁面未寫質地）",
+        "linkOnly": true,
+        "institution": "大德寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "墨蹟",
+          "達磨"
+        ]
+      }
+    },
+    {
+      "id": "art-yamada-doan-hotei",
+      "type": "artwork",
+      "title": "布袋圖",
+      "summary": "山田道安畫的布袋，上方是桃溪的題詩，末兩句「通霄別有路，勿向指尖尋」。館方著錄：詩意是不要靠刻意用功去求悟。題詩的人生於 1675 年，比畫家晚了一百多年，是後來才題上去的。布袋仰著頭笑，長袍幾筆帶過。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yamada-doan-hotei.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 40,
+        "artist": "山田道安畫，桃溪（Tōkei Jakurin）題",
+        "date": "室町，十六世紀中葉（畫）",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "布袋"
+        ]
       }
     },
     {
@@ -1468,7 +2945,94 @@
         "order": 8,
         "artist": "也嬾性圭",
         "date": "17 世紀中葉",
-        "medium": "紙本水墨掛軸"
+        "medium": "紙本水墨掛軸",
+        "tags": [
+          "墨蹟",
+          "黃檗"
+        ]
+      }
+    },
+    {
+      "id": "art-yintuoluo-danxia-burning-buddha",
+      "type": "artwork",
+      "title": "禪機圖斷簡（丹霞燒佛圖）",
+      "summary": "元代因陀羅的《禪機圖》斷簡之一，副題「丹霞燒佛圖」，國寶，藏石橋財團。傳說唐代禪僧丹霞天然在寒冬燒了寺裡的木佛取暖，這是禪門的公案，不是史實的紀錄。文化廳資料庫裡同名的斷簡還有好幾件（寒山拾得、智常禪師、布袋等），分藏各處。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yintuoluo-danxia-burning-buddha.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 106,
+        "artist": "因陀羅",
+        "date": "元代",
+        "medium": "紙本墨畫",
+        "linkOnly": true,
+        "institution": "石橋財團（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "公案",
+          "宋元禪畫"
+        ],
+        "trace": {
+          "asset": "asset-art-yintuoluo-danxia-burning-buddha-trace",
+          "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+        }
+      }
+    },
+    {
+      "id": "art-yintuoluo-pine-planter",
+      "type": "artwork",
+      "title": "栽松道者再來（四祖與小孩）",
+      "summary": "因陀羅的手卷殘段，後來改裝成掛軸。館方題名作「五祖的再來」。館方著錄：學者認為畫的是禪宗四祖道信，與一個由老僧「栽松道者」轉生的小孩相見；小孩隨著母親，向老僧合掌。右邊是元代僧人楚石梵琦的題詩，末句是「兩世都如夢一場」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yintuoluo-pine-planter.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 22,
+        "artist": "因陀羅，楚石梵琦題詩",
+        "date": "元，約十四世紀中葉",
+        "medium": "紙本墨畫，手卷殘段改裝為掛軸",
+        "tags": [
+          "祖師",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-yishan-reeds-geese",
+      "type": "artwork",
+      "title": "蘆雁圖",
+      "summary": "館方著錄：畫者沒有落款，幾乎可以確定是一位業餘作畫的日本禪僧；上方是從中國東渡的名僧一山一寧的題詩、署名與印，在當時比畫本身更受看重。這幅是日本現存最早的蘆雁水墨之一。一隻雁回頭，蘆葦從上方垂下。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yishan-reeds-geese.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 43,
+        "artist": "佚名畫，一山一寧題",
+        "date": "鎌倉，1314–17",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "花鳥"
+        ]
+      }
+    },
+    {
+      "id": "art-yishan-yining-snow-night",
+      "type": "artwork",
+      "title": "一山一寧墨蹟「雪夜作」",
+      "summary": "元朝渡海到日本的禪僧一山一寧的墨蹟，副題「雪夜作」，官方登錄的日期是正和乙卯臘月（1315 年冬），時代寫「元」，重要文化財，藏建仁寺。詩的全文官方頁面沒有列，這裡不補。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yishan-yining-snow-night.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 105,
+        "artist": "一山一寧",
+        "date": "1315 年（正和乙卯臘月）",
+        "medium": "墨蹟 1 幅（官方頁面未寫質地）",
+        "linkOnly": true,
+        "institution": "建仁寺（連結為文化廳「文化遺產線上」）",
+        "tags": [
+          "墨蹟",
+          "五山"
+        ]
       }
     },
     {
@@ -1483,7 +3047,123 @@
         "order": 15,
         "artist": "圜悟克勤",
         "date": "1124 年（北宋・宣和 6 年）",
-        "medium": "紙本墨書"
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-yueshan-chu-calligraphy",
+      "type": "artwork",
+      "title": "「初」龍吟初夜後，虎嘯五更前",
+      "summary": "悅山道宗從福建東渡日本，在黃檗宗本山萬福寺任職，後來成為第七代住持。館方著錄：開頭一個大字「初」，接著兩句「龍吟初夜後，虎嘯五更前」。字形圓轉，筆畫和字連成一氣；這種奔放的書風是黃檗僧人的特色。印文之一是「臨濟正宗」。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-yueshan-chu-calligraphy.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 27,
+        "artist": "悅山道宗",
+        "date": "清，約 1660–1709",
+        "medium": "紙本墨書，掛軸",
+        "tags": [
+          "墨蹟",
+          "黃檗"
+        ]
+      }
+    },
+    {
+      "id": "art-zekkai-empty-mountain",
+      "type": "artwork",
+      "title": "絕海中津墨蹟「山空松子落」",
+      "summary": "絕海中津（1336–1405）的一行墨蹟，館方題名「山空，松子落」。五個字由上而下，前兩字還算端正，往下越寫越連，最後一字拉成長長的曲線。這句一般認為出自唐代韋應物的詩。絕海是南北朝到室町初期的禪僧，以漢詩著名。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-zekkai-empty-mountain.json",
+      "artwork": {
+        "kind": "calligraphy",
+        "order": 87,
+        "artist": "絕海中津",
+        "date": "14 世紀後半（南北朝至室町時代）",
+        "medium": "紙本墨書",
+        "tags": [
+          "墨蹟",
+          "五山"
+        ]
+      }
+    },
+    {
+      "id": "art-zen-master-portrait-sculpture",
+      "type": "artwork",
+      "title": "禪師像（木雕）",
+      "summary": "館方題名是「一位禪師的肖像」，室町時代 15 世紀的木雕，表面上漆，眼睛嵌了水晶。館方沒有寫是哪一位禪師。他盤腿正坐，雙手在腹前相疊，寬大的僧衣從膝上垂到座前。可以先看那雙嵌水晶的眼睛，再看衣褶怎麼一層層落下。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-zen-master-portrait-sculpture.json",
+      "artwork": {
+        "kind": "sculpture",
+        "order": 71,
+        "artist": "作者不詳（館方未列）",
+        "date": "室町時代，15 世紀",
+        "medium": "木造漆塗，眼嵌水晶",
+        "tags": [
+          "祖師"
+        ]
+      }
+    },
+    {
+      "id": "art-zhiweng-yaoshan-li-ao",
+      "type": "artwork",
+      "title": "藥山李翱問答圖",
+      "summary": "館方題名「藥山與李翱相見」，傳為直翁所畫，1256 年以前。藥山惟儼是唐代禪僧，李翱是唐代文人。原畫是橫幅，這張預覽影像只拍到其中一段：一個人坐在石上，一手抬起向上指，身形只用極淡的線勾出，四周是幾團濕墨的草木。淡得幾乎看不見的人，和濃重的墨團放在一起。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-zhiweng-yaoshan-li-ao.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 78,
+        "artist": "傳直翁（館方：Attributed to Zhiweng）",
+        "date": "1256 年以前（宋代）",
+        "medium": "紙本墨畫（橫幅，裝成掛軸）",
+        "tags": [
+          "公案",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-zhongfeng-white-robed-guanyin",
+      "type": "artwork",
+      "title": "白衣觀音",
+      "summary": "館方著錄：白衣觀音是觀音的化身之一，坐在浙江外海普陀山的岩石上；這幅只用幾條墨線畫成。上方題字出自中峰明本，或許是元代最受敬重、影響最大的禪師；畫家落款在左下，只一行「幻住永中」。題文是讚觀音禪定與慈悲的偈。線很少，身後的圓光也只是一個細圓。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-zhongfeng-white-robed-guanyin.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 24,
+        "artist": "永中畫（落款「幻住永中」），中峰明本題",
+        "date": "元，十三世紀末至十四世紀初",
+        "medium": "紙本墨畫，掛軸",
+        "tags": [
+          "觀音",
+          "宋元禪畫"
+        ]
+      }
+    },
+    {
+      "id": "art-zhou-jichang-tiantai-rock-bridge",
+      "type": "artwork",
+      "title": "天台石橋圖",
+      "summary": "館方說明：天台山在浙江寧波附近，山中的天然石橋相傳是通往五百羅漢天上寺院的路，但橋的盡頭被巨石擋住。畫的是僧人曇猷想過橋，祈禱斷食多日，羅漢才為他開了門。前景三位羅漢立在雲上，上方另有兩位在雲中巡行。和《羅漢洗濯圖》同屬大德寺舊藏的五百羅漢圖。",
+      "reviewStatus": "draft",
+      "file": "artworks/art-zhou-jichang-tiantai-rock-bridge.json",
+      "artwork": {
+        "kind": "painting",
+        "order": 61,
+        "artist": "周季常",
+        "date": "1178 年（南宋）",
+        "medium": "絹本著色",
+        "tags": [
+          "羅漢"
+        ]
       }
     }
   ],

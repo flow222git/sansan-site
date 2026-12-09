@@ -1,0 +1,61 @@
+{
+  "id": "art-yamada-doan-hotei",
+  "type": "artwork",
+  "title": "布袋圖",
+  "summary": "山田道安畫的布袋，上方是桃溪的題詩，末兩句「通霄別有路，勿向指尖尋」。館方著錄：詩意是不要靠刻意用功去求悟。題詩的人生於 1675 年，比畫家晚了一百多年，是後來才題上去的。布袋仰著頭笑，長袍幾筆帶過。",
+  "era": "室町，十六世紀中葉（畫）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Hotei（1978.48）",
+      "edition": null,
+      "locator": "1978.48",
+      "url": "https://clevelandart.org/art/1978.48",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "山田道安畫的布袋，上方是桃溪的題詩，末兩句「通霄別有路，勿向指尖尋」。館方著錄：詩意是不要靠刻意用功去求悟。題詩的人生於 1675 年，比畫家晚了一百多年，是後來才題上去的。布袋仰著頭笑，長袍幾筆帶過。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "「勿向指尖尋」，那你現在看的是指尖，還是別的？",
+  "relations": [],
+  "assets": [
+    "asset-art-yamada-doan-hotei"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 40,
+    "artist": "山田道安畫，桃溪（Tōkei Jakurin）題",
+    "artistOfficial": "Painter: Yamada Dōan I (Juntei) (Japanese, d. 1573); Calligrapher: Tōkei Jakurin (Japanese, 1675–1735)",
+    "date": "室町，十六世紀中葉（畫）",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Hotei",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1978.48",
+    "url": "https://clevelandart.org/art/1978.48",
+    "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1978.48",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心與窄邊；畫心 85.6 × 35.6 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "布袋"
+    ]
+  }
+}

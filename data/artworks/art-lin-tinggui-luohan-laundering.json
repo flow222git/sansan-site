@@ -1,0 +1,61 @@
+{
+  "id": "art-lin-tinggui-luohan-laundering",
+  "type": "artwork",
+  "title": "羅漢洗濯圖",
+  "summary": "館方說明：這幅屬於一百幅一組的五百羅漢圖，1175 年由一位寺院住持發起，林庭桂與另一位畫家三年後完成。13 世紀傳到日本，後來歸京都大德寺；1894 年大德寺為籌修繕經費，把四十四幅借到波士頓展出，其中十幅售出。畫的是五位羅漢和一名侍者洗衣、晾衣。",
+  "era": "1178 年（南宋）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Luohan laundering 羅漢洗濯圖（F1902.224）",
+      "edition": null,
+      "locator": "F1902.224",
+      "url": "https://asia.si.edu/object/F1902.224/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：這幅屬於一百幅一組的五百羅漢圖，1175 年由一位寺院住持發起，林庭桂與另一位畫家三年後完成。13 世紀傳到日本，後來歸京都大德寺；1894 年大德寺為籌修繕經費，把四十四幅借到波士頓展出，其中十幅售出。畫的是五位羅漢和一名侍者洗衣、晾衣。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "誰在洗，誰在看？",
+  "relations": [],
+  "assets": [
+    "asset-art-lin-tinggui-luohan-laundering"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 60,
+    "artist": "林庭桂",
+    "artistOfficial": "Lin Tinggui 林庭桂 (active late 12th century)",
+    "date": "1178 年（南宋）",
+    "medium": "絹本著色",
+    "titleOfficial": "Luohan laundering 羅漢洗濯圖",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1902.224",
+    "url": "https://asia.si.edu/object/F1902.224/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1902.224）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

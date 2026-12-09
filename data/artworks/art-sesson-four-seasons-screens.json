@@ -1,0 +1,61 @@
+{
+  "id": "art-sesson-four-seasons-screens",
+  "type": "artwork",
+  "title": "四季山水圖屏風",
+  "summary": "館方說明：雪村是禪僧畫家，在東日本遊歷中形成自己的畫風，似乎沒有到過京都。整組從右讀到左，四季由紅梅一路走到雪山；右隻有山寺，左隻有村落，中間的水灣有船往來。館方說，對禪宗信徒而言，理想化的山水是可以安心修學的樂土。這張照片只拍到一雙中的一隻。",
+  "era": "約 1560 年（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Landscape of the Four Seasons（1958.167）",
+      "edition": null,
+      "locator": "1958.167",
+      "url": "https://www.artic.edu/artworks/7633",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：雪村是禪僧畫家，在東日本遊歷中形成自己的畫風，似乎沒有到過京都。整組從右讀到左，四季由紅梅一路走到雪山；右隻有山寺，左隻有村落，中間的水灣有船往來。館方說，對禪宗信徒而言，理想化的山水是可以安心修學的樂土。這張照片只拍到一雙中的一隻。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "從山寺走到水上的小船，你走了多遠？",
+  "relations": [],
+  "assets": [
+    "asset-art-sesson-four-seasons-screens"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 65,
+    "artist": "雪村周繼",
+    "artistOfficial": "Sesson Shukei / Japanese, 1504-about 1589",
+    "date": "約 1560 年（室町時代）",
+    "medium": "紙本墨畫淡彩，六曲一雙屏風",
+    "titleOfficial": "Landscape of the Four Seasons",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1958.167",
+    "url": "https://www.artic.edu/artworks/7633",
+    "credit": "The Art Institute of Chicago, Gift of the Joseph and Helen Regenstein Foundation（1958.167）；Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），逐位元保存。館方著錄是一雙（兩隻）屏風，這張照片只有其中一隻。",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "山水"
+    ]
+  }
+}

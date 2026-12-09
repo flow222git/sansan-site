@@ -1,0 +1,61 @@
+{
+  "id": "art-jian-tribute-teabowl",
+  "type": "artwork",
+  "title": "建窯黑釉茶碗（底刻「供御」）",
+  "summary": "福建建窯的黑釉茶碗，底部刻「供御」。館方著錄：刻字的茶碗很少見，這兩字表示它可能是地方每年進貢朝廷的器物；口沿的磨痕說明原本包過金屬邊。中國後來改喝泡茶，黑釉碗退了流行，在仍喝抹茶的日本卻繼續被珍視。",
+  "era": "南宋，十二至十三世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Black-Glazed Teabowl with Incised Characters (供御) for “Imperial Tribute”（2020.175）",
+      "edition": null,
+      "locator": "2020.175",
+      "url": "https://clevelandart.org/art/2020.175",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "福建建窯的黑釉茶碗，底部刻「供御」。館方著錄：刻字的茶碗很少見，這兩字表示它可能是地方每年進貢朝廷的器物；口沿的磨痕說明原本包過金屬邊。中國後來改喝泡茶，黑釉碗退了流行，在仍喝抹茶的日本卻繼續被珍視。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "同一只碗，在中國退了流行，在日本被留下來，你覺得它變了嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-jian-tribute-teabowl"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "object",
+    "order": 30,
+    "artist": "建窯",
+    "artistOfficial": null,
+    "date": "南宋，十二至十三世紀",
+    "medium": "黑褐釉炻器，建窯",
+    "titleOfficial": "Black-Glazed Teabowl with Incised Characters (供御) for “Imperial Tribute”",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2020.175",
+    "url": "https://clevelandart.org/art/2020.175",
+    "credit": "The Cleveland Museum of Art, Nancy F. and Joseph P. Keithley Collection Gift 2020.175",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，側面照；高 6.5 公分，口徑 12 公分。底部刻字不在這張圖上。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "茶"
+    ]
+  }
+}

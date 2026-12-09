@@ -1,0 +1,62 @@
+{
+  "id": "art-anon-daruma-1550",
+  "type": "artwork",
+  "title": "達磨像",
+  "summary": "館方說明：禪宗重視師徒相傳，祖師像特別受尊崇；傳說中的開創者達磨來自南印度，在少林寺面壁九年。這幅達磨的五官是印度人的樣子，頭上覆著衣，合乎南印度僧人的裝束。畫的背面有題記，說它原是岡山縣少林寺的舊藏。紅衣佔去下半，上方留了一大片空絹。",
+  "era": "約 1550 年（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Daruma（1992.98）",
+      "edition": null,
+      "locator": "1992.98",
+      "url": "https://www.artic.edu/artworks/117201",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：禪宗重視師徒相傳，祖師像特別受尊崇；傳說中的開創者達磨來自南印度，在少林寺面壁九年。這幅達磨的五官是印度人的樣子，頭上覆著衣，合乎南印度僧人的裝束。畫的背面有題記，說它原是岡山縣少林寺的舊藏。紅衣佔去下半，上方留了一大片空絹。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "上方那一大片空絹，你覺得是留給什麼的？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-daruma-1550"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 51,
+    "artist": "日本畫家（佚名）",
+    "artistOfficial": "Artist unknown / Japanese",
+    "date": "約 1550 年（室町時代）",
+    "medium": "絹本著色、金泥，掛軸",
+    "titleOfficial": "Daruma",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1992.98",
+    "url": "https://www.artic.edu/artworks/117201",
+    "credit": "The Art Institute of Chicago, Russell Tyson, Samuel M. Nickerson endowments（1992.98）；Open Access（CC0）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），參參縮小了尺寸。照片含掛軸裱裝。（843 × 1869 → 631 × 1400）",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "達磨",
+      "祖師"
+    ]
+  }
+}

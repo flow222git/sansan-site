@@ -1,0 +1,61 @@
+{
+  "id": "art-sotatsu-birds-nest-chan-master",
+  "type": "artwork",
+  "title": "鳥窠禪師",
+  "summary": "俵屋宗達的鳥窠禪師。館方著錄：靈感來自 1602 年一本畫有中國高僧與仙人的書；鳥窠是住在樹頂的禪修者，從樹上為困惑的人指點。宗達以不勾輪廓、層層墨暈的「沒骨」畫法著名。人物縮在左上角的樹上，像在對樹下的人說話，其餘全是空白。",
+  "era": "江戶，十七世紀前半至中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：The Bird's Nest Patriarch（1958.289）",
+      "edition": null,
+      "locator": "1958.289",
+      "url": "https://clevelandart.org/art/1958.289",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "俵屋宗達的鳥窠禪師。館方著錄：靈感來自 1602 年一本畫有中國高僧與仙人的書；鳥窠是住在樹頂的禪修者，從樹上為困惑的人指點。宗達以不勾輪廓、層層墨暈的「沒骨」畫法著名。人物縮在左上角的樹上，像在對樹下的人說話，其餘全是空白。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "樹下的人沒有畫出來，你覺得他問了什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-sotatsu-birds-nest-chan-master"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 44,
+    "artist": "俵屋宗達",
+    "artistOfficial": "Tawaraya Sōtatsu (Japanese, c. 1570–c. 1640)",
+    "date": "江戶，十七世紀前半至中葉",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "The Bird's Nest Patriarch",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1958.289",
+    "url": "https://clevelandart.org/art/1958.289",
+    "credit": "The Cleveland Museum of Art, Norman O. Stone and Ella A. Stone Memorial Fund 1958.289",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 95.8 × 38.7 公分。館方題名為 The Bird's Nest Patriarch。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

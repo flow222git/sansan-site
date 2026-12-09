@@ -1,0 +1,61 @@
+{
+  "id": "art-jakushitsu-dahui-saying",
+  "type": "artwork",
+  "title": "寂室元光墨蹟（大慧宗杲語）",
+  "summary": "寂室元光（1290–1367）寫的一行字。館方題名說，內容是南宋禪僧大慧宗杲談時光流逝的話。一行行草由上而下，字不大，字距寬鬆，最後一個「人」字的撇捺張得很開。寂室是鎌倉末到南北朝時代的禪僧。",
+  "era": "14 世紀中葉（南北朝時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Zen Saying by Dahui Zonggao on the Passage of Time（2018.853.3）",
+      "edition": null,
+      "locator": "object 816190",
+      "url": "https://www.metmuseum.org/art/collection/search/816190",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "寂室元光（1290–1367）寫的一行字。館方題名說，內容是南宋禪僧大慧宗杲談時光流逝的話。一行行草由上而下，字不大，字距寬鬆，最後一個「人」字的撇捺張得很開。寂室是鎌倉末到南北朝時代的禪僧。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一行談時間的字，你讀起來是快，還是慢？",
+  "relations": [],
+  "assets": [
+    "asset-art-jakushitsu-dahui-saying"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 86,
+    "artist": "寂室元光",
+    "artistOfficial": "Jakushitsu Genkō",
+    "date": "14 世紀中葉（南北朝時代）",
+    "medium": "紙本墨書",
+    "titleOfficial": "Zen Saying by Dahui Zonggao on the Passage of Time",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2018.853.3",
+    "url": "https://www.metmuseum.org/art/collection/search/816190",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（208 × 624），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "墨蹟"
+    ]
+  }
+}

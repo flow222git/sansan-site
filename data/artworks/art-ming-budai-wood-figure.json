@@ -1,0 +1,61 @@
+{
+  "id": "art-ming-budai-wood-figure",
+  "type": "artwork",
+  "title": "布袋像（木雕）",
+  "summary": "明代的木雕布袋，高 68 公分。館方頁面只著錄題名、年代與材質，沒有另附說明。這裡只寫看得到的：他雙手高舉過頭，咧嘴大笑，圓圓的肚子露在外面；木頭表面還留著紅色顏料的痕跡。舉手的意思館方沒有說，留給你看。",
+  "era": "明，十五至十六世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：The Monk Budai（1973.26）",
+      "edition": null,
+      "locator": "1973.26",
+      "url": "https://clevelandart.org/art/1973.26",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "明代的木雕布袋，高 68 公分。館方頁面只著錄題名、年代與材質，沒有另附說明。這裡只寫看得到的：他雙手高舉過頭，咧嘴大笑，圓圓的肚子露在外面；木頭表面還留著紅色顏料的痕跡。舉手的意思館方沒有說，留給你看。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "兩手舉這麼高，你覺得他是在伸懶腰、歡呼，還是別的什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-ming-budai-wood-figure"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 29,
+    "artist": "佚名（明）",
+    "artistOfficial": null,
+    "date": "明，十五至十六世紀",
+    "medium": "木",
+    "titleOfficial": "The Monk Budai",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1973.26",
+    "url": "https://clevelandart.org/art/1973.26",
+    "credit": "The Cleveland Museum of Art, Gift of R. Hosomi 1973.26",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，單色背景前的正面照；高 68 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "布袋"
+    ]
+  }
+}

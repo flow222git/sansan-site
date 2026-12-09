@@ -1,0 +1,61 @@
+{
+  "id": "art-shugetsu-haboku-landscape",
+  "type": "artwork",
+  "title": "潑墨山水",
+  "summary": "秋月等觀的潑墨山水。館方著錄：「潑墨」把有意的構圖藏在看似隨手的筆觸裡；近看才發現墨從濃濕到乾脆都有。禪僧畫家，不論業餘或職業，都喜歡用這種畫法練習「看」。畫面只有下方一團山石、樹和幾筆水岸，上面全空。",
+  "era": "室町，約 1510",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Haboku (Flung-ink) Landscape（1976.59）",
+      "edition": null,
+      "locator": "1976.59",
+      "url": "https://clevelandart.org/art/1976.59",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "秋月等觀的潑墨山水。館方著錄：「潑墨」把有意的構圖藏在看似隨手的筆觸裡；近看才發現墨從濃濕到乾脆都有。禪僧畫家，不論業餘或職業，都喜歡用這種畫法練習「看」。畫面只有下方一團山石、樹和幾筆水岸，上面全空。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "墨潑得這麼快，你看出山、樹、房子，是畫家給的，還是你自己補上的？",
+  "relations": [],
+  "assets": [
+    "asset-art-shugetsu-haboku-landscape"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 49,
+    "artist": "秋月等觀",
+    "artistOfficial": "Shūgetsu Tōkan (Japanese, 1440?–1529)",
+    "date": "室町，約 1510",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Haboku (Flung-ink) Landscape",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1976.59",
+    "url": "https://clevelandart.org/art/1976.59",
+    "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1976.59",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含裝裱；畫心 59.5 × 26.9 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "山水"
+    ]
+  }
+}

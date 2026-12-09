@@ -1,0 +1,61 @@
+{
+  "id": "art-kano-tanyu-bodhidharma",
+  "type": "artwork",
+  "title": "達磨圖",
+  "summary": "狩野探幽（1602–1674）畫的達磨，紙本墨畫。館方主題標為禪宗、達磨，沒有另寫說明。細長的紙面上，達磨只佔下方一小塊：頭巾和肩膀是幾筆淡墨，臉用細線描出，其餘全是空白。左下有落款與朱印。",
+  "era": "17 世紀（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Bodhidharma（F1904.368）",
+      "edition": null,
+      "locator": "F1904.368",
+      "url": "https://asia.si.edu/object/F1904.368/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "狩野探幽（1602–1674）畫的達磨，紙本墨畫。館方主題標為禪宗、達磨，沒有另寫說明。細長的紙面上，達磨只佔下方一小塊：頭巾和肩膀是幾筆淡墨，臉用細線描出，其餘全是空白。左下有落款與朱印。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "這麼大的空白，你覺得畫的是什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-kano-tanyu-bodhidharma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 55,
+    "artist": "狩野探幽",
+    "artistOfficial": "Kano Tan'yu 狩野探幽 (1602-1674)",
+    "date": "17 世紀（江戶時代）",
+    "medium": "紙本墨畫",
+    "titleOfficial": "Bodhidharma",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1904.368",
+    "url": "https://asia.si.edu/object/F1904.368/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1904.368）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存（館方檔本身只有 795 × 2537）。照片含部分裱裝。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "達磨"
+    ]
+  }
+}

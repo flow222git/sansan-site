@@ -1,0 +1,62 @@
+{
+  "id": "art-zekkai-empty-mountain",
+  "type": "artwork",
+  "title": "絕海中津墨蹟「山空松子落」",
+  "summary": "絕海中津（1336–1405）的一行墨蹟，館方題名「山空，松子落」。五個字由上而下，前兩字還算端正，往下越寫越連，最後一字拉成長長的曲線。這句一般認為出自唐代韋應物的詩。絕海是南北朝到室町初期的禪僧，以漢詩著名。",
+  "era": "14 世紀後半（南北朝至室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：“The Mountain is Empty;  A Pinecone Falls”（2014.719.8）",
+      "edition": null,
+      "locator": "object 60473",
+      "url": "https://www.metmuseum.org/art/collection/search/60473",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "絕海中津（1336–1405）的一行墨蹟，館方題名「山空，松子落」。五個字由上而下，前兩字還算端正，往下越寫越連，最後一字拉成長長的曲線。這句一般認為出自唐代韋應物的詩。絕海是南北朝到室町初期的禪僧，以漢詩著名。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一顆松子落下的聲音，寫成字是什麼樣子？",
+  "relations": [],
+  "assets": [
+    "asset-art-zekkai-empty-mountain"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 87,
+    "artist": "絕海中津",
+    "artistOfficial": "Zekkai Chūshin 絶海中津",
+    "date": "14 世紀後半（南北朝至室町時代）",
+    "medium": "紙本墨書",
+    "titleOfficial": "“The Mountain is Empty;  A Pinecone Falls”",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2014.719.8",
+    "url": "https://www.metmuseum.org/art/collection/search/60473",
+    "credit": "Gift of Sylvan Barnet and William Burto, in honor of Elizabeth ten Grotenhuis and Merton Flemings, 2014",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（156 × 622），逐位元保存，沒有縮放；連裝裱一起；畫幅很窄。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "墨蹟",
+      "五山"
+    ]
+  }
+}

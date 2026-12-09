@@ -1,0 +1,61 @@
+{
+  "id": "art-ike-taiga-hanshan-shide",
+  "type": "artwork",
+  "title": "寒山拾得",
+  "summary": "池大雅的寒山拾得。館方著錄：兩人是與禪有關的人物，約八世紀到九世紀初住在中國天台山；寒山是詩僧，在這裡展開自己的詩卷朗讀，拾得是寺裡的雜役，在一旁專心聽，身後放著掃帚。兩個人被畫成兩團圓圓的身形，一上一下。",
+  "era": "江戶，約 1745–76",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Hanshan and Shide（1979.49）",
+      "edition": null,
+      "locator": "1979.49",
+      "url": "https://clevelandart.org/art/1979.49",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "池大雅的寒山拾得。館方著錄：兩人是與禪有關的人物，約八世紀到九世紀初住在中國天台山；寒山是詩僧，在這裡展開自己的詩卷朗讀，拾得是寺裡的雜役，在一旁專心聽，身後放著掃帚。兩個人被畫成兩團圓圓的身形，一上一下。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一個念、一個聽，你覺得哪一個比較忙？",
+  "relations": [],
+  "assets": [
+    "asset-art-ike-taiga-hanshan-shide"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 35,
+    "artist": "池大雅",
+    "artistOfficial": "Ike Taiga (Japanese, 1723–1776)",
+    "date": "江戶，約 1745–76",
+    "medium": "紙本墨畫淡彩，掛軸",
+    "titleOfficial": "Hanshan and Shide",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1979.49",
+    "url": "https://clevelandart.org/art/1979.49",
+    "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1979.49",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 121.5 × 41 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "寒山拾得"
+    ]
+  }
+}

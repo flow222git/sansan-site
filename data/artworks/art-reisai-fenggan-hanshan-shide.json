@@ -1,0 +1,61 @@
+{
+  "id": "art-reisai-fenggan-hanshan-shide",
+  "type": "artwork",
+  "title": "豐干・寒山拾得圖（雙幅之一）",
+  "summary": "靈彩畫的一對掛軸，15 世紀前半，館方題名「豐干、寒山與拾得」。三人都是傳說中天台山國清寺一帶的人物，禪畫常畫他們。預覽影像只有其中一幅：一個人坐在岩石上，背對著我們，肩上靠著長杖，頭頂是一大團淡墨雲霧，佔去畫面大半。館方沒有說這一幅畫的是誰，這裡不猜。",
+  "era": "15 世紀前半（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Fenggan, Hanshan, and Shide（2015.300.46a, b）",
+      "edition": null,
+      "locator": "object 65394",
+      "url": "https://www.metmuseum.org/art/collection/search/65394",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "靈彩畫的一對掛軸，15 世紀前半，館方題名「豐干、寒山與拾得」。三人都是傳說中天台山國清寺一帶的人物，禪畫常畫他們。預覽影像只有其中一幅：一個人坐在岩石上，背對著我們，肩上靠著長杖，頭頂是一大團淡墨雲霧，佔去畫面大半。館方沒有說這一幅畫的是誰，這裡不猜。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他背對著我們，在看什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-reisai-fenggan-hanshan-shide"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 81,
+    "artist": "靈彩",
+    "artistOfficial": "Reisai",
+    "date": "15 世紀前半（室町時代）",
+    "medium": "紙本墨畫淡彩，雙幅",
+    "titleOfficial": "Fenggan, Hanshan, and Shide",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2015.300.46a, b",
+    "url": "https://www.metmuseum.org/art/collection/search/65394",
+    "credit": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（468 × 624），逐位元保存，沒有縮放；只有雙幅中的一幅，連裝裱與館方的灰階色票。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "寒山拾得"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "art-jonan-etetsu-budai",
+  "type": "artwork",
+  "title": "布袋圖",
+  "summary": "館方著錄：題詩的禪僧 Jonan Etetsu 是京都東福寺第一八三世住持，生平只能從幾件畫上的題字拼湊；這是兩件帶他自題的畫之一，畫者不明，館方說可能就是他。布袋挺著大肚、笑開了臉，扛著杖與布袋，上方是一整段題字。",
+  "era": "室町，十五世紀後半",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Budai（1988.17）",
+      "edition": null,
+      "locator": "1988.17",
+      "url": "https://clevelandart.org/art/1988.17",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：題詩的禪僧 Jonan Etetsu 是京都東福寺第一八三世住持，生平只能從幾件畫上的題字拼湊；這是兩件帶他自題的畫之一，畫者不明，館方說可能就是他。布袋挺著大肚、笑開了臉，扛著杖與布袋，上方是一整段題字。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "題字寫得這麼整齊，畫卻這麼隨意，你覺得兩者在說同一件事嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-jonan-etetsu-budai"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 38,
+    "artist": "Jonan Etetsu 題（畫者不明）",
+    "artistOfficial": "Inscription by: Jonan Etetsu (Japanese, 1444–1507)",
+    "date": "室町，十五世紀後半",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Budai",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1988.17",
+    "url": "https://clevelandart.org/art/1988.17",
+    "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1988.17",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含裝裱；畫心 51 × 24.8 公分。館方只錄羅馬拼音 Jonan Etetsu，這裡不臆測漢字。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "布袋"
+    ]
+  }
+}

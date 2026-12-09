@@ -1,0 +1,62 @@
+{
+  "id": "art-jiun-cypress-koan",
+  "type": "artwork",
+  "title": "慈雲飲光墨蹟（柏樹子公案）",
+  "summary": "慈雲飲光（1718–1804）的墨蹟，館方題名「關於柏樹的禪宗公案」，通常指趙州和尚「庭前柏樹子」那一則。兩行大字用乾筆寫成，飛白很多，墨像被刷開，看得到一絲絲的紙色。右行上方的字最重，左行有一筆拉成長長的弧線。",
+  "era": "18 世紀後半（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Zen Koan on Cypress Trees（2023.583.20）",
+      "edition": null,
+      "locator": "object 897126",
+      "url": "https://www.metmuseum.org/art/collection/search/897126",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "慈雲飲光（1718–1804）的墨蹟，館方題名「關於柏樹的禪宗公案」，通常指趙州和尚「庭前柏樹子」那一則。兩行大字用乾筆寫成，飛白很多，墨像被刷開，看得到一絲絲的紙色。右行上方的字最重，左行有一筆拉成長長的弧線。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "筆那麼乾，字還站得住，你覺得靠的是什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-jiun-cypress-koan"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 88,
+    "artist": "慈雲飲光",
+    "artistOfficial": "Jiun Onkō",
+    "date": "18 世紀後半（江戶時代）",
+    "medium": "紙本墨書",
+    "titleOfficial": "Zen Koan on Cypress Trees",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2023.583.20",
+    "url": "https://www.metmuseum.org/art/collection/search/897126",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2023",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（295 × 623），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "墨蹟",
+      "公案"
+    ]
+  }
+}

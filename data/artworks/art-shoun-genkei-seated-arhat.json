@@ -1,0 +1,61 @@
+{
+  "id": "art-shoun-genkei-seated-arhat",
+  "type": "artwork",
+  "title": "羅漢坐像",
+  "summary": "松雲元慶 1688 到 1695 年間雕的羅漢，館方著錄寫「五百尊一組中的一尊」，高約 85 公分。木頭上漆，再上彩與金箔，現在多已剝落，露出深褐的底。他瞇眼咧嘴笑著，耳垂很長，雙手在腹前握著衣襟。五百尊各有各的臉，這是其中一張。",
+  "era": "1688–95 年（江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Seated Arhat（27.69）",
+      "edition": null,
+      "locator": "object 40009",
+      "url": "https://www.metmuseum.org/art/collection/search/40009",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "松雲元慶 1688 到 1695 年間雕的羅漢，館方著錄寫「五百尊一組中的一尊」，高約 85 公分。木頭上漆，再上彩與金箔，現在多已剝落，露出深褐的底。他瞇眼咧嘴笑著，耳垂很長，雙手在腹前握著衣襟。五百尊各有各的臉，這是其中一張。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "五百尊裡的一尊，你會怎麼記住他？",
+  "relations": [],
+  "assets": [
+    "asset-art-shoun-genkei-seated-arhat"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 73,
+    "artist": "松雲元慶",
+    "artistOfficial": "Shōun Genkei",
+    "date": "1688–95 年（江戶時代）",
+    "medium": "木造，漆、彩色、金箔",
+    "titleOfficial": "Seated Arhat",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "27.69",
+    "url": "https://www.metmuseum.org/art/collection/search/40009",
+    "credit": "Fletcher Fund, 1927",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（423 × 625），逐位元保存，沒有縮放。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "羅漢"
+    ]
+  }
+}

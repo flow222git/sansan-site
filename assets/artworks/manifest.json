@@ -430,6 +430,1817 @@
       },
       "imageLabel": "舊圖錄圖版",
       "modification": "resized from 2127×1476 to 1400×972 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-song-bodhidharma-facing-cliff",
+      "node": "art-song-bodhidharma-facing-cliff",
+      "category": "museum",
+      "file": "assets/artworks/art-song-bodhidharma-facing-cliff.jpg",
+      "alt": "直幅掛軸，含綠色花紋錦裱。暗褐色的絹上，左上方有斜伸的樹與崖壁；下方岩洞前一人披淺色袍背對坐著，旁邊另有一個較小的人影。人物只佔畫面下方一小角。",
+      "author": "佚名（南宋）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1972.41",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1972.41",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 284,
+        "h": 900
+      },
+      "sha256": "e4766271e03755c60bb345206935af9674deb23f2b0ca0205a8174bd5ebcc488",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-liaoan-reed-bodhidharma",
+      "node": "art-liaoan-reed-bodhidharma",
+      "category": "museum",
+      "file": "assets/artworks/art-liaoan-reed-bodhidharma.jpg",
+      "alt": "直幅掛軸，含裝裱。淡墨細線勾出一位披袍的僧人側身站立，雙手攏在袖裡，腳下一筆蘆葉，四周幾乎全空。上方有幾行題詩，旁有紅印。",
+      "author": "佚名（元），了庵清欲題詩；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1964.44",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1964.44",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 221,
+        "h": 900
+      },
+      "sha256": "069fb7558ae039b0b1773125eca2e80886a2e5220fff99656870d84c16f217c1",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yintuoluo-pine-planter",
+      "node": "art-yintuoluo-pine-planter",
+      "category": "museum",
+      "file": "assets/artworks/art-yintuoluo-pine-planter.jpg",
+      "alt": "橫幅紙本，上下有紅褐色花紋錦。左邊大樹下站著拄長杖的老僧和身後的侍者；中間一個小孩雙手合在胸前，旁邊站著一位穿長袍的婦人。人物都是簡淡的墨線。右半是七行行草題詩與一方紅印。",
+      "author": "因陀羅，楚石梵琦題詩；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1967.211",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1967.211",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 900,
+        "h": 763
+      },
+      "sha256": "40ff3b3e5796cf2202fff6cfe9a17da8adb8e23016ed2b0e1926fe051a5bb340",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-muqi-dragon-tiger",
+      "node": "art-muqi-dragon-tiger",
+      "category": "museum",
+      "file": "assets/artworks/art-muqi-dragon-tiger.jpg",
+      "alt": "兩幅並排的掛軸，都有深藍底金色花紋錦裱。左幅是一隻蹲伏的虎，尾巴橫在下方；右幅是雲霧與浪裡盤曲的龍。絹色暗褐，龍虎都隱在墨色裡，要細看才分得出輪廓。",
+      "author": "牧谿（法常）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1958.427",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1958.427",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 610,
+        "h": 900
+      },
+      "sha256": "70ae69385bcdf151497c51d17106ab17243d7a0a6e1537dbb427a89308366283",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-zhongfeng-white-robed-guanyin",
+      "node": "art-zhongfeng-white-robed-guanyin",
+      "category": "museum",
+      "file": "assets/artworks/art-zhongfeng-white-robed-guanyin.jpg",
+      "alt": "直幅紙本，淡褐色。下半是白衣觀音，頭披長巾，側身坐著，身後一個細線圓光，衣褶是幾道流動的細墨線。上半是中峰明本的五行行草題字與署名，左下角一行小字落款。",
+      "author": "永中畫（落款「幻住永中」），中峰明本題；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1978.47.1",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1978.47.1",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 368,
+        "h": 900
+      },
+      "sha256": "55cff7852f6ceca9fb9087e8c375d30b987a51e2df46ddf0c66d7eafc20f8c15",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ming-hanshan-recluse",
+      "node": "art-ming-hanshan-recluse",
+      "category": "museum",
+      "file": "assets/artworks/art-ming-hanshan-recluse.jpg",
+      "alt": "直幅絹本，色調深褐。畫面下半一個頭髮蓬亂的人，穿淺色長袍、腰間束藍綠色帶子，低頭看著手中一卷東西；上方有垂下的枝條和一抹雲，左側是樹幹與岩石。",
+      "author": "佚名（明）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1991.117",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Seventy-fifth anniversary gift of Leighton R. Longhi 1991.117",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 470,
+        "h": 893
+      },
+      "sha256": "439e19f21625a427811ed5616f42a27be2d68d72ac13576d8ceb603926adf671",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-xuechuang-bamboo-in-wind",
+      "node": "art-xuechuang-bamboo-in-wind",
+      "category": "museum",
+      "file": "assets/artworks/art-xuechuang-bamboo-in-wind.jpg",
+      "alt": "直幅絹本，褐色調。幾竿細竹從右下石塊後長出，竹葉被風吹得朝同一個方向；石旁有蘭草與枯枝。左側中段有「雪窗」兩字落款與一方紅印。",
+      "author": "雪窗普明；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1953.246",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1953.246",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 550,
+        "h": 900
+      },
+      "sha256": "c0a069678b9d811c84e68a1fa63a0b90126213eca6b2c060659089b0fc619376",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yueshan-chu-calligraphy",
+      "node": "art-yueshan-chu-calligraphy",
+      "category": "museum",
+      "file": "assets/artworks/art-yueshan-chu-calligraphy.jpg",
+      "alt": "橫幅紙本。右邊一個很大的濃墨「初」字，左邊四行較小的行草，寫「龍吟初夜後，虎嘯五更前」與署名；左端與右上角有紅印。",
+      "author": "悅山道宗；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2003.353",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. Robert T. Gow 2003.353",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 900,
+        "h": 471
+      },
+      "sha256": "d9c3c868d75b14260a4d51b9f48771938ed8509a4ecd807b9ef59a6cdd611958",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-chijue-shakyamuni-emerging",
+      "node": "art-chijue-shakyamuni-emerging",
+      "category": "museum",
+      "file": "assets/artworks/art-chijue-shakyamuni-emerging.jpg",
+      "alt": "直幅紙本，灰褐色。一位留長髮、有鬍鬚的修行人身披寬大長袍，雙手攏在袍裡，赤腳站在地上，衣褶用濃淡墨塊畫成。右上有五行題贊與一方紅印。",
+      "author": "佚名（南宋），癡絕道沖贊；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1970.2",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1970.2",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 402,
+        "h": 900
+      },
+      "sha256": "fd3c1c80b3f136a14c0dc5f94e9fc7321518f97852c82177a4f35988e6684789",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ming-budai-wood-figure",
+      "node": "art-ming-budai-wood-figure",
+      "category": "museum",
+      "file": "assets/artworks/art-ming-budai-wood-figure.jpg",
+      "alt": "黑灰背景前的一尊木雕立像。一個光頭、大肚的人雙臂高舉過頭，張口大笑，衣襟敞開露出圓肚，腰間繫帶、下身穿寬褲。木色深褐，局部留有紅色顏料。",
+      "author": "佚名（明）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1973.26",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift of R. Hosomi 1973.26",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 588,
+        "h": 900
+      },
+      "sha256": "df44d31cfde4da2e376f61560cfb54adce6314e915b8dd0c7b7cf84867e262b8",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-jian-tribute-teabowl",
+      "node": "art-jian-tribute-teabowl",
+      "category": "museum",
+      "file": "assets/artworks/art-jian-tribute-teabowl.jpg",
+      "alt": "灰色背景前的一只小茶碗，側面拍攝。碗身斜直，口沿一圈褐色，外壁黑釉發亮，釉在下方止住，露出圈足附近的灰褐胎土。",
+      "author": "建窯；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2020.175",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Nancy F. and Joseph P. Keithley Collection Gift 2020.175",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 900,
+        "h": 641
+      },
+      "sha256": "eb72193ef1b0ab8e42346a74a9896ee08da158539d1403756124986514be1d03",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-hotto-kokushi-portrait-sculpture",
+      "node": "art-hotto-kokushi-portrait-sculpture",
+      "category": "museum",
+      "file": "assets/artworks/art-hotto-kokushi-portrait-sculpture.jpg",
+      "alt": "灰色背景前的一尊木雕坐像。年老的僧人光頭、面頰消瘦、雙眼低垂，穿寬大法衣，雙手在腹前相疊，坐在一張長條木椅上，椅前並放一雙鞋。木頭表面看得到接縫、金屬鋦釘與剝落的漆。",
+      "author": "佚名（鎌倉）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1970.67",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund 1970.67",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 678,
+        "h": 900
+      },
+      "sha256": "0ff8388cfb9092fbaf3d6ab852fde033467056e85289d63ffca190e5b2f69f86",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ikkyu-listening-to-pine-wind",
+      "node": "art-ikkyu-listening-to-pine-wind",
+      "category": "museum",
+      "file": "assets/artworks/art-ikkyu-listening-to-pine-wind.jpg",
+      "alt": "直幅紙本，淡灰。右側崖壁上垂著松枝，下方坡地上有一個很小的人影；左下是幾株細樹。上半有幾行墨書詩句，左下有落款與印。",
+      "author": "一休宗純；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1985.89",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1985.89",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 378,
+        "h": 900
+      },
+      "sha256": "d6e86087eb261b11c97b9be8265968a8034ba1f5a7a5d66abfb8152be94c8d74",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ikkyu-foyan-admonition",
+      "node": "art-ikkyu-foyan-admonition",
+      "category": "museum",
+      "file": "assets/artworks/art-ikkyu-foyan-admonition.jpg",
+      "alt": "窄長直幅紙本，三行濃墨大字由上而下寫滿，筆畫粗重、墨色乾濕交錯，有些筆畫拉得很長；左下角兩行小字落款與紅印。",
+      "author": "一休宗純；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.511",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.511",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 259,
+        "h": 900
+      },
+      "sha256": "f703eadfec97f99aa5992e7db15c805abe161beb64cdd8f52748327df5c25061",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ikkyu-willow-swallows",
+      "node": "art-ikkyu-willow-swallows",
+      "category": "museum",
+      "file": "assets/artworks/art-ikkyu-willow-swallows.jpg",
+      "alt": "直幅紙本。幾行大小不一的墨書由上往下，有的字濃、有的字枯；右下有淡墨畫的柳枝。左下兩行小字署名。",
+      "author": "一休宗純；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.463",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.463",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 308,
+        "h": 900
+      },
+      "sha256": "be7df1502c0a3391a133f4ed3026889e76f4bce1068a2b064a12058cc5326ac1",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ike-taiga-hanshan-shide",
+      "node": "art-ike-taiga-hanshan-shide",
+      "category": "museum",
+      "file": "assets/artworks/art-ike-taiga-hanshan-shide.jpg",
+      "alt": "直幅紙本淡設色。上方一個圓臉、亂髮的人雙手拿著一張紙，從紙後面看著觀者；下方另一人背對我們坐著，身形畫成一個大圓，穿淡藍衣服；右下角露出掃帚的枝梢。右上有一行題字與印。",
+      "author": "池大雅；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1979.49",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1979.49",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 302,
+        "h": 900
+      },
+      "sha256": "74e4c11edd3c949f88781ac406915ef0c475de0deb283e86b2abbd5d3b5ddb88",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-unkei-eii-bodhidharma",
+      "node": "art-unkei-eii-bodhidharma",
+      "category": "museum",
+      "file": "assets/artworks/art-unkei-eii-bodhidharma.jpg",
+      "alt": "直幅紙本墨畫。畫面下半是達磨的半身像：光頭、濃眉、大眼、留鬍鬚，嘴唇一點紅，身披幾筆粗墨勾成的袍子。上方右側有四行題字，中段右邊有一方紅印。",
+      "author": "雲溪永怡；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.472",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.472",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 453,
+        "h": 900
+      },
+      "sha256": "0b0e9f2d5e690ab6f564f7001aa7fd054c7cfe2953d5bec01b0ff68e1c0d61f0",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-choyo-hotetsu-monk",
+      "node": "art-choyo-hotetsu-monk",
+      "category": "museum",
+      "file": "assets/artworks/art-choyo-hotetsu-monk.jpg",
+      "alt": "直幅紙本墨畫。崖壁從右上垂下，掛著藤葉；下方一位光頭僧人坐在地上，一手舉起拉著針線，膝上攤著一件黑色的衣服。右下角有兩方印。",
+      "author": "佚名（南北朝），有「可翁」「仁賀」印；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1962.163",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1962.163",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 393,
+        "h": 893
+      },
+      "sha256": "49a86e991d9d310c414283755d1b5644b5077895f7fc38aeb24a41638fa1b31e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-jonan-etetsu-budai",
+      "node": "art-jonan-etetsu-budai",
+      "category": "museum",
+      "file": "assets/artworks/art-jonan-etetsu-budai.jpg",
+      "alt": "直幅紙本墨畫，藍色錦裱。下半一位光頭大肚的人笑著站立，肩上扛一根杖，背後拖著一個大布袋，衣袍用粗淡的墨線勾成。上半是九行工整的題字，左邊一方印。",
+      "author": "Jonan Etetsu 題（畫者不明）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1988.17",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1988.17",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 460,
+        "h": 893
+      },
+      "sha256": "e73e42c4755c2d53dde3f4b4661230010da19aa9bcce3c25dd17781d20900c09",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-mincho-hotei",
+      "node": "art-mincho-hotei",
+      "category": "museum",
+      "file": "assets/artworks/art-mincho-hotei.jpg",
+      "alt": "直幅紙本。上方一根松枝橫伸，幾根細竿斜立；下方一位光頭、袒胸大肚的人披深色袍子，一手拎著衣角，赤腳走在岸邊，地上散著石塊。右下有紅印與落款。",
+      "author": "吉山明兆；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1978.5",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1978.5",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 372,
+        "h": 900
+      },
+      "sha256": "5449b6be3d5185459bdef9d2732f89316f3041eedc4e55252744a604f0acd3a2",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yamada-doan-hotei",
+      "node": "art-yamada-doan-hotei",
+      "category": "museum",
+      "file": "assets/artworks/art-yamada-doan-hotei.jpg",
+      "alt": "直幅紙本墨畫。下半一位大肚的人側身站立，頭微仰、面帶笑容，長袍用幾道粗淡墨線帶過，腰間一個深色帶結；左下一根細杖。上方五行題詩與署名、紅印。",
+      "author": "山田道安畫，桃溪（Tōkei Jakurin）題；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1978.48",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1978.48",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 379,
+        "h": 900
+      },
+      "sha256": "b46a9ebb1be52687d375f9b9c705dd75f92ab38492b8ded2dc308b82b6ba098c",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-unpo-kanzan-scroll",
+      "node": "art-unpo-kanzan-scroll",
+      "category": "museum",
+      "file": "assets/artworks/art-unpo-kanzan-scroll.jpg",
+      "alt": "直幅紙本墨畫。一個頭髮蓬亂的人正面站著，笑著，雙手在胸前橫拉開一長卷空白的紙；下半身的衣服用濃淡不一的墨塊畫成。左上有落款與一方印。",
+      "author": "Unpo Shūkū（室町畫家，館方只錄羅馬拼音）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.499",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.499",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 307,
+        "h": 900
+      },
+      "sha256": "3d91f72cda3329f09e4a4543b89eede7c0656b6848c571532e763b684f77c0a7",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-terutada-hanshan-shide-fan",
+      "node": "art-terutada-hanshan-shide-fan",
+      "category": "museum",
+      "file": "assets/artworks/art-terutada-hanshan-shide-fan.jpg",
+      "alt": "扇形畫面，淡金色底。兩個披髮的人站在矮竹與岩石之間，左邊一人縮著身子笑，右邊一人身體前傾，雙手展開一卷紙對著他；中下方有一方紅印。",
+      "author": "式部輝忠；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.592",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.592",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 900,
+        "h": 496
+      },
+      "sha256": "7893d61fded4b2809e5fd753686b581f29c57f3723d41424f10928e24c248203",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yishan-reeds-geese",
+      "node": "art-yishan-reeds-geese",
+      "category": "museum",
+      "file": "assets/artworks/art-yishan-reeds-geese.jpg",
+      "alt": "直幅紙本墨畫。下方水邊一隻雁浮著回頭張望，旁邊一道濃墨畫的沙洲；上方一枝蘆葦從右邊斜垂下來。右上五行題詩，署名「一山」。",
+      "author": "佚名畫，一山一寧題；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/2015.464",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.464",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 372,
+        "h": 900
+      },
+      "sha256": "296db932061c26284f0e827d1e883b80c95f38a2e133171248730612e235c3f3",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sotatsu-birds-nest-chan-master",
+      "node": "art-sotatsu-birds-nest-chan-master",
+      "category": "museum",
+      "file": "assets/artworks/art-sotatsu-birds-nest-chan-master.jpg",
+      "alt": "直幅紙本墨畫。左上角一棵樹的枝幹用暈開的墨塊畫成，一個僧人坐在樹上向右下方探身；畫面其他部分幾乎全是淡黃的空白。左下有落款與一個紅色圓印。",
+      "author": "俵屋宗達；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1958.289",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Norman O. Stone and Ella A. Stone Memorial Fund 1958.289",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 385,
+        "h": 900
+      },
+      "sha256": "211607a134f1bdb6be52e57abd0c3deb8ba388454382580da691baeee34bae7c",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sotatsu-kensu-shrimp",
+      "node": "art-sotatsu-kensu-shrimp",
+      "category": "museum",
+      "file": "assets/artworks/art-sotatsu-kensu-shrimp.jpg",
+      "alt": "直幅紙本墨畫，淡黃底。畫面下半偏右，一個光頭、圓胖的人站著，一手高舉捏著一隻小蝦，仰頭看；衣服是一塊塊暈開的深淺墨色。左側中下方有落款與紅色圓印。",
+      "author": "俵屋宗達；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1992.388",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Bequest of Maud Eells Corning 1992.388",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 352,
+        "h": 900
+      },
+      "sha256": "184a0ce6b1ab71b38a18c1bd1c711672b148e3795c7d5e540f702c0cfd1eec03",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-nanyuan-weizheng-ox",
+      "node": "art-nanyuan-weizheng-ox",
+      "category": "museum",
+      "file": "assets/artworks/art-nanyuan-weizheng-ox.jpg",
+      "alt": "直幅紙本墨畫。中下方一頭水牛向左走，牛背上一位光頭僧人倒坐著，背對牛頭，低頭看手裡的書卷，衣服用濃淡墨大筆帶過。上方六行行草題詩與數方紅印，左下有畫家落款。",
+      "author": "山口雪溪畫，南源性派題；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1973.86",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Gift of Nisaburo Mizutani 1973.86",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 304,
+        "h": 893
+      },
+      "sha256": "e135126fdb897e63eb35db8e29238252816f1fb78d2e617ab20ea55114a0a3fd",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-duli-xingyi-portrait",
+      "node": "art-duli-xingyi-portrait",
+      "category": "museum",
+      "file": "assets/artworks/art-duli-xingyi-portrait.jpg",
+      "alt": "直幅紙本設色。下半一位剃髮的老僧正面盤坐在圓形草蓆上，穿深灰法衣、白色內衣，手持一柄紅色如意，臉部有細緻的明暗。上半是五行行草題詩與署名，旁有數方紅印。",
+      "author": "喜多元規畫，獨立性易自題；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1965.31",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1965.31",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 395,
+        "h": 900
+      },
+      "sha256": "b2e680f1dfb15c03c58c58d01a6579a99f755839cd984dac563a80caf08580f9",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-gakuo-water-moon-kannon",
+      "node": "art-gakuo-water-moon-kannon",
+      "category": "museum",
+      "file": "assets/artworks/art-gakuo-water-moon-kannon.jpg",
+      "alt": "直幅紙本墨畫，藍色錦裱。觀音頭披長巾，赤腳站在水邊，身後是一個淡淡的大圓，四周有竹子；她低頭看向右下方水面上的小小月影，衣帶在腳邊飄起。",
+      "author": "傳 岳翁藏丘；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1985.110",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, John L. Severance Fund 1985.110",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 430,
+        "h": 900
+      },
+      "sha256": "92a8823a8992c63e1ddddd70378175bcdc15cf0b02e71b082cc870e12c53df6f",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-shugetsu-haboku-landscape",
+      "node": "art-shugetsu-haboku-landscape",
+      "category": "museum",
+      "file": "assets/artworks/art-shugetsu-haboku-landscape.jpg",
+      "alt": "直幅紙本，藍色花紋錦裱。畫面下三分之一有一團用濕墨潑出的山石與樹叢，旁邊幾筆濃墨像屋頂或船影與水岸；上方大片留白，右側中段有落款與印。",
+      "author": "秋月等觀；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1976.59",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1976.59",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 478,
+        "h": 893
+      },
+      "sha256": "0e26735dff3ba85e55edcbda972e577d777c23c51cd964f19aad61b0e30c81ee",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-muromachi-crane-kettle",
+      "node": "art-muromachi-crane-kettle",
+      "category": "museum",
+      "file": "assets/artworks/art-muromachi-crane-kettle.jpg",
+      "alt": "灰色背景前的一只鐵釜。扁圓的器身、平蓋，蓋鈕像一團小果實，兩側有小耳。腰部一圈外緣破損成不規則的鋸齒狀，表面褐色粗糙，隱約有細線紋樣。",
+      "author": "佚名（室町）；影像：Cleveland Museum of Art（CC0）",
+      "source": "https://clevelandart.org/art/1980.11",
+      "license": "CC0-1.0（Cleveland Museum of Art Open Access）",
+      "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1980.11",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 900,
+        "h": 700
+      },
+      "sha256": "3f6800cfbfc8f56ace31d106ccc5d4bea4fc582139bdfaf057dc5cbda34fc1d8",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-anon-daruma-1550",
+      "node": "art-anon-daruma-1550",
+      "category": "museum",
+      "file": "assets/artworks/art-anon-daruma-1550.jpg",
+      "alt": "掛軸。下半是達磨的半身像：紅色袈裟從頭頂披下，布面上有金色的圓形紋樣，只露出臉和胸口；濃眉、鬍鬚、眼皮半垂。雙手藏在袈裟裡，攏在胸前。上半是大片沒有畫的褐色絹面，四周是金色織錦的裱邊。",
+      "author": "日本畫家（佚名）；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/117201",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Russell Tyson, Samuel M. Nickerson endowments（1992.98）；Open Access（CC0）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 631,
+        "h": 1400
+      },
+      "sha256": "183d121038d824947f573b0117b9944abcd43f87b3f69dbe3aea4eec44fee1c4",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 843×1869 to 631×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-takuan-daruma",
+      "node": "art-takuan-daruma",
+      "category": "museum",
+      "file": "assets/artworks/art-takuan-daruma.jpg",
+      "alt": "細長的紙本掛軸。下方是淡墨畫的達磨：頭巾連著衣袍從頭頂垂下，只露出側臉和鬍鬚，雙手攏在胸前。上方有五行行草題字和一行落款，落款下有朱印；右上角小字「初祖」。外圍是深色底、金色蔓草紋的裱布，紙面有皺摺。",
+      "author": "澤庵（館方著錄 Takuan Boô，1573–1645）；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/104472",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Gift of Mr. & Mrs. Samuel R. Rosenthal（1985.606）；Open Access（CC0）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 406,
+        "h": 1400
+      },
+      "sha256": "0d99077ab6a70818b64dfeaa99c759993a8effbe1bd9f7b46e16a1911e310141",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 791×2725 to 406×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-wuzhun-attr-bodhidharma",
+      "node": "art-wuzhun-attr-bodhidharma",
+      "category": "museum",
+      "file": "assets/artworks/art-wuzhun-attr-bodhidharma.jpg",
+      "alt": "豎長的絹本畫，絹色深褐。畫面下半是達摩的半身，略側向右：光頭、濃眉、大眼、絡腮鬍，衣領與袖子用幾道粗而乾的墨線拖出。上半是空白的絹面。",
+      "author": "傳無準師範；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1906.261/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1906.261）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 771,
+        "h": 1400
+      },
+      "sha256": "aaf7f7003bc78481ca232b517be5288a030c0ee74f0a18a3125a5265a140b3a2",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-anon-bodhidharma-reed-song",
+      "node": "art-anon-bodhidharma-reed-song",
+      "category": "museum",
+      "file": "assets/artworks/art-anon-bodhidharma-reed-song.jpg",
+      "alt": "深褐色的絹本畫，畫面很暗。中下方是淡墨的達磨立像，披著頭巾、雙手攏在袖中，身體略向左；腳下的蘆葦與水紋幾乎看不清。上方有五行左右的墨書題字和印章。",
+      "author": "中國畫家（佚名）；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1907.141/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.141）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 790,
+        "h": 1400
+      },
+      "sha256": "afb436240d37b860db32ac3f4d8b4d63c58089a0c3be650d86cda5c3fc6c33eb",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-kano-tanyu-bodhidharma",
+      "node": "art-kano-tanyu-bodhidharma",
+      "category": "museum",
+      "file": "assets/artworks/art-kano-tanyu-bodhidharma.jpg",
+      "alt": "細長的掛軸，紙面淡米色。下方偏中是達磨的半身：頭巾用淡墨幾筆帶過，臉朝右，眉眼和鬍鬚用細筆描出，身軀只有幾道淡線。左下角有一行落款和朱印。上方大半空白。",
+      "author": "狩野探幽；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1904.368/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1904.368）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 439,
+        "h": 1400
+      },
+      "sha256": "d44da70d616a09c5dd337ad80872715466749200fa856ea708382ae2c3ca6489",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-masanobu-daruma-leaf",
+      "node": "art-masanobu-daruma-leaf",
+      "category": "museum",
+      "file": "assets/artworks/art-masanobu-daruma-leaf.jpg",
+      "alt": "黑白線刻的橫幅版畫。水面上浮著一片葉脈清楚、兩端翹起的大葉，像一條船。葉頭躺著披頭巾、留鬍鬚的達磨，回頭望著；葉中站著一個年輕男子和一個年輕女子，衣裳上滿是花紋，各持一根長篙。後方有岸邊的蘆葦，前景是水紋。",
+      "author": "奧村政信；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/19528",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Clarence Buckingham Collection（1925.1851）；Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 843,
+        "h": 598
+      },
+      "sha256": "828be42efe2ba2bbfe9c629e09dceeb8cb04b4fd9c0cbe7f74c9cbc52b558afe",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-kenko-shokei-yunmen-fayan",
+      "node": "art-kenko-shokei-yunmen-fayan",
+      "category": "museum",
+      "file": "assets/artworks/art-kenko-shokei-yunmen-fayan.jpg",
+      "alt": "紙本設色畫。上方一株老松橫伸，松針濃綠；下方水邊的空地上，兩位僧人相對而立：左邊一位穿綠色袈裟、合掌低頭，右邊一位穿紅色鑲邊的袈裟、膚色較深、留著鬍鬚。背景是遠山和水面，右側有竹叢和樹幹。",
+      "author": "賢江祥啓；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1905.266a-b/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1905.266a-b）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1100,
+        "h": 1400
+      },
+      "sha256": "d6c447e1f412b553e4c609e224e171283c33bf4e2f1c9535a79fb0659b85582d",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-anon-shide-muromachi",
+      "node": "art-anon-shide-muromachi",
+      "category": "museum",
+      "file": "assets/artworks/art-anon-shide-muromachi.jpg",
+      "alt": "細長的紙本墨畫。畫面中段一個披頭散髮的人物，側著身，雙手把一把掃帚高舉過肩，衣袍用濃墨幾筆畫出，腳下是淡墨的地面。右上角有一行直書小字和印章。上下大半是空白。",
+      "author": "日本畫家（館方未著錄作者）；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1918.159/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1918.159）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 495,
+        "h": 1400
+      },
+      "sha256": "9d059c5e2cdfac644e1c00d9a18fb68bd18e7c5777a8863fba4c793c9747eaa0",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-anon-luohan-head-lacquer",
+      "node": "art-anon-luohan-head-lacquer",
+      "category": "museum",
+      "file": "assets/artworks/art-anon-luohan-head-lacquer.jpg",
+      "alt": "一尊頭像，放在黑色方座上，正面拍攝。光頭、大耳、顴骨高，嘴微張，眼睛是嵌入的深色珠子，目光略偏向一側。表面是斑駁的褐灰色，頸部斷口露出裡層的布。",
+      "author": "中國工匠（佚名）；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/88724",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Gift of the Orientals（1928.259）；Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 843,
+        "h": 1289
+      },
+      "sha256": "15b46a193b2e80198c1197e65f9ab542df005e73a83bb69464146a40a398a151",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-lin-tinggui-luohan-laundering",
+      "node": "art-lin-tinggui-luohan-laundering",
+      "category": "museum",
+      "file": "assets/artworks/art-lin-tinggui-luohan-laundering.jpg",
+      "alt": "豎長的絹本設色畫。左上一株虯曲的老松，右上是岩壁和枯樹，枝上與岩邊晾著彩色的布。下方溪邊，一位僧人蹲著把黃布浸進水裡，另一位彎腰擰著白布；右邊幾位僧人站著，有的捧著衣物，有的回頭交談，後方一位深膚色的侍者露出半張臉。",
+      "author": "林庭桂；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1902.224/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1902.224）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 673,
+        "h": 1400
+      },
+      "sha256": "6fdf51b0da83190b1e99225c594843fa941278a0f7080431e270de5d129fbaa7",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-zhou-jichang-tiantai-rock-bridge",
+      "node": "art-zhou-jichang-tiantai-rock-bridge",
+      "category": "museum",
+      "file": "assets/artworks/art-zhou-jichang-tiantai-rock-bridge.jpg",
+      "alt": "豎長的絹本設色畫，色調深褐。左側一道巨大的石樑從岩壁斜跨過瀑布，底下水流湧出。前景有三位穿彩色袈裟的羅漢立在雲氣上；畫面上方雲中有樓閣和兩個小小的人影。",
+      "author": "周季常；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1907.139/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.139）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 678,
+        "h": 1400
+      },
+      "sha256": "dae4214910fa5e929ce2a6782b36acf0a315fff0a9c0d3d013328964d740aa5b",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ryozen-arhat-nakula",
+      "node": "art-ryozen-arhat-nakula",
+      "category": "museum",
+      "file": "assets/artworks/art-ryozen-arhat-nakula.jpg",
+      "alt": "豎長的絹本畫，絹色深褐。一位瘦削的老僧坐在岩石上，身後是大而淡的金色圓光；他袒著上身，披著有花紋的袈裟，耳垂掛著大環，臉轉向左邊，嘴微張。右下站著一個光頭的小侍者。左上有垂柳和草叢；左右上角各有一行墨書。",
+      "author": "傳良全；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1904.299/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1904.299）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 723,
+        "h": 1400
+      },
+      "sha256": "db7cc0538c5dfcfb170b881cab2eda6990ec6cff40a6630f5fcebe96881d15ed",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-anon-nawa-monju-1415",
+      "node": "art-anon-nawa-monju-1415",
+      "category": "museum",
+      "file": "assets/artworks/art-anon-nawa-monju-1415.jpg",
+      "alt": "掛軸。下半是一位長髮披肩的少年半身像，披著一層層繩子編成的褐色衣，右臂露出，臂上戴著環；雙手握著一卷經或冊子。上方有多行淡墨題字，已經不太清楚；紙面有摺痕和污漬。",
+      "author": "日本畫家（佚名）；僧人 Godaichi Shûgaku 題贊（館方羅馬字，漢字未查）；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/90437",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Samuel M. Nickerson Fund（1929.68）；Open Access（CC0）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 639,
+        "h": 1400
+      },
+      "sha256": "daa9b475edcaee49424529fbfdf0dc7c57f202ab4caeadcdee549798c91a3125",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 843×1847 to 639×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-katsuzen-dowa-triptych",
+      "node": "art-katsuzen-dowa-triptych",
+      "category": "museum",
+      "file": "assets/artworks/art-katsuzen-dowa-triptych.jpg",
+      "alt": "三幅並排的直幅掛軸，黃色裱布，上端垂著藍色風帶。每幅一行五個行草大字，墨色濃黑，筆畫粗而連綿；中幅讀作「金枝千古秀」，右幅讀作「玉葉萬年昌」，左幅以「曇」字開頭。大字旁各有一行小字落款和兩方朱印。",
+      "author": "喝禪道和；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/239818",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Restricted Gift of Muriel Kallis Newman（2000.481.1-3）；Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 843,
+        "h": 1143
+      },
+      "sha256": "e66d54f3c0edf5533b36d72151f1737e9ae2962646e52e2988e8c8cfa4ca57e4",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sesson-four-seasons-screens",
+      "node": "art-sesson-four-seasons-screens",
+      "category": "museum",
+      "file": "assets/artworks/art-sesson-four-seasons-screens.jpg",
+      "alt": "一隻六扇的紙本屏風，立在灰色背景前拍攝。左半是層疊的山岩、樹林和一座有屋頂的山寺，人物很小，散在山路上；右半是大片水面和遠山，水上有兩艘小船。左上角有落款和印章。",
+      "author": "雪村周繼；影像：Art Institute of Chicago（CC0）",
+      "source": "https://www.artic.edu/artworks/7633",
+      "license": "CC0-1.0（Art Institute of Chicago 公眾領域作品影像）",
+      "credit": "The Art Institute of Chicago, Gift of the Joseph and Helen Regenstein Foundation（1958.167）；Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 843,
+        "h": 551
+      },
+      "sha256": "2555bbb339c488cec545c8e9c4ec258ef70d3c3d855e6c664afb4ab9046774aa",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sesshu-landscape-screen",
+      "node": "art-sesshu-landscape-screen",
+      "category": "museum",
+      "file": "assets/artworks/art-sesshu-landscape-screen.jpg",
+      "alt": "一隻六扇的墨畫屏風，正面平展。右邊幾扇是層疊的山峰、松樹和山腰的屋舍；中間是水邊的岩石和小船；左邊幾扇淡到只剩遠山和水面。屏風四周有深色的框。",
+      "author": "雪舟等楊；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1905.20/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1905.20）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 670
+      },
+      "sha256": "bcc8ac50d104c351c525fbc3dd230dfe68f4739e92126e70d4b343cdea50535e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sesson-moon-fan",
+      "node": "art-sesson-moon-fan",
+      "category": "museum",
+      "file": "assets/artworks/art-sesson-moon-fan.jpg",
+      "alt": "一把展開的摺扇，竹骨可見。扇面是淡墨山水：沿著扇的弧形，兩側是起伏的山和樹，中間是河面和幾座樓閣。",
+      "author": "雪村周繼；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1907.146a-b/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.146a-b）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 1052
+      },
+      "sha256": "d2780c4d1650bba400b48df965aea3f81d0f65a23df02fdc14aaffd8c857e07e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-gakuo-zokyu-landscape",
+      "node": "art-gakuo-zokyu-landscape",
+      "category": "museum",
+      "file": "assets/artworks/art-gakuo-zokyu-landscape.jpg",
+      "alt": "細長的紙本山水。上半是一層層高聳、被霧氣隔開的山峰，峰頂有樹；中段一條溪水從山間流下；下方是岸邊的屋舍和幾株松樹，前景有岩石。",
+      "author": "岳翁藏丘；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1905.268/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1905.268）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 628,
+        "h": 1400
+      },
+      "sha256": "c465bbe048ec8998ae0fce38bcf9ab953f7cbcc2b8c1559b17cacf5216379af6",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-takatori-chaire",
+      "node": "art-takatori-chaire",
+      "category": "museum",
+      "file": "assets/artworks/art-takatori-chaire.jpg",
+      "alt": "一只小罐形的茶入，深灰背景。肩部方折，身形筒狀微鼓，口上蓋著白色的象牙蓋；釉色深紅褐，泛著紫和金色的光，肩下有釉往下流的痕跡。",
+      "author": "日本高取窯（佚名）；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1898.471a-b/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1898.471a-b）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 941,
+        "h": 1400
+      },
+      "sha256": "27128d9cd353ea6c915fb84431addae36b4f69fb406f74fca1348611ac43aaec",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ninsei-fan-teabowl",
+      "node": "art-ninsei-fan-teabowl",
+      "category": "museum",
+      "file": "assets/artworks/art-ninsei-fan-teabowl.jpg",
+      "alt": "一只深黑色的茶碗，器身圓鼓，口沿略收，釉面有光澤。正面留出一個扇形的白地，上面用紅、綠、金色畫著菊花和枝葉；底部露出灰色的圈足。",
+      "author": "野野村仁清；影像：Smithsonian’s National Museum of Asian Art（CC0）",
+      "source": "https://asia.si.edu/object/F1898.466/",
+      "license": "CC0-1.0（Smithsonian Open Access）",
+      "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1898.466）；Smithsonian Open Access（CC0）",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1174,
+        "h": 1399
+      },
+      "sha256": "c230b2c0b156099043148053a6d655ad61c1df5ce87a181e9e0c7a46b8526f20",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-zen-master-portrait-sculpture",
+      "node": "art-zen-master-portrait-sculpture",
+      "category": "museum",
+      "file": "assets/artworks/art-zen-master-portrait-sculpture.jpg",
+      "alt": "一尊深褐近黑的木雕坐像，正面拍攝。光頭的僧人盤腿正坐，臉圓，雙眼微垂；雙手在腹前相疊，胸前有袈裟的扣環；寬大的僧衣垂過膝蓋，蓋住座前。雕像擱在一個長條形的木架上，背景是灰色。",
+      "author": "作者不詳（館方未列）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/44898",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, John D. Rockefeller 3rd Gift, 1963",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 495,
+        "h": 625
+      },
+      "sha256": "6275fe50dc7d5322cb0a9240b20131d5149579757900b1c86241f3a50979fad1",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-bodhidharma-iron-seated",
+      "node": "art-bodhidharma-iron-seated",
+      "category": "museum",
+      "file": "assets/artworks/art-bodhidharma-iron-seated.jpg",
+      "alt": "黑白照片。一尊鑄鐵坐像，頭上披巾垂到兩肩，臉圓而平靜，雙眼下垂；袈裟從左肩斜披，左胸有一個結；雙手在腹前相疊。下方是方形台座，台座正面左右各有一個漩渦紋，中間是一塊方形。鐵的表面有鑄造的接縫。",
+      "author": "作者不詳（館方未列）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/61821",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Fong Chow, in memory of his grandparents, Sir Shouson and Lady Yip Chow, 1975",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 426,
+        "h": 625
+      },
+      "sha256": "cd009808e1443762fdc6941c410e17407265196a0125eef952cddb56e0af178e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-shoun-genkei-seated-arhat",
+      "node": "art-shoun-genkei-seated-arhat",
+      "category": "museum",
+      "file": "assets/artworks/art-shoun-genkei-seated-arhat.jpg",
+      "alt": "一尊木雕羅漢坐像，斜側面拍攝，深褐色，表面有斑駁的漆、彩與金箔痕跡。光頭，耳垂很長，眉眼彎彎地笑著，露出牙齒；寬袖僧衣垂成大片衣褶，雙手在腹前握著衣襟，盤腿而坐。",
+      "author": "松雲元慶；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/40009",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Fletcher Fund, 1927",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 423,
+        "h": 625
+      },
+      "sha256": "af622cd8f11aa64a33eb13cfdb55950af3f4be253790feecc07325c6e8642261",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-shunoku-myoha-portrait",
+      "node": "art-shunoku-myoha-portrait",
+      "category": "museum",
+      "file": "assets/artworks/art-shunoku-myoha-portrait.jpg",
+      "alt": "直幅絹本掛軸。深褐色的底上，一位光頭老僧側身坐在椅上，椅子披著紅綠相間的織錦；他穿灰色帶小花紋的僧衣，外披藍與赭紅的袈裟，雙手橫持一件細長的器物。腳下有腳踏，上面放著一雙鞋。上方有幾行淡淡的字。外圍是花紋織錦裝裱。",
+      "author": "畫者不詳（館方：Unidentified artist）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/59669",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Sylvan Barnet and William Burto, 2007",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 373,
+        "h": 624
+      },
+      "sha256": "4a8739c35cb482d4408c6d491831eed58bfb81d1008bc22e9ddac1f8f469e798",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-kita-genki-three-obaku-masters",
+      "node": "art-kita-genki-three-obaku-masters",
+      "category": "museum",
+      "file": "assets/artworks/art-kita-genki-three-obaku-masters.jpg",
+      "alt": "直幅掛軸，四周是橘紅與藍色的織錦裝裱。上方有八、九行行草題字和朱印；下方三位老僧各坐一張椅：中間一位白鬚，穿黃色袍、外披紅袈裟，手拄長杖；左右兩位一穿暗紅、一穿墨綠的僧衣，都披紅袈裟，手持拂子。",
+      "author": "喜多元規；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/937012",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Mary and Cheney Cowles Gift, 2026",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 453,
+        "h": 624
+      },
+      "sha256": "fab220d9edaf2b29d7dee0841da407156bc175ba02ab9424e1919d6f59f5eed8",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-tanyu-sixth-patriarch",
+      "node": "art-tanyu-sixth-patriarch",
+      "category": "museum",
+      "file": "assets/artworks/art-tanyu-sixth-patriarch.jpg",
+      "alt": "極細長的直幅。上方有五行題字與兩方朱印；中間大片空白；下方右側一叢細竹，竹下一個彎身的人影，身體用一大塊濃淡交疊的墨畫成，看不清五官。",
+      "author": "狩野探幽；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/73193",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "The Miriam and Ira D. Wallach Foundation Fund, 2006",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 165,
+        "h": 623
+      },
+      "sha256": "94a6c54eae435ebc255292c32ceb6bd6f7214ed1e75fd1e550b1b5183775b263",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-chan-master-riding-mule",
+      "node": "art-chan-master-riding-mule",
+      "category": "museum",
+      "file": "assets/artworks/art-chan-master-riding-mule.jpg",
+      "alt": "直幅紙本，淡褐色的底。一位長鬚老僧側坐在一頭小騾背上，身穿寬袍，衣紋是幾道粗重的墨線；他一手握著細長的韁繩，騾子耳朵豎起，低著頭往右走。左上方有幾行題字，右上與左下各有一方朱印。",
+      "author": "作者不詳（館方：Unidentified artist）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/40276",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Bequest of John M. Crawford Jr., 1988",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 320,
+        "h": 624
+      },
+      "sha256": "b24737749a7c42a7e92c61b04150c1b8a7d451c2cbc35d5168cbd7fb6fd5a0ef",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-zhiweng-yaoshan-li-ao",
+      "node": "art-zhiweng-yaoshan-li-ao",
+      "category": "museum",
+      "file": "assets/artworks/art-zhiweng-yaoshan-li-ao.jpg",
+      "alt": "淡褐色紙上，一個人坐在一團濃墨畫成的石塊上，身形與衣服只用極淡的細線勾勒；他一手抬起，手指向上。左邊懸著一個小器物，周圍是幾團濕墨點成的草叢，最下方有一行模糊的字。",
+      "author": "傳直翁（館方：Attributed to Zhiweng）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/40278",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Edward Elliott Family Collection, Purchase, The Dillon Fund Gift, 1982",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 469,
+        "h": 625
+      },
+      "sha256": "22424eab26a2e9f505a213281b058325e006a2fcb82f8930bbb1e3e1ae2fdc64",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-li-yaofu-bodhidharma-reed",
+      "node": "art-li-yaofu-bodhidharma-reed",
+      "category": "museum",
+      "file": "assets/artworks/art-li-yaofu-bodhidharma-reed.jpg",
+      "alt": "直幅紙本，淡褐色的底。中間一位披頭巾、長鬚的人物站著，寬袍垂到腳下，衣紋是極淡的細線；腳下是一根斜伸的蘆葦。上方右側有六行題字，左側一方朱印，左下角有落款與印章。",
+      "author": "李堯夫；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/40515",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Edward Elliott Family Collection, Purchase, The Dillon Fund Gift, 1982",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 249,
+        "h": 623
+      },
+      "sha256": "dcfce371532a7c46be7be9153170be65527924022442bee1c179faacd90e53c2",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-oxherding-verses-1278",
+      "node": "art-oxherding-verses-1278",
+      "category": "museum",
+      "file": "assets/artworks/art-oxherding-verses-1278.jpg",
+      "alt": "手卷的一段。左邊一個圓框，框內是淡彩的水邊樹叢，一個穿紅衣的小牧童拄著細杖站在樹下；右邊是十行楷書，第一行寫「第二見跡序」，後面接著「頌曰」與頌文。紙色淡黃，有摺痕。",
+      "author": "作者不詳（館方未列）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/53660",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 373
+      },
+      "sha256": "7185cfb7a5e867771ed7666d1081421ce3c00d3e2c0538631bcef0374d642bed",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-reisai-fenggan-hanshan-shide",
+      "node": "art-reisai-fenggan-hanshan-shide",
+      "category": "museum",
+      "file": "assets/artworks/art-reisai-fenggan-hanshan-shide.jpg",
+      "alt": "細長掛軸。畫心上半是一大團淡淡暈開的墨色雲霧；下方一個人背對觀者坐在石上，身披淡赭色的衣，肩上斜靠一根長杖，四周有幾叢小草與一塊石頭。外圍是褐色裝裱，左邊有館方拍攝時放的灰階色票。",
+      "author": "靈彩；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/65394",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 468,
+        "h": 624
+      },
+      "sha256": "d4895013e030047b762cb930a491b4175fb4384feed61271f84dc2415f8986ec",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-kannon-kanzan-jittoku-triptych",
+      "node": "art-kannon-kanzan-jittoku-triptych",
+      "category": "museum",
+      "file": "assets/artworks/art-kannon-kanzan-jittoku-triptych.jpg",
+      "alt": "三幅並排的掛軸，裝裱是藍綠雲紋與金褐色織錦。中幅：白衣觀音坐在岩上，頭後有圓形光環，上方伸出松枝；左幅：一個人站著，身體微側；右幅：一個披髮的人站著。三幅的絹都已變成深褐色，人物用淡墨畫成，看得不太清楚。",
+      "author": "作者不詳（館方：Unidentified artist）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/816191",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 599,
+        "h": 548
+      },
+      "sha256": "c75cd9bd8f1ac3f8b22a173f485342fb1baa67c6e8653cf4f4bc7ea5765f3fc6",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ikkyu-rush-sandal-chen",
+      "node": "art-ikkyu-rush-sandal-chen",
+      "category": "museum",
+      "file": "assets/artworks/art-ikkyu-rush-sandal-chen.jpg",
+      "alt": "直幅掛軸。上方是十多行行草題字，右側有一方朱印；左側幾道長長的蒲草葉從上斜垂而下；下方一個人伏身在地上，衣服用淡墨線條畫成，手邊有一捆草，最下方是水邊與一小片墨。",
+      "author": "畫者館方未列；一休宗純題贊（館方：Inscription by Ikkyū Sōjun）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/853191",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2021",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 322,
+        "h": 625
+      },
+      "sha256": "e9a3e3586c187e34bd31c596bee8590dcae495110d628994a7bc22a580282559",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-toeki-zhaozhou-dog",
+      "node": "art-toeki-zhaozhou-dog",
+      "category": "museum",
+      "file": "assets/artworks/art-toeki-zhaozhou-dog.jpg",
+      "alt": "三幅並排的水墨掛軸，只拍畫心。左幅：一隻黑色八哥停在斜伸的枯木上，下面有梅枝；中幅：一位光頭長鬚的老僧穿寬袍坐在地上，面向右邊方台上的一隻白色小狗，地上橫放一件細長器物；右幅：兩隻雁站在水邊，後方是幾枝枯蘆葦。",
+      "author": "雲谷等益；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/853200",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2021",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 600,
+        "h": 381
+      },
+      "sha256": "13b8071294b597591627fbdb85c2d2165c5f4a1ba83c390bb6cb0d54c2843c3d",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-muso-abiding-nowhere",
+      "node": "art-muso-abiding-nowhere",
+      "category": "museum",
+      "file": "assets/artworks/art-muso-abiding-nowhere.jpg",
+      "alt": "直幅掛軸。米褐色紙上兩行草書大字，右行四字、左行四字，墨色濃重，筆畫粗細變化很大；左行最後一筆向右下拖出長長的一撇。上下是金褐色織錦裝裱。",
+      "author": "夢窗疎石；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/816189",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 356,
+        "h": 623
+      },
+      "sha256": "e57c4f01d71d468ede2dea6c190e356b89d53bad42564329fd23988a5cec5385",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-jakushitsu-dahui-saying",
+      "node": "art-jakushitsu-dahui-saying",
+      "category": "museum",
+      "file": "assets/artworks/art-jakushitsu-dahui-saying.jpg",
+      "alt": "細長直幅，淡褐色紙上一行由上而下的行草，七、八個字，墨色均勻，字距寬；最後一字「人」的撇捺張得很開。上下是褐色裝裱。",
+      "author": "寂室元光；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/816190",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 208,
+        "h": 624
+      },
+      "sha256": "899a9c1da16b287a239f0022f2590830b67a7cd73af3bc7df5b773762fb7cf3e",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-zekkai-empty-mountain",
+      "node": "art-zekkai-empty-mountain",
+      "category": "museum",
+      "file": "assets/artworks/art-zekkai-empty-mountain.jpg",
+      "alt": "極窄的直幅，淡褐色紙上一行五字草書，由上而下愈寫愈連綿，最後一字的末筆向左下拖長。左下角有一方小印，上下是藍灰色織錦裝裱。",
+      "author": "絕海中津；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/60473",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Sylvan Barnet and William Burto, in honor of Elizabeth ten Grotenhuis and Merton Flemings, 2014",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 156,
+        "h": 622
+      },
+      "sha256": "038afb87c881689882aa27c0a57df546570c5db466d01fee0469a331eed87c19",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-jiun-cypress-koan",
+      "node": "art-jiun-cypress-koan",
+      "category": "museum",
+      "file": "assets/artworks/art-jiun-cypress-koan.jpg",
+      "alt": "直幅掛軸，米色紙上兩行大字，用乾筆寫成，筆畫裡有許多露白的刷痕；右行最上方一字墨色最濃，左行有一筆長弧從上彎下。左側中段有兩方朱印。上下是藍色織錦裝裱。",
+      "author": "慈雲飲光；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/897126",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2023",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 295,
+        "h": 623
+      },
+      "sha256": "eb35a04c6988bd4603c2528983cba761c2055b24822fcfb7a05005858cf9d28a",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-feiyin-zen-meditation-poem",
+      "node": "art-feiyin-zen-meditation-poem",
+      "category": "museum",
+      "file": "assets/artworks/art-feiyin-zen-meditation-poem.jpg",
+      "alt": "橫幅掛軸，淡米色紙上八行草書，由右至左，筆勢連綿，墨色濃淡交替；最左兩行是較小的落款，下方有兩方朱印，右上角也有一方印。上下是黃色織錦裝裱。",
+      "author": "費隱通容；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/829393",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2019",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 600,
+        "h": 450
+      },
+      "sha256": "f9a5b96d16fc17a850e40c2788207531f514847fdb51ca77cf24124aba8c8460",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-kogetsu-bamboo-flower-container",
+      "node": "art-kogetsu-bamboo-flower-container",
+      "category": "museum",
+      "file": "assets/artworks/art-kogetsu-bamboo-flower-container.jpg",
+      "alt": "一支直立的竹花入，竹色黃褐，帶細密的深色斑點。最上方是一個圓口，中段挖空成一扇窗，露出後面的竹壁，下段是另一個開口，插著一枝白色山茶花和幾片綠葉。背景是灰色。",
+      "author": "江月宗玩；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/835514",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Purchase, Diane and Arthur Abbey Gift, 2019",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 469,
+        "h": 625
+      },
+      "sha256": "ca0c6cdee9dfc13258b70a16061f3c5e469e132a231939cc23eccaad67057432",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-ingen-udumbara-plaque",
+      "node": "art-ingen-udumbara-plaque",
+      "category": "museum",
+      "file": "assets/artworks/art-ingen-udumbara-plaque.jpg",
+      "alt": "一塊橫長的木匾。黑色底板上三個浮起的金色大字，由右往左讀是「優曇華」；左側有一行金色小字落款與兩方印，右上角一方小印；外框是赭紅色，描著淡淡的金色雲紋。",
+      "author": "隱元隆琦（字）（館方：Inscription by Yinyuan Longqi (Ingen Ryūki)）；影像：The Metropolitan Museum of Art（CC0）",
+      "source": "https://www.metmuseum.org/art/collection/search/903523",
+      "license": "CC0-1.0（The Met Open Access）",
+      "credit": "Gift of Kurt A. Gitter and Alice Yelen Gitter, from the Gitter-Yelen Foundation",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 600,
+        "h": 450
+      },
+      "sha256": "2fb870c72d5013d6b005dc224d74d881bcd44e06945e769d971a2f1a18f2f8e3",
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-huang-tingjian-hanshan-pang-poems",
+      "node": "art-huang-tingjian-hanshan-pang-poems",
+      "category": "museum",
+      "file": "assets/artworks/art-huang-tingjian-hanshan-pang-poems.jpg",
+      "alt": "手卷的一段。左邊淡米色紙上是四行行書大字，右起第一行是「我見黃河水」，筆畫長而斜，四周散著多方朱印；右邊是黃色雲鶴紋的織錦隔水，上有乾隆的一行題字與印章。下方是館方攝影時放的色票與「故書 000070N000000000」標籤。",
+      "author": "黃庭堅；影像：國立故宮博物院（CC0）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E9%BB%83%E5%BA%AD%E5%A0%85%E6%9B%B8%E5%AF%92%E5%B1%B1%E5%AD%90%E9%BE%90%E5%B1%85%E5%A3%AB%E8%A9%A9_%E5%8D%B7.jpg",
+      "license": "CC0-1.0（國立故宮博物院 100 萬像素開放圖檔）",
+      "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1400,
+        "h": 1048
+      },
+      "sha256": "cc5d02875e758528d30e7e8b21d95bf74949bb809345dc7d7549c18970336344",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 1416×1060 to 1400×1048 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-wu-bin-arhats",
+      "node": "art-wu-bin-arhats",
+      "category": "museum",
+      "file": "assets/artworks/art-wu-bin-arhats.jpg",
+      "alt": "直幅設色畫的下大半。左上方雲霧裡露出一條龍的腳爪；中間大岩石上坐著一位披紅袍的羅漢，岩上開滿淡色的花；右下方石台上坐著幾位羅漢，有的披紅，有的穿白；左下水邊站著兩個穿紅衣的人，仰頭望天，一人肩扛長杖。右下有一行小楷題字與兩方印。",
+      "author": "吳彬；影像：國立故宮博物院（CC0）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E5%90%B3%E5%BD%AC%E7%95%AB%E7%BE%85%E6%BC%A2_%E8%BB%B8.jpg",
+      "license": "CC0-1.0（國立故宮博物院 100 萬像素開放圖檔）",
+      "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 1050,
+        "h": 1400
+      },
+      "sha256": "88fe94a3d8609d43e35f92dce07f9d5fc4e5243932769244e8d50cfc5057c4af",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 1061×1414 to 1050×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-kuncan-mountains-high-waters-long",
+      "node": "art-kuncan-mountains-high-waters-long",
+      "category": "museum",
+      "file": "assets/artworks/art-kuncan-mountains-high-waters-long.jpg",
+      "alt": "細長的直幅山水。右上方是隸書「山高水長」與一段長題；山峰層層疊上，樹木用密密的墨點畫成，白色的雲氣與溪水從中間蜿蜒流下；左下水邊有一座茅草頂的亭子，亭中坐著兩個人，岸邊停著一艘小船。左側邊緣是館方的色票。",
+      "author": "髡殘（石谿）；影像：國立故宮博物院（CC0）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E9%AB%A0%E6%AE%98%E5%B1%B1%E9%AB%98%E6%B0%B4%E9%95%B7%E5%9C%96_%E8%BB%B8.jpg",
+      "license": "CC0-1.0（國立故宮博物院 100 萬像素開放圖檔）",
+      "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 656,
+        "h": 1400
+      },
+      "sha256": "a6960c8febf19b54b34fa9a6b5757807ed1c52688fe3ed7d56e01b8521de5251",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 838×1789 to 656×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-liu-songnian-arhat-barbarian-king",
+      "node": "art-liu-songnian-arhat-barbarian-king",
+      "category": "museum",
+      "file": "assets/artworks/art-liu-songnian-arhat-barbarian-king.jpg",
+      "alt": "掛軸連裝裱。畫心是褐色的絹，上方一叢竹子長在高聳的石壁上；石壁前，一位光頭、頭後有圓光的老羅漢坐在鋪著花毯的石座上，身披褐綠袈裟，手扶長竿，咧嘴斜看右下；右下一個披髮、穿短衣的人彎身捧著紅色珊瑚與寶物。左側邊緣有館方的色票。",
+      "author": "劉松年；影像：國立故宮博物院（CC0）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E5%8A%89%E6%9D%BE%E5%B9%B4%E7%95%AB%E7%BE%85%E6%BC%A2_%E8%BB%B8.jpg",
+      "license": "CC0-1.0（國立故宮博物院 100 萬像素開放圖檔）",
+      "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+      "aiGenerated": false,
+      "placeholder": false,
+      "size": {
+        "w": 731,
+        "h": 1400
+      },
+      "sha256": "e7a5b19c1062ae58abd5b3c6ef4eda9dac75f321020cb91298b49cb140d487d3",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "modification": "resized from 885×1696 to 731×1400 (long side ≤ 1400 px, JPEG quality 85, System.Drawing); no crop, no colour change"
+    },
+    {
+      "id": "asset-art-muqi-six-persimmons-trace",
+      "node": "art-muqi-six-persimmons",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-muqi-six-persimmons.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。一張近方形的淡色紙，上方大半留白；下方六顆柿子，後排五顆排成一列，前面偏左再一顆。後排兩端兩顆只用兩筆有輕重的弧勾出淡淡的輪廓，中間一顆墨最濃、近黑、略方，其餘是深淺不同的灰墨，邊緣化開一圈水暈；每顆頂上幾筆濃墨畫蒂。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/126747",
+      "license": "參參專案內部使用",
+      "credit": "原作：傳牧谿《六柿圖》，京都大德寺龍光院",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-sesshu-huike-trace",
+      "node": "art-sesshu-huike",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-sesshu-huike.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。直幅：上方一大塊壓下來的岩石，岩面用長短濃淡不一的皴筆與淡墨畫出，岩上有兩個洞，右側岩壁直落到底。畫面中偏右，達磨穿白衣、布罩著頭，側身朝右坐在岩座上面向岩壁，白衣的輪廓是一圈粗而有輕重的墨線，大眼、鉤鼻、黑鬍子。左下角慧可只露上半身，臉朝右望向達磨，眉頭緊鎖，雙手在胸前捧著用白布包著的斷臂。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/207600",
+      "license": "參參專案內部使用",
+      "credit": "原作：雪舟《慧可斷臂圖》，齊年寺",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-wuzhun-portrait-trace",
+      "node": "art-wuzhun-portrait",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-wuzhun-portrait.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。直幅：上方約三成留白（原作題贊的位置，不寫字）。禪師盤坐在曲彔椅上，全身像，身體與臉略朝畫面右方，頭頂光、耳大、留短鬚；椅背搭腦的兩端翻成黑色的彎頭，扶手沿兩側彎下，椅上披著淡綠織錦，椅面下是交叉的椅腳。右手握竹篦斜放膝前，左手平放膝上；交領與袈裟的緣斜過胸前，掛一個金色的環；兩膝在袍下撐開。鞋子放在下方的腳踏上。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/125447",
+      "license": "參參專案內部使用",
+      "credit": "原作：作者不詳（官方登錄未列）《無準師範像》，京都東福寺",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-lanxi-daolong-portrait-trace",
+      "node": "art-lanxi-daolong-portrait",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-lanxi-daolong-portrait.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。直幅：上方約兩成留白（原作題贊的位置，不寫字）。一張圓頂高背椅，椅背披著一大片白布垂到兩側，布上有幾道長褶；禪師全身坐在椅上，身體與臉朝畫面右方，臉長而清瘦；交領與袈裟的緣斜過胸前，雙手從袖口伸出，在身前握著竹篦斜放，兩膝在袍下撐開，僧衣是淡墨與細線。椅腳在兩側露出，椅前一個黑色腳踏，上面一雙鞋。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/158965",
+      "license": "參參專案內部使用",
+      "credit": "原作：畫者不詳（官方登錄未列）《蘭溪道隆像》，鎌倉建長寺",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-yintuoluo-danxia-burning-buddha-trace",
+      "node": "art-yintuoluo-danxia-burning-buddha",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-yintuoluo-danxia-burning-buddha.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。近方幅，左邊約四分之一留白（原作題贊的位置，不寫字）。中間偏左，丹霞蹲坐地上，背弓起、兩膝頂到胸前，臉朝左，雙手伸向前烤火；他左邊地上仰躺著一尊正在燒的木佛，火舌帶一點淡赭，上方幾縷煙。右邊一位僧人站在老樹下，臉朝左，一手指向火堆，一手握著木杖斜伸向左上。右上角是老樹的枝幹，地面只幾筆淡墨、一個殘株與幾叢草。筆法粗放。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/148188",
+      "license": "參參專案內部使用",
+      "credit": "原作：因陀羅《禪機圖斷簡（丹霞燒佛圖）》，石橋財團",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "asset-art-taihi-tenmoku-shokokuji-trace",
+      "node": "art-taihi-tenmoku-shokokuji",
+      "category": "illustration",
+      "file": "assets/artworks/traces/art-taihi-tenmoku-shokokuji.svg",
+      "alt": "參參臨摹的示意圖（不是原作）。左邊是從正上方看進碗內：深褐色的釉底上滿是細碎的淺色斑點，碗心較亮；十五朵深色團花分成內圈五朵、外圈十朵（排法是示意）；口緣內側一圈小捲草紋，最外一圈金色細線代表黃銅覆輪。右邊是同一只碗的小側面：口寬底窄，外壁滿是淺色斑點，圈足很小。右下角小字「參參臨摹」。",
+      "author": "Claude Code／參參（臨摹示意，以程式繪製）",
+      "source": "https://online.bunka.go.jp/db/heritages/detail/125777",
+      "license": "參參專案內部使用",
+      "credit": "原作：作者不詳（官方登錄未列）《玳玻天目茶碗》，相國寺",
+      "label": "參參臨摹，不是原作影像",
+      "aiGenerated": true,
+      "placeholder": false,
+      "size": {
+        "w": 1200,
+        "h": 800
+      },
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
     }
   ]
 }

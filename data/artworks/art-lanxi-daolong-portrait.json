@@ -1,0 +1,67 @@
+{
+  "id": "art-lanxi-daolong-portrait",
+  "type": "artwork",
+  "title": "蘭溪道隆像",
+  "summary": "建長寺所藏蘭溪道隆的肖像，官方登錄為絹本淡彩，1271 年，國寶。蘭溪道隆是從南宋渡海到日本的禪僧，建長寺的開山。禪門把這類禪師的正式肖像叫「頂相」。官方頁面沒有放作品照片，著錄只到時代與年份；畫上的贊通說是他自己寫的，這裡沒有核對。",
+  "era": "1271 年（鎌倉時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "鎌倉建長寺（連結為文化廳「文化遺產線上」） 官方頁面：絹本淡彩蘭溪道隆像",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/158965",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "建長寺所藏蘭溪道隆的肖像，官方登錄為絹本淡彩，1271 年，國寶。蘭溪道隆是從南宋渡海到日本的禪僧，建長寺的開山。禪門把這類禪師的正式肖像叫「頂相」。官方頁面沒有放作品照片，著錄只到時代與年份；畫上的贊通說是他自己寫的，這裡沒有核對。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一位渡海而來的禪師，留下的是一張什麼樣的臉？",
+  "relations": [],
+  "assets": [
+    "asset-art-lanxi-daolong-portrait-trace"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 100,
+    "linkOnly": true,
+    "artist": "畫者不詳（官方登錄未列）",
+    "artistOfficial": null,
+    "date": "1271 年（鎌倉時代）",
+    "medium": "絹本淡彩",
+    "titleOfficial": "絹本淡彩蘭溪道隆像",
+    "institution": "鎌倉建長寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/158965",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "官方影像沒有開放授權，參參不下載、不內嵌館方的圖。原作是公眾領域的古作，所以參參依它的構圖另畫了一張臨摹示意（2026-12-09 賽門：「非常具代表性的作品沒有開放授權，就臨摹再設定超連結出去」）；那張不是原作影像，原作請到官方頁面看。",
+    "tags": [
+      "祖師",
+      "五山"
+    ],
+    "trace": {
+      "asset": "asset-art-lanxi-daolong-portrait-trace",
+      "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+    }
+  }
+}

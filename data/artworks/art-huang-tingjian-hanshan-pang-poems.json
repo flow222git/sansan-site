@@ -1,0 +1,62 @@
+{
+  "id": "art-huang-tingjian-hanshan-pang-poems",
+  "type": "artwork",
+  "title": "黃庭堅書寒山子龐居士詩（卷首一段）",
+  "summary": "故宮說明：黃庭堅謫居戎州時，在「任運堂」試筆，寫唐代僧人寒山子與龐居士的詩；寒山詩第三首後半與龐居士詩已佚。說明又說此卷反映參禪修行對他的深刻影響，是晚年重要的大字行書。卷首隔水上有乾隆題字，說它是雙鉤偽本；故宮仍著錄為黃庭堅書。",
+  "era": "北宋，約 1099–1100 年",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "國立故宮博物院典藏資料檢索：宋黃庭堅書寒山子龐居士詩　卷（故書000070N000000000）",
+      "edition": null,
+      "locator": "故書000070N000000000",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/911?dep=P",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "故宮說明：黃庭堅謫居戎州時，在「任運堂」試筆，寫唐代僧人寒山子與龐居士的詩；寒山詩第三首後半與龐居士詩已佚。說明又說此卷反映參禪修行對他的深刻影響，是晚年重要的大字行書。卷首隔水上有乾隆題字，說它是雙鉤偽本；故宮仍著錄為黃庭堅書。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "寫別人的詩，字裡有沒有寫字的人自己？",
+  "relations": [],
+  "assets": [
+    "asset-art-huang-tingjian-hanshan-pang-poems"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 92,
+    "artist": "黃庭堅",
+    "artistOfficial": "黃庭堅",
+    "date": "北宋，約 1099–1100 年",
+    "medium": "紙本行書，手卷",
+    "titleOfficial": "宋黃庭堅書寒山子龐居士詩　卷",
+    "institution": "國立故宮博物院（臺北）",
+    "objectNumber": "故書000070N000000000",
+    "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/911?dep=P",
+    "credit": "國立故宮博物院（100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得）；參參縮小尺寸",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://digitalarchive.npm.gov.tw/opendata",
+    "display": null,
+    "imageNote": "故宮的 100 萬像素 CC0 圖檔，經 Wikimedia Commons 取得，參參縮小了尺寸。這是全卷分段影像的第 3 張，只有卷首「我見黃河水」幾行與乾隆題字的隔水；下方的色票與標籤是館方攝影時放的。",
+    "policyLabel": "故宮開放圖檔",
+    "tags": [
+      "墨蹟",
+      "寒山拾得"
+    ]
+  }
+}

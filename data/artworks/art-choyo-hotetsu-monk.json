@@ -1,0 +1,61 @@
+{
+  "id": "art-choyo-hotetsu-monk",
+  "type": "artwork",
+  "title": "朝陽補綴圖",
+  "summary": "一個僧人坐在崖下，迎著早晨的太陽補衣服。館方著錄：這幅畫表現禪宗在生活每一刻修心的理想，補衣也是一種靜定的功夫；「朝陽補綴」常和「對月讀經」配成一對。畫上的「可翁」「仁賀」兩印，館方說是後來加的。",
+  "era": "南北朝，約 1350",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Monk Mending Clothes in the Morning Sun (Chōyō Hotetsuzu)（1962.163）",
+      "edition": null,
+      "locator": "1962.163",
+      "url": "https://clevelandart.org/art/1962.163",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "一個僧人坐在崖下，迎著早晨的太陽補衣服。館方著錄：這幅畫表現禪宗在生活每一刻修心的理想，補衣也是一種靜定的功夫；「朝陽補綴」常和「對月讀經」配成一對。畫上的「可翁」「仁賀」兩印，館方說是後來加的。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "補衣服的時候，你覺得他在想什麼，還是什麼都沒想？",
+  "relations": [],
+  "assets": [
+    "asset-art-choyo-hotetsu-monk"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 37,
+    "artist": "佚名（南北朝），有「可翁」「仁賀」印",
+    "artistOfficial": null,
+    "date": "南北朝，約 1350",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Monk Mending Clothes in the Morning Sun (Chōyō Hotetsuzu)",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1962.163",
+    "url": "https://clevelandart.org/art/1962.163",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1962.163",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心與窄邊；畫心 84.3 × 35.2 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "坐禪"
+    ]
+  }
+}

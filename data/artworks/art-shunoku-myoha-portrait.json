@@ -1,0 +1,62 @@
+{
+  "id": "art-shunoku-myoha-portrait",
+  "type": "artwork",
+  "title": "春屋妙葩像",
+  "summary": "館方題名「春屋妙葩像」，約 1383 年，畫者不詳，絹本著色並用金。一位老僧坐在披著織錦的椅子上，身穿灰色小花紋的僧衣，外披藍與赭紅的袈裟，鞋子脫在前面的腳踏上。上方有淡淡的題字。禪門把這類禪師的正式肖像叫「頂相」。",
+  "era": "約 1383 年（南北朝時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Portrait of Shun'oku Myōha（2007.329）",
+      "edition": null,
+      "locator": "object 59669",
+      "url": "https://www.metmuseum.org/art/collection/search/59669",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「春屋妙葩像」，約 1383 年，畫者不詳，絹本著色並用金。一位老僧坐在披著織錦的椅子上，身穿灰色小花紋的僧衣，外披藍與赭紅的袈裟，鞋子脫在前面的腳踏上。上方有淡淡的題字。禪門把這類禪師的正式肖像叫「頂相」。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "袈裟的花紋畫得這麼細，臉卻畫得很淡，你覺得畫的人想讓你先看哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-shunoku-myoha-portrait"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 74,
+    "artist": "畫者不詳（館方：Unidentified artist）",
+    "artistOfficial": "Unidentified artist",
+    "date": "約 1383 年（南北朝時代）",
+    "medium": "絹本著色，用金",
+    "titleOfficial": "Portrait of Shun'oku Myōha",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2007.329",
+    "url": "https://www.metmuseum.org/art/collection/search/59669",
+    "credit": "Gift of Sylvan Barnet and William Burto, 2007",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（373 × 624），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "祖師",
+      "五山"
+    ]
+  }
+}

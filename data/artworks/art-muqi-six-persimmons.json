@@ -29,14 +29,16 @@
   "interpretations": [],
   "inquiry": "六顆柿子，你會說它們一樣，還是不一樣？",
   "relations": [],
-  "assets": [],
+  "assets": [
+    "asset-art-muqi-six-persimmons-trace"
+  ],
   "reviewStatus": "draft",
   "provenance": [
     "claude-draft"
   ],
   "artwork": {
     "kind": "painting",
-    "order": 20,
+    "order": 96,
     "linkOnly": true,
     "artist": "傳牧谿",
     "artistOfficial": null,
@@ -52,6 +54,13 @@
     "licenseUrl": null,
     "policyUrl": null,
     "display": null,
-    "imageNote": "官方影像沒有開放授權（官方頁面標明保留權利或只限私人使用），不下載、不內嵌、不仿作。"
+    "imageNote": "官方影像沒有開放授權，參參不下載、不內嵌館方的圖。原作是公眾領域的古作，所以參參依它的構圖另畫了一張臨摹示意（2026-12-09 賽門：「非常具代表性的作品沒有開放授權，就臨摹再設定超連結出去」）；那張不是原作影像，原作請到官方頁面看。",
+    "tags": [
+      "宋元禪畫"
+    ],
+    "trace": {
+      "asset": "asset-art-muqi-six-persimmons-trace",
+      "note": "參參依原作構圖臨摹的示意，不是原作影像；原作請到官方頁面看。"
+    }
   }
 }

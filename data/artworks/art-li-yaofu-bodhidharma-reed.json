@@ -1,0 +1,62 @@
+{
+  "id": "art-li-yaofu-bodhidharma-reed",
+  "type": "artwork",
+  "title": "達磨一葦渡江圖",
+  "summary": "館方題名「菩提達磨乘一根蘆葦渡長江」，元代李堯夫所畫，1317 年以前。達磨披著頭巾，站在一根蘆葦上，全身只用很淡的細線勾出，只有臉和鬍子比較濃。上方有幾行題字。一葦渡江是禪門流傳的故事，是傳說，不是史實的紀錄。",
+  "era": "1317 年以前（元代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Bodhidharma crossing the Yangzi River on a reed（1982.1.2）",
+      "edition": null,
+      "locator": "object 40515",
+      "url": "https://www.metmuseum.org/art/collection/search/40515",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「菩提達磨乘一根蘆葦渡長江」，元代李堯夫所畫，1317 年以前。達磨披著頭巾，站在一根蘆葦上，全身只用很淡的細線勾出，只有臉和鬍子比較濃。上方有幾行題字。一葦渡江是禪門流傳的故事，是傳說，不是史實的紀錄。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "站在一根蘆葦上，他是怎麼站穩的？",
+  "relations": [],
+  "assets": [
+    "asset-art-li-yaofu-bodhidharma-reed"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 79,
+    "artist": "李堯夫",
+    "artistOfficial": "Li Yaofu",
+    "date": "1317 年以前（元代）",
+    "medium": "紙本墨畫",
+    "titleOfficial": "Bodhidharma crossing the Yangzi River on a reed",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "1982.1.2",
+    "url": "https://www.metmuseum.org/art/collection/search/40515",
+    "credit": "Edward Elliott Family Collection, Purchase, The Dillon Fund Gift, 1982",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（249 × 623），逐位元保存，沒有縮放。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "達磨",
+      "宋元禪畫"
+    ]
+  }
+}

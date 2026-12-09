@@ -1,0 +1,62 @@
+{
+  "id": "art-liaoan-reed-bodhidharma",
+  "type": "artwork",
+  "title": "蘆葉達磨",
+  "summary": "元代的紙本小幅。館方著錄：達磨見梁武帝，知道武帝不懂他的來意，便離開南京，踏一枝蘆葦渡過長江，北上少林寺。人只用幾筆淡墨勾出。上方是元代僧人了庵清欲的題詩與兩方印。四周大片留白，只有人和腳下一筆蘆葉。",
+  "era": "元，十四世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Bodhidharma Crossing the Yangzi on a Reed（1964.44）",
+      "edition": null,
+      "locator": "1964.44",
+      "url": "https://clevelandart.org/art/1964.44",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "元代的紙本小幅。館方著錄：達磨見梁武帝，知道武帝不懂他的來意，便離開南京，踏一枝蘆葦渡過長江，北上少林寺。人只用幾筆淡墨勾出。上方是元代僧人了庵清欲的題詩與兩方印。四周大片留白，只有人和腳下一筆蘆葉。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "線淡到快看不見，你是怎麼知道他站在水上的？",
+  "relations": [],
+  "assets": [
+    "asset-art-liaoan-reed-bodhidharma"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 21,
+    "artist": "佚名（元），了庵清欲題詩",
+    "artistOfficial": null,
+    "date": "元，十四世紀",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Bodhidharma Crossing the Yangzi on a Reed",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1964.44",
+    "url": "https://clevelandart.org/art/1964.44",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1964.44",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含全幅裝裱；畫心 91.1 × 36.5 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "達磨",
+      "宋元禪畫"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "art-wuxue-zuyuan-verse-1279",
+  "type": "artwork",
+  "title": "無學祖元墨蹟（與長樂寺一翁偈語）",
+  "summary": "無學祖元寫給長樂寺一翁的偈語，官方登錄日期是弘安二年十一月一日（1279），時代寫「南宋～鎌倉」，國寶，藏相國寺。無學祖元是從南宋到日本的禪僧，這一年剛到日本不久。偈語的全文官方頁面沒有列，這裡不補。",
+  "era": "1279 年（弘安二年十一月一日）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "相國寺（連結為文化廳「文化遺產線上」） 官方頁面：無学祖元墨蹟〈与長楽寺一翁偈語／弘安二年十一月一日〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/150161",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "無學祖元寫給長樂寺一翁的偈語，官方登錄日期是弘安二年十一月一日（1279），時代寫「南宋～鎌倉」，國寶，藏相國寺。無學祖元是從南宋到日本的禪僧，這一年剛到日本不久。偈語的全文官方頁面沒有列，這裡不補。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "剛到一個陌生的地方，寫給新朋友的第一首偈，會寫什麼？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 104,
+    "linkOnly": true,
+    "artist": "無學祖元",
+    "artistOfficial": null,
+    "date": "1279 年（弘安二年十一月一日）",
+    "medium": "墨蹟（官方頁面未寫質地）",
+    "titleOfficial": "無学祖元墨蹟〈与長楽寺一翁偈語／弘安二年十一月一日〉",
+    "institution": "相國寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/150161",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "文化廳「文化遺產線上」頁面標明著作權保留（(C) The Agency for Cultural Affairs. All Rights Reserved），頁面沒有放作品照片；寺院或館方也沒有開放授權的影像。所以不放圖，只附官方頁面連結。",
+    "tags": [
+      "墨蹟"
+    ]
+  }
+}

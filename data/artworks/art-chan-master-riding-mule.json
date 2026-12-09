@@ -1,0 +1,62 @@
+{
+  "id": "art-chan-master-riding-mule",
+  "type": "artwork",
+  "title": "騎騾禪師圖",
+  "summary": "館方題名「騎騾的禪師」，南宋，作者不詳，館方把年代定在 1249 年以前。一位長鬚的僧人側身坐在騾背上，手握韁繩，騾子豎著耳朵往前走。衣服只用幾道粗細不一的墨線，臉和鬍子卻畫得細。左上角有兩行題字與署名。館方沒有寫這位禪師是誰，這裡也不猜。",
+  "era": "1249 年以前（南宋）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Chan master riding a mule（1989.363.24）",
+      "edition": null,
+      "locator": "object 40276",
+      "url": "https://www.metmuseum.org/art/collection/search/40276",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「騎騾的禪師」，南宋，作者不詳，館方把年代定在 1249 年以前。一位長鬚的僧人側身坐在騾背上，手握韁繩，騾子豎著耳朵往前走。衣服只用幾道粗細不一的墨線，臉和鬍子卻畫得細。左上角有兩行題字與署名。館方沒有寫這位禪師是誰，這裡也不猜。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "騾子往前走，騎在上面的人在看哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-chan-master-riding-mule"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 77,
+    "artist": "作者不詳（館方：Unidentified artist）",
+    "artistOfficial": "Unidentified artist",
+    "date": "1249 年以前（南宋）",
+    "medium": "紙本墨畫",
+    "titleOfficial": "Chan master riding a mule",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "1989.363.24",
+    "url": "https://www.metmuseum.org/art/collection/search/40276",
+    "credit": "Bequest of John M. Crawford Jr., 1988",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（320 × 624），逐位元保存，沒有縮放；連裝裱一起。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "宋元禪畫",
+      "祖師"
+    ]
+  }
+}

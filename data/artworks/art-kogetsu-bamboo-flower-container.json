@@ -1,0 +1,61 @@
+{
+  "id": "art-kogetsu-bamboo-flower-container",
+  "type": "artwork",
+  "title": "竹二重切花入（銘「清涼」）",
+  "summary": "禪僧江月宗玩（1574–1643）作的竹花入，館方題名「二重切花入，銘『清涼』」。一節竹子切出上下兩個開口，可以插兩層花；竹面有細密的斑點。館方的尺寸欄還列了一件書法，應是附帶的題字，這張影像沒有拍到。這種竹花入常用在茶席。",
+  "era": "17 世紀初（桃山至江戶時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Double-cut (Nijū-giri) Flower Container (Hanaire), named Cool Summer Morning (Shinryō)（2019.571a, b）",
+      "edition": null,
+      "locator": "object 835514",
+      "url": "https://www.metmuseum.org/art/collection/search/835514",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "禪僧江月宗玩（1574–1643）作的竹花入，館方題名「二重切花入，銘『清涼』」。一節竹子切出上下兩個開口，可以插兩層花；竹面有細密的斑點。館方的尺寸欄還列了一件書法，應是附帶的題字，這張影像沒有拍到。這種竹花入常用在茶席。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一節竹子開了兩個口，你會在哪一層放花？",
+  "relations": [],
+  "assets": [
+    "asset-art-kogetsu-bamboo-flower-container"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "object",
+    "order": 90,
+    "artist": "江月宗玩",
+    "artistOfficial": "Kōgetsu Sōgan",
+    "date": "17 世紀初（桃山至江戶時代）",
+    "medium": "竹，漆，金",
+    "titleOfficial": "Double-cut (Nijū-giri) Flower Container (Hanaire), named Cool Summer Morning (Shinryō)",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2019.571a, b",
+    "url": "https://www.metmuseum.org/art/collection/search/835514",
+    "credit": "Purchase, Diane and Arthur Abbey Gift, 2019",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（469 × 625），逐位元保存，沒有縮放；插著的山茶花應是拍攝時插上的，不是作品的一部分；館方著錄的附帶書法沒有拍進來。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "茶"
+    ]
+  }
+}

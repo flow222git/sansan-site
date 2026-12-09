@@ -1,0 +1,62 @@
+{
+  "id": "art-kannon-kanzan-jittoku-triptych",
+  "type": "artwork",
+  "title": "白衣觀音・寒山拾得圖（三幅對）",
+  "summary": "三幅一組：中間是白衣觀音，左右是寒山與拾得。館方說兩側的寒山拾得大約是 14 世紀，中間的觀音大約是 15 世紀，可見三幅不是同時畫的，是後來才配成一組。觀音坐在水邊的岩石上，頭後有圓光；寒山、拾得各站一幅，墨色很淡。",
+  "era": "寒山拾得大約 14 世紀，觀音大約 15 世紀（館方著錄）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：White-Robed Kannon, Kanzan, and Jittoku（2018.853.4a–c）",
+      "edition": null,
+      "locator": "object 816191",
+      "url": "https://www.metmuseum.org/art/collection/search/816191",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "三幅一組：中間是白衣觀音，左右是寒山與拾得。館方說兩側的寒山拾得大約是 14 世紀，中間的觀音大約是 15 世紀，可見三幅不是同時畫的，是後來才配成一組。觀音坐在水邊的岩石上，頭後有圓光；寒山、拾得各站一幅，墨色很淡。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "不同時候畫的三幅放在一起，你看得出接縫嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-kannon-kanzan-jittoku-triptych"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 82,
+    "artist": "作者不詳（館方：Unidentified artist）",
+    "artistOfficial": "Unidentified artist",
+    "date": "寒山拾得大約 14 世紀，觀音大約 15 世紀（館方著錄）",
+    "medium": "絹本墨畫，三幅",
+    "titleOfficial": "White-Robed Kannon, Kanzan, and Jittoku",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2018.853.4a–c",
+    "url": "https://www.metmuseum.org/art/collection/search/816191",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（599 × 548），逐位元保存，沒有縮放；三幅連裝裱一起拍，人物很小。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "觀音",
+      "寒山拾得"
+    ]
+  }
+}

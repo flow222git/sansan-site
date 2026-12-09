@@ -1,0 +1,61 @@
+{
+  "id": "art-xuechuang-bamboo-in-wind",
+  "type": "artwork",
+  "title": "風竹圖",
+  "summary": "雪窗普明是松江人，一生在蘇州為僧，1338 年主持虎丘雲巖寺。館方著錄：竹經得起雪壓與風吹而不折，在文人畫與禪宗裡都用來比喻不受世間誘惑的德性；他的畫在日本與朝鮮很受推崇。這幅一叢竹在微風裡輕輕彎著，旁邊一塊石頭和幾株蘭草。",
+  "era": "元，十四世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Bamboo in the Wind（1953.246）",
+      "edition": null,
+      "locator": "1953.246",
+      "url": "https://clevelandart.org/art/1953.246",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "雪窗普明是松江人，一生在蘇州為僧，1338 年主持虎丘雲巖寺。館方著錄：竹經得起雪壓與風吹而不折，在文人畫與禪宗裡都用來比喻不受世間誘惑的德性；他的畫在日本與朝鮮很受推崇。這幅一叢竹在微風裡輕輕彎著，旁邊一塊石頭和幾株蘭草。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "竹彎了卻沒有斷，你在畫裡看得到風嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-xuechuang-bamboo-in-wind"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 26,
+    "artist": "雪窗普明",
+    "artistOfficial": "Puming (Xuechuang) (Chinese, active before 1274–after 1329)",
+    "date": "元，十四世紀",
+    "medium": "絹本墨畫，掛軸",
+    "titleOfficial": "Bamboo in the Wind",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1953.246",
+    "url": "https://clevelandart.org/art/1953.246",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1953.246",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 77.6 × 45.7 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "宋元禪畫"
+    ]
+  }
+}

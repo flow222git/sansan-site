@@ -1,0 +1,60 @@
+{
+  "id": "art-daito-portrait-1330",
+  "type": "artwork",
+  "title": "大燈國師像（元德二年自贊）",
+  "summary": "大燈國師宗峰妙超的肖像，官方登錄寫明上有元德二年（1330）的自贊，絹本著色，重要文化財，藏妙心寺。有自贊，表示畫成時他本人看過並題了字。站上另有春叢紹珠的《乞食大燈》，是後人想像他的樣子；這一幅是他生前的正式肖像。",
+  "era": "1330 年（鎌倉時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "妙心寺（連結為文化廳「文化遺產線上」） 官方頁面：絹本著色大燈国師像〈元徳二年ノ／自賛アリ〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/126937",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "大燈國師宗峰妙超的肖像，官方登錄寫明上有元德二年（1330）的自贊，絹本著色，重要文化財，藏妙心寺。有自贊，表示畫成時他本人看過並題了字。站上另有春叢紹珠的《乞食大燈》，是後人想像他的樣子；這一幅是他生前的正式肖像。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依官方頁面；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "自己替自己的肖像題字，會寫些什麼？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 102,
+    "linkOnly": true,
+    "artist": "畫者不詳（官方登錄未列）",
+    "artistOfficial": null,
+    "date": "1330 年（鎌倉時代）",
+    "medium": "絹本著色",
+    "titleOfficial": "絹本著色大燈国師像〈元徳二年ノ／自賛アリ〉",
+    "institution": "妙心寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "重要文化財",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/126937",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "文化廳「文化遺產線上」頁面標明著作權保留（(C) The Agency for Cultural Affairs. All Rights Reserved），頁面沒有放作品照片；寺院或館方也沒有開放授權的影像。所以不放圖，只附官方頁面連結。",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "art-sesson-moon-fan",
+  "type": "artwork",
+  "title": "山水圖扇面",
+  "summary": "館方題名是「山水：山、河、樓閣與月」，雪村周繼畫在一把摺扇上，紙本墨畫，寬約 57 公分。館方曾以它參加「Mind Over Matter: Zen in Medieval Japan」和兩次扇子主題的展覽。小小的扇面裡，山和水沿著扇的弧形排開。",
+  "era": "16 世紀後期（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Landscape: Mountains, river, buildings and moon（F1907.146a-b）",
+      "edition": null,
+      "locator": "F1907.146a-b",
+      "url": "https://asia.si.edu/object/F1907.146a-b/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名是「山水：山、河、樓閣與月」，雪村周繼畫在一把摺扇上，紙本墨畫，寬約 57 公分。館方曾以它參加「Mind Over Matter: Zen in Medieval Japan」和兩次扇子主題的展覽。小小的扇面裡，山和水沿著扇的弧形排開。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "畫在扇上的山水，打開和闔上時，還是同一片山水嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-sesson-moon-fan"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 67,
+    "artist": "雪村周繼",
+    "artistOfficial": "Sesson Shukei 雪村周継 (1504-1589)",
+    "date": "16 世紀後期（室町時代）",
+    "medium": "紙本墨畫，摺扇",
+    "titleOfficial": "Landscape: Mountains, river, buildings and moon",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1907.146a-b",
+    "url": "https://asia.si.edu/object/F1907.146a-b/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.146a-b）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。拍的是整把扇。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "山水"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "art-kenko-shokei-yunmen-fayan",
+  "type": "artwork",
+  "title": "雲門文偃與法眼文益相見圖",
+  "summary": "室町畫僧賢江祥啓（館方標約 1480–約 1518）的作品，館方題名是唐末五代兩位禪宗祖師雲門文偃與法眼文益的相見。兩人站在松下水邊，一位穿綠衣合掌，一位穿紅衣、膚色較深。館方主題標為禪宗，也曾在禪的特展中展出。誰是誰，館方沒寫，這裡不指認。",
+  "era": "1473–1523 年（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Encounter of Yun-men Wen-yen and Fa-yen Wen-i（F1905.266a-b）",
+      "edition": null,
+      "locator": "F1905.266a-b",
+      "url": "https://asia.si.edu/object/F1905.266a-b/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "室町畫僧賢江祥啓（館方標約 1480–約 1518）的作品，館方題名是唐末五代兩位禪宗祖師雲門文偃與法眼文益的相見。兩人站在松下水邊，一位穿綠衣合掌，一位穿紅衣、膚色較深。館方主題標為禪宗，也曾在禪的特展中展出。誰是誰，館方沒寫，這裡不指認。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "兩個人隔著一點距離站著，那段距離裡有什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-kenko-shokei-yunmen-fayan"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 57,
+    "artist": "賢江祥啓",
+    "artistOfficial": "Kenko Shokei (ca.1480-ca.1518)",
+    "date": "1473–1523 年（室町時代）",
+    "medium": "紙本著色、金泥",
+    "titleOfficial": "Encounter of Yun-men Wen-yen and Fa-yen Wen-i",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1905.266a-b",
+    "url": "https://asia.si.edu/object/F1905.266a-b/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1905.266a-b）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。只有畫心，不含掛軸裱裝。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "祖師"
+    ]
+  }
+}

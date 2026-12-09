@@ -1,0 +1,62 @@
+{
+  "id": "art-anon-bodhidharma-reed-song",
+  "type": "artwork",
+  "title": "達磨折蘆渡江圖",
+  "summary": "館方題名是「達磨乘蘆渡長江」，定為 13 世紀初的宋畫，主題標為禪宗、達磨。淡墨畫的達磨披著頭巾，雙手攏在袖裡，立在水上；上方有幾行題字，館方沒有釋讀。舊藏者是日本的秋元子爵，曾在「Zen, Tea, and Chinese Art in Medieval Japan」等展覽展出。",
+  "era": "13 世紀初（宋代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：Bodhidharma crossing the Yangzi on a reed（F1907.141）",
+      "edition": null,
+      "locator": "F1907.141",
+      "url": "https://asia.si.edu/object/F1907.141/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名是「達磨乘蘆渡長江」，定為 13 世紀初的宋畫，主題標為禪宗、達磨。淡墨畫的達磨披著頭巾，雙手攏在袖裡，立在水上；上方有幾行題字，館方沒有釋讀。舊藏者是日本的秋元子爵，曾在「Zen, Tea, and Chinese Art in Medieval Japan」等展覽展出。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "腳下只有一根蘆葦，你看他站得穩不穩？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-bodhidharma-reed-song"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 54,
+    "artist": "中國畫家（佚名）",
+    "artistOfficial": null,
+    "date": "13 世紀初（宋代）",
+    "medium": "絹本墨畫",
+    "titleOfficial": "Bodhidharma crossing the Yangzi on a reed",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1907.141",
+    "url": "https://asia.si.edu/object/F1907.141/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1907.141）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。絹色很深，細節要放大才看得出。館方物件類型寫作 Tool and Equipment，和內容不合，這裡依媒材歸為繪畫。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "達磨",
+      "宋元禪畫"
+    ]
+  }
+}

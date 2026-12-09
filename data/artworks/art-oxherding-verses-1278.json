@@ -1,0 +1,61 @@
+{
+  "id": "art-oxherding-verses-1278",
+  "type": "artwork",
+  "title": "十牛圖頌（卷）",
+  "summary": "1278 年的手卷，長六公尺多，館方題名「十牛圖頌」，作者不詳。十牛圖用一個人找牛、得牛的十個段落比喻修行，每段一幅圓形小畫，配上序與頌。這張影像是「第二 見跡」：圓框裡，穿紅衣的牧童拄著杖站在樹下水邊，還沒看見牛；右邊是端正的楷書序與頌。",
+  "era": "1278 年（鎌倉時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Ten Verses on Oxherding（2015.300.10）",
+      "edition": null,
+      "locator": "object 53660",
+      "url": "https://www.metmuseum.org/art/collection/search/53660",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "1278 年的手卷，長六公尺多，館方題名「十牛圖頌」，作者不詳。十牛圖用一個人找牛、得牛的十個段落比喻修行，每段一幅圓形小畫，配上序與頌。這張影像是「第二 見跡」：圓框裡，穿紅衣的牧童拄著杖站在樹下水邊，還沒看見牛；右邊是端正的楷書序與頌。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "只看見足跡、還沒看見牛的時候，人在想什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-oxherding-verses-1278"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 80,
+    "artist": "作者不詳（館方未列）",
+    "artistOfficial": null,
+    "date": "1278 年（鎌倉時代）",
+    "medium": "紙本著色，手卷",
+    "titleOfficial": "Ten Verses on Oxherding",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2015.300.10",
+    "url": "https://www.metmuseum.org/art/collection/search/53660",
+    "credit": "Mary Griggs Burke Collection, Gift of the Mary and Jackson Burke Foundation, 2015",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（599 × 373），逐位元保存，沒有縮放；只是長卷中「見跡」一段，不是全卷；館方另有多張分段影像。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "十牛"
+    ]
+  }
+}

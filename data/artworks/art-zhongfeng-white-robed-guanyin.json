@@ -1,0 +1,62 @@
+{
+  "id": "art-zhongfeng-white-robed-guanyin",
+  "type": "artwork",
+  "title": "白衣觀音",
+  "summary": "館方著錄：白衣觀音是觀音的化身之一，坐在浙江外海普陀山的岩石上；這幅只用幾條墨線畫成。上方題字出自中峰明本，或許是元代最受敬重、影響最大的禪師；畫家落款在左下，只一行「幻住永中」。題文是讚觀音禪定與慈悲的偈。線很少，身後的圓光也只是一個細圓。",
+  "era": "元，十三世紀末至十四世紀初",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：White-Robed Guanyin（1978.47.1）",
+      "edition": null,
+      "locator": "1978.47.1",
+      "url": "https://clevelandart.org/art/1978.47.1",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：白衣觀音是觀音的化身之一，坐在浙江外海普陀山的岩石上；這幅只用幾條墨線畫成。上方題字出自中峰明本，或許是元代最受敬重、影響最大的禪師；畫家落款在左下，只一行「幻住永中」。題文是讚觀音禪定與慈悲的偈。線很少，身後的圓光也只是一個細圓。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "只剩幾條線，你還看得出她坐得穩不穩嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-zhongfeng-white-robed-guanyin"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 24,
+    "artist": "永中畫（落款「幻住永中」），中峰明本題",
+    "artistOfficial": "Jueji Yongzhong (Chinese, active around 1300); Inscription by: Zhongfeng Mingben (Chinese, 1263–1323)",
+    "date": "元，十三世紀末至十四世紀初",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "White-Robed Guanyin",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1978.47.1",
+    "url": "https://clevelandart.org/art/1978.47.1",
+    "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund 1978.47.1",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍畫心；畫心 78.7 × 31.7 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "觀音",
+      "宋元禪畫"
+    ]
+  }
+}

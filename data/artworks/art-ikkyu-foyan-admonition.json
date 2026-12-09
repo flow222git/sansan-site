@@ -1,0 +1,61 @@
+{
+  "id": "art-ikkyu-foyan-admonition",
+  "type": "artwork",
+  "title": "佛眼禪師語",
+  "summary": "館方說這是一休宗純少見的墨蹟。窄長的紙上寫一首四字八句的偈，排成三行大字，左下兩行小字是署名「虛堂七世孫一休子宗純書」。館方著錄：內容出自禪宗史傳，是宋代禪師佛眼清遠的一段告誡，開頭一句意思是「人生如幻」。",
+  "era": "室町，十五世紀",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Reflections of Priest Foyen（2015.511）",
+      "edition": null,
+      "locator": "2015.511",
+      "url": "https://clevelandart.org/art/2015.511",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說這是一休宗純少見的墨蹟。窄長的紙上寫一首四字八句的偈，排成三行大字，左下兩行小字是署名「虛堂七世孫一休子宗純書」。館方著錄：內容出自禪宗史傳，是宋代禪師佛眼清遠的一段告誡，開頭一句意思是「人生如幻」。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "字寫得這麼用力，內容卻在說虛幻，你讀起來是重還是輕？",
+  "relations": [],
+  "assets": [
+    "asset-art-ikkyu-foyan-admonition"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 33,
+    "artist": "一休宗純",
+    "artistOfficial": "Ikkyū Sōjun (Japanese, 1394–1481)",
+    "date": "室町，十五世紀",
+    "medium": "紙本墨書，掛軸",
+    "titleOfficial": "Reflections of Priest Foyen",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "2015.511",
+    "url": "https://clevelandart.org/art/2015.511",
+    "credit": "The Cleveland Museum of Art, Gift from the Collection of George Gund III 2015.511",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，只拍字心與窄邊。館方題名為 Reflections of Priest Foyen，中文題名是參參意譯；館方頁面沒有尺寸。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "墨蹟"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "art-duli-xingyi-portrait",
+  "type": "artwork",
+  "title": "獨立性易像",
+  "summary": "黃檗宗僧人獨立性易的肖像，他在 1671 年、去世前一年親自題上詩句。館方著錄：他出身今天的杭州一帶，1653 年東渡日本出家，擅長書法與篆刻；畫家喜多元規在長崎學了中國畫法，又融入西洋技法來畫他的臉。他坐在草蓆上，手持如意。",
+  "era": "江戶，1671",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Portrait of Duli Xingyi（1965.31）",
+      "edition": null,
+      "locator": "1965.31",
+      "url": "https://clevelandart.org/art/1965.31",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "黃檗宗僧人獨立性易的肖像，他在 1671 年、去世前一年親自題上詩句。館方著錄：他出身今天的杭州一帶，1653 年東渡日本出家，擅長書法與篆刻；畫家喜多元規在長崎學了中國畫法，又融入西洋技法來畫他的臉。他坐在草蓆上，手持如意。",
+    "medium": "",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導與提問為參參自撰，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "畫家把臉畫得很真，題詩卻在說空，你先看臉還是先讀詩？",
+  "relations": [],
+  "assets": [
+    "asset-art-duli-xingyi-portrait"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 47,
+    "artist": "喜多元規畫，獨立性易自題",
+    "artistOfficial": "Kita Genki (Japanese, active c. 1664–98); Duli Xingyi (Chinese, 1596–1672)",
+    "date": "江戶，1671",
+    "medium": "紙本設色，掛軸",
+    "titleOfficial": "Portrait of Duli Xingyi",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1965.31",
+    "url": "https://clevelandart.org/art/1965.31",
+    "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund 1965.31",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含裝裱；畫心 111.4 × 50.1 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "黃檗",
+      "祖師"
+    ]
+  }
+}
