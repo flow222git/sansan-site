@@ -1,108 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img"><title>茶</title><desc>淡土色的紙上，下方是一片撕開的褐色紙當作木板。中間放著一只墨色的茶碗，碗身右側有乾筆擦出的光，口緣一圈淡淡的亮。右上角一方無字的紅印。</desc>
 <defs>
-<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="24" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/><feGaussianBlur stdDeviation="1.8"/></filter>
-<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/><feGaussianBlur stdDeviation="16"/></filter>
-<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="27"/><feColorMatrix values="0 0 0 0 0.21  0 0 0 0 0.21  0 0 0 0 0.19  0 0 0 0.11 0"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="21" result="fine"/>
+  <feColorMatrix in="fine" values="0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0.10 0" result="fiber"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="3" seed="22" result="big"/>
+  <feColorMatrix in="big" values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.36  0 0 0 0.16 -0.02" result="mottle"/>
+  <feMerge><feMergeNode in="mottle"/><feMergeNode in="fiber"/></feMerge>
+</filter>
+<filter id="fibers" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="23"/>
+  <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.32  0 0 0 -2.2 1.05"/>
+</filter>
+<filter id="torn" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="24" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="25" result="g"/>
+  <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0" result="ga"/>
+  <feComposite in="ga" in2="d" operator="in" result="grain"/>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="grain"/></feMerge>
+</filter>
+<filter id="tornEdge" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="26" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="27" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="0.7"/>
+</filter>
+<filter id="dry" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.5 0.04" numOctaves="2" seed="28" result="s"/>
+  <feComponentTransfer in="s" result="m"><feFuncA type="discrete" tableValues="0 0 1 1 1"/></feComponentTransfer>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="29" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+  <feComposite in="d" in2="m" operator="in"/>
+</filter>
+<filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="210" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="60" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9"/>
+</filter>
+<filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur stdDeviation="3.5" result="b"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="211" result="n"/>
+  <feDisplacementMap in="b" in2="n" scale="10"/>
+</filter>
+<filter id="seal" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="212" result="n"/>
+  <feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="1 1 1 0.2 1 1 1"/></feComponentTransfer>
+  <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" seed="213" result="w"/>
+  <feDisplacementMap in="c" in2="w" scale="3"/>
+</filter>
 </defs>
-<rect width="1600" height="900" fill="#ECE6D8"/>
+<rect width="1600" height="900" fill="#EFE8D8"/>
 <rect width="1600" height="900" filter="url(#paper)"/>
-<defs>
-<filter id="ink-body" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="171" result="form"/>
-  <feDisplacementMap in="SourceGraphic" in2="form" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape0"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="2" seed="199" result="bristle"/>
-  <feDisplacementMap in="shape0" in2="bristle" scale="1.7" xChannelSelector="G" yChannelSelector="R" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="176" result="cloud"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.26" numOctaves="3" seed="205" result="sediment"/>
-  <feComposite in="cloud" in2="sediment" operator="arithmetic" k1="0" k2="0.62" k3="0.38" k4="0" result="mixed"/>
-  <feColorMatrix in="mixed" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.1 0 0 0 -0.62" result="tone"/>
-  <feComposite in="shape" in2="tone" operator="in" result="washed"/>
-  <feMorphology in="shape" operator="erode" radius="1" result="inner"/>
-  <feGaussianBlur in="inner" stdDeviation="1.4" result="innerSoft"/>
-  <feComposite in="shape" in2="innerSoft" operator="out" result="rim"/>
-  <feMerge result="ink"><feMergeNode in="washed"/><feMergeNode in="rim"/></feMerge>
-  <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="173" result="grain"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="209" result="patch"/>
-  <feComposite in="grain" in2="patch" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="clustered"/>
-  <feColorMatrix in="clustered" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 0 0 0 -5.6" result="holes"/>
-  <feComposite in="ink" in2="holes" operator="out"/>
-</filter>
-<filter id="ink-body-fine" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="171" result="form"/>
-  <feDisplacementMap in="SourceGraphic" in2="form" scale="1.9" xChannelSelector="R" yChannelSelector="G" result="shape0"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="2" seed="199" result="bristle"/>
-  <feDisplacementMap in="shape0" in2="bristle" scale="0.9" xChannelSelector="G" yChannelSelector="R" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="176" result="cloud"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.26" numOctaves="3" seed="205" result="sediment"/>
-  <feComposite in="cloud" in2="sediment" operator="arithmetic" k1="0" k2="0.62" k3="0.38" k4="0" result="mixed"/>
-  <feColorMatrix in="mixed" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.1 0 0 0 -0.62" result="tone"/>
-  <feComposite in="shape" in2="tone" operator="in" result="washed"/>
-  <feMorphology in="shape" operator="erode" radius="0.45" result="inner"/>
-  <feGaussianBlur in="inner" stdDeviation="0.7" result="innerSoft"/>
-  <feComposite in="shape" in2="innerSoft" operator="out" result="rim"/>
-  <feMerge result="ink"><feMergeNode in="washed"/><feMergeNode in="rim"/></feMerge>
-  <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="173" result="grain"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="209" result="patch"/>
-  <feComposite in="grain" in2="patch" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="clustered"/>
-  <feColorMatrix in="clustered" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 0 0 0 -5.6" result="holes"/>
-  <feComposite in="ink" in2="holes" operator="out"/>
-</filter>
-<filter id="ink-wash" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="181" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-  <feGaussianBlur in="shape" stdDeviation="0.7" result="soft"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="189" result="cloud"/>
-  <feColorMatrix in="cloud" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.75" result="tone"/>
-  <feComposite in="soft" in2="tone" operator="in" result="washed"/>
-  <feMorphology in="shape" operator="erode" radius="0.8" result="inner"/>
-  <feGaussianBlur in="inner" stdDeviation="1.1" result="innerSoft"/>
-  <feComposite in="shape" in2="innerSoft" operator="out" result="rim"/>
-  <feComponentTransfer in="rim" result="rimLight"><feFuncA type="linear" slope="0.75"/></feComponentTransfer>
-  <feMerge><feMergeNode in="washed"/><feMergeNode in="rimLight"/></feMerge>
-</filter>
-<filter id="ink-dry" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="172" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="3" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.014 0.55" numOctaves="3" seed="179" result="streak"/>
-  <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -2.9" result="hair"/>
-  <feComposite in="shape" in2="hair" operator="in" result="dry"/>
-  <feComponentTransfer in="shape" result="under"><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
-  <feMerge><feMergeNode in="under"/><feMergeNode in="dry"/></feMerge>
-</filter>
-<filter id="ink-speck" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="174" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.13 0.2" numOctaves="3" seed="185" result="dust"/>
-  <feColorMatrix in="dust" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -2.1" result="bits"/>
-  <feComposite in="shape" in2="bits" operator="in" result="dryBits"/>
-  <feComponentTransfer in="shape" result="under"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
-  <feMerge><feMergeNode in="under"/><feMergeNode in="dryBits"/></feMerge>
-</filter>
-<filter id="ink-line" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="177" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="170" result="dust"/>
-  <feColorMatrix in="dust" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.3" result="bits"/>
-  <feComposite in="shape" in2="bits" operator="in"/>
-</filter>
-<filter id="ink-edge" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="183" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
-</filter>
-<filter id="ink-edge-fine" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="211" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
-</filter>
-<filter id="ink-gold" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="187" result="edge"/>
-  <feDisplacementMap in="SourceGraphic" in2="edge" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-  <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="191" result="glint"/>
-  <feColorMatrix in="glint" type="matrix" values="0.55 0 0 0 0.52  0.5 0 0 0 0.44  0.42 0 0 0 0.22  0 0 0 0 1" result="leaf"/>
-  <feComposite in="leaf" in2="shape" operator="in" result="gold"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="197" result="wear"/>
-  <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -4.3" result="holes"/>
-  <feComposite in="gold" in2="holes" operator="out"/>
-</filter>
-</defs>
-<g color="#2a2925" style="--ink-paper:#ECE6D8"><g transform="translate(450 150) scale(7 7)"><path d="M16 42 Q18 80 50 82 Q82 80 84 42 Q50 52 16 42Z" fill="currentColor" filter="url(#ink-wash)" opacity="0.2"/><path d="M23 44 Q25 74 50 76 Q75 74 77 44 Q50 51 23 44Z" fill="currentColor" filter="url(#ink-body)"/><path d="M42 75 L43.5 82.5 L56.5 82.5 L58 75Z" fill="currentColor" filter="url(#ink-body)"/><path d="M26 44 Q50 39.5 74 44 Q50 48.5 26 44Z" fill="var(--ink-paper, #efe8d9)" filter="url(#ink-edge)"/><path d="M25 44 Q50 39 75 44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-line)"/><path d="M60 46 L57 55 L62 61 L58 70 L60 75" fill="none" stroke="#cdb682" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-gold)"/><ellipse cx="23.9" cy="30.1" rx="0.36" ry="0.41" fill="currentColor" opacity="0.83"/><ellipse cx="16.2" cy="33.9" rx="0.36" ry="0.33" fill="currentColor" opacity="0.81"/><ellipse cx="14.3" cy="28.7" rx="0.26" ry="0.22" fill="currentColor" opacity="0.82"/><ellipse cx="14.0" cy="34.4" rx="0.19" ry="0.16" fill="currentColor" opacity="0.70"/><path d="M45 35 Q38 26 47 18 Q54 11 49 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.3" filter="url(#ink-wash)"/><path d="M57 33 Q62 25 56 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.24" filter="url(#ink-wash)"/><g><path d="M-22 86 L124 85" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-dry)" opacity="0.45"/></g></g></g>
+<rect width="1600" height="900" filter="url(#fibers)" opacity=".35"/>
+<g opacity="0.92"><path d="M-40 640 L1640 628 L1640 960 L-40 960Z" fill="#F8F4EA" filter="url(#tornEdge)" transform="translate(0 -5)"/><path d="M-40 640 L1640 628 L1640 960 L-40 960Z" fill="#9A8162" filter="url(#torn)"/></g><g filter="url(#dry)" opacity=".3" stroke="#3B2E22" fill="none"><path d="M0 720 Q500 712 1600 730" stroke-width="3"/><path d="M0 820 Q700 830 1600 812" stroke-width="2.5"/></g><ellipse cx="800" cy="650" rx="190" ry="20.4" fill="#2A221A" opacity=".35" filter="url(#bleed)"/><path d="M610 470 C610 572 686 640 800 640 C914 640 990 572 990 470 Z" fill="#4A443C" opacity=".5" filter="url(#wash)"/><path d="M610 470 C610 572 686 640 800 640 C914 640 990 572 990 470 Z" fill="#2E2B27" opacity=".82" filter="url(#ink)"/><path d="M844.4 518.1 L844.4 521.4 L845.2 523.6 L846.2 525.7 L847.6 527.6 L849.8 528.2 L851 531.2 L853.6 531.5 L855.4 533.8 L856.1 538.4 L859.1 538.7 L860.2 542.9 L862.7 544.5 L864.7 547.1 L867.7 548 L869.6 550.9 L873.4 550.3 L876 552 L878.9 553.1 L881.3 555.1 L884.3 555.7 L885.5 559.6 L887.1 562.5 L889.5 563.8 L891.8 565 L895.7 563.5 L897.3 565.4 L901 563.8 L903.1 564.5 L902.3 568.7 L902.7 570.6 L903.7 571.5 L909 567.7 L908 571 L909 572.1 L912.1 571.3 L911.6 573.9 L913.1 574.6 L917.2 573.4 L916.4 576.1 L917.8 577.2 L921.1 576.8 L921.2 578.8 L925.7 577.8 L926.3 579.5 L928.1 580.3 L930.5 580.8 L932.5 581.6 L936 581.4 L938.7 581.7 L941.8 581.8 L942.6 583.1 L943.3 584.4 L944 585.6 L944.7 586.8 L945.4 587.9 L946 589 L946.6 590 L947.1 590.9 L947.7 591.7 L948.2 592.4 L948.2 592.4 L947.7 591.7 L947.1 590.9 L946.6 590 L946 589 L945.4 587.9 L944.7 586.8 L944 585.6 L943.3 584.4 L942.6 583.1 L941.8 581.8 L943.3 579 L944.3 576.5 L946 573.4 L946.2 571.1 L946.7 568.6 L946.5 566.3 L945 564.9 L947.4 560.7 L945.2 559.5 L946.2 556 L945.2 553.9 L941.9 553.5 L943.4 549.1 L942.3 546.7 L938.9 546.3 L939.2 542.4 L937.2 540.6 L933.1 541 L935.2 534.4 L932.9 532.6 L929.8 531.8 L925.2 533.2 L923.1 531.1 L922.5 526.6 L919.4 525.6 L918.5 521.1 L915.8 519.3 L913.1 517.5 L909.4 517.5 L905.1 518.3 L902.7 515.9 L899.5 514.8 L896.8 512.9 L893.7 511.6 L891.9 508.1 L888.2 508.1 L885.7 506.2 L882.3 506 L879.4 504.9 L875.3 506.5 L873.3 504.2 L869.1 506.4 L866.3 506.3 L864.4 504.4 L861.4 505.3 L859.7 503.8 L857.5 503.9 L855.3 504.3 L853.2 505 L850.6 506.9Z" fill="#8F8370" opacity=".42" filter="url(#dry)"/><path d="M607.8 468.3 L608.4 474 L608.3 481.6 L608.5 490.8 L608.2 501.1 L608.6 512.1 L610 523.5 L611.3 535 L613 546.3 L617.1 556.4 L620.9 566 L625.9 574.8 L632.8 582.5 L640.8 589.6 L647.9 598 L657.2 604 L666 610.5 L674.6 617.6 L684.1 622.8 L693.7 627.1 L702.7 631.6 L712.1 635.1 L721.6 637.8 L731.2 640.7 L741.1 642.1 L750.8 644.4 L760.8 645 L770.7 646.2 L780.6 645.7 L790.4 645.1 L800 646.5 L809.6 646.4 L819.4 645.7 L829.2 644.8 L839.2 644.8 L849 642.7 L859 642.4 L868.6 639.6 L878.4 637.8 L887.6 634.1 L896.7 630.3 L905.4 625.3 L914.5 620.2 L923.7 614.6 L932.9 608.8 L941.4 601.9 L949.9 595.2 L957.6 587.8 L964.4 579.9 L970.2 571.8 L974.8 563.5 L979 555 L982.2 545.3 L984.6 534.8 L986.3 523.8 L987.4 512.8 L988.1 502.1 L988.6 492.1 L989 483.2 L989.4 475.7 L990 470 L990 470 L989.4 475.7 L989 483.2 L988.6 492.1 L988.1 502.1 L987.4 512.8 L986.3 523.8 L984.6 534.8 L982.2 545.3 L979 555 L974.8 563.5 L968.8 570.7 L962.1 577.8 L954.5 584.6 L946.6 591.3 L938.4 598 L929.4 603.7 L920.5 609.6 L911.4 614.7 L902.4 619.2 L893.3 622.5 L884.6 625.6 L875.6 627.7 L866.6 630.4 L857.2 631 L847.9 633.2 L838.3 632.9 L828.7 634.2 L819.1 633.9 L809.5 633.6 L800 633.5 L790.5 634.8 L780.9 633.9 L771.3 632.8 L761.7 632.8 L752.3 631.6 L742.8 631.3 L733.6 629.2 L724.4 627.6 L715.7 624.7 L707.3 621.2 L698.5 617.4 L689.9 612.2 L681.2 606.8 L671.7 602.2 L663.1 596.2 L655.6 588.8 L647.1 583 L640.8 575.4 L635.1 567.9 L629.5 561 L624.9 553.3 L622.6 543.7 L619.5 533.5 L617.5 522.6 L616.6 511.5 L615.6 500.7 L614.4 490.5 L613.8 481.4 L612.9 473.7 L612.2 467.7Z" fill="#2B2A26" opacity="0.85" filter="url(#ink)"/><path d="M608.5 471.6 L612.3 470.9 L616.8 469.7 L622 468.3 L627.8 466.8 L634.1 465 L640.9 463.1 L647.8 460.8 L655.2 458.7 L662.8 457.3 L670.2 454.9 L677.8 453.3 L685.3 451.9 L692.3 449.5 L699.4 449 L705.8 447.7 L712.1 446.5 L718.4 446 L724.6 444.5 L731 445.1 L737.1 443.7 L743.5 444.2 L749.7 443.5 L755.9 443.2 L762.2 443.1 L768.5 442.2 L774.8 443.3 L781.1 442.8 L787.4 442.9 L793.7 442 L800 442.4 L806.3 442.1 L812.7 442.2 L819 441.6 L825.3 442.2 L831.5 442 L837.8 442 L844.1 441.6 L850.4 441.5 L856.7 441.9 L862.9 442.5 L869.3 442.2 L875.5 443.3 L881.9 443.3 L888.3 444 L894.6 445.1 L901.2 446 L908.2 447.5 L915.5 448.7 L923.1 450.3 L930.8 451.8 L938.3 454.1 L945.8 456.5 L953.1 458.9 L960.1 461.3 L966.8 463.5 L973 465.7 L978.8 467.6 L983.9 469.4 L988.3 470.9 L992 472 L992 472 L988.3 470.9 L983.9 469.4 L978.8 467.6 L973 465.7 L966.8 463.5 L960.1 461.3 L953.1 458.9 L945.8 456.5 L938.3 454.1 L930.8 451.8 L923.5 448.9 L916.1 446.4 L909 444 L902 442.3 L895.4 440.5 L889 439.5 L882.6 438.4 L876.2 436.9 L869.8 436.7 L863.4 435.4 L857 435.2 L850.7 434.9 L844.3 434.4 L838 433.7 L831.6 433.5 L825.3 433.2 L819 433.7 L812.6 433.2 L806.3 433.3 L800 433 L793.7 433.4 L787.3 432.5 L781 432.6 L774.7 432.2 L768.3 433.5 L762 432.8 L755.6 433.1 L749.2 433.2 L742.8 433.2 L736.5 434.5 L730 434.1 L723.7 435.9 L717.1 435.8 L710.7 437.1 L704.2 437.9 L697.4 439.1 L690.5 441.5 L683 442.6 L675.7 445.1 L668.2 447.6 L660.6 449.5 L653.3 452.5 L646 454.9 L638.9 456.9 L632.3 459.3 L626.1 461.5 L620.5 463.6 L615.4 465.4 L611.1 466.9 L607.5 468.4Z" fill="#2B2A26" opacity="0.8" filter="url(#ink)"/><path d="M617.6 470 Q800 507.4 982.4 470 Q800 441.1 617.6 470Z" fill="#2C2925" opacity=".82" filter="url(#ink)"/><path d="M756.5 640.2 L755.9 640.2 L755.6 640.2 L755.3 640.6 L754.5 640.9 L754 641.6 L753 642.2 L753.1 643.4 L752.4 644.3 L751.8 645.4 L751.4 646.7 L750.2 647.9 L750.4 649.6 L750.7 651.3 L750.2 653.5 L751.2 655.4 L752.8 657 L754.8 657.8 L756.2 659.9 L758.6 660.1 L760.8 661.3 L763.4 662 L766.4 661.5 L769.7 662.1 L773.3 662.9 L777.3 663.1 L781.6 662.8 L786 662.7 L790.6 662 L795.3 663.3 L800 662.5 L804.7 662.7 L809.4 662.5 L814 662.6 L818.4 662.2 L822.6 662.1 L826.6 661.7 L830.2 661.5 L833.4 659.7 L836.3 659.9 L838.7 658.8 L840.8 658 L842.8 657.8 L844.4 656.7 L845.6 655.3 L846.1 653.6 L846.4 652.1 L846.9 650.8 L846.4 649.6 L845.7 648.5 L844.7 647.6 L844.4 646.7 L844 645.8 L843.6 644.8 L843.2 643.9 L842.8 643.1 L842.4 642.3 L842.1 641.6 L841.9 641 L841.8 640.4 L841.8 640 L841.8 640 L841.8 640.4 L841.9 641 L842.1 641.6 L842.4 642.3 L842.8 643.1 L843.2 643.9 L843.6 644.8 L844 645.8 L844.4 646.7 L844.6 647.7 L844 648.7 L843.4 649.5 L842.8 650.1 L842.7 650.6 L842.1 650.8 L841.3 650.7 L840.6 650.7 L839.8 650.9 L838.9 651.7 L837.3 651.8 L835.2 651.4 L832.6 652.2 L829.4 651.1 L825.9 651.3 L822.1 651.4 L818 651.6 L813.7 651.5 L809.2 651.8 L804.6 651.7 L800 651.9 L795.4 651 L790.7 652.3 L786.3 651.4 L782 651 L777.9 650.4 L774.1 650.1 L770.6 650.5 L767.6 650.4 L765.1 649.3 L763.2 649.3 L761.7 649.7 L761.1 648.7 L760.1 649.6 L760.3 649 L760.5 649 L760.6 649.2 L759.6 649.7 L759.8 649.5 L760.1 649.3 L759.3 648.6 L759.5 648 L759.5 647.2 L759.7 646.3 L760.6 645.7 L760.4 644.6 L760.6 643.7 L760.4 642.6 L760.6 641.7 L760.6 640.7 L759.9 639.8Z" fill="#2B2A26" opacity="0.75" filter="url(#ink)"/><path d="M640 470 Q800 494 960 470" stroke="#B6A27E" stroke-width="5" opacity=".45" fill="none" filter="url(#bleed)"/><g filter="url(#seal)" opacity=".85"><rect x="1440" y="120" width="46" height="52.9" rx="3" fill="#A8442E"/>
+<path d="M1452.88 131.5v29.900000000000002M1465.3 129.2q5.52 13.799999999999999 0 34.5M1473.12 138.4h5.52" stroke="#F2E6D6" stroke-width="3.68" fill="none" stroke-linecap="round"/></g>
 </svg>

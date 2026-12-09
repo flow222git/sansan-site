@@ -5099,198 +5099,198 @@
     "asset-hero-01-clouds": {
       "id": "asset-hero-01-clouds",
       "file": "assets/heroes/hero-01-clouds.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "遠山之間浮著幾抹淡雲",
       "focus": {
         "x": 45,
         "y": 55
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-02-tea": {
       "id": "asset-hero-02-tea",
       "file": "assets/heroes/hero-02-tea.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "一只深色茶碗，碗上有淡淡的熱氣",
       "focus": {
         "x": 50,
         "y": 60
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-03-moon": {
       "id": "asset-hero-03-moon",
       "file": "assets/heroes/hero-03-moon.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "夜色中的月亮，水面上有斷續的倒影",
       "focus": {
         "x": 68,
         "y": 45
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-04-cypress": {
       "id": "asset-hero-04-cypress",
       "file": "assets/heroes/hero-04-cypress.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "庭院一側站著一棵柏樹",
       "focus": {
         "x": 70,
         "y": 40
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-05-enso": {
       "id": "asset-hero-05-enso",
       "file": "assets/heroes/hero-05-enso.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "一筆畫成、左上方留有缺口的墨圓",
       "focus": {
         "x": 50,
         "y": 50
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-06-ox": {
       "id": "asset-hero-06-ox",
       "file": "assets/heroes/hero-06-ox.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "緩坡上一個小小的人影，遠處有一頭牛",
       "focus": {
         "x": 62,
         "y": 60
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-07-bamboo": {
       "id": "asset-hero-07-bamboo",
       "file": "assets/heroes/hero-07-bamboo.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "幾竿竹子，竹下有一小片瓦礫",
       "focus": {
         "x": 42,
         "y": 50
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-08-persimmons": {
       "id": "asset-hero-08-persimmons",
       "file": "assets/heroes/hero-08-persimmons.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "六個墨色濃淡不一的柿子",
       "focus": {
         "x": 50,
         "y": 55
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-09-boat": {
       "id": "asset-hero-09-boat",
       "file": "assets/heroes/hero-09-boat.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "大片留白的江面上，一葉小舟與垂釣的人",
       "focus": {
         "x": 68,
         "y": 62
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-10-tile": {
       "id": "asset-hero-10-tile",
       "file": "assets/heroes/hero-10-tile.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "一塊赤土色的磚，旁邊是一面圓鏡",
       "focus": {
         "x": 50,
         "y": 55
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-11-flower": {
       "id": "asset-hero-11-flower",
       "file": "assets/heroes/hero-11-flower.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "一枝細莖上開著一朵花",
       "focus": {
         "x": 54,
         "y": 42
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-12-stones": {
       "id": "asset-hero-12-stones",
       "file": "assets/heroes/hero-12-stones.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "雨後濕潤的幾塊石頭，石上有一點青苔",
       "focus": {
         "x": 42,
         "y": 70
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-13-autumn": {
       "id": "asset-hero-13-autumn",
       "file": "assets/heroes/hero-13-autumn.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "一段枝條與幾片飄落的秋葉",
       "focus": {
         "x": 55,
         "y": 35
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     },
     "asset-hero-14-window-tea": {
       "id": "asset-hero-14-window-tea",
       "file": "assets/heroes/hero-14-window-tea.svg",
-      "author": "Claude Code（程式產生）",
-      "source": "tools/make-placeholders.mjs",
-      "license": "專案內部占位使用",
+      "author": "Claude Code（程式繪製）",
+      "source": "tools/make-heroes.mjs",
+      "license": "參參專案內部使用",
       "alt": "窗邊的光裡放著一只茶碗",
       "focus": {
         "x": 60,
         "y": 62
       },
       "aiGenerated": true,
-      "placeholder": true
+      "placeholder": false
     }
   }
 }
