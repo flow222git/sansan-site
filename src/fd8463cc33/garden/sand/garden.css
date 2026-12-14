@@ -5,13 +5,12 @@ button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid 
 button:disabled{opacity:.32;cursor:default}button[aria-pressed=true],button:not(:disabled):hover{color:var(--rust)}
 main{height:100vh;height:100dvh;max-width:2220px;margin:auto;display:flex;flex-direction:column;padding:0 clamp(24px,3.65vw,88px)}
 header,button,nav,.brand,#under,#actions,#hint,#shelf,.row{display:flex;align-items:center}header{height:clamp(74px,10.4vh,104px);flex:none}
-.brand{gap:13px;font-weight:600;font-size:22px;letter-spacing:.17em}.brand svg{width:52px}.brand svg g{fill:var(--ink)}
+.brand{min-height:44px;gap:13px;font-weight:600;font-size:22px;letter-spacing:.17em}.brand svg{width:52px}.brand svg g{fill:var(--ink)}
 i{height:22px;border-left:1px solid #bbbcb2;margin:0 26px 0 23px}h1{margin:0;font-size:clamp(21px,1.76vw,28px);letter-spacing:.21em;font-weight:550}
-.seal{background:#a5432d;color:#fff9ea;font:15px/1.2 KaiTi,"DFKai-SB",serif;padding:3px 3px 4px;transform:rotate(4deg);border-radius:3px 2px 2px 4px;margin-left:9px;box-shadow:0 0 0 1px #ab523b,inset 0 0 0 1px #f3e8d3}
 nav{margin-left:auto;gap:clamp(18px,2.2vw,42px);font-size:15px;font-weight:500}nav button{height:44px;gap:9px}
 b{display:inline-flex;align-items:center;justify-content:center}b svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.48}
 #enter{min-width:127px;justify-content:center;gap:17px;background:#303c33;color:#fffdf5;border-radius:3px;font-size:17px;letter-spacing:.24em;padding:0 20px 0 24px;height:46px}#enter:hover{color:white;background:#465647}#enter svg{width:29px;height:24px}
-#stage{flex:1;position:relative;min-height:224px;overflow:hidden;background:#e7e4da;isolation:isolate}#scene{display:block;position:absolute;inset:0;touch-action:none;width:100%;height:100%;cursor:crosshair}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden;background:#e7e4da;isolation:isolate}#scene{display:block;position:absolute;inset:0;touch-action:none;width:100%;height:100%;cursor:crosshair}
 #full{position:absolute;right:17px;bottom:17px;width:40px;height:40px;border-radius:2px;justify-content:center;background:#fcfbf3c4;color:#262c27}#full:hover{background:#fffef8}
 #under{flex:none;height:clamp(51px,6.5vh,68px);justify-content:space-between;color:var(--soft);border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.08em}#hint{gap:10px}#actions{gap:23px}#actions button{height:40px;gap:7px}#actions i{margin:0 -3px;height:15px}#actions b svg{width:19px}#actions button:last-child{padding-right:3px}
 #shelf{height:clamp(117px,15.3vh,168px);flex:none;justify-content:center;gap:clamp(13px,3.35vw,72px);padding-bottom:4px}
@@ -50,65 +49,126 @@ dialog button{font-size:15px;gap:10px;min-height:42px}dialog .sub{color:var(--so
 .saveRow button{background:var(--ink);color:#fff;padding:0 14px;border-radius:2px}.saveRow button:hover{color:#f1dfbe}
 .saved{margin-top:10px;border-top:1px solid var(--line);padding:12px 3px 0}.saved button:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.saved button:first-child span{overflow:hidden;text-overflow:ellipsis}.saved img{width:86px}
 .quiet main{padding:0;max-width:none}.quiet header,.quiet #under,.quiet #shelf{display:none}.quiet #full{opacity:.58}.quiet #full:hover{opacity:1}
+/* Keep the drawing surface flexible when the shelf changes or the phone rotates. */
+#hint{min-width:0;text-wrap:pretty}
+#actions,.back,nav{flex:none}
+.brand span{font-size:15px;letter-spacing:.08em}
+#toast{width:max-content;max-width:95%;white-space:normal;text-align:center;z-index:4}
+#tea{max-height:95%;overflow:auto;overscroll-behavior:contain}
+.saved button:last-child{flex-shrink:0}
+.saved img{width:min(86px,17vw);height:65px;object-fit:contain}
+@media(hover:none){.tool:hover canvas{transform:none}}
+dialog{overscroll-behavior:contain}
+dialog .heading{position:sticky;top:0;background:var(--bg);z-index:1}
+.presets{display:flex;gap:12px;margin-top:11px}
+.presets button{flex-direction:column;min-width:0;gap:5px;flex:1}
+.presets img{width:100%;border-radius:2px}
+.presets button:hover img{outline:1px solid #754832;outline-offset:2px}
 @media(max-width:1100px){
- #shelf{gap:20px}.row,.main .row{gap:2vw}.rock .row{gap:1.3vw}.rock .tool{min-width:64px}.rock .tool canvas{width:67px}
+ #shelf{gap:16px}.row,.main .row{gap:2vw}
+ #shelf.many .row{gap:1.3vw}
+ #shelf.many .tool{min-width:0}
+ #shelf.many .tool canvas{width:min(8.65vw,77px)}
  .opts{gap:2px}.opts button{min-width:34px;padding:0 5px}.opts>span{margin-right:6px}.back{padding-right:10px}
 }
-@media(max-width:860px){
- .brand span,nav span,#actions button span{display:none}
- .brand{gap:0}.brand svg{width:44px}
- #actions{gap:11px}#actions button{justify-content:center;min-width:30px}#actions i{margin:0 2px}
- #shelf .tool{min-width:0}#shelf .row{gap:1vw}#shelf .tool canvas{width:9.5vw}
- .main .row i{margin:0 3px}
- #shelf .back span{display:none}#shelf .back{padding:10px}
+@media(max-width:900px){
+ nav span,#actions button span,#actions i,#shelf .back span,#shelf.sand .row>button span{display:none}
+ .brand{gap:7px}.brand svg{width:44px}
+ #actions,nav{gap:1px}
+ #actions button,nav button,.brand,#full,#shelf .back,.sand .row>button,.heading button{
+  min-width:44px;min-height:44px;justify-content:center
+ }
+ #shelf{gap:8px}
+ #shelf .tool{min-width:0;flex:1}
+ #shelf .row{gap:1vw;width:100%;min-width:0}
+ #shelf .tool canvas{width:100%;max-width:84px}
+ #shelf .row i{display:none}
+ #shelf .back{padding:0}
  #shelf.time .row{gap:8px}#shelf.time .opts>span{display:none}
- #shelf.sand .row>button span{display:none}
- #shelf.rock .tool canvas{width:8.65vw}
+ #shelf.many .tool canvas{width:100%}
+ #shelf .tool{letter-spacing:.06em}
+ .opts button{min-width:38px;height:42px}
+ #inspector{padding:4px}
+ #inspector span{padding:0 7px 0 3px;font-size:13px}
+ #inspector button{height:44px;width:44px}
 }
 @media(max-width:680px){
- main{padding:0 14px}header{height:69px}header i{margin:0 14px 0 10px;height:17px}
- .brand svg{width:39px}h1{font-size:19px;letter-spacing:.11em}
- .seal{display:none}nav{gap:8px}nav button{width:29px;justify-content:center}nav b svg{width:19px}
- #enter{min-width:70px;gap:4px;font-size:14px;letter-spacing:.14em;padding:0 3px;height:37px}
+ main{padding:0 12px}
+ header{height:60px}header i{margin:0 10px 0 7px;height:17px}
+ .brand svg,#hint b{display:none}
+ .brand span{font-size:14px}
+ h1{font-size:19px;letter-spacing:.09em;white-space:nowrap}
+ nav b svg{width:19px}
+ #enter{min-width:68px;gap:4px;font-size:15px;letter-spacing:.08em;padding:0 4px;height:42px}
  #enter b svg{width:19px}
- #full{bottom:10px;right:10px;width:35px;height:35px}
- #under{height:auto;min-height:54px;letter-spacing:.04em}
- #hint{font-size:12px;max-width:58%;line-height:1.6}#hint b{display:none}
- #actions{gap:2px}#actions i{display:none}#actions button{width:32px;min-height:41px}
- #shelf{height:134px;gap:6px;padding-bottom:env(safe-area-inset-bottom);position:relative}
- #shelf .row{width:100%;gap:3px;justify-content:space-evenly}
- #shelf .row i{display:none}
- #shelf .tool{font-size:14px;letter-spacing:.09em;min-height:69px;flex:1}
- #shelf .tool canvas{width:100%;max-width:84px}
- #shelf .back{padding:8px 7px 8px 0}
- #shelf.main{height:134px}
- #shelf.rock .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
- #shelf.rock .tool canvas{width:55px}#shelf.rock .tool{min-height:57px;gap:2px;padding:1px 0}
- #shelf.time .row,#shelf.sand .row{flex-direction:column;gap:3px}
+ #full{bottom:8px;right:8px}
+ #under{height:52px;letter-spacing:.02em;gap:5px}
+ #hint{font-size:13px;line-height:1.5}
+ #shelf{position:relative;gap:5px;height:calc(138px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .presets button{gap:3px}
+ #shelf .row{gap:2px}
+ #shelf .tool{font-size:14px;min-height:68px}
+ #shelf.many .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 0}
+ #shelf.many .tool canvas{max-width:64px}
+ #shelf.many .tool{min-height:60px;gap:2px;padding:0}
+ #shelf.time .row,#shelf.sand .row{flex-direction:column;gap:2px}
  #shelf.time .opts>span{display:block}
- .opts button{min-width:36px;height:35px;font-size:15px}
- .opts>span{margin-right:13px}
- .sandopts{gap:3px}#shelf.sand{height:170px}.sand .opts button{padding:0 4px;min-width:32px;font-size:14px;letter-spacing:.02em}
+ .opts{gap:3px}
+ .opts button{min-width:44px;height:42px;font-size:15px}
+ .opts>span{margin-right:10px}
+ #shelf.sand{height:calc(180px + env(safe-area-inset-bottom))}
+ .sandopts{gap:2px;align-items:stretch}
+ .sand .opts button{min-width:clamp(35px,11.7vw,46px);padding:0 2px;font-size:14px;letter-spacing:.02em}
  .sand .opts>span{margin-right:5px}
- .sand .row>button{position:absolute;bottom:22px;right:12px;height:40px;justify-content:center;width:40px}
- #inspector button{width:36px}#inspector span{font-size:13px}#inspector{padding:4px}
- dialog{padding:22px}
+ .sand .row>button{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));right:5%;width:44px}
+ #inspector{max-width:calc(100% - 8px)}
+ #inspector span{white-space:nowrap}
+ #inspector button{min-width:0}
+ dialog{padding:18px 16px}
+ .heading{padding-bottom:8px;margin-bottom:12px}
+ .saveRow button{padding-inline:10px}
+ .saved,.saved button{gap:6px}
 }
-@media(max-width:365px){header i{margin:0 7px}h1{font-size:16px}.brand svg{width:32px}nav{gap:4px}#shelf .tool{font-size:13px}#shelf .back{padding-right:3px}.sand .opts button{font-size:12px;padding:0 3px}}
+@media(max-width:374px){
+ main{padding:0 8px}
+ header i{margin:0 6px 0 3px}
+ h1{font-size:17px;letter-spacing:.05em}
+ #enter{min-width:60px;font-size:14px;padding:0 2px}
+ nav button,#actions button{min-width:clamp(36px,11.5vw,42px)}
+ #shelf .tool,#hint{font-size:13px}
+ #inspector span{display:none}
+ .sand .opts button{font-size:13px;min-width:clamp(32px,11.5vw,42px)}
+ .sand .row>button{right:1%}
+ #shelf .row{gap:0}
+}
 @media(max-height:630px) and (orientation:landscape){
- main{padding:0 18px}header{height:49px}#under{min-height:32px;height:35px}#shelf,#shelf.main{height:79px}.brand svg{width:37px}
- nav button,#enter{height:33px}#shelf .tool canvas{width:62px}.tool{font-size:14px;gap:0}
- h1,.brand{font-size:17px}.opts button{height:30px;font-size:14px}
- #stage{min-height:165px}
+ main{padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+ header{height:46px}header i{margin-inline:14px}
+ #under{height:42px;font-size:13px}
+ #hint b{display:none}
+ nav button,#enter,#actions button,#full{height:40px;min-height:40px}
+ #full{right:7px;bottom:7px}
+ .brand svg{width:37px}
+ #enter{min-width:82px;padding:0 6px;gap:7px}
+ h1,.brand{font-size:17px}
+ #shelf,#shelf.main,#shelf.moss,#shelf.place,#shelf.sand{gap:6px;height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ #shelf .tool,#shelf.many .tool{font-size:14px;gap:0;padding:0;min-height:56px;letter-spacing:.04em}
+ #shelf .tool canvas,#shelf.many .tool canvas{max-width:66px;width:100%}
+ #shelf .row,#shelf.many .row,#shelf.time .row,#shelf.sand .row{display:flex;flex-direction:row;gap:3px;justify-content:space-evenly}
+ #shelf.time .opts>span{display:none}
+ #shelf.sand{height:calc(86px + env(safe-area-inset-bottom))}
+ .sand .row>button{position:static;height:44px}
+ .sand .opts,.opts{gap:1px}
+ .sand .opts>span{margin-right:5px}
+ .opts button,.sand .opts button{min-width:clamp(34px,6.6vw,46px);height:39px;font-size:14px;padding:0 3px}
+ #tea{bottom:3%;padding:9px 16px;right:3%}
+ #tea p{font-size:16px;line-height:1.48;margin:3px 0 6px}
+ #tea button{min-height:34px}
+}
+@media(max-height:630px) and (orientation:landscape) and (max-width:600px){
+ #shelf .tool,#shelf.many .tool{font-size:13px}
+ .sand .opts>span{font-size:12px;margin-right:3px}
+ .opts button,.sand .opts button{font-size:13px;min-width:clamp(29px,6.4vw,37px);padding:0 1px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.presets{display:flex;gap:12px;margin-top:11px}.presets button{flex-direction:column;min-width:0;gap:5px;flex:1}.presets img{width:100%;border-radius:2px}.presets button:hover img{outline:1px solid #754832;outline-offset:2px}
-
-.brand { min-height: 44px; }
-.brand span { display: inline; font-size: 15px; letter-spacing: .08em; }
-@media (max-width: 680px) {
-  .brand svg { display: none; }
-  .brand span { font-size: 14px; }
-}
-@media (max-width: 359px) { .brand span { font-size: 12px; } }

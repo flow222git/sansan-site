@@ -24,24 +24,38 @@ const defs={
  tall:['立石',91,69,156],low:['臥石',122,57,61],pair:['雙峰',130,73,128],triad:['三尊',174,95,177],lean:['斜石',112,67,124],scatter:['散石',121,64,50],path:['飛石',166,74,22],cliff:['層巖',149,74,126],
  mound:['苔丘',155,101,42],field:['苔島',205,90,31],small:['點苔',81,60,19],fern:['蕨叢',63,57,60],
  pine:['黑松',69,59,320],maple:['楓',78,60,266],grass:['芒草',49,39,94],bamboo:['細竹',51,40,278],plum:['梅',65,55,206],
- lamp:['石燈籠',58,55,152],bowl:['手水鉢',72,66,56],gate:['竹垣',158,45,116],bridge:['石橋',145,49,51]
+ iris:['菖蒲',69,50,112],hydrangea:['繡球花',91,67,123],camellia:['山茶',84,68,145],
+ lamp:['石燈籠',58,55,152],bowl:['手水鉢',72,66,56],gate:['竹垣',158,45,116],bridge:['石橋',145,49,51],
+ spout:['竹筧',83,40,101],bench:['木凳',113,43,57],tower:['石塔',63,61,209],parasol:['野點傘',136,136,217]
 };
-const materials=Object.keys(defs);
+const catalogs={
+ rock:['tall','low','pair','triad','lean','scatter','path','cliff'],
+ moss:['mound','field','small','fern'],
+ plant:['pine','maple','grass','bamboo','plum','iris','hydrangea','camellia'],
+ prop:['lamp','bowl','gate','bridge','spout','bench','tower','parasol']
+};
 let uid=50;
 function piece(type,u,v,s=1,a=0,i=++uid){return {type,u,v,s,a,i,seed:i*133+23}}
-function initial(n=0){
- const arrangements=[
+const presets=[
+ {title:'松風',image:'pine.jpg',sand:'flow',place:'hills',items:
  [['field',.302,.614,1.10,-7],['pine',.243,.577,1.03,0],['triad',.324,.624,1.04,-7],['small',.249,.662,.98,8],['grass',.207,.632,.74,-5],['fern',.375,.654,.68,0],
  ['mound',.745,.361,.93,10],['lamp',.776,.37,1.10,22],['low',.715,.384,.78,-8],['grass',.804,.392,.72,0],
- ['scatter',.625,.772,.66,-10]],
- [['field',.69,.668,1.26,6],['maple',.745,.627,1.25,14],['lean',.658,.664,1.12,-5],['bowl',.737,.74,1.05],['fern',.602,.71],['mound',.263,.414,.76],['lamp',.224,.412],['low',.297,.456,.81],['path',.36,.788,1,-16]],
- [['pair',.28,.47,1.22,0],['small',.257,.526],['grass',.343,.494,.9],['cliff',.704,.697,1.18,-9],['scatter',.532,.31,.7]],
- []];
- return {items:arrangements[n].map(([type,u,v,s,a],i)=>piece(type,u,v,s,a,i+1)),strokes:[],sand:['flow','wave','ring','plain'][n],space:1,direction:0,place:['hills','grove','sea','hills'][n],season:n===1?2:1,light:n===1?2:1,weather:n===2?'rain':'calm',mode:'garden'}
+ ['scatter',.625,.772,.66,-10]]},
+ {title:'秋鉢',image:'autumn.jpg',sand:'wave',place:'grove',season:2,light:2,items:
+ [['field',.69,.668,1.26,6],['maple',.745,.627,1.25,14],['lean',.658,.664,1.12,-5],['bowl',.737,.74,1.05],['fern',.602,.71],['mound',.263,.414,.76],['lamp',.224,.412],['low',.297,.456,.81],['path',.36,.788,1,-16]]},
+ {title:'聽雨',image:'rain.jpg',sand:'ring',place:'sea',weather:'rain',items:
+ [['pair',.28,.47,1.22,0],['small',.257,.526],['grass',.343,.494,.9],['cliff',.704,.697,1.18,-9],['scatter',.532,.31,.7]]},
+ {title:'花蔭',image:'flowers.jpg',sand:'flow',place:'temple',items:
+ [['field',.289,.408,1.02,-9],['parasol',.278,.364,1.11],['bench',.33,.406,1,-5],['hydrangea',.173,.435,.92],
+ ['mound',.758,.28,.89,6],['camellia',.677,.282,.92],['tower',.799,.275,1.03,15],['path',.411,.622,1.08,-24],
+ ['small',.727,.762,1.39],['spout',.693,.717],['bowl',.774,.761],['iris',.617,.76],['fern',.842,.782,.75]]}
+];
+function initial({items=[],sand='plain',place='hills',season=1,light=1,weather='calm'}=presets[0]){
+ return {items:items.map(([type,u,v,s,a],i)=>piece(type,u,v,s,a,i+1)),strokes:[],sand,space:1,direction:0,place,season,light,weather,mode:'garden'}
 }
 let G=initial(), W=1500,H=760,R=1,K=1,Z=1,portrait=false,view=0,entering=false,inside=false,panX=0,panY=0,paused=motion.matches,clock=0;
 let selected=null,tool='',pending='',drag=null,brush='five';
-const stone=t=>materials.indexOf(t)<8,green=t=>['mound','field','small'].includes(t),tree=t=>['pine','maple','plum','bamboo'].includes(t),
+const stone=t=>catalogs.rock.includes(t),green=t=>['mound','field','small'].includes(t),tree=t=>['pine','maple','plum','bamboo'].includes(t),
  isNight=()=>G.mode==='moon'||G.light===3,water=()=>G.mode==='water'||G.mode==='moon';
 let cam={};
 function camera(t){
@@ -230,6 +244,56 @@ function plants(g,P,type,lite){
  }
 }
 
+// 花木也使用庭面的三維座標，切換到緣側時仍能看到枝葉的前後。
+function flowers(g,P,type,lite){
+ const snow=G.weather==='snow',iris=type==='iris',tea=type==='camellia';
+ const green=tea?[44,76,48]:[[86,117,53],[64,93,53],[124,107,49],[99,99,73]][G.season];
+ if(iris){
+  for(let i=0;i<54;i++){
+   let x=noise()*26,z=noise()*20,d=noise()*43,h=rnd(44,106);
+   poly(g,[P(x-3,z),P(x+d*.31-4,z,h*.62),P(x+d,z+4,h),P(x+d*.31+2,z,h*.62),P(x+3,z)],rgb(green,noise()*32));
+  }
+  for(let j=0;j<5;j++){
+   let x=(j-2)*21,z=noise()*24,h=rnd(82,121);
+   line(g,[P(x*.55,z),P(x*.7,z,h*.73),P(x,z,h)],'#485033',2.7);
+   let [u,v]=P(x,z,h);
+   for(let i=0;i<6;i++){
+    let a=i*pi/3+j;
+    oval(g,u+C(a)*8,v+S(a)*7,10,5.7,i%2?'#605086':'#9385b2',a);
+    line(g,[[u,v],[u+C(a)*10,v+S(a)*9]],i%2?'#efe2a6':'#dbcdec',1.4);
+   }
+  }
+  return
+ }
+ let clusters=Array.from({length:14},(_,j)=>{
+  const a=j*2.4,d=Math.sqrt(j/14),x=59*d*C(a),z=48*d*S(a),h=(tea?119:95)-d*d*53+noise()*11;
+  return {x,z,h,p:P(x,z,h)};
+ }).sort((a,b)=>a.p[1]-b.p[1]);
+ for(let {x,z,h} of clusters)limb(g,P,[[0,0,0,4],[x*.45,z*.45,h*.61,2],[x,z,h,1]],true);
+ for(let {p:[u,v]} of clusters){
+  for(let i=0;i<(lite?18:46);i++){
+   let a=rnd(0,T),d=rnd(0,21),x=u+d*C(a),y=v+d*S(a)*.77;
+   let col=snow&&y<v-9?'#e1e1dd':rgb(green,noise()*25+(v-y)*1.6);
+   oval(g,x,y,rnd(8,15),tea?4.3:6.3,col,a);
+   if(!lite)line(g,[[x,y],[x+9*C(a),y+9*S(a)]],'#d4dc9954',.7)
+  }
+  if(tea){
+   for(let j=0;j<2;j++){
+    let x=u+noise()*15,y=v+noise()*16;
+    for(let i=0;i<9;i++)oval(g,x+6*C(i*2.4),y+5*S(i*2.4),5,4,rgb([159,49,42],noise()*26),i);
+    oval(g,x,y,2.4,1.9,'#ffcd60')
+   }
+  }else{
+   const col=choose([[98,119,163],[128,109,158],[104,144,172]]);
+   for(let i=0;i<(lite?23:62);i++){
+    const a=i*2.4,d=18*Math.sqrt(i/(lite?23:62)),x=u+C(a)*d,y=v-10+S(a)*d*.85;
+    let c=snow&&y<v-18?'#f0f0ed':rgb(col,noise()*25+(v-y)*2.1);
+    for(let j=0;j<4;j++)oval(g,x+2*C(j*pi/2),y+2*S(j*pi/2),2.5,1.8,c,j*pi/2);
+    oval(g,x,y,.9,.9,'#f8dfbe')
+   }
+  }
+ }
+}
 function objectArt(g,P,type,lite){
  function lathe(rings,n=8,x=0,z=0,wood=false){
   let ring=(h,r)=>Array.from({length:n},(_,j)=>{let a=(j+.5)*T/n;return P(x+r*S(a),z+r*C(a),h)}),A;
@@ -268,7 +332,49 @@ function objectArt(g,P,type,lite){
   for(let i=-144;i<150;i+=12)lathe([[2,5],[87+noise()*12,5]],6,i,0,true);
   for(let i of [20,76])limb(g,P,[[-154,6,i,5],[154,6,i,5]],lite,'#4b3b29');
   for(let i of [-145,0,145])lathe([[0,9],[113,9]],9,i,9,true)
- }else{
+ }else if(type==='tower'){
+  lathe([[0,59],[10,58],[14,49],[24,49],[30,36],[55,32]],4);
+  for(let j=0;j<3;j++){
+   const h=55+j*40,w=67-j*10;
+   lathe([[h,31-j*3],[h+6,w],[h+11,w],[h+24,28-j*3],[h+26,22-j*3],[h+40,22-j*3]],4);
+  }
+  lathe([[174,13],[182,18],[190,9],[195,12],[211,1]],8)
+ }else if(type==='bench'){
+  for(let x of [-80,80])for(let z of [-26,26])lathe([[0,8],[46,8]],6,x,z,true);
+  for(let z of [-24,24])limb(g,P,[[-92,z,32,5],[92,z,32,5]],lite,'#5e4732');
+  for(let z of [-28,0,28]){
+   const plank=[P(-111,z-13,56),P(111,z-13,56),P(111,z+13,56),P(-111,z+13,56)];
+   for(let j=0;j<4;j++){
+    let a=plank[j],b=plank[(j+1)%4];
+    poly(g,[a,b,[b[0],b[1]+9],[a[0],a[1]+9]],j%2?'#513723':'#6d4d34');
+   }
+   poly(g,plank,G.weather==='snow'?'#ebe9df':'#b28b5c');
+   for(let i=0;i<10;i++){
+    let y=z+rnd(-12,12);
+    line(g,[P(-110,y,56),P(0,y+noise()*3,56),P(110,y,56)],coin(.5)?'#462f2166':'#fff3bd55',1)
+   }
+  }
+ }else if(type==='spout'){
+  lathe([[0,13],[111,12]],10,-39,0,true);
+  for(let h of [21,54,87])lathe([[h,13],[h+3,13]],10,-39,0,true);
+  limb(g,P,[[-75,8,97,9],[57,8,76,9]],lite,'#928245');
+  for(let x of [-52,-47,-42,-37])line(g,[P(x,8,102),P(x-4,9,83)],'#3c2c22',3);
+  const waterLine=[P(57,8,74),P(66,8,68),P(72,8,52),P(75,8,30),P(76,8,1)];
+  line(g,waterLine,'#63888ca8',4);line(g,waterLine,'#edffff',1.4);
+  for(let j=0;j<12;j++)oval(g,...P(76+noise()*13,8+noise()*8,rnd(1,9)),1.8,2,'#e9fafa')
+ }else if(type==='parasol'){
+  lathe([[0,29],[11,29],[16,15]],8);
+  lathe([[14,5],[205,4]],8,0,0,true);
+  const top=P(0,0,207),rim=a=>P(C(a)*131,S(a)*131,150);
+  const ribs=Array.from({length:36},(_,i)=>i*T/36).sort((a,b)=>rim(a)[1]-rim(b)[1]);
+  for(let a of ribs){
+   let u=rim(a),v=rim(a+T/36),col=G.weather==='snow'?[211,201,190]:[168,58,40];
+   poly(g,[top,u,v],rgb(col,noise()*10-24*C(a)));
+   line(g,[top,u],'#5526169c',1.7);line(g,[u,v],'#562516',2);
+   for(let d of [.16,.88,.93])line(g,[u,v].map(p=>[mix(top[0],p[0],d),mix(top[1],p[1],d)]),'#ffe8b588',1.7);
+  }
+  lathe([[206,11],[212,10],[219,4]],9,0,0,true)
+ }else if(type==='bridge'){
   for(let j of [-1,1])lathe([[0,32],[25,33]],7,108*j,0);
   for(let i=-6;i<=6;i++){let x=i*21,h=42-17*sq(i/6),p=(d,a)=>P(x+d,a,h);
    poly(g,[p(-11,-36),p(11,-36),p(11,36),p(-11,36)],gray(rnd(112,148)));
@@ -290,6 +396,7 @@ function makeSprite(type,s,angle,res,lite=false,tilt=0){
  }else if(type==='pine')pine(g,P,lite);
  else if(type==='maple'||type==='plum')broad(g,P,type==='plum',lite);
  else if(['bamboo','grass','fern'].includes(type))plants(g,P,type,lite);
+ else if(catalogs.plant.includes(type))flowers(g,P,type,lite);
  else objectArt(g,P,type,lite);
  if(!lite)stipple(g,stone(type)?27:17,.052);
  if(isNight()){g.save();g.globalCompositeOperation='source-atop';g.fillStyle='#0a1c334d';g.fillRect(-rad,-up,rad*2,up+below);g.restore()}
@@ -309,7 +416,7 @@ function drawObjects(g,lite,t){
   let [x,y,f]=at(o),k=K*o.s*f,art=sprite(o,lite);
   if(x+art.x*k<0||x-art.x*k>W)continue;
   g.save();g.translate(x,y);
-  if(tree(o.type)||o.type==='grass'||o.type==='fern'){
+  if(catalogs.plant.includes(o.type)||o.type==='fern'){
    let wind=(G.weather==='wind'?3.6:1)*(.006*S(t*1.35+o.i)+.005*S(t*.73+o.i*.65));
    g.transform(1,0,wind,1,0,0)
   }
@@ -461,8 +568,13 @@ function layPlane(g,pc){
   g.drawImage(c,0,Math.max(0,sy),c.width,Math.max(.5,sh),cx+box.x*f,Math.floor(y),box.w*f,1.33);
  }
 }
+// The sand plane and shadows are redrawn throughout a drag. Reuse their buffers.
+function surface(previous,d){
+ if(!previous?.reset||previous.canvas.width!==Math.ceil(W*d)||previous.canvas.height!==Math.ceil(H*d))return layer(W,H,d);
+ previous.reset();previous.scale(d,d);return previous
+}
 function makeShadow(lite=false){
- let g=layer(W,H,.73);shadows=g;
+ let g=lite?surface(shadows,.73):layer(W,H,.73);
  let dark=G.weather==='rain'||G.weather==='snow',length=G.light===1?.52:1.15,sign=G.light===2?-1:1;
  for(let o of G.items){
   let [x,y,f]=at(o),k=K*o.s*f,[,w,d,h]=defs[o.type],a=o.a*pi/180;
@@ -481,7 +593,8 @@ function makeShadow(lite=false){
   g.restore()
  }
  g.save();g.globalCompositeOperation='source-in';g.fillStyle=isNight()?'#081620':'#25271e';g.fillRect(0,0,W,H);g.restore();
- if(!lite){shadows=layer(W,H,.73);shadows.filter='blur(2.4px)';shadows.drawImage(g.canvas,0,0,W,H);shadows.filter='none'}
+ if(lite)shadows=g;
+ else{shadows=surface(shadows,.73);shadows.filter='blur(2.4px)';shadows.drawImage(g.canvas,0,0,W,H);shadows.filter='none'}
 }
 
 
@@ -623,7 +736,7 @@ function veranda(){
  stipple(g,14,.03)
 }
 function groundScene(lite=false){
- let g=layer(W,H,lite?.72:R);plane=g;
+ let g=surface(plane,lite?.72:R);plane=g;
  if(!view){layPlane(g,sand);return}
  let horizon=project(0,box.y/.68)[1],delta=horizon-H*(.678-1.89706*S(Math.atan(.354*H/cam.D))/(1+1.89706*C(Math.atan(.354*H/cam.D))*H/cam.D)),night=isNight();
  let [top,mid,paper,dark,air]=atmosphere();
@@ -909,11 +1022,17 @@ function rebuild(paper=true){
  if(paper)rakeBase(inside);
  makeShadow();groundScene();render()
 }
+let surfaceSize='';
 function resize(){
- let b=$('stage').getBoundingClientRect();portrait=b.width<b.height;
+ const b=stage.getBoundingClientRect(),size=[b.width,b.height,devicePixelRatio].join('/');
+ if(!b.width||!b.height||size===surfaceSize)return false;
+ surfaceSize=size;portrait=innerWidth<innerHeight&&b.width<b.height*1.2;
+ fade=frameCopy=null;
  W=portrait?Math.min(900,1550*b.width/b.height):1500;H=W*b.height/b.width;R=clamp(devicePixelRatio*b.width/W,1.07,1.67);
  K=portrait?.886:clamp(H/750,.61,1.16);Z=H/.68;
- canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);preparePaper();veranda();rebuild()
+ canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);preparePaper();veranda();rebuild();
+ if(selected)showInspector();
+ return true
 }
 let last=0;
 function tick(now){
@@ -1013,7 +1132,6 @@ Object.assign(icons,{
  aim:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v5m0 10v5M2 12h5m10 0h5',down:'M12 2v13M6 10l6 6 6-6M4 16v5h16v-5'
 });
 const shelf=$('shelf'),hint=$('hint'),actions=$('actions'),stage=$('stage'),ins=$('inspector'),book=$('book'),tea=$('tea');
-const catalogs={rock:materials.slice(0,8),moss:materials.slice(8,12),plant:materials.slice(12,17),prop:materials.slice(17)};
 const sands={flow:'繞石',wave:'流水',lines:'平行',ring:'漣漪',plain:'素砂'},brushes={five:'五齒',fine:'細耙',wide:'寬耙',circle:'畫圓',erase:'撫平'};
 const seasons=['春','夏','秋','冬'],lights=['曉','晝','暮','夜'],weather={calm:'晴',wind:'風',rain:'雨',snow:'雪'};
 let hist=[],redo=[],noticeTimer,books=[],memoryOK=true,insIndex=0;
@@ -1100,19 +1218,19 @@ function updateActions(){
  }else{
   let prev=btn('復原',()=>undo(),'undo'),next=btn('重做',()=>undo(true),'redo');
   prev.disabled=!hist.length;next.disabled=!redo.length;
-  actions.append(prev,next,el('i'),btn('清庭',()=>{record();applyState(initial(3));toast('已清庭，可按「復原」取回。')},'clear'))
+  actions.append(prev,next,el('i'),btn('清庭',()=>{record();applyState(initial({}));toast('已清庭，可按「復原」取回。')},'clear'))
  }
  actions.append(el('i'),btn(paused?'播放動態':'暫停動態',()=>{paused=!paused;last=performance.now();updateActions();toast(paused?'風景已停駐':'風又來了')},paused?'play':'pause',false))
 }
 function instructions(){
  if(pending)message('在庭裡點一下，放下「'+defs[pending][0]+'」。');
- else if(selected)message('拖曳移位，或用小工具調整景物。');
+ else if(selected)message(defs[getObj().type][0]+' · 拖曳移位，重疊時輕點切換。');
  else if(tool==='sand')message(brush==='erase'?'在砂上劃過，撫平局部砂紋。':brush==='circle'?'從圓心拖出一圈砂紋。':'選底紋或手耙，在砂上慢慢畫。');
  else if(inside)message('拖曳環顧，輕點'+(water()?'水面':'白砂')+'，靜候片刻。');
  else if(tool==='place')message('選一道風景，從緣側坐看。');
  else if(tool==='time')message('試著換個時辰，或讓庭裡落一場雨。');
- else if(tool)message('拖入庭中，或選好再點一下落腳處。');
- else message(G.items.length?'拖曳景物移位，劃過白砂留下紋路。':'從下方選景物，或到「留存」換一座庭。')
+ else if(tool)message('拖入庭中，或選好再點一下。');
+ else message(G.items.length?'拖動景物，或在砂上畫一筆。':'從下方選景物，或到「留存」換一座庭。')
 }
 function back(){tool='';brush='five';resetFocus();menu()}
 function group(key){resetFocus();tool=key;menu()}
@@ -1127,6 +1245,7 @@ function optionRow(name,keys,labels,on,fn){
 }
 function menu(){
  updateActions();instructions();shelf.replaceChildren();shelf.className=tool||'main';shelf.setAttribute('aria-label',inside?'觀庭工具':'造庭工具');
+ shelf.classList.toggle('many',catalogs[tool]?.length>5);
  let e=$('enter');if(inside)e.replaceChildren(glyph('back'),'造庭');else e.replaceChildren('入庭',glyph('arrow'));
  e.setAttribute('aria-label',inside?'回到造庭':'入庭');
  let row=el('div',null,'row');
@@ -1158,7 +1277,7 @@ function menu(){
   row.append(btn('清除手跡',()=>{if(G.strokes.length){record();G.strokes=[];rebuild()}},'clear'))
  }else for(let key of catalogs[tool]){
   let b=choice(key,defs[key][0],()=>{
-   if(Date.now()<dropTime+390)return;
+   if(b.suppressClick){b.suppressClick=false;return}
    let off=pending===key;resetFocus();pending=off?'':key;pickStyle();if(pending)canvas.focus({preventScroll:true})
   },pending===key);b.classList.add('sample');
   b.onpointerdown=e=>startDrop(e,key,b);row.append(b)
@@ -1181,15 +1300,19 @@ function sit(){
 function point(e){
  let b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]
 }
-function hit(x,y){
+function hit(x,y,after=null,prefer=null){
  let objs=G.items.slice().sort((a,b)=>depth(b)-depth(a));
+ let first=null,passed=after===null;
  for(let o of objs){
   let [u,v,f]=at(o),k=K*o.s*f,art=sprite(o),a=(x-u)/k+art.x,b=(y-v)/k+art.y;
   if(a<0||b<0||a>=art.w||b>=art.h)continue;
   let s=art.c.width/art.w;
-  if(art.c.getContext('2d').getImageData(a*s,b*s,1,1).data[3]>32)return o
+  if(art.c.getContext('2d').getImageData(a*s,b*s,1,1).data[3]<=32)continue;
+  if(o.i===prefer||(prefer===null&&passed))return o;
+  first??=o;
+  if(o.i===after)passed=true
  }
- return objs.find(o=>{let [u,v]=at(o);return dist(u-x,v-y)<Math.max(18,15*W/canvas.clientWidth)})
+ return first??objs.find(o=>{let [u,v]=at(o);return dist(u-x,v-y)<Math.max(18,20*W/canvas.clientWidth)})
 }
 function showInspector(){
  let o=getObj();ins.hidden=!o;instructions();if(!o||inside)return;
@@ -1203,7 +1326,10 @@ function showInspector(){
  let w=ins.offsetWidth,h=ins.offsetHeight;
  ins.style.left=clamp(x/W*stageWidth-w/2,4,stageWidth-w-4)+'px';
  let ya=(y+def[2]*K*o.s*.76+22)*stageHeight/H;
- ins.style.top=clamp(ya+h<stageHeight-8?ya:(y-def[3]*o.s*K*.86-25)*stageHeight/H-h,7,stageHeight-h-7)+'px'
+ const limit=stageHeight-h-7;
+ let top=ya<limit?ya:(y-def[3]*o.s*K*.86-25)*stageHeight/H-h;
+ if(top+h>stageHeight-60&&ins.offsetLeft+w>stageWidth-60)top=y/H*stageHeight-h-20;
+ ins.style.top=clamp(top,5,Math.max(5,limit))+'px'
 }
 function removeObject(){if(!getObj()||inside)return;record();G.items=G.items.filter(o=>o.i!==selected);resetFocus();instructions();rebuild()}
 function add(type,u,v,old=null){
@@ -1211,27 +1337,35 @@ function add(type,u,v,old=null){
  record();let o=piece(type,clamp(u,.035,.965),clamp(v,.045,.95),old?.s??1,old?.a??0);if(old)o.seed=old.seed;
  G.items.push(o);resetFocus();selected=o.i;pickStyle();rebuild();showInspector();sift(u*2-1)
 }
-let dropTime=0;
+let activeDrop=null;
+// Prevent a second finger from replacing the shelf or the selected object mid-drag.
+document.addEventListener('click',e=>{
+ if(drag||activeDrop){e.preventDefault();e.stopPropagation()}
+},true);
 function startDrop(e,key,b){
- if(entering||inside||drag||!e.isPrimary||e.button!==0)return;
+ if(entering||inside||drag||activeDrop||!e.isPrimary||e.button!==0)return;
+ activeDrop=b;b.suppressClick=false;
  let x=e.clientX,y=e.clientY,ghost=null;b.setPointerCapture(e.pointerId);
  b.onpointermove=ev=>{
+  if(ev.pointerId!==e.pointerId)return;
   if(!ghost&&dist(ev.clientX-x,ev.clientY-y)>6){
    ghost=el('canvas',null,'ghost');ghost.width=240;ghost.height=128;ghost.getContext('2d').drawImage(b.firstChild,0,0);document.body.append(ghost)
   }
   if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px'}
  };
- b.onpointerup=b.onpointercancel=ev=>{
-  b.onpointermove=b.onpointerup=b.onpointercancel=null;
-  if(ghost){ghost.remove();dropTime=Date.now();let [a,c]=point(ev);if(ev.type==='pointerup'&&a>=0&&a<=W&&c>=0&&c<=H)add(key,a/W,c/H)}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=ev=>{
+  if(ev.pointerId!==e.pointerId)return;
+  activeDrop=null;b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null;
+  if(ghost){ghost.remove();b.suppressClick=true;let [a,c]=point(ev);if(ev.type==='pointerup'&&a>=0&&a<=W&&c>=0&&c<=H)add(key,a/W,c/H)}
  }
 }
 function start(e){
- if(entering||drag||!e.isPrimary||e.button!==0)return;
+ if(entering||drag||activeDrop||!e.isPrimary||e.button!==0)return;
  fade=null;canvas.focus({preventScroll:true});let [x,y]=point(e);
  if(!tea.hidden){tea.hidden=true;return}
  canvas.setPointerCapture(e.pointerId);
- let o=inside||pending?null:hit(x,y);
+ // Keep dragging the selected layer, even when a taller object is in front.
+ let o=inside||pending?null:hit(x,y,null,selected);
  drag={id:e.pointerId,x,y,lx:x,ly:y,px:panX,py:panY,moved:false,o,before:snapshot(),previous:selected};
  ins.hidden=true;
  if(inside){canvas.style.cursor='grabbing';return}
@@ -1272,7 +1406,10 @@ function move(e){
 function finish(e){
  if(!drag||drag.id!==e.pointerId)return;
  let d=drag;drag=null;let [x,y]=point(e);canvas.style.cursor=inside?'grab':'crosshair';
- if(e.type==='pointercancel'){if(d.o)G=d.before;panX=d.px;panY=d.py;rebuild();showInspector();return}
+ if(e.type!=='pointerup'){
+  if(d.o)G=d.before;
+  selected=d.previous;panX=d.px;panY=d.py;rebuild();showInspector();return
+ }
  if(inside){
   if(d.moved){camera(view);makeShadow();groundScene()}
   else if(y>=project(0,box.y/.68)[1]&&y<=H*(G.mode==='garden'?.93:1)) {
@@ -1283,6 +1420,7 @@ function finish(e){
  if(pending){add(pending,x/W,y/H);return}
  if(d.o){
   if(d.moved){record(d.before);rebuild();sift(x/W*2-1)}
+  else if(d.previous===d.o.i)selected=hit(d.x,d.y,d.previous)?.i??d.o.i;
   showInspector();return
  }
  if(d.path&&(d.moved||!d.previous&&tool==='sand'&&brush==='circle')){
@@ -1296,6 +1434,7 @@ function finish(e){
 }
 canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointermove',move);
 canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+canvas.addEventListener('lostpointercapture',finish);
 canvas.oncontextmenu=e=>e.preventDefault();
 function quiet(){
  document.body.classList.toggle('quiet');let q=document.body.classList.contains('quiet');
@@ -1322,14 +1461,16 @@ function toggleView(){
    ctx.fillStyle='rgba(250,247,232,'+(.22*S(pi*u))+')';ctx.fillRect(0,0,W,H);
    requestAnimationFrame(step)
   }else{
-   if(!paused&&!motion.matches)rememberFrame();rebuild();startFade(370);entering=false;$('enter').disabled=false;stage.classList.remove('moving');setWind();
+   if(!paused&&!motion.matches)rememberFrame();
+   if(!resize())rebuild();
+   startFade(370);entering=false;$('enter').disabled=false;stage.classList.remove('moving');setWind();
    canvas.focus({preventScroll:true})
   }
  }
  requestAnimationFrame(step)
 }
 function sitKey(e){
- if(book.open||entering||drag||e.target.tagName==='INPUT')return;
+ if(book.open||entering||drag||activeDrop||e.target.tagName==='INPUT')return;
  let k=e.key.toLowerCase(),o=getObj();
  if(k==='escape'){
   if(document.body.classList.contains('quiet'))quiet();
@@ -1403,7 +1544,7 @@ function modal(title){
 function explain(){
  modal('擺一座庭');
  for(let [title,txt] of [
-  ['移石','拖動景物，或輕點後調整大小、轉向、複製和移除。從下方選一件景物，拖入庭裡，或輕點想放的位置。'],
+  ['移石','從下方拖一件景物入庭，或先選再點想放的位置。輕點景物可調整大小、轉向、複製和移除。景物重疊時，反覆輕點可輪流選取，再拖曳移位。'],
   ['耙砂','在白砂上劃一筆，放開後等一會兒。從「砂紋」換底紋、選手耙，也能撫平一小塊。'],
   ['入庭','選一道借景，或按「入庭」坐下。拖曳環顧，輕點水面。山、水、月都是這座庭。想找阿仍時，點茶碗。'],
   ['鍵盤','聚焦庭面後按 Enter 輪選景物，方向鍵移位或環顧，Delete 移除，空白鍵喚魚。Ctrl / ⌘ ＋ Z 復原，Esc 返回。'],
@@ -1413,20 +1554,21 @@ function explain(){
 function download(){
  let a=el('a');a.download='參參・'+(inside?modes[G.mode]:'擺一座庭')+'.png';a.href=canvas.toDataURL('image/png');a.click()
 }
-const albumImages=["pine.jpg","autumn.jpg","rain.jpg"];
 function archive(){
  modal('留存');
  let row=el('div',null,'saveRow'),name=el('input');name.placeholder='給這座庭取名';name.maxLength=24;name.setAttribute('aria-label','庭名');
  let base=seasons[G.season]+'日・'+places[G.place];
  row.append(name,btn('藏一庭',async()=>{
-  let mini=layer(244,136);mini.drawImage(canvas,0,0,244,136);
+  const scale=Math.min(244/canvas.width,244/canvas.height);
+  const mini=layer(canvas.width*scale,canvas.height*scale);
+  mini.drawImage(canvas,0,0,mini.canvas.width,mini.canvas.height);
   const next=books.slice();next.unshift({title:name.value.trim()||base,pic:mini.canvas.toDataURL('image/jpeg',.8),garden:snapshot(),inside,panX,panY});
   if(await writeBooks(next)){archive();if(memoryOK)book.querySelector('h2').textContent='已留存'}
  },'save'));book.append(row,btn('下載此刻的畫面 PNG',download,'down'));
  book.append(el('p',memoryOK?'草稿自動保存在這台裝置。按「藏一庭」另存一份。可在山房匯出或清除資料。':'瀏覽器無法儲存，目前只留到關閉分頁。可另存畫面。','sub'));
  let starts=el('div',null,'presets');
- ['松風','秋鉢','聽雨'].forEach((title,i)=>{
-  let img=el('img');img.alt='';img.src=albumImages[i];let b=btn(title,()=>{record();book.close();inside=false;view=0;panX=panY=0;applyState(initial(i))});b.prepend(img);starts.append(b)
+ presets.forEach(preset=>{
+  let img=el('img');img.alt='';img.src=preset.image;let b=btn(preset.title,()=>{record();book.close();inside=false;view=0;panX=panY=0;applyState(initial(preset))});b.prepend(img);starts.append(b)
  });
  book.append(el('h3','換一座庭'),starts);
  if(host.hasClassic)book.append(btn('查看原版庭園與舊存檔',host.classic,'back'));
@@ -1445,8 +1587,17 @@ book.onclick=e=>{if(e.target===book&&!(e.clientX>=book.getBoundingClientRect().l
 $('help').onclick=explain;$('keep').onclick=()=>{if(!entering)archive()};$('sound').onclick=toggleSound;
 $('enter').onclick=toggleView;$('full').onclick=()=>{if(!entering)quiet()};
 document.addEventListener('keydown',sitKey);
+// A different tool shelf changes the stage without a window resize. Finish a
+// gesture in its original coordinate system before recalculating the camera.
 let resizeTimer;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(entering)return;resize();if(selected)showInspector()},160)});
+function fitStage(){
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+  if(entering)return; // toggleView fits the stage at the end of the transition.
+  if(drag||activeDrop){fitStage();return}
+  resize()
+ },80)
+}
 window.startGarden = function startGarden(options) {
   host = options;
   $('toRest').onclick = host.leave;
@@ -1458,8 +1609,10 @@ window.startGarden = function startGarden(options) {
     uid = Math.max(uid,...G.items.map(o=>o.i));
   }
   initIcons();
-  resize();
   menu();
+  resize();
+  window.addEventListener('resize',fitStage);
+  if(window.ResizeObserver)new ResizeObserver(fitStage).observe(stage);
   if (!memoryOK) toast('瀏覽器未開放儲存，草稿只留在此分頁。');
   else if (host.draft && !usable(host.draft)) toast('草稿無法讀取，先開啟松風。');
   requestAnimationFrame(tick);
