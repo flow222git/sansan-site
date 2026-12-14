@@ -1,6 +1,7 @@
 // 我的一方庭：自己擺石與物件、選砂紋、添苔；觀庭時可以俯看，也可以坐在緣側看（決策 E89）。可選的互動原型（Issue #4）。
 // 沒有分數、沒有境界判定，也不是正式的禪修。配置只存在這台裝置上（和收藏放在一起，可匯出、可刪除）。
 // 石形是點點的原創素材，有六種風格可選（src/garden/atlas.js）。SVG 的顏色都寫在屬性上，才能原樣轉成圖片拾起來。
+import { readGarden } from '../garden/sand-store.js';
 import { config } from '../config.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
@@ -150,7 +151,24 @@ const today = () => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
-export async function myGarden(ctx) {
+// 獨立的畫面把全景、鍵盤、聲音與動畫限定在庭內，換頁時一起卸除。
+async function sandGarden(ctx) {
+  const options = await readGarden(ctx.store);
+  const frame = h('iframe', {
+    class: 'sand-garden', title: '擺一座庭',
+    src: new URL('../garden/sand/index.html', import.meta.url).href,
+    onLoad: () => {
+      if (!frame.isConnected) return;
+      const start = frame.contentWindow?.startGarden;
+      if (typeof start === 'function') start({ ...options, leave: () => { location.hash = href('rest'); }, classic: () => { location.hash = href('my-garden', { classic: 1 }); } });
+      else frame.replaceWith(h('p', { class: 'notice' }, '庭園暫時無法開啟。', h('a', { href: href('my-garden', { classic: 1 }) }, '開啟原版庭園')));
+    },
+  });
+  return view('sand-garden', '擺一座庭', frame);
+}
+
+export async function myGarden(ctx, route) {
+  if (route?.query?.classic !== '1') return sandGarden(ctx);
   let state = sanitize(await ctx.store.get(KEY, null));
   state = { ...state, selected: null };
 
@@ -488,7 +506,7 @@ export async function myGarden(ctx) {
   root = view(
     'own',
     '自己擺的庭',
-    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息')),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('rest') }, '← 息'), h('a', { class: 'btn btn--plain', href: href('my-garden') }, '回新版庭園')),
     h('h1', { class: 'page-title' }, '自己擺一座庭'),
     h('p', { class: 'lede' }, '放幾組石，選砂紋與風格，添一點苔；也可以放一座石燈籠、換一個境、選一個框，或按「觀」坐下來看。沒有分數，也沒有對錯；這只是擺石頭，不是正式的禪修。'),
     // 兩個標籤拿掉了（決策 E72）。存在哪裡，頁尾那行「每動一下都會存在這台裝置上」有說；素材的作者與 AI 生成登錄在素材清單。

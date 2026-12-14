@@ -6,6 +6,7 @@ import { printMarks } from '../art/print.js';
 import { CANVAS } from '../garden/compose.js';
 import { h } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
+import { DRAFT, fromClassic } from '../garden/sand-store.js';
 import { drawGarden } from './my-garden.js';
 
 /** 一件作品的畫面。mode 與 work 必須是整理過的資料。 */
@@ -25,14 +26,16 @@ export const modeLabel = (mode) => MODES[mode] ?? mode;
 
 /**
  * 「另開編輯」：把這一庭的副本放進「自己擺的庭」再過去。
- * 我的一方庭只有一座，所以會取代原本那一座；一定先問過。回傳有沒有過去。
+ * 先確認再取代草稿。庭帖與原版庭園都不動。
  */
 export async function openInMyGarden(ctx, garden, { leaving = '' } = {}) {
-  const current = await ctx.store.get('myGarden', null);
-  const replaces = Array.isArray(current?.stones) && current.stones.length > 0;
-  const question = `${replaces ? '「自己擺的庭」只有一座，這會取代你現在擺的那一座。' : '這會把這一庭的副本放進「自己擺的庭」。'}${leaving}要繼續嗎？`;
-  if (!window.confirm(question)) return false;
-  await ctx.store.set('myGarden', { style: garden.style, sand: garden.sand, stones: garden.stones }); // 沒有境：讀進來時當作「無」
+  const current = await ctx.store.get(DRAFT, null);
+  const replaces = current != null;
+  const question = replaces
+    ? '這會取代造庭草稿，已留存的庭帖不受影響。'
+    : '這會把這一庭的副本帶到「擺一座庭」。';
+  if (!window.confirm(question + leaving + '要繼續嗎？')) return false;
+  await ctx.store.set(DRAFT, fromClassic(garden));
   location.hash = '#/my-garden';
   return true;
 }
