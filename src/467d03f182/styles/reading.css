@@ -1,0 +1,173 @@
+/* 閱讀與觸控。館方影像保持完整，不在圖上加字或紙紋。 */
+.site-header { align-items: center; }
+.site-footer a, .first-door a, .start__onward a, .exhibits-more a,
+.action__more a, .path-steps a, .exhibit__elsewhere a, .rest__away a,
+.view--action > p:first-child a, .view--breath > p:first-child a,
+.view--garden > p:first-child a, .exhibits-koans__head a, .work-piece__title a,
+.visit__jump a, .visit__brief a, .visit__block > p a, .onward a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+main summary { min-height: 44px; cursor: pointer; }
+.work-piece__more summary, .card-page__other-art summary, .visit__facets summary { padding-block: .65rem; }
+.field, .footprint, .pick__form { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.field :is(input, textarea, select) { min-width: 0; max-width: 100%; font-size: max(16px, 1rem); }
+main .btn[hidden] { display: none; }
+.pick__form input::file-selector-button {
+  margin-right: 1em; padding: .6rem 1rem; min-height: 44px; border: 1px solid var(--line);
+  background: var(--surface); border-radius: var(--torn); color: var(--ink); font: inherit;
+}
+
+/* 靜靜看，沿用首頁原本的動畫層。 */
+.encounter__image-wrap { aspect-ratio: 16 / 9; }
+.encounter__image-wrap--work { aspect-ratio: 16 / 10; }
+body:has(.view--home[data-pure], .viewer[open]) { overflow: hidden; }
+.view--home[data-pure] { position: fixed; inset: 0; z-index: 70; background: var(--washi); }
+.view--home[data-pure] .encounter { margin: 0; }
+.view--home[data-pure] .encounter__caption { display: none; }
+.view--home[data-pure] .encounter__pure { display: grid; place-items: center; height: 100vh; height: 100dvh; }
+.view--home[data-pure] .encounter__image-wrap { width: min(100%, 177.77dvh); border-radius: 0; }
+.view--home[data-pure] .encounter__image-wrap--work { width: min(100%, 160dvh); }
+.enlarge { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; }
+.enlarge > span { display: block; }
+.view--path .exhibit__cover { max-width: 54rem; }
+.view--path .exhibit__cover img { max-height: none; }
+.view--card .card-page > .lede + .btn-row { margin-top: .85rem; }
+.viewer {
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); border: 0; background: var(--washi);
+}
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: var(--washi); }
+.viewer .btn-row { justify-content: center; padding: .45rem; }
+.viewer__canvas { display: flex; container-type: size; overflow: auto; overscroll-behavior: contain; }
+.viewer__canvas img { flex: none; width: 100%; height: 100%; object-fit: contain; }
+.viewer__canvas[data-zoom] img { max-width: none; width: 225%; height: 225%; }
+@supports (width: 1cqw) {
+  .viewer__canvas[data-zoom] img { width: min(225cqw, calc(225cqh * var(--aspect, 1))); height: auto; margin: auto; }
+}
+
+/* 場。每個段落有自己的直達連結和收合開關。 */
+.visit__landscape { margin: var(--space-2) 0 0; }
+.visit__landscape img { width: 100%; height: auto; max-height: 21rem; object-fit: cover; object-position: 63% 54%; border-radius: var(--torn); }
+.visit__landscape figcaption { margin-top: .35rem; text-align: right; font-size: .75rem; letter-spacing: .12em; }
+.visit__collection { margin-top: var(--space-3); border-top: 1px solid var(--line); }
+.visit__block--works .visit__collection { margin-top: 0; }
+.visit__collection > summary, .work-filter__panel > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .5em; padding-block: .8rem; color: var(--text-link);
+}
+.visit__collection > summary::-webkit-details-marker, .work-filter__panel > summary::-webkit-details-marker { display: none; }
+.visit__collection > summary::after, .work-filter__panel > summary::after { content: '＋'; }
+.visit__collection[open] > summary::after, .work-filter__panel[open] > summary::after { content: '−'; }
+.view--temples .visit__collection > summary > h2.section-title { margin-block: 0; color: var(--ink); scroll-margin-top: 1rem; }
+.visit__collection .section-title::after { display: none; }
+.visit__brief li, .rest__actions li { position: relative; }
+.visit__brief a::after, .rest__actions li a::after { content: ''; position: absolute; inset: 0; }
+.visit__brief { gap: 0; }
+.visit__jump a { min-width: 44px; justify-content: center; }
+.visit__facets { margin-block: .4rem; }
+
+/* 畫與故事、館藏。結果數與清除入口放在開關外面。 */
+.work-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; margin-top: var(--space-3); }
+.work-tools .work-filter { flex: 1; margin: 0; }
+.work-filter { margin-block: 1rem; }
+.work-filter__panel { border-block: 1px solid var(--line); }
+.work-filter__panel summary { letter-spacing: .06em; font-size: .93rem; }
+.work-filter__row { margin-bottom: .7rem; }
+.work-filter__status { flex-wrap: wrap; }
+.work-filter__status:empty { display: none; }
+.work-filter .chips .btn, .exhibits-koans__tags a.btn { min-height: 44px; }
+.work-jump { max-width: 100%; min-height: 48px; font: inherit; color: var(--text-link); background: transparent; border: 0; }
+.work-group__title, .visit__sub { scroll-margin-top: .5rem; }
+.work-group__title:focus, .visit__sub:focus, #visit-works:focus { outline: none; }
+.viewer button:focus-visible { outline-offset: 1px; }
+.work-piece__head { margin-top: var(--space-4); }
+
+/* 息。三種活動用三種材質，日常小事整列可點。 */
+.view--rest .rest__item { border: 0; padding: 0; }
+.rest__item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--torn); margin-bottom: 1rem; }
+.breath__stage { scroll-margin: .5rem; }
+.breath__circle {
+  position: relative; width: min(15rem, 56vw, 36svh); border: 0;
+  background: radial-gradient(ellipse at 46% 42%, transparent 23%, #76856f10 48%, #687d6126 66%, transparent 70%);
+}
+.breath__circle::before, .breath__circle::after {
+  content: ''; position: absolute; inset: 1%;
+  border: solid rgba(82, 92, 68, .55); border-width: 1px 4px 2px 1px;
+  border-radius: 52% 48% 47% 53% / 50% 53% 47% 50%;
+  transform: rotate(-28deg) scale(calc(.66 + var(--breath) * .34));
+}
+.breath__circle::after { opacity: .42; border-width: 1px 1px 6px 0; transform: rotate(19deg) scale(calc(.75 + var(--breath) * .30)); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .breath__stage { grid-template-columns: 35% minmax(0, 1fr); gap: .5rem; align-items: center; }
+  .breath__circle { grid-row: 1 / 3; width: min(30vw, 60svh); }
+  .breath__controls { gap: .5rem; }
+}
+
+@media (max-width: 940px) {
+  .site-header { padding-block: .62rem; }
+  main { padding-block: .7rem 2.6rem; }
+  .view:not(.view--master, .view--own) { overflow-wrap: anywhere; }
+  .view :is(.lede, .node-item, .exhibit-card, .rest__item, .work-piece, .work-group__note, .small, .facts, .prose, .breath__care) .ph { display: inline; }
+  .view > .btn-row:first-child, .card-page__back { margin: 0; }
+  .exhibits-koans { margin-block: .65rem 1.3rem; padding-bottom: 1.1rem; letter-spacing: .04em; }
+  .exhibits-koans__head { margin-bottom: .35rem; }
+  .chips { gap: .4rem; }
+  .chips .btn, .chips a.btn { padding-inline: .7rem; letter-spacing: .03em; }
+  .exhibits { margin-top: 1.3rem; gap: 1.4rem .95rem; }
+  .exhibit-card h2 { letter-spacing: .1em; margin-top: .55rem; }
+  .exhibit-card p { font-size: .94rem; line-height: 1.65; }
+  .exhibit__cover img, .exhibit-card img { aspect-ratio: 16 / 9; max-height: none; }
+  .visit__jump { justify-content: space-between; margin-top: .55rem; border-bottom: 1px solid var(--line); }
+  .visit__jump a { flex: 1; font-size: 1rem; letter-spacing: .18em; text-decoration: none; }
+  .visit__front { margin-top: 1rem; gap: 1.2rem; }
+  .visit__brief { margin: 0; }
+  .visit__brief li { justify-content: space-between; border-bottom: 1px solid var(--line-soft); align-items: center; }
+  .visit__block > p { text-align: right; font-size: .94rem; }
+  .visit__collection { margin-top: .5rem; }
+  .visit__sub { margin-top: 1.5rem; }
+  .work-tools { gap: .55rem; }
+  .work-tools .work-filter { min-width: 0; }
+  .work-jump { width: 6.7rem; font-size: 1rem; }
+  .work-filter__panel summary { padding-block: .55rem; letter-spacing: 0; }
+  .work-tools:has([open]) .work-filter { flex-basis: 100%; }
+  .work-filter__row { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .work-filter__name { padding-top: .25rem; }
+  .work-group { margin-top: 1.35rem; }
+  .work-group__title { font-size: 1.25rem; padding-top: 1.1rem; }
+  .work-group__note { font-size: .95rem; line-height: 1.75; }
+  .work-piece__head { margin-top: 1.4rem; }
+  .work-piece__type, .work-piece__tags { font-size: .82rem; }
+  .work-piece .card-page__work { margin-block: .8rem; }
+  .work-piece__story p { line-height: 1.9; }
+  .rest__list, .breath__begin, .action__prepare { margin-top: 1.5rem; }
+  .rest__actions, .rest__away, .action__more { margin-top: 2rem; }
+  .rest__actions li { gap: .1em 1rem; }
+  .rest__actions li span { font-size: .94rem; }
+  .footprint, .facts, .facts dd, .notice { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exhibit-card h2 { font-size: 1.11rem; }
+  .exhibit-card:first-child, .exhibit-card:nth-child(8) { grid-column: 1 / -1; }
+  .exhibit-card:first-child h2, .exhibit-card:nth-child(8) h2 { font-size: 1.28rem; }
+  .exhibit-card:not(:first-child, :nth-child(8)) img { aspect-ratio: 4 / 3; }
+  .visit__collection .node-item--art {
+    grid-template-columns: minmax(5.8rem, 34%) minmax(0, 1fr);
+    gap: .4rem .8rem; align-items: center; padding-block: 1rem;
+  }
+  .visit__collection .node-item--art .node-item__art { grid-row: 1 / 3; margin: 0; }
+  .visit__collection .node-item--art > :not(.node-item__art) { grid-column: 2; }
+  .visit__collection .node-item__head { gap: .15em .5em; line-height: 1.55; }
+  .visit__collection .node-item__title { font-size: 1.1rem; }
+  .visit__collection .node-item__meta { letter-spacing: .04em; }
+  .visit__collection .node-item__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .9rem; line-height: 1.65; }
+  .visit__kind .node-item__art img { aspect-ratio: 1; }
+  .rest__list { grid-template-columns: 1fr; gap: 1rem; }
+  .view--rest .rest__item { display: grid; grid-template-columns: 40% 1fr; gap: 0 1rem; align-items: end; padding-block: .35rem; }
+  .rest__item img { grid-row: 1 / span 2; height: 100%; min-height: 6.5rem; margin: 0; aspect-ratio: auto; }
+  .rest__item p { align-self: start; font-size: .95rem; line-height: 1.65; }
+  .view--breath .rest__item { padding: 1rem; }
+}

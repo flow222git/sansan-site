@@ -4,6 +4,7 @@
 // （十牛圖是圖頌、維摩詰是佛典敘事、〈言與無言〉是當代策展，都不稱公案；傳承敘事不當實錄）。待點點覆核。
 // 標籤（主題、人物、出處）也是 Claude Code 的草稿，同樣待點點覆核；主題是一種讀法，不是定論。
 // 有卡的作品標題連到卡片；其餘站上還沒有卡，先只在這一頁。畫面不加編號。
+import { filters, sectionJump } from '../ui/filters.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { usableWorks, workPiece } from './work-piece.js';
@@ -60,14 +61,17 @@ export async function koanWorks(ctx, route = { query: {} }) {
   const of = (g, i) => works.filter((w) => (known.has(w.group) ? w.group === g.id : i === 0));
   const groups = WORK_GROUPS.map((g, i) => {
     const items = of(g, i).map((w) => ({ w, el: piece(w) }));
-    return { items, el: items.length ? h('section', { class: 'work-group', 'aria-labelledby': `work-group-${g.id}` }, h('h2', { class: 'work-group__title', id: `work-group-${g.id}` }, g.title), h('p', { class: 'work-group__note muted' }, g.note), items.map((x) => x.el)) : null };
+    return { id: g.id, title: g.title, items, el: items.length ? h('section', { class: 'work-group', 'aria-labelledby': `work-group-${g.id}` }, h('h2', { class: 'work-group__title', id: `work-group-${g.id}`, tabindex: '-1' }, g.title), h('p', { class: 'work-group__note muted' }, g.note), items.map((x) => x.el)) : null };
   }).filter((g) => g.el);
 
   // 標籤篩選：一次選一個；再點一次或按「看全部」就回到全部。沒有符合的組整組收起。
-  let pick = null;
+  const memory = ctx.browse ?? {};
+  let pick = memory.tag ?? null;
   const buttons = [];
   const status = h('p', { class: 'work-filter__status small muted', role: 'status' });
+  const { jump, sync } = sectionJump(groups);
   const apply = () => {
+    memory.tag = pick;
     let shown = 0;
     for (const g of groups) {
       let any = false;
@@ -79,22 +83,16 @@ export async function koanWorks(ctx, route = { query: {} }) {
       }
       g.el.hidden = !any;
     }
+    sync();
     for (const b of buttons) b.el.setAttribute('aria-pressed', String(!!pick && pick.facet === b.facet && pick.name === b.name));
     status.replaceChildren(...(pick ? [`「${pick.name}」${shown} 幅　`, h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
   };
   const facets = tagCounts(works);
-  // 從「參」那一頁點主題進來：網址帶 ?tag=<主題>。只認清單裡寫死的主題，別的一律當作沒有（網址裡不會有訪客輸入的東西）。
+  // 從「念」那一頁點主題進來：網址帶 ?tag=<主題>。只認清單裡寫死的主題，別的一律當作沒有（網址裡不會有訪客輸入的東西）。
   const asked = facets[0]?.tags.find((t) => t.name === route?.query?.tag);
-  if (asked) pick = { facet: facets[0].id, name: asked.name };
+  if (asked && !('tag' in memory)) pick = { facet: facets[0].id, name: asked.name };
   const filter = facets.length
-    ? h(
-        'section',
-        { class: 'work-filter', 'aria-label': '用標籤看' },
-        // 主題直接看得到；人物與出處收著，要用再打開（不讓標籤佔掉整個畫面）
-        facets.slice(0, 1).map(row),
-        facets.length > 1 && h('details', { class: 'work-filter__more' }, h('summary', null, facets.slice(1).map((x) => x.title).join('、')), facets.slice(1).map(row)),
-        status,
-      )
+    ? filters('依主題、人物或出處篩選', facets.map(row), status)
     : null;
   function row(f) {
     return (
@@ -115,10 +113,10 @@ export async function koanWorks(ctx, route = { query: {} }) {
   return view(
     'koan-works',
     '畫與故事',
-    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '畫與故事'),
-    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。畫是參參的創作試作，文字是轉述，都還是草稿。`),
-    filter,
+    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。點圖可以放大。畫是參參的創作試作，文字是轉述，都還是草稿。`),
+    works.length > 0 && h('div', { class: 'work-tools' }, filter, jump),
     works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
   );
 }

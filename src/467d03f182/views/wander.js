@@ -132,8 +132,11 @@ export async function wander(ctx, route) {
   const list = h('ul', { class: 'node-list', 'aria-live': 'polite' });
   const count = h('p', { class: 'small muted', role: 'status' });
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': '依禪院所在篩選' });
+  let revision = 0;
   async function refresh() {
-    const nodes = await ctx.repo.listNodes(state);
+    const token = ++revision;
+    const nodes = await ctx.repo.listNodes({ ...state });
+    if (token !== revision) return;
     list.replaceChildren(...nodes.map((n) => nodeItem(n)));
     count.textContent = nodes.length ? `${nodes.length} 張卡` : '這裡暫時沒有東西。';
     for (const btn of chips.children) btn.setAttribute('aria-pressed', String((btn.dataset.type || null) === state.type));
@@ -190,7 +193,9 @@ export async function wander(ctx, route) {
       type: 'button',
       onClick: async () => {
         setFinding(false);
-        await another();
+        againBtn.disabled = true;
+        try { await another(); } finally { againBtn.disabled = false; }
+        if (!meetPanel.isConnected || meetPanel.hidden) return;
         meetPanel.scrollIntoView({ block: 'start' });
         meetList.querySelector('a')?.focus({ preventScroll: true });
       },
@@ -229,7 +234,7 @@ export async function wander(ctx, route) {
   const root = view(
     'wander',
     '遇',
-    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 參')),
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '遇'),
     h('p', { class: 'lede' }, '不必先知道要找什麼，隨意走走。'),
     meetPanel,

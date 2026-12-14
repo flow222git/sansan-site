@@ -1,11 +1,15 @@
+// 行動版維持同一頁，三份完整清單用原生 details 收合。舊連結先打開指定段落，再定位。
 // 場：寺院與建築、庭園、書畫與器物在同一頁（訪第一批，Issue #15；點點 2026-12-07 的整合稿）。
-// 頁面前段先讓三種內容都看得到：寺院與庭園各引三座、書畫與器物三件全列；完整的寺院清單與枯山水在後面，一座都沒有少。
+// 頁面前段先讓三種內容都看得到：寺院與庭園各引三座，文物依類別分組；完整的寺院清單與枯山水在後面，一座都沒有少。
 // 舊網址 #/temples/gardens 仍然可用：同一頁，焦點落在「枯山水」那一段。#/temples/list、#/temples/works 落在寺院清單與書畫器物。
 // 還沒有的內容（展覽、活動）不放空的入口。
 // 寺院是知識圖譜裡的卡（type: temple）。各寺院的故事在它自己的卡片上；去過的紀錄在山房。
 // 寺院圖鑑與枯山水是圖文並列的：每一座配上它自己的版畫（經登錄表與節點對應，和卡片頁、隨意逛逛同一幅）。
 // 這些圖是依卡片文字做的策展示意，不是實景，每一張圖旁與清單上方都標明。
 import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, ARTWORK_TAGS, COUNTRIES, GARDEN_STYLES } from '../data/schema.js';
+import { compact } from '../ui/browse.js';
+import { filters, sectionJump } from '../ui/filters.js';
+import { scene, sources } from './scenes.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
@@ -56,12 +60,13 @@ async function catalog(ctx, route) {
   const facets = await ctx.repo.templeFacets();
   const visited = new Set((await ctx.footprints.list()).map((f) => f.id));
   const visuals = await ctx.visuals();
-  const state = {
+  const memory = ctx.browse ?? {};
+  const state = (memory.temple ??= {
     country: COUNTRIES[route.query.country] ? route.query.country : null,
     region: route.query.region || null,
     school: null, // null＝不限；''＝宗派待補
     query: '',
-  };
+  });
   const list = h('ul', { class: 'node-list', 'aria-live': 'polite' });
   const count = h('p', { class: 'small muted', role: 'status' });
 
@@ -99,9 +104,12 @@ async function catalog(ctx, route) {
     group('依宗派篩選', 'school', facets.schools.map((x) => ({ ...x, label: x.value || '宗派待補' }))),
   ];
 
+  let revision = 0;
   async function refresh() {
-    const items = await ctx.repo.listTemples(state);
+    const token = ++revision;
+    const items = await ctx.repo.listTemples({ ...state });
     const parents = await Promise.all(items.map((n) => ctx.repo.parentOf(n.id)));
+    if (token !== revision) return;
     list.replaceChildren(...items.map((n, i) => templeItem(n, { parent: parents[i], visited: visited.has(n.id), art: ownArt(visuals, n) })));
     count.textContent = items.length ? `${items.length} 座` : '沒有符合的寺院。';
     groups.forEach((g) => g.sync());
@@ -113,14 +121,14 @@ async function catalog(ctx, route) {
     // 篩選與搜尋收成一個，預設收著：打開這一頁就是清單。
     h(
       'details',
-      { class: 'fold toolbar' },
+      { class: 'fold toolbar', open: memory.searchOpen ?? false, onToggle: (e) => { memory.searchOpen = e.target.open; } },
       h('summary', null, '找一座寺院'),
       h(
         'div',
         { class: 'field' },
         h('label', { for: 'temple-q' }, '名稱、地區或宗派'),
         h('input', {
-          id: 'temple-q',
+          id: 'temple-q', value: state.query,
           type: 'search',
           autocomplete: 'off',
           onInput: (e) => {
@@ -130,9 +138,17 @@ async function catalog(ctx, route) {
         }),
       ),
       labelled('國家', groups[0]),
-      facets.regions.length > 0 && labelled('地區', groups[1]),
-      labelled('宗派', groups[2]),
-      count,
+      h('details', { class: 'visit__facets', open: !compact() || !!state.region || state.school != null },
+        h('summary', null, '地區、宗派'),
+        facets.regions.length > 0 && labelled('地區', groups[1]),
+        labelled('宗派', groups[2])),
+      h('div', { class: 'btn-row' }, count, h('button', { type: 'button', class: 'btn btn--plain',
+        onClick: (e) => {
+          Object.assign(state, { country: null, region: null, school: null, query: '' });
+          e.target.closest('.toolbar').querySelector('input').value = '';
+          refresh();
+        },
+      }, '清除條件')),
     ),
     list,
   ];
@@ -203,7 +219,16 @@ function workItem(w, art) {
   );
 }
 
-/** 頁面前段：三種內容各一塊。寺院與庭園只引幾座，連到後面的完整清單；書畫與器物三件全列。 */
+/** 頁面前段：三種內容各一塊。寺院與庭園只引幾座，連到後面的完整清單；文物有自己的篩選與分類。 */
+function collection(ctx, key, heading, body) {
+  const memory = ctx.browse ?? {};
+  return h('details', {
+    class: 'visit__collection',
+    open: memory[key] ?? (!compact() || key === ctx.browse?.selected),
+    onToggle: (event) => { memory[key] = event.target.open; },
+  }, h('summary', null, heading), body);
+}
+
 async function front(ctx, { at }) {
   const visuals = await ctx.visuals();
   const allTemples = await ctx.repo.listTemples({});
@@ -224,7 +249,10 @@ async function front(ctx, { at }) {
       block('temples', '場域', brief(temples, (t) => place(t.temple)), h('p', null, h('a', { href: href('temples/list') }, `看全部 ${allTemples.length} 座寺院`))),
     allGardens.length > 0 &&
       block('gardens', '庭園', brief(gardens, (g) => g.at?.title ?? ''), h('p', null, h('a', { href: href('temples/gardens') }, `看全部 ${allGardens.length} 座枯山水`))),
-    works.length > 0 && block('works', '文物', worksBody(works, linked, visuals)),
+    works.length > 0 && h('section', { class: 'visit__block visit__block--works', 'aria-labelledby': 'visit-works' },
+      collection(ctx, 'works',
+        h('h2', { class: 'section-title', id: 'visit-works', tabindex: '-1', 'data-return-focus': at === 'works' ? '' : null }, '文物', h('small', { class: 'small muted' }, `${works.length} 件`)),
+        worksBody(works, linked, visuals, ctx.browse ?? {}))),
   );
 }
 
@@ -235,20 +263,21 @@ export const WORK_KIND_ORDER = ['painting', 'calligraphy', 'sculpture', 'print',
  * 文物（賽門 2026-12-09：「分門別類下標籤」）：有館方影像的照類別分段，上面一排主題標籤可以篩。
  * 名品只附官方連結的放最後；有參參臨摹的，掛臨摹圖並寫明不是原作影像。
  */
-function worksBody(works, linked, visuals) {
+function worksBody(works, linked, visuals, memory) {
   const shown = works.filter((w) => !w.artwork.linkOnly);
-  const entries = [];
   const section = (title, list, art) => {
     const items = list.map((w) => ({ w, el: workItem(w, art(w)) }));
-    entries.push(...items);
     const count = h('span', { class: 'small muted' }, `（${list.length} 件）`);
-    const el = h('section', { class: 'visit__kind' }, h('h3', { class: 'visit__sub' }, title, count), h('ul', { class: 'node-list' }, items.map((x) => x.el)));
+    const el = h('section', { class: 'visit__kind' }, h('h3', { class: 'visit__sub', tabindex: '-1' }, title, count), h('ul', { class: 'node-list' }, items.map((x) => x.el)));
     return { el, items, count, title };
   };
   const sections = WORK_KIND_ORDER.map((k) => shown.filter((w) => w.artwork.kind === k))
     .map((list, i) => list.length && section(ARTWORK_KINDS[WORK_KIND_ORDER[i]], list, (w) => ownArt(visuals, w)))
     .filter(Boolean);
   const linkedSection = linked.length ? section('名品，只附官方連結', linked, (w) => (w.artwork.trace ? ownArt(visuals, w) : null)) : null;
+
+  const groups = [...sections, linkedSection].filter(Boolean);
+  const { jump, sync } = sectionJump(groups);
 
   // 篩選兩排：主題（畫了什麼）與生活（E112，跟生活有什麼關係）。一次只選一個，再點一次或按「看全部」回到全部。
   const tagCounts = new Map();
@@ -259,12 +288,14 @@ function worksBody(works, linked, visuals) {
     { name: '主題', options: ARTWORK_TAGS.filter((t) => tagCounts.has(t)).map((t) => ({ key: `tag:${t}`, label: t, count: tagCounts.get(t), has: (w) => (w.artwork.tags ?? []).includes(t) })) },
     { name: '生活', options: Object.entries(ARTWORK_LIFE_THEMES).filter(([id]) => lifeCounts.has(id)).map(([id, th]) => ({ key: `life:${id}`, label: th.name, count: lifeCounts.get(id), note: th.question, has: (w) => w.artwork.life?.theme === id })) },
   ].filter((r) => r.options.length);
-  let pick = null;
+  let pick = rows.flatMap((r) => r.options).find((o) => o.key === memory.workTag) ?? null;
   const buttons = [];
   const status = h('p', { class: 'work-filter__status small muted', role: 'status' });
+  const rights = h('p', { class: 'small muted' }, '最後一段的作品，影像沒有開放授權，參參不放館方的圖。其中幾件最有代表性的，參參自己臨摹了一張，圖上標明是臨摹，不是原作；點進去有著錄與官方頁面的連結，到那裡看原作。');
   const apply = () => {
+    memory.workTag = pick?.key;
     let total = 0;
-    for (const s of [...sections, linkedSection].filter(Boolean)) {
+    for (const s of groups) {
       let n = 0;
       for (const { w, el } of s.items) {
         const on = !pick || pick.has(w);
@@ -275,13 +306,13 @@ function worksBody(works, linked, visuals) {
       s.count.textContent = `（${n} 件）`;
       total += n;
     }
+    sync();
+    rights.hidden = !linkedSection || linkedSection.el.hidden;
     for (const b of buttons) b.el.setAttribute('aria-pressed', String(pick?.key === b.key));
     status.replaceChildren(...(pick ? [`「${pick.label}」${total} 件　`, pick.note ? `${pick.note}　` : '', h('button', { type: 'button', class: 'btn btn--plain', onClick: () => { pick = null; apply(); } }, '看全部')] : []));
   };
   const filter = rows.length
-    ? h(
-        'section',
-        { class: 'work-filter', 'aria-label': '用主題或生活看文物' },
+    ? filters('依主題或生活篩選',
         rows.map((r) =>
           h(
             'div',
@@ -298,18 +329,22 @@ function worksBody(works, linked, visuals) {
       )
     : null;
 
+  if (pick) apply();
   return [
     h('p', { class: 'small muted' }, `共 ${works.length} 件。圖是館方提供的影像，照原樣顯示。這些是館藏，不等於正在展出；要去看之前，請以館方當時的公告為準。`),
-    filter,
+    h('div', { class: 'work-tools' }, filter, jump),
     sections.map((s) => s.el),
     linkedSection && [
-      h('p', { class: 'small muted' }, '最後一段的作品，影像沒有開放授權，參參不放館方的圖。其中幾件最有代表性的，參參自己臨摹了一張，圖上標明是臨摹，不是原作；點進去有著錄與官方頁面的連結，到那裡看原作。'),
+      rights,
       linkedSection.el,
     ],
   ];
 }
 
 export async function temples(ctx, route) {
+  const illustration = await scene(ctx, 'scene-temple');
+  ctx.browse ??= {};
+  ctx.browse.selected = route.params.tab;
   const atGardens = route.params.tab === 'gardens';
   const atList = route.params.tab === 'list';
   // 頁內連結（點點 2026-12-07）：手機上前段很長，先給三個去處。連到的是同一頁的三段。
@@ -326,15 +361,30 @@ export async function temples(ctx, route) {
     h('h1', { class: 'page-title' }, '場'),
     h('p', { class: 'lede' }, '沿著寺院、庭園、書畫與器物，慢慢走近禪。'),
     jump,
+    illustration && h('figure', { class: 'visit__landscape' },
+      h('img', { src: illustration.file, ...sources(illustration, '100vw'), alt: illustration.alt, width: 1344, height: 756, decoding: 'async' }),
+      h('figcaption', { class: 'small muted' }, '山門意象 · 參參原創插畫')),
     await front(ctx, { at: route.params.tab === 'works' ? 'works' : null }),
-    h('h2', { class: 'section-title', id: 'temples-list', tabindex: '-1', 'data-return-focus': atList ? '' : null }, '全部的寺院'),
-    await catalog(ctx, route),
-    h('h2', { class: 'section-title', id: 'temples-gardens', tabindex: '-1', 'data-return-focus': atGardens ? '' : null }, '枯山水'),
-    await gardens(ctx),
+    collection(ctx, 'list',
+      h('h2', { class: 'section-title', id: 'temples-list', tabindex: '-1', 'data-return-focus': atList ? '' : null }, '全部的寺院'),
+      await catalog(ctx, route)),
+    collection(ctx, 'gardens',
+      h('h2', { class: 'section-title', id: 'temples-gardens', tabindex: '-1', 'data-return-focus': atGardens ? '' : null }, '枯山水'),
+      await gardens(ctx)),
     // 整頁說一次：介紹是草稿、圖是示意。
     h('p', { class: 'small muted node-list__note' }, LIST_NOTE, '石組的寓意屬於詮釋，卡片上會標成「傳說」或「策展詮釋」。'),
   );
   // 直接開 #/temples/list、gardens、works（不是從站內點過來）也要落在那一段：告訴 main.js 第一次畫也要定位。
   if (route.params.tab) page.dataset.land = '1';
+  page.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link || link.hash !== location.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = page.querySelector('[data-return-focus]');
+    if (!target) return;
+    e.preventDefault();
+    target.closest('details').open = true;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
   return page;
 }

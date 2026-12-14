@@ -1,6 +1,7 @@
 // 一件公案作品與它的故事（決策 E98）。公案卡頁與「公案六作」那一頁共用。
 // 圖是參參原創（程式繪製）；故事是參參據禪籍的轉述（點點 2026-12-07 交付），不是原典引文，畫面上各自標明。
 // 圖上的動靜另外疊一層（src/visual/story-motion.js）：一般作品自己停、沒有按鈕；坐一會兒的十六幅一直動（決策 E104）。圖讀不出來時整塊圖拿掉。
+import { enlarge } from '../ui/viewer.js';
 import { h } from '../ui/dom.js';
 import { workClothLayer, workMotionLayer, workPartLayer } from '../visual/story-motion.js';
 
@@ -27,7 +28,7 @@ export function workFrame(work, { onError, lazy } = {}) {
 export function workPiece(work, { heading = null } = {}) {
   const figure = h('figure', { class: 'card-page__work' });
   const frame = workFrame(work, { onError: () => figure.remove(), lazy: Boolean(heading) });
-  figure.append(frame, h('figcaption', { class: 'small muted' }, [work.label ?? '參參原創', work.captionNote].filter(Boolean).join('・')));
+  figure.append(enlarge(frame, work.file, work.alt), h('figcaption', { class: 'small muted' }, [work.label ?? '參參原創', work.captionNote].filter(Boolean).join('・')));
   const copy = work.copy;
   const hasStory = Array.isArray(copy?.story) && copy.story.length > 0;
   if (!hasStory && !heading) return figure;

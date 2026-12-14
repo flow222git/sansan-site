@@ -41,6 +41,7 @@ export async function pick(ctx, route) {
 
   // ---- 拾起一則
   let photo = null;
+  let selection = 0;
   const status = h('p', { class: 'small pick__status', role: 'status' });
   const preview = h('img', { class: 'pick__preview', alt: '準備拾起的照片', hidden: true });
   const file = h('input', { id: 'pick-photo', type: 'file', accept: 'image/*' });
@@ -50,6 +51,10 @@ export async function pick(ctx, route) {
   const submit = h('button', { class: 'btn btn--primary', type: 'submit' }, '拾起來');
 
   function setPhoto(blob) {
+    if (preview.src) {
+      URL.revokeObjectURL(preview.src);
+      liveUrls = liveUrls.filter((url) => url !== preview.src);
+    }
     photo = blob;
     preview.hidden = !blob;
     removePhoto.hidden = !blob;
@@ -60,9 +65,12 @@ export async function pick(ctx, route) {
     }
   }
   file.addEventListener('change', async () => {
+    // 手機大圖可能後選先完成，只有最後一次選取可以更新預覽和儲存狀態。
+    const token = ++selection;
     const chosen = file.files?.[0];
-    if (!chosen) return setPhoto(null);
+    submit.disabled = false;
     status.textContent = '';
+    if (!chosen) return setPhoto(null);
     if (!chosen.type.startsWith('image/')) {
       setPhoto(null);
       status.textContent = '這不是圖片檔。';
@@ -73,14 +81,29 @@ export async function pick(ctx, route) {
       status.textContent = '這張照片太大了，請換一張小一點的。';
       return;
     }
+    submit.disabled = true;
+    preview.hidden = true;
+    removePhoto.hidden = false;
+    status.textContent = '正在處理照片…';
     try {
-      setPhoto(await shrink(chosen));
+      const blob = await shrink(chosen);
+      if (token !== selection || !file.isConnected) return;
+      setPhoto(blob);
+      status.textContent = '';
     } catch {
+      if (token !== selection) return;
       setPhoto(null);
       status.textContent = '這張照片讀不出來，請換一張。';
+    } finally {
+      if (token === selection) submit.disabled = false;
     }
   });
-  removePhoto.addEventListener('click', () => setPhoto(null));
+  removePhoto.addEventListener('click', () => {
+    selection += 1;
+    setPhoto(null);
+    status.textContent = '';
+    submit.disabled = false;
+  });
 
   const form = h(
     'form',
@@ -94,14 +117,15 @@ export async function pick(ctx, route) {
   );
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    submit.disabled = true;
+    if (submit.disabled) return;
+    submit.disabled = file.disabled = removePhoto.disabled = true;
     try {
       await ctx.moments.add({ text: text.value, photo, pickedOn: date.value, nodeId: at?.id ?? null });
       ctx.rerender();
     } catch (error) {
       // 沒有內容，或瀏覽器的儲存空間不夠。
       status.textContent = /至少/.test(error?.message ?? '') ? error.message : '存不進去：這個瀏覽器的儲存空間可能不夠，或不允許儲存。';
-      submit.disabled = false;
+      submit.disabled = file.disabled = removePhoto.disabled = false;
     }
   });
 

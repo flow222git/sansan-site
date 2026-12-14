@@ -1,0 +1,95 @@
+{
+  "note": "展覽與場的情境插畫。山寺為虛構景觀，與寺院圖鑑及館方影像分開。",
+  "assets": [
+    {
+      "id": "scene-tea",
+      "file": "assets/scenes/tea.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "木廊斜照下，黑釉茶碗浮著細沫，碗邊落了一片紅楓。",
+      "focus": {
+        "x": 59,
+        "y": 54
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/tea-small.webp"
+    },
+    {
+      "id": "scene-moon",
+      "file": "assets/scenes/moon.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "靛藍山影下，一葉小舟泊在月光照著的水面。",
+      "focus": {
+        "x": 48,
+        "y": 45
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/moon-small.webp"
+    },
+    {
+      "id": "scene-temple",
+      "file": "assets/scenes/temple.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "雲霧繞過山林，石階通往紅葉掩映的山寺。",
+      "focus": {
+        "x": 63,
+        "y": 54
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/temple-small.webp"
+    },
+    {
+      "id": "scene-mountain",
+      "file": "assets/scenes/mountain.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "層疊的青綠山巒間有一線霧，朝陽點亮高峰的稜線。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/mountain-small.webp"
+    },
+    {
+      "id": "scene-rain",
+      "file": "assets/scenes/rain.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "雨從瓦簷滴進池中，竹葉間的水面漾起一圈圈漣漪。",
+      "focus": {
+        "x": 43,
+        "y": 52
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/rain-small.webp"
+    },
+    {
+      "id": "scene-bowl",
+      "file": "assets/scenes/bowl.webp",
+      "author": "點點／OpenAI ImageGen",
+      "source": "參參 2026-12-14 原創意象插畫",
+      "license": "參參專案內部使用",
+      "alt": "一線金色從白釉碗口的缺處延伸到碗底。",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "aiGenerated": true,
+      "placeholder": false,
+      "preview": "assets/scenes/bowl-small.webp"
+    }
+  ]
+}

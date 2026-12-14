@@ -83,7 +83,8 @@ export async function breath(ctx, route) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
-    (nextBtn.hidden ? stopBtn : nextBtn).focus();
+    (nextBtn.hidden ? stopBtn : nextBtn).focus({ preventScroll: true });
+    stage.scrollIntoView({ block: 'center' });
   }
 
   function forward() {

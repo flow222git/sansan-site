@@ -26,6 +26,8 @@ export async function home(ctx) {
   const pureBtn = h('button', { class: 'encounter__pure', type: 'button', 'aria-pressed': 'false', 'aria-label': '靜靜看：只留這幅圖', onClick: () => setPure(!root.hasAttribute('data-pure')) }, wrap);
   function setPure(on) {
     root.toggleAttribute('data-pure', on);
+    for (const el of document.querySelectorAll('.site-header, .site-footer, .to-top, .skip-link')) el.inert = on;
+    pureBtn.focus({ preventScroll: true });
     pureBtn.setAttribute('aria-pressed', String(on));
     pureBtn.setAttribute('aria-label', on ? '回到文字' : '靜靜看：只留這幅圖');
   }

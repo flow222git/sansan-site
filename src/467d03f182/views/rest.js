@@ -14,18 +14,28 @@ export const REST_ITEMS = [
   { to: 'breath', title: '觀息', text: '一口氣，回到當下。' },
 ];
 
+const pictures = {
+  'my-garden': new URL('../garden/sand/pine.jpg', import.meta.url).href,
+  master: 'assets/scenes/moon-small.webp',
+  breath: 'assets/heroes/hero-05-enso.svg',
+};
+
 /** 禪行（決策 E82）：先放三項，其餘按了才展開。內容在 src/practice/actions.js（由點點的內容稿轉入）。 */
-function actions() {
-  const item = (a) => h('li', { hidden: !ACTIONS.first.includes(a.id) }, h('a', { href: href(`action/${a.id.replace('zen-action-', '')}`) }, a.title), h('span', null, a.line));
+function actions(memory) {
+  const item = (a) => h('li', { hidden: !memory.allActions && !ACTIONS.first.includes(a.id) }, h('a', { href: href(`action/${a.id.replace('zen-action-', '')}`) }, a.title), h('span', null, a.line));
   const list = h('ul', { role: 'list' }, ACTIONS.items.map(item));
   const more = h(
     'button',
     {
       class: 'btn btn--plain',
       type: 'button',
-      'aria-expanded': 'false',
+      'aria-expanded': String(!!memory.allActions),
+      hidden: memory.allActions,
       onClick: () => {
+        memory.allActions = true;
+        const firstNew = list.querySelector('[hidden] a');
         for (const li of list.children) li.hidden = false;
+        firstNew?.focus({ preventScroll: true });
         more.setAttribute('aria-expanded', 'true');
         more.hidden = true;
       },
@@ -50,9 +60,11 @@ export async function rest(ctx) {
     h(
       'ul',
       { class: 'rest__list', role: 'list' },
-      REST_ITEMS.map((item) => h('li', { class: 'rest__item' }, h('h2', null, h('a', { href: href(item.to) }, item.title)), h('p', null, item.text))),
+      REST_ITEMS.map((item) => h('li', { class: 'rest__item' },
+        h('img', { src: pictures[item.to], alt: '', width: 320, height: 200, decoding: 'async' }),
+        h('h2', null, h('a', { href: href(item.to) }, item.title)), h('p', null, item.text))),
     ),
-    actions(),
+    actions(ctx.browse ?? {}),
     away.length > 0 &&
       h(
         'section',

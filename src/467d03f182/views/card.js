@@ -6,7 +6,7 @@ import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, NODE_TYPES, VERIFICATION_SCOPES } f
 import { href } from '../router.js';
 import { nextEncounters } from '../wander/encounters.js';
 import { artFrame, artSize } from './art-frame.js';
-import { carry } from './origin.js';
+import { carry, goBack } from './origin.js';
 import { placeMotionLayer } from '../visual/place-motion.js';
 import { accountsSection, artworkFacts, footprintControl, gardenFacts, templeFacts } from './temple-panel.js';
 import { favoriteButton, h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
@@ -197,7 +197,7 @@ export async function card(ctx, route) {
       h(
         'p',
         { class: 'card-page__back btn-row' },
-        h('button', { class: 'btn btn--plain', type: 'button', onClick: () => history.back() }, '← 返回'),
+        h('button', { class: 'btn btn--plain', type: 'button', onClick: () => goBack(ctx, route.query, node) }, '← 返回'),
       ),
       await pathBar(ctx, node, route.query),
       h(

@@ -3,11 +3,12 @@
 // 每一步都可以停：沒有必經的下一步，不要求收藏、不要求留言。
 // 圖一律經過登錄表與節點對應（src/visual/for-node.js），標示與替代文字和隨意逛逛、卡片頁共用。
 import { ARTWORK_KINDS } from '../data/schema.js';
+import { enlarge } from '../ui/viewer.js';
 import { href } from '../router.js';
 import { h, notFound, typeLabel, view } from '../ui/dom.js';
 import { ownArt, relatedWorks } from '../visual/related-works.js';
 import { artFrame, artSize } from './art-frame.js';
-import { carry } from './origin.js';
+import { carry, goBack } from './origin.js';
 
 export async function gaze(ctx, route) {
   const node = await ctx.repo.getNode(route.params.id);
@@ -19,7 +20,7 @@ export async function gaze(ctx, route) {
 
   const figure = h('figure', { class: 'gaze__figure' });
   figure.append(
-    artFrame(visual,
+    enlarge(artFrame(visual,
       h('img', {
         src: visual.asset.source.path,
         alt: visual.alt,
@@ -28,7 +29,7 @@ export async function gaze(ctx, route) {
         // 圖讀不出來時不留一個破圖：說明一句，看它在說什麼與其他出口都還在。
         onError: () => figure.replaceChildren(h('p', { class: 'notice' }, '這幅畫暫時讀不出來。')),
       }),
-    ),
+    ), visual.asset.source.path, visual.alt),
   );
   // 館方影像：說明是誰的圖，並保留館方的 credit。
   if (visual.label) figure.append(h('figcaption', { class: 'small muted' }, [visual.label, visual.museum && node.artwork?.institution, visual.asset.credit].filter(Boolean).join('・')));
@@ -39,9 +40,9 @@ export async function gaze(ctx, route) {
   return view(
     'gaze',
     `${verb(node)}：${node.title}`,
-    h('p', { class: 'btn-row gaze__back' }, h('button', { class: 'btn btn--plain', type: 'button', onClick: () => history.back() }, '← 返回')),
+    h('p', { class: 'btn-row gaze__back' }, h('button', { class: 'btn btn--plain', type: 'button', onClick: () => goBack(ctx, route.query, node) }, '← 返回')),
     figure,
-    h('p', { class: 'eyebrow gaze__meta' }, work ? `${typeLabel(node.type)}・${ARTWORK_KINDS[node.artwork.kind]}` : `賞畫・${typeLabel(node.type)}`),
+    h('p', { class: 'eyebrow gaze__meta' }, '點圖放大　', work ? `${typeLabel(node.type)}・${ARTWORK_KINDS[node.artwork.kind]}` : `賞畫・${typeLabel(node.type)}`),
     h('h1', { class: 'gaze__title' }, node.title),
     h(
       'div',
