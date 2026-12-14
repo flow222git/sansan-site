@@ -2000,27 +2000,37 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "《無門關》第十九則〈平常是道〉無門慧開頌",
+        "credit": "參參據《無門關》第十九則無門慧開頌轉述",
         "copyStatus": "drafted",
         "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
-        "line": "四季都是好時節。",
+        "line": "心無掛礙，四季皆是好時節。",
         "story": [
           "一扇窗，四個季節。春天有花，夏天有風，秋天有月，冬天有雪。",
           "心上沒有掛著閒事的時候，哪一季都是好時節。不必等到哪一天才對。"
         ],
-        "more": "一般說這是《無門關》第十九則〈平常是道〉後面無門慧開的頌，寫春花、夏風、秋月、冬雪。",
-        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《無門關》（T48 no.2005）：第十九則〈平常是道〉後的頌寫春花、秋月、夏風、冬雪，則數與字句相符。故事是白話轉述，不是頌的引文。",
+        "more": "無門慧開在《無門關》第十九則〈平常是道〉後的頌，以春花、秋月、夏風、冬雪寫四季，並以心不被閒事牽掛為「好時節」的條件。此為參參轉述，不是無門原句。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA《無門關》（T48 no.2005）。2026-12-13 另回讀，補全四句頌文與作者。原字「閑」「挂」，白話用「閒」「掛」。「閒事」不是所有現實責任，不轉述成不處理人生問題或不准有情緒。故事是白話轉述。",
         "sources": [
           {
             "work": "無門關",
-            "edition": "大正藏 T48 no.2005，CBETA API 5.18.22",
-            "locator": "第十九則〈平常是道〉頌；T48 p.295b",
-            "url": "https://cbdata.dila.edu.tw/stable/juans?work=T2005&juan=1",
-            "checkedAt": "2026-12-09",
+            "edition": "大正藏 T48 no.2005（宋無門慧開），CBETA 電子文本（deerpark.app 轉錄）",
+            "locator": "第十九則〈平常是道〉無門慧開頌；T48 p.295b",
+            "url": "https://deerpark.app/cbeta/T2005",
+            "checkedAt": "2026-12-13",
             "citationType": "paraphrase",
             "verificationScope": "selected_passage_text_only",
-            "quote": "春有百花秋有月，夏有涼風冬有雪"
+            "quote": "春有百花秋有月，夏有涼風冬有雪。"
+          },
+          {
+            "work": "無門關",
+            "edition": "大正藏 T48 no.2005（宋無門慧開），CBETA 電子文本（deerpark.app 轉錄）",
+            "locator": "第十九則〈平常是道〉無門慧開頌；T48 p.295b",
+            "url": "https://deerpark.app/cbeta/T2005",
+            "checkedAt": "2026-12-13",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "若無閑事挂心頭，便是人間好時節。"
           }
         ]
       },
@@ -2063,17 +2073,17 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "蘇軾〈贈東林總長老〉",
+        "credit": "參參據蘇軾〈贈東林總長老〉轉述",
         "copyStatus": "drafted",
         "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
-        "line": "溪在說，山在聽。",
+        "line": "溪聲說法，山色顯身。",
         "story": [
           "夜裡聽溪水的聲音，看山的影子。",
-          "有一首宋詩把溪聲說成佛在說法，把山色說成佛的身。不必另外找一部經來讀，眼前就在講。"
+          "蘇軾以溪聲譬喻佛的廣長舌，以山色譬喻清淨法身。眼前的聲色，也可以成為參究的契機。"
         ],
         "more": "出自蘇軾〈贈東林總長老〉，東林總長老就是廬山東林寺的常總禪師。這裡是轉述，不是原句。",
-        "sourceNote": "Claude Code 2026-12-09 對過維基文庫所收蘇軾〈贈東林總長老〉：溪聲是廣長舌、山色是清淨身，作者與詩題相符。故事是白話轉述，不是原句。",
+        "sourceNote": "Claude Code 2026-12-09 對過維基文庫所收本。2026-12-13 另回讀《東坡詩集註》（四庫全書本）卷十九，古注明言清淨法身；另對《御選宋詩》卷六十六同句。淨／凈／净為不同文本字形，白話用「淨」。山不是聽者，溪聲與山色都是佛法顯現的意象；這只是其中一種讀法。",
         "sources": [
           {
             "work": "贈東林總長老",
@@ -2084,6 +2094,16 @@
             "citationType": "paraphrase",
             "verificationScope": "selected_passage_text_only",
             "quote": "溪聲便是廣長舌，山色豈非清凈身"
+          },
+          {
+            "work": "東坡詩集註",
+            "edition": "四庫全書本（維基文庫轉錄）",
+            "locator": "卷十九〈贈東林總長老〉",
+            "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E5%9D%A1%E8%A9%A9%E9%9B%86%E8%A8%BB_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B719",
+            "checkedAt": "2026-12-13",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passages_parallel_text",
+            "quote": "溪聲便是廣長舌，山色豈非清净身"
           }
         ]
       },
@@ -2578,27 +2598,37 @@
       "motion": null,
       "copy": {
         "author": "Claude Code",
-        "credit": "寒山詩〈人問寒山道〉",
+        "credit": "參參據寒山詩〈人問寒山道〉轉述",
         "copyStatus": "drafted",
         "sourceStatus": "verified",
         "deliveredAt": "2026-12-07",
-        "line": "路被雪蓋住了。",
+        "line": "山路難尋，心若相契，便能到達。",
         "story": [
-          "有人問去寒山的路怎麼走。山路彎彎曲曲往上，到了夏天冰還沒化，太陽出來了霧還很濃。",
-          "寒山詩裡說，這條路是走不通的。問路的人的心和他不一樣；心若像他，就到得了。"
+          "有人問寒山的路怎麼走。詩中夏天冰還沒有融化，日出後霧仍濃。",
+          "寒山說，路之所以難通，關乎彼此的心；心若相似，仍能到達其中。"
         ],
-        "more": "出自寒山的詩〈人問寒山道〉。寒山是唐代的隱者，他的詩後來很受禪門喜愛。這裡是轉述。",
-        "sourceNote": "Claude Code 2026-12-09 對過 CBETA 所收《寒山子詩集》（嘉興藏 J20 no.B103）：人問寒山道，寒山路不通，夏天冰未釋，詩末說君心若似我，還得到其中。原本轉述說要換一種走法，已照原詩改成心的說法。故事是白話轉述。",
+        "more": "出自寒山的詩〈人問寒山道〉。寒山是唐代的隱者，他的詩後來很受禪門喜愛。這裡是轉述。畫中雪景是參參的創作意象，原詩寫的是夏冰與晨霧，並非積雪封路。",
+        "sourceNote": "Claude Code 2026-12-09 對過 CBETA 所收《寒山子詩集》（嘉興藏 J20 no.B103）。2026-12-13 另回讀電子文本，定位到 p.655b24–655c02，並依原詩改寫一句與故事。「屆／届」字形差異不影響義理。故事是白話轉述。",
         "sources": [
           {
             "work": "寒山子詩集",
-            "edition": "嘉興藏 J20 no.B103（明刻），CBETA API 5.18.22",
-            "locator": "卷一，〈人問寒山道〉；J20 p.655b",
-            "url": "https://cbdata.dila.edu.tw/stable/juans?work=JB103&juan=1",
-            "checkedAt": "2026-12-09",
+            "edition": "嘉興藏 J20 no.B103（明刻），CBETA 電子文本（deerpark.app 轉錄）",
+            "locator": "〈人問寒山道〉（以首句識別，非必然原題）；J20 no.B103 p.655b24–655c02",
+            "url": "https://deerpark.app/cbeta/JB103",
+            "checkedAt": "2026-12-13",
             "citationType": "paraphrase",
             "verificationScope": "selected_passage_text_only",
-            "quote": "人問寒山道：寒山路不通，夏天冰未釋"
+            "quote": "人問寒山道，寒山路不通。夏天冰未釋，日出霧朦朧。"
+          },
+          {
+            "work": "寒山子詩集",
+            "edition": "嘉興藏 J20 no.B103（明刻），CBETA 電子文本（deerpark.app 轉錄）",
+            "locator": "〈人問寒山道〉（以首句識別，非必然原題）；J20 no.B103 p.655b24–655c02",
+            "url": "https://deerpark.app/cbeta/JB103",
+            "checkedAt": "2026-12-13",
+            "citationType": "paraphrase",
+            "verificationScope": "selected_passage_text_only",
+            "quote": "似我何由屆，與君心不同。君心若似我，還得到其中。"
           }
         ]
       },

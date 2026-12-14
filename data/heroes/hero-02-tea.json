@@ -2,13 +2,20 @@
   "id": "hero-02-tea",
   "title": "一盞茶",
   "asset": "asset-hero-02-tea",
-  "quote": "吃茶去。",
-  "attribution": "趙州從諗　見《四家錄》卷三",
+  "quote": "喫茶去。",
+  "attribution": "趙州從諗　見《古尊宿語錄》卷十四",
   "inquiry": "這一口茶，你喝到了嗎？",
   "primaryNode": "koan-zhaozhou-tea",
   "related": [
     "zhaozhou",
     "koan-ordinary-mind"
   ],
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "quoteSource": {
+    "work": "古尊宿語錄",
+    "edition": "卍新纂續藏 X68 no.1315",
+    "locator": "卷十四〈趙州真際禪師語錄之餘〉；X68 p.88a",
+    "url": "https://deerpark.app/cbeta/X1315/14"
+  },
+  "quoteNote": "2026-12-13 另回讀電子文本：兩位新到，趙州皆答「喫茶去」，院主追問亦同。《五燈會元》卷四（X80 no.1565 p.93b）亦作「喫茶去」，敘事次序不同，不混接。原標《四家錄》卷三無法支持（《四家語錄》所收為馬祖、百丈、黃檗、臨濟），已改。標題與白話可用「吃」，逐字引文從底本用「喫」。"
 }

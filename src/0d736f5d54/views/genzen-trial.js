@@ -19,6 +19,8 @@ export function trialTalk(session, { onTalk } = {}) {
   const log = h('div', { class: 'zen__log', role: 'log', 'aria-live': 'polite', 'aria-label': '這一席的對談' });
   const status = h('p', { class: 'small zen__status', role: 'status' });
   const fullNote = h('p', { class: 'small zen__trial-full', hidden: true }, TRIAL_COPY.full);
+  // 求助資訊（Issue #22）：說出口就出現在輸入列最上面，送出失敗、到上限、收束之後都留著；重新開始才清掉
+  const help = h('div', { class: 'notice zen__help', role: 'note', 'aria-label': TRIAL_COPY.helpLabel, hidden: true });
   const input = h('textarea', { id: 'genzen-say', rows: '3', maxlength: String(TRIAL_MAX_INPUT), required: true });
   const field = h('div', { class: 'field', style: 'max-width:none' }, h('label', { for: 'genzen-say' }, TRIAL_COPY.inputLabel), input);
   const send = h('button', { class: 'btn btn--primary', type: 'submit' }, '說');
@@ -104,6 +106,9 @@ export function trialTalk(session, { onTalk } = {}) {
     btnRow.hidden = closed; // 收束後換成 closedBox 的兩個出口
     thankRow.hidden = !session.canClose; // 有過一輪完整來回才出現；等待回覆時收起
     closedBox.hidden = !closed;
+    const lines = session.help;
+    help.replaceChildren(...lines.map((line) => h('p', null, line)));
+    help.hidden = lines.length === 0;
   }
 
   const turn = (role, content) =>
@@ -154,7 +159,7 @@ export function trialTalk(session, { onTalk } = {}) {
     if (!session.full) input.focus({ preventScroll: true });
   }
 
-  const form = h('form', { class: 'zen__form', onSubmit }, field, fullNote, status, btnRow, thankRow, closedBox);
+  const form = h('form', { class: 'zen__form', onSubmit }, help, field, fullNote, status, btnRow, thankRow, closedBox);
   const [first, ...rest] = TRIAL_COPY.intro;
 
   draw();
