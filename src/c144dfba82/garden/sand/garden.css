@@ -258,13 +258,9 @@ h1 button::after{content:"";width:6px;height:6px;border:solid currentColor;borde
  .entryButtons button{font-size:15px}
  .entryButtons{gap:12px}
  .reading .heading,.choosing .heading{gap:4px}
- #shelf.raking .row{flex-direction:column;gap:8px}
- #shelf.raking .opts{align-self:center}
- #shelf.raking .opts button{padding-inline:4px;min-width:45px}
  h1 button{gap:5px}
 }
 @media(max-width:400px){
- #enter[aria-label="回原庭"] b{display:none}
  header i{margin-inline:4px}
 }
 @media(max-width:390px){
@@ -272,7 +268,6 @@ h1 button::after{content:"";width:6px;height:6px;border:solid currentColor;borde
  .entryButtons{gap:10px}
  h1 button{letter-spacing:.03em}
  .gardenLinks{gap:8px}
- #shelf.raking .opts>span{margin-right:5px}
 }
 @media(max-width:365px){
  #under{gap:1px}
@@ -280,10 +275,5 @@ h1 button::after{content:"";width:6px;height:6px;border:solid currentColor;borde
  .entryButtons{gap:8px}
  #actions button{min-width:39px}
  h1 button{letter-spacing:0;gap:3px;font-size:16px}
- #shelf.raking .opts button{padding:0 2px;min-width:42px;font-size:14px}
-}
-@media(max-height:630px) and (orientation:landscape){
- #shelf.raking .row{flex-direction:row;gap:12px}
- #shelf.raking .opts button{min-width:34px;font-size:14px;padding-inline:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
