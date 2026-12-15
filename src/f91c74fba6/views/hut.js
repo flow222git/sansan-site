@@ -1,5 +1,6 @@
 // 山房：個人的東西都在這一頁。收著的、拾起的、留下的作品、去過的寺院、走過的卡。
 // 資料只在這台裝置上，可匯出、可全部刪除。沒有次數、進度或分數。
+import { narration } from '../reading/tales.js';
 import { notebook } from './notes.js';
 import { href } from '../router.js';
 import { h, nodeItem, view } from '../ui/dom.js';
@@ -24,9 +25,9 @@ export async function hut(ctx, route = {}) {
           null,
           h(
             'a',
-            { class: 'node-item', href: href(`card/${hero.primaryNode}`) },
+            { class: 'node-item', href: href('', { hero: hero.id }) },
             h('span', { class: 'node-item__head' }, h('span', { class: 'node-item__title' }, hero.title), h('span', { class: 'node-item__meta' }, '一境')),
-            h('span', { class: 'node-item__summary' }, hero.quote ?? hero.inquiry),
+            h('span', { class: 'node-item__summary' }, narration('hero', hero)?.[0] ?? hero.inquiry),
           ),
         );
       }

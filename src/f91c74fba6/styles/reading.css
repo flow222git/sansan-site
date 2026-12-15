@@ -176,13 +176,11 @@ body:has(.view--home[data-pure], .viewer[open]) { overflow: hidden; }
 .read-row { display: flex; flex-flow: row wrap; gap: .15rem 1rem; align-items: center; }
 .read-row .btn { min-height: 44px; font-size: .92rem; }
 .reading-invite .read-row { margin-top: .28rem; color: var(--text-link); }
-.read-card-row { column-gap: 1.5rem; }
-.read-card-row .reading-invite, .read-card-row .read-row { margin: 0; }
 .read-sheet .read-insert { justify-self: start; min-height: 44px; padding-inline: 0; font-size: .9rem; }
 .reading-invite .read-row button { display: inline-flex; gap: .48em; align-items: center; padding: .25rem 0; }
-.reading-invite .read-row button::before { content: ''; width: .97em; height: .97em; background: currentColor;
+.reading-invite .read-row button[aria-haspopup]::before { content: ''; width: .97em; height: .97em; background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M20 3H4A2 2 0 0 0 2 5v10a2 2 0 0 0 2 2h2v5l6-5h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z M6 8h12M6 12h8'/%3E%3C/svg%3E") center/contain no-repeat; }
-.reading-invite .read-row button:last-child::before {
+.reading-invite .read-row button[data-write]::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M3 17 17 3q1-1 2 0l2 2q1 1 0 2L7 21l-5 1ZM14 6l4 4M11 22h11'/%3E%3C/svg%3E"); }
 .work-piece .reading-invite { margin-bottom: .25rem; }
 .work-piece .work-piece__more { margin-top: 0; border-top: 1px solid var(--line-soft); }
@@ -236,4 +234,87 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   .read-sheet__body { gap: .5rem; }
   .read-row { column-gap: .8rem; }
   .read-sheet__bar { padding-block: .22rem; }
+}
+
+/* 阿仍說故事。讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
+.story-spread {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start; column-gap: clamp(2rem, 5vw, 4.6rem);
+}
+.story-art { position: sticky; top: 1.8rem; margin: 0; }
+.story-art .card-page__work-frame { border: 0; }
+.story-art .card-page__work-frame > img { width: 100%; height: auto; }
+.story-art figcaption { text-align: end; margin-top: .45rem; font-size: .76rem; letter-spacing: .11em; color: var(--text-soft); }
+.story-byline { white-space: nowrap; display: flex; align-items: center; gap: .7rem; font-size: .9rem; letter-spacing: .2em; color: var(--text-link); }
+.story-byline::before {
+  content: ''; width: 1em; height: 1em; border: solid currentColor; border-width: 1px 2px 4px 0;
+  border-radius: 50% 46% 53% 47%; transform: rotate(-23deg);
+}
+.story-page h1 { font-size: var(--step-3); letter-spacing: .16em; margin: .38rem 0 1rem; }
+.reading-invite .story-byline { margin-block: .55rem; }
+.reading-invite .story-telling { margin-bottom: .68rem; }
+.story-telling { line-height: 1.94; font-size: 1.05rem; letter-spacing: .04em; line-break: strict; text-wrap: pretty; }
+.story-telling p + p { margin-top: .78em; }
+.story-page .reading-invite { margin: 1rem 0 .44rem; }
+.story-page .read-row { gap: 1.7rem; }
+.story-page .read-row .btn { font-size: 1rem; }
+.story-original { border-top: 1px solid var(--line); }
+.story-original summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .8em; padding: .6rem 0;
+  font-size: .96rem; letter-spacing: .12em; color: var(--text-moss); list-style: none;
+}
+.story-original summary::-webkit-details-marker { display: none; }
+.story-original summary::after {
+  content: ''; border-right: 1px solid; border-bottom: 1px solid; width: .54em; height: .54em;
+  margin-right: .25rem; transform: rotate(45deg) translateY(-.14em);
+}
+.story-original[open] > summary::after { transform: rotate(225deg); }
+.story-original blockquote { margin: .65rem 0; white-space: pre-line; line-height: 2; font-size: 1.18rem; letter-spacing: .065em; }
+.story-original p + p { margin-top: .8rem; }
+.story-original a { display: inline-flex; min-height: 44px; align-items: center; font-size: .88rem; }
+.story-more {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.4rem;
+  border-top: 1px solid var(--line); padding-top: 1.3rem;
+}
+.story-more a { display: flex; align-items: center; gap: .8rem; min-height: 44px; text-decoration: none; letter-spacing: .08em; }
+.story-more a[rel=next] { flex-direction: row-reverse; }
+.story-more a:hover span { text-decoration: underline; }
+.story-more img { flex: none; width: 4.6rem; height: auto; }
+.read-sheet .read-prompts button { text-align: left; letter-spacing: .06em; }
+.read-sheet .read-prompts[data-suggested] button:first-child { flex-basis: 100%; font-size: .98rem; color: var(--text-moss); }
+.read-sheet .read-compose .btn--primary { min-width: 8.1em; justify-content: center; }
+.read-sheet .read-compose .btn:disabled { cursor: wait; }
+.read-sheet .read-compose .btn[aria-busy=true] { color: var(--washi); background: var(--text-moss); border-color: transparent; }
+.read-sheet .read-compose .btn[aria-busy=true]::before {
+  content: ''; width: .92em; height: .92em; border-radius: 50%; border: 2px solid currentColor;
+  border-top-color: transparent; animation: story-wait 1s linear infinite;
+}
+@keyframes story-wait { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .read-sheet .read-compose .btn[aria-busy=true]::before { animation: none; }
+}
+@media (max-width: 940px) {
+  .view--story { max-width: 35rem; margin-inline: auto; }
+  .story-spread { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .story-art { position: static; }
+  .story-art figcaption { margin-top: .28rem; font-size: .72rem; }
+  .story-page header { display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+  .story-page h1 { margin: 0; font-size: 1.58rem; }
+  .story-byline { font-size: .82rem; gap: .5em; letter-spacing: .14em; }
+  .reading-invite .story-byline { margin-block: .55rem; }
+.reading-invite .story-telling { margin-bottom: .68rem; }
+.story-telling { font-size: 1.02rem; line-height: 1.83; letter-spacing: .025em; }
+  .story-telling p + p { margin-top: .62em; }
+  .story-more {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1.1rem; padding-top: .85rem; gap: .5rem;
+  }
+  .story-more a:not([rel]) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .story-more a[rel=next] { text-align: end; }
+  .story-more span { min-width: 0; }
+  .story-more a { gap: .48rem; font-size: .92rem; }
+  .story-more img { width: 3.3rem; }
+}
+@media (max-width: 380px) {
+  .story-more img { display: none; }
 }

@@ -2,7 +2,7 @@
 import { href } from '../router.js';
 
 const KEY = 'readingNotes';
-const kinds = new Set(['work', 'hero', 'card', 'path', 'master', 'paths', 'koans']);
+const kinds = new Set(['story', 'work', 'hero', 'card', 'path', 'master', 'paths', 'koans']);
 const valid = (source) => kinds.has(source?.kind) && /^[a-z0-9-]+$/.test(source.id)
   && typeof source.title === 'string' && !!source.title.trim();
 
@@ -11,7 +11,7 @@ export function backToReading(source) {
   const { kind, id } = source;
   if (kind === 'work') return href('koans', { work: id });
   if (kind === 'hero') return href('', { hero: id });
-  if (kind === 'card' || kind === 'path') return href(kind + '/' + id);
+  if (kind === 'card' || kind === 'path' || kind === 'story') return href(kind + '/' + id);
   return href(kind);
 }
 

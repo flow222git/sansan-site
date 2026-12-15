@@ -3,7 +3,8 @@
 // 頁名、分組與說明文字是 Claude Code 暫定的（賽門：「你先用相同原則判斷看看」），依點點給每件的 type 與她的界線
 // （十牛圖是圖頌、維摩詰是佛典敘事、〈言與無言〉是當代策展，都不稱公案；傳承敘事不當實錄）。待點點覆核。
 // 標籤（主題、人物、出處）也是 Claude Code 的草稿，同樣待點點覆核；主題是一種讀法，不是定論。
-// 有卡的作品標題連到卡片；其餘站上還沒有卡，先只在這一頁。畫面不加編號。
+// 點標題可單獨讀這一幅，原有的卡在引文下方。
+import { workStory } from '../reading/tales.js';
 import { filters, sectionJump } from '../ui/filters.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
@@ -14,7 +15,7 @@ export const WORK_GROUPS = [
   { id: 'lineage', title: '祖師傳承的故事', note: '達摩、惠能、迦葉的這幾個故事很有名，但都是後世禪門講述自己來歷時的敘事，不能當作當時的實錄。' },
   { id: 'oxherding', title: '十牛圖', note: '宋代以來，用牧牛的十幅圖來說修行的一個傳統；不是某一次真實的問答。十幅照次第排，都是重新構圖。' },
   { id: 'sutra', title: '佛典裡的一段', note: '這段話出自《維摩詰所說經》，不是禪師的公案。大家輪流談自己的看法，輪到最後一位，他卻沒開口。' },
-  { id: 'still', title: '詩與靜景', note: '一句詩、一個景，不是故事。有的借唐宋詩或禪籍裡的一句，有的是參參自己的靜景；出處都還沒核對，文字是轉述。' },
+  { id: 'still', title: '詩與靜景', note: '有些故事從一首詩開始，有些從一場雪、一聲鐘開始。引文和出處收在畫下，參參創作的靜景則附上原來的介紹。' },
   { id: 'arts', title: '禪與生活的藝', note: '從喝茶、插花和煮飯看人怎麼過日子。這些素材有些來自生活技藝，不是禪籍。欣賞舊物的美，也不等於禪宗教義。傳說與出處仍在查核。' },
   { id: 'editorial', title: '參參的當代策展', note: '參參把禪和老莊放在一起讀，看看兩邊怎麼談說得出和說不出的事。這是今天的讀法，不是古代的故事。' },
 ];
@@ -49,7 +50,7 @@ const piece = (ctx, w) =>
     heading: h(
       'div',
       { class: 'work-piece__head' },
-      h('h3', { class: 'work-piece__title' }, w.node ? h('a', { href: href(`card/${w.node}`) }, w.name ?? '作品') : (w.name ?? '作品')),
+      h('h3', { class: 'work-piece__title' }, workStory(w.id) ? h('a', { href: href('story/' + workStory(w.id).id) }, w.name ?? '作品') : (w.name ?? '作品')),
       w.type && h('p', { class: 'work-piece__type small muted' }, w.type),
       TAG_FACETS.some((f) => tagsOf(w, f.id).length) && h('p', { class: 'work-piece__tags small muted' }, TAG_FACETS.flatMap((f) => tagsOf(w, f.id)).join('・')),
     ),
@@ -110,8 +111,10 @@ export async function koanWorks(ctx, route = { query: {} }) {
     );
   }
 
-  if (pick) apply();
   const target = groups.flatMap(g => g.items).find(({ w }) => w.id === route.query?.work);
+  // 由單篇或筆記回來時，別讓上次選的標籤遮住這一幅。
+  if (target && !hasTag(target.w, pick)) pick = memory.tag = null;
+  if (pick) apply();
   if (target && !target.el.hidden) {
     target.el.setAttribute('tabindex', '-1');
     target.el.setAttribute('data-return-focus', '');
@@ -122,7 +125,7 @@ export async function koanWorks(ctx, route = { query: {} }) {
     '畫與故事',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '畫與故事'),
-    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。點圖可以放大。先讀一段白話，想多知道一點，再展開故事。圖由參參創作，故事是轉述，都還是草稿。`),
+    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件。想先看哪一幅？點畫可以放大，點篇名就能一篇篇讀。阿仍先說故事，原文或介紹留在每篇下方。畫與故事由參參創作，都還是草稿。`),
     works.length > 0 && h('div', { class: 'work-tools' }, filter, jump),
     works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
   );

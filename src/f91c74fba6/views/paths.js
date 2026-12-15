@@ -48,12 +48,13 @@ export async function paths(ctx) {
     'paths',
     '念',
     h('h1', { class: 'page-title' }, '念'),
-    readingTools(ctx, 'paths', { id: 'paths', title: '念', plain: '挑一個今天在意的題目，從故事、畫和生活裡慢慢看。第一次來，可以從「一盞茶」開始。' }),
+    readingTools(ctx, 'paths', { id: 'paths', title: '念' }),
     // 畫與故事（決策 E98）：入口在最上面，主題標籤直接可以點，點了進去就是那個主題的幾幅
     h(
       'nav',
       { class: 'exhibits-koans', 'aria-label': '畫與故事' },
       h('p', { class: 'exhibits-koans__head' }, h('a', { href: href('koans') }, '畫與故事'), h('span', { class: 'small muted' }, `　${works.length ? `${countZh(works.length)}件` : ''}，各一幅畫、一段故事`)),
+      h('a', { class: 'btn btn--plain', href: href('story/tea') }, '先聽一篇〈吃茶去〉 →'),
       themes.length > 0 && h('div', { class: 'chips exhibits-koans__tags' }, themes.map((t) => h('a', { class: 'btn', href: href('koans', { tag: t.name }) }, t.name, h('small', null, String(t.n))))),
     ),
     h(
@@ -103,11 +104,12 @@ async function exhibitPage(ctx, p) {
     p.title,
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, p.title),
-    story && readingTools(ctx, 'path', p),
-    story && storyBlock(story, storyImage),
     !story && cover && h('figure', { class: 'exhibit__cover' }, enlarge(h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` }), cover.file, cover.alt)),
-    h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
-    !story && readingTools(ctx, 'path', p),
+    readingTools(ctx, 'path', p),
+    h('details', { class: 'story-original' },
+      h('summary', null, '看原來的介紹'),
+      h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
+      story && storyBlock(story, storyImage)),
     h(
       'ul',
       { class: 'exhibit__items', role: 'list' },
@@ -147,8 +149,9 @@ async function trailPage(ctx, p) {
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('p', { class: 'eyebrow' }, '禪徑 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true })),
     h('h1', { class: 'page-title' }, p.title),
-    p.question && h('p', { class: 'inquiry', style: 'margin-top:0' }, p.question),
     readingTools(ctx, 'path', p),
+    h('details', { class: 'story-original' }, h('summary', null, '看原來的介紹'),
+      h('p', null, p.summary), p.question && h('p', { class: 'inquiry' }, p.question)),
     h(
       'ol',
       { class: 'path-steps' },

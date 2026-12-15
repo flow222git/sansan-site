@@ -1,5 +1,5 @@
 // 一參一卡：同一份資料逐層展開，不是三篇文章。
-// 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
+// 先看圖聽故事，再自行展開原文與延伸。
 // 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
 import { readingTools } from './reading.js';
 import { guide } from '../reading/guide.js';
@@ -124,13 +124,15 @@ export async function card(ctx, route) {
     sitSource(node.id) && node.inquiry
       ? h('a', { class: 'btn btn--primary', href: href('master', { from: node.id }), onClick: () => markLeavingCard(node.id) }, '帶這一問，坐一會')
       : null;
-  if (sit && returnedFromSit(node.id)) sit.setAttribute('data-return-focus', '');
+  const returning = sit && returnedFromSit(node.id);
+  if (returning) sit.setAttribute('data-return-focus', '');
 
   const openTo = Math.max(0, DEPTHS.indexOf(route.query.depth));
   const layers = {
-    short: h(
-      'section',
-      { class: 'layer' },
+    short: (node.original || node.inquiry || !guide[node.id]) && h(
+      'details',
+      { class: 'layer layer--fold', open: openTo >= 1 || returning },
+      h('summary', null, node.original ? '讀原文' : '想一想'),
       node.original &&
         h(
           'blockquote',
@@ -213,15 +215,9 @@ export async function card(ctx, route) {
         node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus, { link: true }),
       ),
       h('h1', { class: 'page-title' }, node.title),
-      h('p', { class: 'lede' }, guide[node.id] ?? node.summary),
-      h(
-        'div',
-        { class: 'btn-row read-card-row' },
-        readingTools(ctx, 'card', node, { show: false }),
-        await favoriteButton(ctx, node.id),
-      ),
       work,
       work && art ? h('details', { class: 'card-page__other-art' }, h('summary', null, '其他版本'), art) : art,
+      readingTools(ctx, 'card', node, { extra: await favoriteButton(ctx, node.id) }),
       layers.short,
       layers.medium,
       layers.deep,

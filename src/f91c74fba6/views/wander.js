@@ -2,6 +2,7 @@
 // 一進來先遇見一批混合媒介的節點；想找特定的東西再展開「依主題探索」。所有知識皆可直接閱讀，不需解鎖。
 import { NODE_TYPES } from '../data/schema.js';
 import { href } from '../router.js';
+import { narration } from '../reading/tales.js';
 import { h, nodeItem, typeLabel, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
 import { visualForNode } from '../visual/for-node.js';
@@ -56,13 +57,7 @@ async function meeting(ctx, { entry, node, layout, asset, visual }) {
       );
   const body = {
     image: () => null,
-    quote: () =>
-      h(
-        'blockquote',
-        { class: 'meet__quote', lang: 'zh-Hant' },
-        node.original.text,
-        (node.attribution ?? node.sources[0]?.work) && h('footer', null, node.attribution ?? `《${node.sources[0].work}》`),
-      ),
+    quote: () => h('p', { class: 'meet__quote' }, narration('card', node)?.[0] ?? entry.summary),
     inquiry: () =>
       h('p', { class: 'meet__inquiry' }, h('small', null, '參參提問'), node.inquiry),
     plain: () => null,

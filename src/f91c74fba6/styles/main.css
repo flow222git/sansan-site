@@ -141,8 +141,8 @@ a.badge--link:hover { color: var(--text-link); }
 /* ── 首頁：一入一境 ───────────────────────── */
 .encounter {
   display: grid; gap: var(--space-3) var(--space-4);
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "figure words" "more words";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "figure words";
   align-items: start; margin-top: var(--space-2);
 }
 .encounter__figure { grid-area: figure; margin: 0; position: relative; }
@@ -162,19 +162,16 @@ a.badge--link:hover { color: var(--text-link); }
   font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--text-soft);
 }
 
-.encounter__words {
-  grid-area: words; writing-mode: vertical-rl; text-orientation: mixed;
-  max-height: min(31rem, 68vh); padding-top: var(--space-2);
-}
-.encounter__quote { margin: 0; font-size: var(--step-3); line-height: 1.75; letter-spacing: 0.2em; color: var(--ink); }
-.encounter__attr { margin-right: var(--space-3); color: var(--text-soft); font-size: var(--step--1); letter-spacing: 0.16em; }
+.encounter__words { grid-area: words; }
+.encounter__words h2 { font-size: var(--step-3); letter-spacing: .14em; }
+.encounter__quote { margin: .8rem 0; font-size: 1.16rem; line-height: 1.85; letter-spacing: .08em; }
+.encounter__attr { color: var(--text-soft); font-size: var(--step--1); letter-spacing: .08em; }
+.encounter__next { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; letter-spacing: .08em; }
 
 .encounter__inquiry {
   max-width: 26em; font-size: var(--step-1); color: var(--text-moss); padding-left: var(--space-2);
   border-left: 1px solid var(--moss);
 }
-/* 看它在說什麼：預設收著，展開是一小段導讀與一個去處。 */
-.encounter__more { grid-area: more; }
 .encounter__more-body { max-width: 34em; padding: var(--space-1) 0 var(--space-2); }
 .encounter__more-body > p { margin: 0 0 var(--space-1); line-height: 1.9; }
 .encounter__inquiry small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
@@ -345,11 +342,9 @@ a.badge--link:hover { color: var(--text-link); }
   html { font-size: 100%; }
   .site-header { padding-top: var(--space-2); }
   .wordmark__en { display: none; }
-  .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "words" "more"; gap: var(--space-3); }
+  .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "words"; gap: var(--space-2); }
   .encounter__image-wrap { aspect-ratio: 4 / 3; }
-  .encounter__words { writing-mode: horizontal-tb; max-height: none; padding-top: 0; }
-  .encounter__quote { font-size: 1.55rem; letter-spacing: 0.12em; }
-  .encounter__attr { margin: var(--space-1) 0 0; }
+  .encounter__words h2 { font-size: 1.5rem; }
   .original { padding-left: var(--space-3); font-size: 1.1rem; }
   .original::before { left: var(--space-2); }
 }

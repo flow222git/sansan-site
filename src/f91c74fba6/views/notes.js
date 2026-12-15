@@ -20,7 +20,7 @@ export function sheet(trigger, title, content, { leave = () => true, dispose } =
 export function editNote(ctx, trigger, source, draft = '', previous = null, onSave) {
   const input = h('textarea', { rows: 8, placeholder: '我原先以為……讀到這裡，我想到……', 'aria-label': '筆記內容' });
   input.value = draft;
-  const insert = !draft && !previous && source.plain && actionButton('帶入白話導讀', () => {
+  const insert = !draft && !previous && source.plain && actionButton(source.narrated ? '帶入故事' : '帶入白話導讀', () => {
     input.value = source.plain + '\n\n' + input.value;
     insert.remove();
     input.focus();

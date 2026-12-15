@@ -46,6 +46,10 @@ export async function gaze(ctx, route) {
     h('p', { class: 'eyebrow gaze__meta' }, '點圖放大　', work ? `${typeLabel(node.type)}・${ARTWORK_KINDS[node.artwork.kind]}` : `賞畫・${typeLabel(node.type)}`),
     h('h1', { class: 'gaze__title' }, node.title),
     readingTools(ctx, 'card', node),
+    node.original && h('details', { class: 'story-original' },
+      h('summary', null, '讀原文'),
+      h('blockquote', { lang: 'zh-Hant' }, node.original.text),
+      h('p', { class: 'small muted' }, node.attribution ?? [node.sources[0]?.work, node.sources[0]?.locator].filter(Boolean).join(' '))),
     h(
       'div',
       { class: 'btn-row gaze__actions' },
