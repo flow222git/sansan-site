@@ -1,6 +1,6 @@
 /* 閱讀與觸控。館方影像保持完整，不在圖上加字或紙紋。 */
 .site-header { align-items: center; }
-.site-footer a, .first-door a, .start__onward a, .exhibits-more a,
+.first-door a, .start__onward a, .exhibits-more a,
 .action__more a, .path-steps a, .exhibit__elsewhere a, .rest__away a,
 .view--action > p:first-child a, .view--breath > p:first-child a,
 .view--garden > p:first-child a, .exhibits-koans__head a, .work-piece__title a,

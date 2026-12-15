@@ -26,7 +26,7 @@ import { rest } from './views/rest.js';
 import { start } from './views/start.js';
 import { createArtEngine } from './art/engine.js';
 import { createArtworks } from './personal/artworks.js';
-import { watchPhrases, wrapPhrases } from './ui/phrases.js';
+import { watchPhrases } from './ui/phrases.js';
 import { buildVisuals } from './visual/for-node.js';
 import { koanWorks } from './views/koan-works.js';
 import { mountToTop } from './ui/to-top.js';
@@ -118,8 +118,8 @@ const ctx = {
 // 單篇版面只在打開故事連結時載入。
 const story = async (ctx, route) => (await import('./views/stories.js')).story(ctx, route);
 const VIEWS = { story, koans: koanWorks, home, wander, card, art: gaze, paths, path, master, hut, temples, garden, pick, myGarden, action, breath, breathe: breath, works: hut, start, rest };
-// 遇（隨意相遇、卡片、賞畫）收在「念」底下；擺庭與坐一會兒在「息」底下。山房不在導覽列。
-const NAV = { story: 'paths', koans: 'paths', wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
+// 山房、留下的作品和拾起此刻都收在「念」底下。
+const NAV = { story: 'paths', koans: 'paths', wander: 'paths', card: 'paths', art: 'paths', paths: 'paths', path: 'paths', hut: 'paths', works: 'paths', pick: 'paths', garden: 'paths', rest: 'rest', master: 'rest', myGarden: 'rest', action: 'rest', breath: 'rest', breathe: 'rest', temples: 'temples' };
 let firstRender = true;
 // 卡片與賞畫亮哪一格跟著來路走（src/views/origin.js）；其他頁照上面的表。
 async function navFor(route) {
@@ -152,7 +152,7 @@ async function render() {
   const nav = await navFor(route);
   if (token !== renderToken) return; // 期間已換頁
   if (main.querySelector('.view--home[data-pure]')) {
-    for (const el of document.querySelectorAll('.site-header, .site-footer, .to-top, .skip-link')) el.inert = false;
+    for (const el of document.querySelectorAll('.site-header, .to-top, .skip-link')) el.inert = false;
   }
   if (node.querySelector('[data-work-focus]')) node.dataset.land = 'work';
   // 從筆記跳往山房或用瀏覽器換頁時，也要結束當篇對談並中止等待中的請求。
@@ -187,7 +187,6 @@ async function render() {
 
 // 換行：文字依標點分段，之後加進來的內容也照樣處理。
 watchPhrases(document.querySelector('main'));
-wrapPhrases(document.querySelector('.site-footer'));
 window.addEventListener('hashchange', () => {
   entry = enter(location.hash, window.scrollY);
   render();

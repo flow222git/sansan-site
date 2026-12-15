@@ -39,8 +39,8 @@ main:focus { outline: none; }
 }
 .skip-link:focus { top: var(--space-2); color: var(--washi); }
 
-/* ── 頁首、頁尾 ───────────────────────────── */
-.site-header, main, .site-footer {
+/* ── 頁首 ───────────────────────────── */
+.site-header, main {
   width: min(100% - 2.4rem, var(--page));
   margin-inline: auto;
 }
@@ -53,7 +53,7 @@ main:focus { outline: none; }
 .wordmark__mark { display: block; height: 2.25rem; width: auto; }
 .wordmark__en { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.34em; color: var(--text-soft); }
 
-/* 導覽只有三個字（遇／參／訪）：每個字至少 44px 見方，好點。 */
+/* 導覽只有三個字（念／息／場）：每個字至少 44px 見方，好點。 */
 .site-nav { display: flex; gap: clamp(0.4rem, 2vw, 1.4rem); }
 .site-nav a {
   color: var(--text-soft); text-decoration: none; font-size: var(--step-1);
@@ -64,11 +64,6 @@ main:focus { outline: none; }
 .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--clay); }
 
 main { flex: 1; padding-block: var(--space-3) var(--space-5); }
-
-.site-footer {
-  padding-block: var(--space-3); border-top: 1px solid var(--line-soft);
-  color: var(--text-soft); font-family: var(--font-sans); font-size: var(--step--1); line-height: 1.7;
-}
 
 .loading { color: var(--text-soft); letter-spacing: 0.5em; padding-block: var(--space-5); }
 
@@ -206,10 +201,12 @@ a.badge--link:hover { color: var(--text-link); }
 
 /* ── 第一次來（導引頁） ───────────────────────────── */
 .view--start { max-width: 44rem; }
-.start__section { margin-top: var(--space-5); }
+.start__section { margin-top: var(--space-4); }
 .start__section > p { margin-top: var(--space-2); }
 .start__section .section-title .badge { margin-left: 0.6em; }
 .start__section .section-title:focus { outline: none; }
+.start__aren > p:first-of-type { text-wrap: balance; }
+.start__aren .btn { margin-top: var(--space-2); }
 .start__cards { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); }
 .start__card { display: grid; gap: 0.5rem var(--space-3); color: inherit; text-decoration: none; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); }
 .start__card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line-soft); background: #fff; }
@@ -591,7 +588,7 @@ a.badge--link:hover { color: var(--text-link); }
 .view--master[data-still] .zen__head, .view--master[data-still] .zen__body, .view--master[data-still] .zen__scene-bar > :not(.zen__back) { display: none; }
 .view--master[data-still] .zen__back { display: inline-flex; margin-left: auto; }
 .view--master[data-still] .zen__scene { max-width: 56rem; margin-inline: auto; }
-body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-still]) .site-footer { display: none; }
+body:has(.view--master[data-still]) .site-header { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .zen__picture { animation: none; }
 }
@@ -655,7 +652,7 @@ body:has(.view--master[data-still]) .site-header, body:has(.view--master[data-st
 }
 body:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
 html:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
-body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-header, .site-footer, .to-top) { display: none; }
+body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-header, .to-top) { display: none; }
 .view--master[data-trial][data-talking]:not([data-still]) > :is(.zen__head, .zen__closing-slot) { display: none; }
 .view--master[data-trial][data-talking]:not([data-still]) .zen__trial-intro { display: none; }
 .view--master[data-trial][data-talking]:not([data-still]) .zen__exit { display: inline-flex; }
@@ -904,10 +901,10 @@ body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-he
 /* ── 換行：寧可在標點提早換行，也不要把一句話從中間折斷 ─────────────────────────
    文字依標點切成一段一段（span.ph，見 src/ui/phrases.js）：放得下就整段留在同一行；
    放不下時在段內平均分行，不會只掉一兩個字。標題與短句各行長度相近。 */
-main, .site-footer { line-break: strict; }
+main { line-break: strict; }
 .ph { display: inline-block; max-width: 100%; text-wrap: balance; }
 main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line, .lede { text-wrap: balance; }
-main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
+main :is(p, li, dd, figcaption) { text-wrap: pretty; }
 
 /* ── 參／息／訪（決策 E60） ───────────────────────── */
 .rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
@@ -995,7 +992,7 @@ main :is(p, li, dd, figcaption), .site-footer p { text-wrap: pretty; }
 /* 觀庭時砂鋪到庭的外面，紙也要跟著鋪滿整個畫面（決策 E88）：庭那一塊的紙收起來，改蓋在整頁上。 */
 .view--own.is-watching .own__stage.paper::after { display: none; }
 .view--own.is-watching::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper-texture) 0 0 / 320px 320px; mix-blend-mode: multiply; pointer-events: none; }
-body:has(.view--own.is-watching) .site-header, body:has(.view--own.is-watching) .site-footer { display: none; }
+body:has(.view--own.is-watching) .site-header { display: none; }
 
 /* ---- 景裡的小動靜（決策 E75）：每一景多一樣很小的東西，動一陣（約三分鐘）就靜下來。
    只動位置與淡入淡出；次數有限；「減少動態」時整組不出現（平常的樣子就是看不見）。 */
@@ -1133,6 +1130,10 @@ body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .t
 .work-piece__type { margin: 0.3em 0 0; letter-spacing: 0.08em; }
 .work-piece__title { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.18em; font-weight: 500; }
 .work-piece__title a { color: inherit; }
+.paths-heading, .paths-hut { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.paths-heading { justify-content: space-between; }
+.paths-hut { min-height: 2.75rem; text-decoration: none; letter-spacing: .1em; }
+.paths-hut > span:last-child { text-decoration: underline; text-underline-offset: .3em; }
 .exhibits-koans { margin: var(--space-3) 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); letter-spacing: 0.12em; }
 .exhibits-koans__head { margin: 0 0 0.6rem; }
 .exhibits-koans__tags .btn { min-height: 2.4rem; font-size: 0.85rem; text-decoration: none; }
@@ -1193,7 +1194,7 @@ body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .t
 .artwork-life__take small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
 
 /* 擺一座庭有自己的頁首與「回到息」。離開本頁就恢復站上的導覽。 */
-body:has(.sand-garden) :is(.site-header, .site-footer, .to-top) { display: none; }
+body:has(.sand-garden) :is(.site-header, .to-top) { display: none; }
 body:has(.sand-garden) { margin: 0; padding: 0; overflow: hidden; }
 #main:has(.sand-garden), .view--sand-garden { margin: 0; padding: 0; width: 100%; max-width: none; animation: none; }
 .sand-garden { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #f7f6f0; }

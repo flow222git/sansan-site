@@ -80,9 +80,10 @@ export async function hut(ctx, route = {}) {
   // 從作品的連結（#/works）進來時，焦點落在「留下的作品」。
   const atWorks = route.name === 'works';
 
-  return view(
+  const page = view(
     'hut',
     '山房',
+    h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '山房'),
     h('p', { class: 'lede' }, '你收起來的、留下的、走過的，都在這裡。沒有進度，也沒有分數。'),
     !ctx.store.persistent && h('p', { class: 'notice', style: 'margin-top:1.4rem' }, '這個瀏覽器目前不允許儲存，收藏與紀錄在關閉頁面後不會留下。'),
@@ -128,4 +129,6 @@ export async function hut(ctx, route = {}) {
       h('button', { class: 'btn', type: 'button', onClick: clearData }, '全部刪除'),
     ),
   );
+  if (atWorks || route.query?.at === 'notes') page.dataset.land = '1';
+  return page;
 }

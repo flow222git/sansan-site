@@ -47,7 +47,14 @@ export async function paths(ctx) {
   return view(
     'paths',
     '念',
-    h('h1', { class: 'page-title' }, '念'),
+    h(
+      'div',
+      { class: 'paths-heading' },
+      h('h1', { class: 'page-title' }, '念'),
+      h('a', { class: 'paths-hut', href: href('hut') },
+        h('span', { class: 'small muted' }, '筆記・收藏・足跡'),
+        h('span', null, '山房', h('span', { 'aria-hidden': 'true' }, ' →'))),
+    ),
     readingTools(ctx, 'paths', { id: 'paths', title: '念' }),
     // 畫與故事（決策 E98）：入口在最上面，主題標籤直接可以點，點了進去就是那個主題的幾幅
     h(
