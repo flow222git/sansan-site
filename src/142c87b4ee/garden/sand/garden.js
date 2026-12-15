@@ -1312,6 +1312,43 @@ function record(b=snapshot()){
 function resetFocus(){
  pending='';selected=null;ins.hidden=true;tea.hidden=true;canvas.style.cursor=inside?'grab':'crosshair'
 }
+// Pure sand is temporary. Its history and taps must never replace the working draft.
+let practice=null;
+function beginRaking(size){
+ if(!practice)practice={garden:snapshot(),hist,redo,inside,panX,panY};
+ hist=[];redo=[];inside=false;view=panX=panY=0;
+ applyState(initial({},size));
+ canvas.focus({preventScroll:true})
+}
+function finishRaking(){
+ const saved=practice;
+ if(!saved)return;
+ practice=null;
+ ({hist,redo,inside,panX,panY}=saved);
+ view=inside?1:0;
+ applyState(saved.garden);
+ canvas.focus({preventScroll:true})
+}
+function changeSize(id){
+ if(!sizeOf(id)||G.size===id)return;
+ const previous=brush;
+ record();
+ applyState({...G,size:id});
+ if(practice){brush=previous;menu()}
+}
+function gardenLinks(){
+ const row=el('div',null,'gardenLinks');
+ const change=btn('換尺度',()=>chooseGarden({action:'size'}));
+ if(bed.size)change.title=bed.size.name+' · '+dimensions(bed.size)+' · 換尺度';
+ row.append(btn('認識枯山水',()=>orientation()),change);
+ if(!practice)row.append(btn('只耙砂',()=>chooseGarden({action:'rake'})));
+ else row.append(el('span',bed.size.name));
+ hint.prepend(row)
+}
+function rakeShelf(row){
+ row.append(optionRow('手耙',Object.keys(brushes),Object.values(brushes),brush,k=>{brush=k;menu()}),
+   optionRow('間距',[.72,1,1.46],['密','中','疏'],G.space,k=>{if(G.space!==k){record();G.space=k;menu()}}))
+}
 function applyState(h){
  fade=null;
  G=clone(h);if(!inside)G.mode='garden';uid=Math.max(uid,...G.items.map(x=>x.i));tool='';brush='five';resetFocus();shoal=[];scratches=[];if(!resize())rebuild();menu();setWind()
@@ -1351,6 +1388,9 @@ function updateActions(){
  actions.append(el('i'),btn(paused?'播放動態':'暫停動態',()=>{paused=!paused;last=performance.now();updateActions();toast(paused?'風景已停駐':'風又來了')},paused?'play':'pause',false))
 }
 function instructions(){
+ if(practice){
+  message('在砂面上劃一筆，或選「撫平」擦去手跡。');gardenLinks();return
+ }
  if(pending)message('在庭裡點一下，放下「'+defs[pending][0]+'」。');
  else if(selected)message(defs[getObj().type][0]+' · 拖曳移位，重疊時輕點切換。');
  else if(tool==='sand')message(brush==='erase'?'在砂上劃過，撫平局部砂紋。':brush==='circle'?'從圓心拖出一圈砂紋。':'選底紋或手耙，在砂上慢慢畫。');
@@ -1359,7 +1399,8 @@ function instructions(){
  else if(tool==='time')message('試著換個時辰，或讓庭裡落一場雨。');
  else if(tool)message('拖入庭中，或選好再點一下。');
  else if(bed?.size)message(bed.size.name+' · '+(G.items.length?'拖動景物，或在砂上畫一筆。':'選一件景物，或在砂上畫一筆。'));
- else message(G.items.length?'拖動景物，或在砂上畫一筆。':'從下方選景物，或到「留存」換一座庭。')
+ else message(G.items.length?'拖動景物，或在砂上畫一筆。':'選一件景物，或在砂上畫一筆。');
+ if(!inside&&!tool&&!pending&&!selected)gardenLinks()
 }
 function back(){tool='';brush='five';resetFocus();menu()}
 function group(key){resetFocus();tool=key;menu()}
@@ -1375,7 +1416,15 @@ function optionRow(name,keys,labels,on,fn){
 function menu(){
  updateActions();instructions();shelf.replaceChildren();shelf.className=tool||'main';shelf.setAttribute('aria-label',inside?'觀庭工具':'造庭工具');
  shelf.classList.toggle('many',catalogs[tool]?.length>5);
- let e=$('enter');if(inside)e.replaceChildren(glyph('back'),'造庭');else e.replaceChildren('入庭',glyph('arrow'));
+ let e=$('enter');
+ if(practice){
+  e.replaceChildren(glyph('back'),'回原庭');
+  e.setAttribute('aria-label','回原庭');
+  shelf.className='raking';
+  const row=el('div',null,'row');shelf.append(row);rakeShelf(row);
+  return
+ }
+ if(inside)e.replaceChildren(glyph('back'),'造庭');else e.replaceChildren('入庭',glyph('arrow'));
  e.setAttribute('aria-label',inside?'回到造庭':'入庭');
  let row=el('div',null,'row');
  if(tool){let b=btn('返回',back,'back');b.className='back';shelf.append(b)}
@@ -1554,7 +1603,7 @@ function finish(e){
   else if(d.previous===d.o.i)selected=hit(d.x,d.y,d.previous)?.i??d.o.i;
   showInspector();return
  }
- if(d.path&&(d.moved||!d.previous&&tool==='sand'&&brush==='circle')){
+ if(d.path&&(d.moved||!d.previous&&(practice||tool==='sand')&&brush==='circle')){
   record(d.before);G.strokes.push(d.path);if(G.strokes.length>120){G.strokes.shift();toast("這座庭保留最近的一百二十筆。")}rebuild()
  }
  if(!d.previous||d.moved){
@@ -1607,7 +1656,7 @@ function sitKey(e){
   if(document.body.classList.contains('quiet'))quiet();
   else if(!tea.hidden)tea.hidden=true;
   else if(selected||pending){resetFocus();pickStyle()}
-  else if(tool)back();else if(inside)toggleView();return
+  else if(practice)finishRaking();else if(tool)back();else if(inside)toggleView();return
  }
  if((e.ctrlKey||e.metaKey)&&['z','y'].includes(k)){e.preventDefault();undo(k==='y'||e.shiftKey);return}
  if(e.target!==canvas)return;
@@ -1630,6 +1679,7 @@ function sitKey(e){
 let host;
 let draftWarning = false;
 function saveSoon() {
+  if(practice)return;
   // record() runs immediately before an edit. Save its result, never its undo snapshot.
   queueMicrotask(async () => {
     try {
@@ -1693,11 +1743,28 @@ function focusHeading(){
  title.focus({preventScroll:true});
  book.scrollTop=0;
 }
+function entryButtons(active,page,first,selection=()=>sizeOf(G.size)){
+ const head=book.firstChild,nav=el('div',null,'entryButtons');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','閱讀或體驗');
+ for(const [key,label] of [['read','認識枯山水'],['create','擺一座庭'],['rake','只耙砂']]){
+  const b=btn(label,()=>{
+   if(active===key)return;
+   if(key==='read')orientation(page,first);
+   else chooseGarden({action:key,first,page,size:selection()})
+  });
+  if(active===key)b.setAttribute('aria-current','page');
+  nav.append(b)
+ }
+ head.firstChild.className='entryTitle';
+ head.firstChild.after(nav)
+}
+
 function orientation(page=0,first=false){
  const [title,index,...paragraphs]=chapters[page], scene=presets[index];
  modal('認識枯山水','reading');
+ entryButtons('read',page,first);
  const head=book.firstChild;
- if(first)head.lastChild.replaceWith(btn('略過',()=>chooseGarden(page)));
+ if(first)head.lastChild.replaceWith(btn('略過',()=>chooseGarden({page,first})));
  const spread=el('div',null,'spread'), figure=el('figure'), img=el('img');
  img.src=scene.image;
  img.alt=['松與石燈籠隔著白砂相望','楓樹的影子落在砂面上','雨中石組四周的環紋','野點傘與石塔之間的飛石'][index];
@@ -1713,26 +1780,24 @@ function orientation(page=0,first=false){
  const last=page===chapters.length-1;
  const next=btn(last?'擺一座庭':'下一頁',()=>{
   if(!last)orientation(page+1,first);
-  else if(first)chooseGarden(page);
-  else book.close();
+  else chooseGarden({first,page});
  });
  next.append(glyph('arrow'));controls.append(next);
  book.append(spread,controls);
  focusHeading();
 }
 
-// Keep selections local until the user starts the new garden. Existing albums and drafts
-// are untouched on Back, Escape, or a visit to the reader.
-function chooseGarden(fromPage=null){
- const first=fromPage!==null;
- modal('選擇庭院','choosing');
- let size=sizeOf(G.size)??sizeOf('tea'), scene=first?presets[0]:null;
+// Selection is provisional. Changing the footprint keeps all normalized coordinates.
+function chooseGarden({action='create',first=false,page=0,fromArchive=false,size=sizeOf(G.size)??sizeOf('tea')}={}){
+ const changing=action==='size', rake=action==='rake';
+ modal(changing?'換尺度':rake?'純砂・只耙砂':'選擇庭院','choosing');
+ if(!changing)entryButtons(action,page,first,()=>size);
+ let scene=first?presets[0]:null;
  const list=el('div',null,'sizes'), scenes=el('div',null,'presets');
  function select(group,button){
   for(const b of group.children)b.setAttribute('aria-pressed',b===button)
  }
  list.setAttribute('role','group');list.setAttribute('aria-label','庭院尺度');
- scenes.setAttribute('role','group');scenes.setAttribute('aria-label','起始庭景');
  for(const s of sizes){
   const b=el('button');
   b.append(el('span',s.name),el('span',dimensions(s),'dimension'),
@@ -1741,24 +1806,41 @@ function chooseGarden(fromPage=null){
   b.onclick=()=>{size=s;select(list,b)};
   list.append(b)
  }
- for(const p of [null,...presets]){
-  const b=btn(p?.title??'白砂',()=>{scene=p;select(scenes,b)});
-  if(p){const img=el('img');img.alt='';img.src=p.image;b.prepend(img)}
-  else b.prepend(el('span',null,'emptySand'));
-  b.setAttribute('aria-pressed',scene===p);
-  scenes.append(b)
+ if(!changing)book.append(el('h3',rake?'純砂・只耙砂':'選擇庭院'));
+ if(changing)book.append(el('p','保留原有景物與手跡，只換庭院大小。可在造庭時按「復原」換回。'));
+ if(rake)book.append(el('p','一片白砂，選一把耙，隨手畫。原庭會保留，喜歡這次的砂紋可以另藏一庭。'));
+ book.append(list,el('p','尺寸為短邊 × 長邊。五種尺度由參參設計，並非日本庭園的傳統分類。','sub'));
+ if(!changing&&!rake){
+  scenes.setAttribute('role','group');scenes.setAttribute('aria-label','起始庭景');
+  for(const p of [null,...presets]){
+   const b=btn(p?.title??'白砂',()=>{scene=p;select(scenes,b)});
+   if(p){const img=el('img');img.alt='';img.src=p.image;b.prepend(img)}
+   else b.prepend(el('span',null,'emptySand'));
+   b.setAttribute('aria-pressed',scene===p);
+   scenes.append(b)
+  }
+  book.append(el('h3','從哪裡開始'),scenes);
+  if(!first){
+   book.append(btn('保留配置，只換尺度',()=>chooseGarden({action:'size',size})));
+   book.append(el('p','開始造庭會替換草稿。想保留原庭，可先到「留存」藏一庭。','sub'))
+  }
  }
  const controls=el('div',null,'turn');
- controls.append(btn('返回',()=>first?orientation(fromPage,true):archive(),'back'),btn('開始造庭',()=>{
+ controls.append(btn('返回',()=>{
+  if(first)orientation(page,true);
+  else if(fromArchive)archive();
+  else book.close()
+ },'back'),btn(changing?'套用尺度':rake?'開始耙砂':'開始造庭',()=>{
+  book.close();
+  if(changing){changeSize(size.id);return}
+  if(rake){beginRaking(size.id);return}
+  if(practice)finishRaking();
   if(!first)record();
-  book.close();inside=false;view=panX=panY=0;
+  inside=false;view=panX=panY=0;
   applyState(initial(scene??{},size.id));
   if(first)saveSoon();
   canvas.focus({preventScroll:true})
  }));
- book.append(list,el('p','尺寸為短邊 × 長邊。五種尺度由參參設計，並非日本庭園的傳統分類。','sub'),
-  el('h3','從哪裡開始'),scenes);
- if(!first)book.append(el('p','開始造庭會替換草稿。想保留眼前這一庭，可先返回「藏一庭」。','sub'));
  book.append(controls);focusHeading()
 }
 function modal(title,style=''){
@@ -1791,6 +1873,10 @@ function archive(){
   const next=books.slice();next.unshift({title:name.value.trim()||base,pic:mini.canvas.toDataURL('image/jpeg',.8),garden:snapshot(),inside,panX,panY});
   if(await writeBooks(next)){archive();if(memoryOK)book.querySelector('h2').textContent='已留存'}
  },'save'));book.append(row,btn('下載此刻的畫面 PNG',download,'down'));
+ if(practice){
+  book.append(el('p','只耙砂不會改寫原庭。按「藏一庭」後，回原庭即可在庭帖找到這幅砂紋。','sub'));
+  return
+ }
  book.append(el('p',memoryOK?'草稿自動保存在這台裝置。按「藏一庭」另存一份。可在山房匯出或清除資料。':'瀏覽器無法儲存，目前只留到關閉分頁。可另存畫面。','sub'));
  let starts=el('div',null,'presets');
  presets.forEach(preset=>{
@@ -1798,7 +1884,7 @@ function archive(){
  });
  const current=sizeOf(G.size);
  const more=el('div',null,'newGarden');
- more.append(btn('另起一庭',()=>chooseGarden(),'arrow'),el('span',current?current.name+'　'+dimensions(current):'選擇庭院尺度','sub'));
+ more.append(btn('另起一庭',()=>chooseGarden({fromArchive:true}),'arrow'),el('span',current?current.name+'　'+dimensions(current):'選擇庭院尺度','sub'));
  book.append(more,el('h3',current?'更換庭景・保留尺度':'換一座庭'),starts);
  if(host.hasClassic)book.append(btn('查看原版庭園與舊存檔',host.classic,'back'));
  if(books.length)book.append(el('h3','庭帖'));
@@ -1814,7 +1900,7 @@ function archive(){
 }
 book.onclick=e=>{if(e.target===book&&!(e.clientX>=book.getBoundingClientRect().left&&e.clientX<=book.getBoundingClientRect().right&&e.clientY>=book.getBoundingClientRect().top&&e.clientY<=book.getBoundingClientRect().bottom))book.close()};
 $('help').onclick=explain;$('keep').onclick=()=>{if(!entering)archive()};$('sound').onclick=toggleSound;
-$('enter').onclick=toggleView;$('full').onclick=()=>{if(!entering)quiet()};
+$('enter').onclick=()=>practice?finishRaking():toggleView();$('full').onclick=()=>{if(!entering)quiet()};
 document.addEventListener('keydown',sitKey);
 // A different tool shelf changes the stage without a window resize. Finish a
 // gesture in its original coordinate system before recalculating the camera.
@@ -1837,6 +1923,9 @@ window.startGarden = function startGarden(options) {
     G = clone(host.draft);
     uid = Math.max(uid,...G.items.map(o=>o.i));
   }
+  const create=btn('擺一座庭',()=>chooseGarden());
+  create.setAttribute('aria-haspopup','dialog');
+  document.querySelector('h1').replaceChildren(create);
   initIcons();
   resize();
   menu();

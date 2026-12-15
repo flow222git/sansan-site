@@ -233,4 +233,57 @@ dialog .heading{position:sticky;top:0;background:var(--bg);z-index:1}
  .turn{margin-top:10px;padding:6px 0}
  .reading .heading,.choosing .heading{margin:0 0 6px;padding:0}
 }
+
+/* Keep the original canvas height. Use the existing title and hint strip. */
+h1 button{gap:8px;min-height:44px;letter-spacing:inherit}
+h1 button::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.gardenLinks,.entryButtons{display:flex;align-items:center;gap:18px}
+.gardenLinks{color:var(--ink);margin-right:10px}
+.gardenLinks button,.entryButtons button{min-height:44px;letter-spacing:.06em}
+.gardenLinks button{text-decoration:underline;text-decoration-color:#b5b3a6;text-underline-offset:5px}
+.gardenLinks span{white-space:nowrap;color:var(--soft)}
+.entryTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.entryButtons button{font-size:16px;border-bottom:2px solid transparent}
+.entryButtons button[aria-current]{color:var(--rust);border-color:var(--rust)}
+.entryButtons{gap:clamp(12px,2.4vw,30px)}
+.choosing .heading+h3{margin:14px 0 8px;color:var(--ink)}
+.choosing .presets+button{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:1000px){
+ #hint:has(.gardenLinks)>:not(.gardenLinks){display:none}
+ .gardenLinks{margin:0;gap:14px}
+}
+@media(max-width:680px){
+ .gardenLinks{gap:clamp(7px,2.5vw,14px)}
+ .gardenLinks button{letter-spacing:0}
+ .entryButtons button{font-size:15px}
+ .entryButtons{gap:12px}
+ .reading .heading,.choosing .heading{gap:4px}
+ #shelf.raking .row{flex-direction:column;gap:8px}
+ #shelf.raking .opts{align-self:center}
+ #shelf.raking .opts button{padding-inline:4px;min-width:45px}
+ h1 button{gap:5px}
+}
+@media(max-width:400px){
+ #enter[aria-label="回原庭"] b{display:none}
+ header i{margin-inline:4px}
+}
+@media(max-width:390px){
+ .entryButtons button{font-size:14px;letter-spacing:0}
+ .entryButtons{gap:10px}
+ h1 button{letter-spacing:.03em}
+ .gardenLinks{gap:8px}
+ #shelf.raking .opts>span{margin-right:5px}
+}
+@media(max-width:365px){
+ #under{gap:1px}
+ .gardenLinks{gap:5px;font-size:12px}
+ .entryButtons{gap:8px}
+ #actions button{min-width:39px}
+ h1 button{letter-spacing:0;gap:3px;font-size:16px}
+ #shelf.raking .opts button{padding:0 2px;min-width:42px;font-size:14px}
+}
+@media(max-height:630px) and (orientation:landscape){
+ #shelf.raking .row{flex-direction:row;gap:12px}
+ #shelf.raking .opts button{min-width:34px;font-size:14px;padding-inline:4px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
