@@ -1,5 +1,6 @@
 // 山房：個人的東西都在這一頁。收著的、拾起的、留下的作品、去過的寺院、走過的卡。
 // 資料只在這台裝置上，可匯出、可全部刪除。沒有次數、進度或分數。
+import { notebook } from './notes.js';
 import { href } from '../router.js';
 import { h, nodeItem, view } from '../ui/dom.js';
 import { worksSection } from './works.js';
@@ -69,7 +70,7 @@ export async function hut(ctx, route = {}) {
     URL.revokeObjectURL(url);
   }
   async function clearData() {
-    if (!window.confirm('要刪除這台裝置上所有的收藏、紀錄、拾起的片刻（含照片）、留下的作品、去過的寺院與自己擺的庭嗎？這個動作無法復原。')) return;
+    if (!window.confirm('要刪除這台裝置上所有的筆記、收藏、紀錄、拾起的片刻（含照片）、留下的作品、去過的寺院與自己擺的庭嗎？這個動作無法復原。')) return;
     await ctx.store.clearAll();
     await ctx.moments.clearAll();
     ctx.rerender();
@@ -84,6 +85,8 @@ export async function hut(ctx, route = {}) {
     h('h1', { class: 'page-title' }, '山房'),
     h('p', { class: 'lede' }, '你收起來的、留下的、走過的，都在這裡。沒有進度，也沒有分數。'),
     !ctx.store.persistent && h('p', { class: 'notice', style: 'margin-top:1.4rem' }, '這個瀏覽器目前不允許儲存，收藏與紀錄在關閉頁面後不會留下。'),
+
+    await notebook(ctx, route.query?.at === 'notes'),
 
     h('h2', { class: 'section-title' }, '收著的'),
     favoriteItems.length
@@ -115,7 +118,7 @@ export async function hut(ctx, route = {}) {
     h(
       'p',
       { class: 'small muted prose' },
-      '收藏、紀錄、拾起的片刻（含照片）、留下的作品與去過的寺院只存在這台裝置的瀏覽器裡，沒有上傳到任何地方。你可以帶走一份，或全部刪除。',
+      '筆記、收藏、紀錄、拾起的片刻（含照片）、留下的作品與去過的寺院保存在這個瀏覽器裡。同一個瀏覽器的其他使用者也可能看見。你可以帶走一份，或全部刪除。',
     ),
     h(
       'div',

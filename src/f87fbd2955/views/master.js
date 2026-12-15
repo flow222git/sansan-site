@@ -20,6 +20,8 @@
 // - Gen Zen 對談試玩版（決策 E105，旗標關閉）：只有開過本機開關的瀏覽器，對談區換成 src/views/genzen-trial.js。
 //   對使用者叫「阿仍」。按了「我知道了」進對談版面（data-talking，第一百一十三輪）：佔滿可見範圍的固定版面，
 //   跟著 visualViewport 走（手機鍵盤出來時景仍在最上面、輸入列貼在鍵盤上方）。
+import { editNote } from './notes.js';
+import { noteDraft } from '../reading/session.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { fromMark, svg } from '../ui/svg.js';
@@ -50,7 +52,13 @@ export async function master(ctx, route = { query: {} }) {
   const talkOpen = !demo || remote;
   // Gen Zen 對談試玩版（決策 E105）：只有開過本機開關的瀏覽器，ctx.genzenTrial 才有東西。
   // 開著時對談區換成試玩版（每次進來新開一席，只在記憶體）；沒開時這一頁和原本一模一樣。
-  const trialView = ctx.genzenTrial?.engine ? trialTalk(createTrialSession(ctx.genzenTrial.engine), { onTalk: () => startTalking() }) : null;
+  const trialView = ctx.genzenTrial?.engine ? trialTalk(createTrialSession(ctx.genzenTrial.engine), {
+    onTalk: () => startTalking(),
+    onNotes: ctx.notes && ((button, turns) => {
+      const source = { id: 'master', kind: 'master', title: '坐一會兒' };
+      editNote(ctx, button, source, noteDraft(source, turns));
+    }),
+  }) : null;
   const trial = trialView?.el ?? null;
   // 對談版面：按了「我知道了」之後。頁面本身不捲，紀錄區自己捲；離開這一頁就停。
   function startTalking() {

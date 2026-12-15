@@ -1,6 +1,8 @@
 // 一參一卡：同一份資料逐層展開，不是三篇文章。
 // 一打開只有最短的那一層（原文與一個問題）；「白話與脈絡」「原典與延伸」收著，想看再展開。
 // 不顯示「30 秒／3 分鐘／15 分鐘」的切換鈕（使用者 2026-12-06 指示，決策 E51）。
+import { readingTools } from './reading.js';
+import { guide } from '../reading/guide.js';
 import { config } from '../config.js';
 import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, NODE_TYPES, VERIFICATION_SCOPES } from '../data/schema.js';
 import { href } from '../router.js';
@@ -136,15 +138,18 @@ export async function card(ctx, route) {
           node.original.text,
           h('footer', null, node.attribution ?? (node.sources[0] ? `《${node.sources[0].work}》${node.sources[0].locator ?? ''}` : '')),
         ),
-      node.reading.short !== node.summary && h('p', { class: 'reading-short prose' }, node.reading.short),
-      node.inquiry && h('p', { class: 'inquiry' }, h('small', null, sit ? '參參提問' : '參'), node.inquiry),
+      !guide[node.id] && node.reading.short !== node.summary && h('p', { class: 'reading-short prose' }, node.reading.short),
+      node.inquiry && h('p', { class: 'inquiry' }, h('small', null, sit ? '參參提問' : '想一想'), node.inquiry),
       sit && h('p', { class: 'sit-onward' }, sit),
     ),
     medium: node.type === 'artwork' && !node.reading.medium ? null : h(
       'details',
       { class: 'layer layer--fold', open: openTo >= 1 },
       h('summary', null, node.artwork?.life ? '怎麼看・與生活' : '白話與脈絡'),
-      h('div', { class: 'prose' }, node.reading.medium ? paragraphs(node.reading.medium) : h('p', null, '這一層還沒有內容。')),
+      h('div', { class: 'prose' },
+        guide[node.id] && h('p', null, node.summary),
+        guide[node.id] && node.reading.short !== node.summary && node.reading.short && h('p', null, node.reading.short),
+        node.reading.medium && paragraphs(node.reading.medium)),
       lifeBlock(node.artwork?.life),
       node.readingNote && h('p', { class: 'small muted', style: 'margin-top:0.8rem' }, `※ ${node.readingNote}`),
     ),
@@ -152,6 +157,7 @@ export async function card(ctx, route) {
       'details',
       { class: 'layer layer--fold', open: openTo >= 2 },
       h('summary', null, node.type === 'artwork' ? '來源' : '原典與延伸'),
+      node.type === 'artwork' && !node.reading.medium && h('p', { class: 'prose' }, node.summary),
       node.outline &&
         h(
           'div',
@@ -162,7 +168,7 @@ export async function card(ctx, route) {
         ),
       node.reading.deep
         ? h('div', { class: 'prose' }, paragraphs(node.reading.deep))
-        : !node.outline && node.type !== 'artwork' && h('p', { class: 'prose' }, '這一層還沒有內容。'),
+        : null,
       node.interpretations.length > 0 && [
         h('h2', { style: 'margin-top:1.4rem' }, '不同的讀法'),
         h(
@@ -207,10 +213,11 @@ export async function card(ctx, route) {
         node.reviewStatus !== 'verified' && statusBadge(node.reviewStatus, { link: true }),
       ),
       h('h1', { class: 'page-title' }, node.title),
-      h('p', { class: 'lede' }, node.summary),
+      h('p', { class: 'lede' }, guide[node.id] ?? node.summary),
       h(
         'div',
-        { class: 'btn-row' },
+        { class: 'btn-row read-card-row' },
+        readingTools(ctx, 'card', node, { show: false }),
         await favoriteButton(ctx, node.id),
       ),
       work,

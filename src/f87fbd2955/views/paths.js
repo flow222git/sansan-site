@@ -1,6 +1,8 @@
 // 策展：禪徑與策展合一（Issue #15，參參 2.1）。
 // 帶 exhibit 欄位的禪徑是「一展」：圖文優先，不顯示站數、進度或順序，每一件都可以直接進去、回來、離開。
 // 其餘舊禪徑保留原本的路由與呈現，列在下方。
+import { readingTools } from './reading.js';
+import { guide } from '../reading/guide.js';
 import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
 import { enlarge } from '../ui/viewer.js';
 import { href } from '../router.js';
@@ -46,6 +48,7 @@ export async function paths(ctx) {
     'paths',
     '念',
     h('h1', { class: 'page-title' }, '念'),
+    readingTools(ctx, 'paths', { id: 'paths', title: '念', plain: '挑一個今天在意的題目，從故事、畫和生活裡慢慢看。第一次來，可以從「一盞茶」開始。' }),
     // 畫與故事（決策 E98）：入口在最上面，主題標籤直接可以點，點了進去就是那個主題的幾幅
     h(
       'nav',
@@ -62,7 +65,7 @@ export async function paths(ctx) {
           { class: 'exhibit-card' },
           covers[i] && h('img', { src: covers[i].file, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async', style: `object-position:${covers[i].focus?.x ?? 50}% ${covers[i].focus?.y ?? 50}%` }),
           h('h2', null, h('a', { href: href(`path/${p.id}`) }, p.title)),
-          h('p', null, p.exhibit.line),
+          h('p', null, guide['path/' + p.id] ?? p.exhibit.line),
         ),
       ),
     ),
@@ -71,8 +74,8 @@ export async function paths(ctx) {
       h(
         'section',
         { class: 'exhibits-more', 'aria-label': '其他' },
-        h('h2', { class: 'section-title' }, '其他'),
-        h('ul', null, others.map((p) => h('li', null, h('a', { href: href(`path/${p.id}`) }, p.title)))),
+        h('h2', { class: 'section-title' }, '再選一個題目'),
+        h('ul', null, others.map((p) => h('li', null, h('a', { href: href(`path/${p.id}`) }, p.title), h('p', { class: 'small muted' }, guide['path/' + p.id] ?? p.summary)))),
       ),
   );
 }
@@ -100,10 +103,11 @@ async function exhibitPage(ctx, p) {
     p.title,
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, p.title),
+    story && readingTools(ctx, 'path', p),
     story && storyBlock(story, storyImage),
     !story && cover && h('figure', { class: 'exhibit__cover' }, enlarge(h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` }), cover.file, cover.alt)),
     h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
-    p.summary && h('p', { class: 'lede', style: 'margin-top:1.4rem' }, p.summary),
+    !story && readingTools(ctx, 'path', p),
     h(
       'ul',
       { class: 'exhibit__items', role: 'list' },
@@ -117,7 +121,7 @@ async function exhibitPage(ctx, p) {
             art(e),
             h('a', { href: href(`card/${e.id}`, { path: p.id }) }, e.title),
             h('span', { class: 'small muted' }, typeLabel(e.type)),
-            h('p', null, s.note ?? e.summary ?? ''),
+            h('p', null, guide['path/' + p.id + '/' + s.node] ?? s.note ?? e.summary ?? ''),
           );
         }),
     ),
@@ -144,9 +148,7 @@ async function trailPage(ctx, p) {
     h('p', { class: 'eyebrow' }, '禪徑 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true })),
     h('h1', { class: 'page-title' }, p.title),
     p.question && h('p', { class: 'inquiry', style: 'margin-top:0' }, p.question),
-    p.summary
-      ? h('p', { class: 'lede', style: 'margin-top:1.4rem' }, p.summary)
-      : h('p', { class: 'small muted' }, '這條禪徑目前只有站序，引導文字待點點補入。'),
+    readingTools(ctx, 'path', p),
     h(
       'ol',
       { class: 'path-steps' },
@@ -159,7 +161,7 @@ async function trailPage(ctx, p) {
             ? h('a', { href: href(`card/${e.id}`, { path: p.id }) }, e.title)
             : h('span', { class: 'muted' }, s.node),
           e && h('span', { class: 'small muted' }, `　${typeLabel(e.type)}`),
-          h('p', null, s.note ?? e?.summary ?? ''),
+          h('p', null, guide['path/' + p.id + '/' + s.node] ?? s.note ?? e?.summary ?? ''),
         );
       }),
     ),

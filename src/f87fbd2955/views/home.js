@@ -1,6 +1,7 @@
 // 首頁：櫥窗。一幅圖、一句話；「看它在說什麼」收著，想看再展開。
 // 每次進來（或重新整理）從主圖 14 張＋插畫 56 幅裡隨機遇見一幅，避開這台裝置最近看過的 20 幅（決策 E109）。
 // 不輪播、不自動換：賽門 2026-12-09「移除輪播，每次 refresh 更新就好」。
+import { readingTools } from './reading.js';
 import { homePool, pickSequence, pushRecent, readRecent } from '../home/pick-encounter.js';
 import { eligibleHeroes } from '../home/pick-hero.js';
 import { heroMotionLayer } from '../visual/hero-motion.js';
@@ -8,11 +9,12 @@ import { workFrame, usableWorks } from './work-piece.js';
 import { href } from '../router.js';
 import { h, statusBadge, view } from '../ui/dom.js';
 
-export async function home(ctx) {
+export async function home(ctx, route = {}) {
   const heroes = eligibleHeroes(await ctx.repo.heroes(), { allowDraft: ctx.config.allowDraftContent });
   const works = usableWorks(await ctx.visuals().catch(() => null));
   const recent = readRecent(await ctx.prefs.get('recentHome'), await ctx.prefs.get('lastHeroId'));
-  const [item] = pickSequence(homePool(heroes, works), recent, 1);
+  const linked = heroes.find(hero => hero.id === route.query?.hero);
+  const item = linked ? { kind: 'hero', hero: linked, id: linked.id } : pickSequence(homePool(heroes, works), recent, 1)[0];
   if (!item) {
     return view('home', '入口', h('h1', { class: 'page-title' }, '參參'), h('p', { class: 'lede' }, '尚無可顯示的圖文組合。'));
   }
@@ -42,11 +44,12 @@ export async function home(ctx) {
       { class: 'encounter', 'aria-label': '此刻所遇' },
       h('figure', { class: 'encounter__figure' }, pureBtn, h('figcaption', { class: 'encounter__caption' }, h('span', null, p.caption))),
       h('div', { class: 'encounter__words' }, p.words),
-      h('details', { class: 'encounter__more fold' }, h('summary', null, '看它在說什麼'), h('div', { class: 'encounter__more-body' }, p.more)),
+      h('details', { class: 'encounter__more fold' }, h('summary', null, '看它在說什麼'), h('div', { class: 'encounter__more-body' }, readingTools(ctx, item.kind, item.work ?? item.hero), p.more)),
     ),
     // 給第一次來的人的一道門：一行說明與一個連結。不記錄誰看過，一直都在。
     h('p', { class: 'first-door' }, '參參是一座可以隨意走走的禪學園地。', h('a', { href: href('start') }, '第一次來？從這裡看起')),
   );
+  if (linked) root.querySelector('.encounter__more').open = true;
   return root;
 }
 

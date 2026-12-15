@@ -15,7 +15,7 @@ import { href } from '../router.js';
 import { h } from '../ui/dom.js';
 import { TRIAL_COPY, TRIAL_MAX_INPUT, bottomScrollTop, lowView, replyScrollTop, viewportVars } from '../zen/genzen-trial.js';
 
-export function trialTalk(session, { onTalk } = {}) {
+export function trialTalk(session, { onTalk, onNotes } = {}) {
   const log = h('div', { class: 'zen__log', role: 'log', 'aria-live': 'polite', 'aria-label': '這一席的對談' });
   const status = h('p', { class: 'small zen__status', role: 'status' });
   const fullNote = h('p', { class: 'small zen__trial-full', hidden: true }, TRIAL_COPY.full);
@@ -25,6 +25,8 @@ export function trialTalk(session, { onTalk } = {}) {
   const field = h('div', { class: 'field', style: 'max-width:none' }, h('label', { for: 'genzen-say' }, TRIAL_COPY.inputLabel), input);
   const send = h('button', { class: 'btn btn--primary', type: 'submit' }, '說');
   const restartBtn = h('button', { class: 'btn btn--plain', type: 'button', onClick: restart }, TRIAL_COPY.restart);
+  const notesBtn = h('button', { class: 'btn btn--plain zen__notes', type: 'button', 'aria-haspopup': 'dialog', hidden: true,
+    onClick: () => onNotes?.(notesBtn, session.messages) }, '整理成筆記');
   const btnRow = h('div', { class: 'btn-row' }, send, restartBtn);
 
   // ---- 以感謝收束：一行小字加一個安靜的按鈕，在輸入列下面
@@ -103,6 +105,10 @@ export function trialTalk(session, { onTalk } = {}) {
     send.hidden = full || closed; // 到上限時留「謝謝阿仍」與「重新開始」
     fullNote.hidden = !full || closed;
     restartBtn.hidden = session.messages.length === 0 && !session.busy;
+    if (onNotes) {
+      notesBtn.hidden = !session.messages.length || session.busy;
+      (closed ? closedBox : thankRow).append(notesBtn);
+    }
     btnRow.hidden = closed; // 收束後換成 closedBox 的兩個出口
     thankRow.hidden = !session.canClose; // 有過一輪完整來回才出現；等待回覆時收起
     closedBox.hidden = !closed;

@@ -10,13 +10,13 @@ import { h, view } from '../ui/dom.js';
 import { usableWorks, workPiece } from './work-piece.js';
 
 export const WORK_GROUPS = [
-  { id: 'koan', title: '禪門公案與問答', note: '禪籍裡記下來的師徒問答與上堂的話。這些本子多是後人編集的；這裡讀的是禪門怎麼傳這些話，不是現場錄音。' },
+  { id: 'koan', title: '禪門公案與問答', note: '公案是禪門流傳下來的故事和問答，多由後人整理。先看誰問了什麼，再看看回答哪裡出乎意料。' },
   { id: 'lineage', title: '祖師傳承的故事', note: '達摩、惠能、迦葉的這幾個故事很有名，但都是後世禪門講述自己來歷時的敘事，不能當作當時的實錄。' },
   { id: 'oxherding', title: '十牛圖', note: '宋代以來，用牧牛的十幅圖來說修行的一個傳統；不是某一次真實的問答。十幅照次第排，都是重新構圖。' },
-  { id: 'sutra', title: '佛典裡的一段', note: '出自大乘經典《維摩詰所說經》，是經典的敘事，不是禪師的公案。' },
+  { id: 'sutra', title: '佛典裡的一段', note: '這段話出自《維摩詰所說經》，不是禪師的公案。大家輪流談自己的看法，輪到最後一位，他卻沒開口。' },
   { id: 'still', title: '詩與靜景', note: '一句詩、一個景，不是故事。有的借唐宋詩或禪籍裡的一句，有的是參參自己的靜景；出處都還沒核對，文字是轉述。' },
-  { id: 'arts', title: '禪與生活的藝', note: '茶、書、花、香、庭、器、食。很多是日本後來發展出來的「道」與美學，不是禪籍；侘寂是美學方向，不等於禪宗教義。傳說照傳說寫，出處都還沒核對。' },
-  { id: 'editorial', title: '參參的當代策展', note: '不是古代的故事，也不是哪一次歷史上的會面。是參參把兩種思想放在一起看的一件作品，內容還在研究中。' },
+  { id: 'arts', title: '禪與生活的藝', note: '從喝茶、插花和煮飯看人怎麼過日子。這些素材有些來自生活技藝，不是禪籍。欣賞舊物的美，也不等於禪宗教義。傳說與出處仍在查核。' },
+  { id: 'editorial', title: '參參的當代策展', note: '參參把禪和老莊放在一起讀，看看兩邊怎麼談說得出和說不出的事。這是今天的讀法，不是古代的故事。' },
 ];
 
 // 標籤（賽門 2026-12-07：多重標注）：一件可以有好幾個。三個面向——主題、人物、出處；來源性質就是上面的分組。
@@ -43,8 +43,9 @@ export function tagCounts(works) {
 }
 export const hasTag = (work, pick) => !pick || tagsOf(work, pick.facet).includes(pick.name);
 
-const piece = (w) =>
+const piece = (ctx, w) =>
   workPiece(w, {
+    ctx,
     heading: h(
       'div',
       { class: 'work-piece__head' },
@@ -60,7 +61,7 @@ export async function koanWorks(ctx, route = { query: {} }) {
   // 舊清單（沒有 group）配新程式時：全部照原順序排在第一組下面，不整頁空白
   const of = (g, i) => works.filter((w) => (known.has(w.group) ? w.group === g.id : i === 0));
   const groups = WORK_GROUPS.map((g, i) => {
-    const items = of(g, i).map((w) => ({ w, el: piece(w) }));
+    const items = of(g, i).map((w) => ({ w, el: piece(ctx, w) }));
     return { id: g.id, title: g.title, items, el: items.length ? h('section', { class: 'work-group', 'aria-labelledby': `work-group-${g.id}` }, h('h2', { class: 'work-group__title', id: `work-group-${g.id}`, tabindex: '-1' }, g.title), h('p', { class: 'work-group__note muted' }, g.note), items.map((x) => x.el)) : null };
   }).filter((g) => g.el);
 
@@ -110,12 +111,18 @@ export async function koanWorks(ctx, route = { query: {} }) {
   }
 
   if (pick) apply();
+  const target = groups.flatMap(g => g.items).find(({ w }) => w.id === route.query?.work);
+  if (target && !target.el.hidden) {
+    target.el.setAttribute('tabindex', '-1');
+    target.el.setAttribute('data-return-focus', '');
+    target.el.setAttribute('data-work-focus', '');
+  }
   return view(
     'koan-works',
     '畫與故事',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '畫與故事'),
-    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。點圖可以放大。畫是參參的創作試作，文字是轉述，都還是草稿。`),
+    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件，各一幅畫、一段故事。點圖可以放大。先讀一段白話，想多知道一點，再展開故事。圖由參參創作，故事是轉述，都還是草稿。`),
     works.length > 0 && h('div', { class: 'work-tools' }, filter, jump),
     works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
   );

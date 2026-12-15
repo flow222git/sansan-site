@@ -2,6 +2,7 @@
 // 先只有畫。想知道它說什麼，再「看它在說什麼」進那張卡；也可以沿資料裡有據的關聯看別幅，或在這裡拾一則。
 // 每一步都可以停：沒有必經的下一步，不要求收藏、不要求留言。
 // 圖一律經過登錄表與節點對應（src/visual/for-node.js），標示與替代文字和隨意逛逛、卡片頁共用。
+import { readingTools } from './reading.js';
 import { ARTWORK_KINDS } from '../data/schema.js';
 import { enlarge } from '../ui/viewer.js';
 import { href } from '../router.js';
@@ -44,6 +45,7 @@ export async function gaze(ctx, route) {
     figure,
     h('p', { class: 'eyebrow gaze__meta' }, '點圖放大　', work ? `${typeLabel(node.type)}・${ARTWORK_KINDS[node.artwork.kind]}` : `賞畫・${typeLabel(node.type)}`),
     h('h1', { class: 'gaze__title' }, node.title),
+    readingTools(ctx, 'card', node),
     h(
       'div',
       { class: 'btn-row gaze__actions' },

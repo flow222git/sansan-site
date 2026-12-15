@@ -1,5 +1,6 @@
 // 公開內容的讀取層。畫面只透過這裡取資料，不直接碰檔案路徑；
 // 日後改成 API 或分片索引時，只需要換這一層。
+import { guide } from '../reading/guide.js';
 import { EDGE_TYPES, edgeLabel } from './schema.js';
 
 export function createRepository({ fetchJson, base = 'data/' }) {
@@ -7,6 +8,9 @@ export function createRepository({ fetchJson, base = 'data/' }) {
   const nodeCache = new Map();
 
   function prepare(index) {
+    // 清單優先顯示白話導讀，搜尋也保留舊摘要裡的詞。
+    const descriptions = new Map(index.nodes.map(n => [n.id, n.summary]));
+    index = { ...index, descriptions, nodes: index.nodes.map(n => guide[n.id] ? { ...n, summary: guide[n.id] } : n) };
     const byId = new Map(index.nodes.map((n) => [n.id, n]));
     const out = new Map();
     const inc = new Map();
@@ -27,12 +31,12 @@ export function createRepository({ fetchJson, base = 'data/' }) {
 
   return {
     async listNodes({ type, query } = {}) {
-      const { nodes } = await load();
+      const { nodes, descriptions } = await load();
       const q = query?.trim().toLowerCase();
       return nodes.filter(
         (n) =>
           (!type || n.type === type) &&
-          (!q || `${n.title}${n.summary}`.toLowerCase().includes(q)),
+          (!q || `${n.title}${n.summary}${descriptions.get(n.id)}`.toLowerCase().includes(q)),
       );
     },
 
@@ -41,7 +45,7 @@ export function createRepository({ fetchJson, base = 'data/' }) {
      * query 比對名稱、摘要、地區、城市與宗派。塔頭可用 parentOf 取得所屬本山。
      */
     async listTemples({ country, region, school, query } = {}) {
-      const { nodes } = await load();
+      const { nodes, descriptions } = await load();
       const q = query?.trim().toLowerCase();
       return nodes.filter((n) => {
         const t = n.temple;
@@ -49,7 +53,7 @@ export function createRepository({ fetchJson, base = 'data/' }) {
         if (country && t.country !== country) return false;
         if (region && t.region !== region) return false;
         if (school != null && (t.school ?? '') !== school) return false;
-        return !q || [n.title, n.summary, t.region, t.city, t.school].filter(Boolean).join(' ').toLowerCase().includes(q);
+        return !q || [n.title, n.summary, descriptions.get(n.id), t.region, t.city, t.school].filter(Boolean).join(' ').toLowerCase().includes(q);
       });
     },
 

@@ -1,3 +1,4 @@
+import { createNotes } from './personal/notes.js';
 import { createBrowserTrail } from './ui/browse.js';
 import { config } from './config.js';
 import { createRepository } from './data/repository.js';
@@ -98,6 +99,7 @@ const ctx = {
   fetchText,
   repo: createRepository({ fetchJson }),
   store,
+  notes: createNotes(store),
   favorites: createFavorites(store),
   history: createHistory(store),
   footprints: createFootprints(store),
@@ -150,6 +152,9 @@ async function render() {
   if (main.querySelector('.view--home[data-pure]')) {
     for (const el of document.querySelectorAll('.site-header, .site-footer, .to-top, .skip-link')) el.inert = false;
   }
+  if (node.querySelector('[data-work-focus]')) node.dataset.land = 'work';
+  // 從筆記跳往山房或用瀏覽器換頁時，也要結束當篇對談並中止等待中的請求。
+  for (const dialog of main.querySelectorAll('dialog.read-sheet[open]')) dialog.close();
   main.replaceChildren(node);
   document.title = node.dataset.title ? `${node.dataset.title}｜參參` : '參參 SAN SAN';
   for (const a of document.querySelectorAll('[data-nav]')) {
