@@ -10,10 +10,8 @@ export function readingTools(ctx, kind, item, { show = true, extra } = {}) {
   write?.setAttribute('data-write', '');
   for (const b of [ask, write]) b?.setAttribute('aria-haspopup', 'dialog');
   return h('div', { class: 'reading-invite', 'data-reading': source.id },
-    show && source.plain && h('div', { 'data-no-phrase': '' },
-      source.narrated && h('p', { class: 'story-byline' }, '阿仍說故事'),
-      h('div', { class: 'story-telling reading-invite__plain' },
-        source.plain.split('\n\n').map(p => h('p', null, p)))),
+    show && source.plain && h('div', { class: 'story-telling reading-invite__plain', 'data-no-phrase': '' },
+      source.plain.split('\n\n').map(p => h('p', null, p))),
     (write || extra) && h('div', { class: 'read-row', role: 'group', 'aria-label': source.title + '的討論與筆記' },
       ask, write, extra));
 }

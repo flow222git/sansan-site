@@ -18,8 +18,7 @@ export async function story(ctx, route) {
   const item = { ...entry, title, intro: work.copy?.story?.join(' ') };
   const figure = h('figure', { class: 'story-art' });
   const frame = workFrame(work, { onError: () => figure.replaceChildren(h('p', { class: 'muted' }, work.alt)) });
-  figure.append(enlarge(frame, work.file, work.alt),
-    h('figcaption', null, '參參繪圖・故事為當代改寫'));
+  figure.append(enlarge(frame, work.file, work.alt));
   const link = delta => {
     const other = stories[(stories.indexOf(entry) + delta + stories.length) % stories.length];
     const art = works.find(w => w.id === other.work);
@@ -28,14 +27,14 @@ export async function story(ctx, route) {
       h('img', { src: art.file, alt: '', width: 80, height: 50 }),
       h('span', null, delta < 0 ? '← ' : '', art.name, delta > 0 ? ' →' : ''));
   };
-  return view('story', title + '・阿仍說故事',
+  return view('story', title,
     h('article', { class: 'story-spread', 'data-no-phrase': '' },
       figure,
       h('div', { class: 'story-page' },
-        h('header', null, h('p', { class: 'story-byline' }, '阿仍說故事'), h('h1', null, title)),
+        h('h1', null, title),
         h('div', { class: 'story-telling' }, entry.paragraphs.map(p => h('p', null, p))),
         readingTools(ctx, 'story', item, { show: false }),
         workOriginal(work),
       )),
-    h('nav', { class: 'story-more', 'aria-label': '阿仍的其他故事' }, link(-1), h('a', { href: href('koans', { work: work.id }) }, '畫與故事'), link(1)));
+    h('nav', { class: 'story-more', 'aria-label': '其他故事' }, link(-1), h('a', { href: href('koans', { work: work.id }) }, '畫與故事'), link(1)));
 }

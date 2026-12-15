@@ -30,7 +30,7 @@ function shorten(text, max) {
 
 // 第一則提問才附上眼前這篇的公開文字。螢幕、求助判斷和筆記仍使用原來的提問。
 export function readingSession(engine, source) {
-  const excerpt = shorten([source.title, source.narrated && '【阿仍說故事・當代改寫】',
+  const excerpt = shorten([source.title, source.narrated && '【故事轉述】',
     source.plain, source.passage && (source.hasQuote ? '【原文選錄】' : '【篇章補充】'), source.passage].filter(Boolean).join('\n'), 400);
   const prefix = '我正在讀參參的這篇內容。請用繁體中文和日常例子回答初讀者，先解釋難詞。區分原文、轉述和可能的讀法，不編引文或出處。\n【篇名、導讀及節選】\n' + excerpt + '\n【我的問題】\n';
   const controller = new AbortController();

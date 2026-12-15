@@ -125,7 +125,7 @@ export async function koanWorks(ctx, route = { query: {} }) {
     '畫與故事',
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, '畫與故事'),
-    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件。想先看哪一幅？點畫可以放大，點篇名就能一篇篇讀。阿仍先說故事，原文或介紹留在每篇下方。畫與故事由參參創作，都還是草稿。`),
+    h('p', { class: 'lede' }, `${works.length ? countZh(works.length) : '幾'}件。想先看哪一幅？點畫可以放大，點篇名就能一篇篇讀。原文或介紹可以在每篇下方展開。畫與故事由參參創作，都還是草稿。`),
     works.length > 0 && h('div', { class: 'work-tools' }, filter, jump),
     works.length ? groups.map((g) => g.el) : h('p', { class: 'muted' }, '作品暫時讀不到。'),
   );

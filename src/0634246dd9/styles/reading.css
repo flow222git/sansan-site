@@ -236,7 +236,7 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   .read-sheet__bar { padding-block: .22rem; }
 }
 
-/* 阿仍說故事。讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
+/* 讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
 .story-spread {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: start; column-gap: clamp(2rem, 5vw, 4.6rem);
@@ -244,14 +244,7 @@ body:has(.read-sheet[open]) { overflow: hidden; }
 .story-art { position: sticky; top: 1.8rem; margin: 0; }
 .story-art .card-page__work-frame { border: 0; }
 .story-art .card-page__work-frame > img { width: 100%; height: auto; }
-.story-art figcaption { text-align: end; margin-top: .45rem; font-size: .76rem; letter-spacing: .11em; color: var(--text-soft); }
-.story-byline { white-space: nowrap; display: flex; align-items: center; gap: .7rem; font-size: .9rem; letter-spacing: .2em; color: var(--text-link); }
-.story-byline::before {
-  content: ''; width: 1em; height: 1em; border: solid currentColor; border-width: 1px 2px 4px 0;
-  border-radius: 50% 46% 53% 47%; transform: rotate(-23deg);
-}
-.story-page h1 { font-size: var(--step-3); letter-spacing: .16em; margin: .38rem 0 1rem; }
-.reading-invite .story-byline { margin-block: .55rem; }
+.story-page h1 { font-size: var(--step-3); letter-spacing: .16em; margin: 0 0 1rem; }
 .reading-invite .story-telling { margin-bottom: .68rem; }
 .story-telling { line-height: 1.94; font-size: 1.05rem; letter-spacing: .04em; line-break: strict; text-wrap: pretty; }
 .story-telling p + p { margin-top: .78em; }
@@ -297,13 +290,8 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   .view--story { max-width: 35rem; margin-inline: auto; }
   .story-spread { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
   .story-art { position: static; }
-  .story-art figcaption { margin-top: .28rem; font-size: .72rem; }
-  .story-page header { display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
-  .story-page h1 { margin: 0; font-size: 1.58rem; }
-  .story-byline { font-size: .82rem; gap: .5em; letter-spacing: .14em; }
-  .reading-invite .story-byline { margin-block: .55rem; }
-.reading-invite .story-telling { margin-bottom: .68rem; }
-.story-telling { font-size: 1.02rem; line-height: 1.83; letter-spacing: .025em; }
+  .story-page h1 { margin-bottom: .75rem; font-size: 1.58rem; }
+  .story-telling { font-size: 1.02rem; line-height: 1.83; letter-spacing: .025em; }
   .story-telling p + p { margin-top: .62em; }
   .story-more {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
