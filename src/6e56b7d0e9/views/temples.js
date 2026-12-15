@@ -9,7 +9,6 @@
 import { ARTWORK_KINDS, ARTWORK_LIFE_THEMES, ARTWORK_TAGS, COUNTRIES, GARDEN_STYLES } from '../data/schema.js';
 import { compact } from '../ui/browse.js';
 import { filters, sectionJump } from '../ui/filters.js';
-import { scene, sources } from './scenes.js';
 import { href } from '../router.js';
 import { h, view } from '../ui/dom.js';
 import { ownArt } from '../visual/related-works.js';
@@ -342,7 +341,6 @@ function worksBody(works, linked, visuals, memory) {
 }
 
 export async function temples(ctx, route) {
-  const illustration = await scene(ctx, 'scene-temple');
   ctx.browse ??= {};
   ctx.browse.selected = route.params.tab;
   const atGardens = route.params.tab === 'gardens';
@@ -361,9 +359,6 @@ export async function temples(ctx, route) {
     h('h1', { class: 'page-title' }, '場'),
     h('p', { class: 'lede' }, '沿著寺院、庭園、書畫與器物，慢慢走近禪。'),
     jump,
-    illustration && h('figure', { class: 'visit__landscape' },
-      h('img', { src: illustration.file, ...sources(illustration, '100vw'), alt: illustration.alt, width: 1344, height: 756, decoding: 'async' }),
-      h('figcaption', { class: 'small muted' }, '山門意象 · 參參原創插畫')),
     await front(ctx, { at: route.params.tab === 'works' ? 'works' : null }),
     collection(ctx, 'list',
       h('h2', { class: 'section-title', id: 'temples-list', tabindex: '-1', 'data-return-focus': atList ? '' : null }, '全部的寺院'),

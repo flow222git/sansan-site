@@ -16,7 +16,7 @@ export const REST_ITEMS = [
 
 const pictures = {
   'my-garden': new URL('../garden/sand/pine.jpg', import.meta.url).href,
-  master: 'assets/scenes/moon-small.webp',
+  master: 'assets/sit/sit-window.svg',
   breath: 'assets/heroes/hero-05-enso.svg',
 };
 

@@ -2,7 +2,6 @@
 // 帶 exhibit 欄位的禪徑是「一展」：圖文優先，不顯示站數、進度或順序，每一件都可以直接進去、回來、離開。
 // 其餘舊禪徑保留原本的路由與呈現，列在下方。
 import { EXHIBITS_DATA, inOrder } from '../home/featured.js';
-import { coverFor, sources } from './scenes.js';
 import { enlarge } from '../ui/viewer.js';
 import { href } from '../router.js';
 import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
@@ -39,7 +38,7 @@ export async function paths(ctx) {
   // 櫥窗順序是編排，不是次序：畫面不加編號（點點 2026-12-07 審查 D3）
   const exhibits = inOrder(all.filter((p) => p.exhibit), (await ctx.fetchJson(EXHIBITS_DATA).catch(() => null))?.order);
   const others = all.filter((p) => !p.exhibit);
-  const covers = await Promise.all(exhibits.map((p) => coverFor(ctx, p)));
+  const covers = await Promise.all(exhibits.map((p) => ctx.repo.asset(p.exhibit.cover)));
   // 畫與故事的主題標籤（賽門 2026-12-07：「參單元標籤選單我沒看到？」——原本入口只是頁尾一行字，標籤在點進去之後才有）
   const works = usableWorks(ctx.visuals ? await ctx.visuals().catch(() => null) : null);
   const themes = tagCounts(works)[0]?.tags ?? [];
@@ -61,7 +60,7 @@ export async function paths(ctx) {
         h(
           'li',
           { class: 'exhibit-card' },
-          covers[i] && h('img', { src: covers[i].file, ...sources(covers[i], i === 0 || i === 7 ? '(max-width: 760px) 100vw, 380px' : '(max-width: 760px) 46vw, 380px'), alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async', style: `object-position:${covers[i].focus?.x ?? 50}% ${covers[i].focus?.y ?? 50}%` }),
+          covers[i] && h('img', { src: covers[i].file, alt: '', loading: i === 0 ? 'eager' : 'lazy', decoding: 'async', style: `object-position:${covers[i].focus?.x ?? 50}% ${covers[i].focus?.y ?? 50}%` }),
           h('h2', null, h('a', { href: href(`path/${p.id}`) }, p.title)),
           h('p', null, p.exhibit.line),
         ),
@@ -87,7 +86,7 @@ export async function path(ctx, route) {
 /** 一展：封面、一句話、導讀，然後每一件（圖、名、一行），最後是可以進去坐坐的地方與線下的邀請。 */
 async function exhibitPage(ctx, p) {
   const entries = new Map((await ctx.repo.entries(p.steps.map((s) => s.node))).map((e) => [e.id, e]));
-  const cover = await coverFor(ctx, p);
+  const cover = await ctx.repo.asset(p.exhibit.cover);
   // 故事要有主圖才上頁面（2026-12-07 第七十五輪）：主圖與定稿還沒到，空框與初擬不上線；資料留著，圖一填就出現。
   const story = p.exhibit.story?.image ? p.exhibit.story : null;
   const storyImage = story?.image ? await ctx.repo.asset(story.image) : null;
@@ -102,7 +101,7 @@ async function exhibitPage(ctx, p) {
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, p.title),
     story && storyBlock(story, storyImage),
-    !story && cover && h('figure', { class: 'exhibit__cover' }, enlarge(h('img', { src: cover.file, ...sources(cover, '100vw'), alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` }), cover.file, cover.alt)),
+    !story && cover && h('figure', { class: 'exhibit__cover' }, enlarge(h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` }), cover.file, cover.alt)),
     h('p', { class: 'exhibit__line' }, p.exhibit.line, h('small', null, '參參自撰 ', p.reviewStatus !== 'verified' && statusBadge(p.reviewStatus, { link: true }))),
     p.summary && h('p', { class: 'lede', style: 'margin-top:1.4rem' }, p.summary),
     h(
