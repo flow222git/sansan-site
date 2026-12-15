@@ -50,17 +50,106 @@ const presets=[
  ['mound',.758,.28,.89,6],['camellia',.677,.282,.92],['tower',.799,.275,1.03,15],['path',.411,.622,1.08,-24],
  ['small',.727,.762,1.39],['spout',.693,.717],['bowl',.774,.761],['iris',.617,.76],['fern',.842,.782,.75]]}
 ];
-function initial({items=[],sand='plain',place='hills',season=1,light=1,weather='calm'}=presets[0]){
- return {items:items.map(([type,u,v,s,a],i)=>piece(type,u,v,s,a,i+1)),strokes:[],sand,space:1,direction:0,place,season,light,weather,mode:'garden'}
+// Dimensions are creative choices for this garden. Never infer a size for a saved garden.
+const sizes = [
+ {id:'square', name:'一方庭', depth:2, width:2, mood:'方寸之間，自有天地', figure:.26, fixture:.28, furniture:.38},
+ {id:'tsubo', name:'坪庭', depth:3, width:5, mood:'幽靜親近，適合細觀', figure:.485, fixture:.51, furniture:.57},
+ {id:'tea', name:'茶庭', depth:5, width:8, mood:'草木石徑，日常之美', figure:.675, fixture:.78, furniture:.85},
+ {id:'landscape', name:'山水庭', depth:10, width:15, mood:'山川流轉，遠近有致', figure:1},
+ {id:'great', name:'大石庭', depth:10, width:25, mood:'海天遼闊，群島錯落', figure:1.03}
+];
+const sizeOf = id => sizes.find(size => size.id === id);
+const dimensions = s => s.depth+' × '+s.width+' m';
+function initial({items=[],sand='plain',place='hills',season=1,light=1,weather='calm'}=presets[0],size){
+ const site=sizeOf(size);
+ const compactShade=site&&site.width<=8&&items.some(([key])=>key==='parasol');
+ const pieces=items.map(([type,u,v,s,a],i)=>{
+  // Let the pine branch and the bench read from either edge of a rectangular garden.
+  if(site){
+   if(type==='pine'&&site.width!==site.depth)a=30;
+   if(type==='bench')a=-22;
+   // Leave room above the canopy and stone finial on the short plots.
+   if(compactShade){
+    if(v<.5)v+=.085;
+    if(type==='parasol'){s=1.07;v+=.02}
+    if(type==='tower')s=.88;
+    if(type==='path')v+=.04
+   }
+  }
+  return piece(type,u,v,s,a,i+1)
+ });
+ return {items:pieces,strokes:[],sand,space:1,direction:0,place,season,light,weather,mode:'garden',
+  ...(site?{size}:{})}
 }
 let G=initial(), W=1500,H=760,R=1,K=1,Z=1,portrait=false,view=0,entering=false,inside=false,panX=0,panY=0,paused=motion.matches,clock=0;
 let selected=null,tool='',pending='',drag=null,brush='five';
 const stone=t=>catalogs.rock.includes(t),green=t=>['mound','field','small'].includes(t),tree=t=>['pine','maple','plum','bamboo'].includes(t),
  isNight=()=>G.mode==='moon'||G.light===3,water=()=>G.mode==='water'||G.mode==='moon';
+// The original surface is viewport-relative. Sized gardens instead fit a measured
+// rectangle in the same sand plane. On a phone we look from the short side.
+// Stored positions, rotations and rake strokes always refer to the long side.
+let bed;
+function layoutGarden(size,w,h,vertical){
+ if(!size)return {width:w,depth:h/.68,slope:.68,turn:false};
+ const turn=vertical&&size.width!==size.depth;
+ const across=turn?size.depth:size.width, along=turn?size.width:size.depth;
+ const slope=clamp(h*across/(w*along),size.width<=8?.65:.54,.82);
+ const metre=Math.min(w/across,h/(slope*along));
+ return {width:metre*across,depth:metre*along,turn,slope,metre,size}
+}
+function measureGarden(){
+ bed=layoutGarden(sizeOf(G.size),W,H,portrait);
+ Z=H/bed.slope;
+ K=bed.size?bed.metre*bed.size.figure/130:portrait?.886:clamp(H/750,.61,1.16)
+}
+// A metre is 130 drawing units. Choose specimen sizes (including miniature
+// trees) for each site, but keep furniture nearer to its human dimensions.
+function objectUnit(type){
+ if(!bed.size)return K;
+ if(catalogs.prop.includes(type)){
+  const factor=type==='bench'?bed.size.furniture:bed.size.fixture;
+  return bed.metre*(factor??1)/130
+ }
+ return K
+}
+const angleOf=o=>o.a+(bed.turn?90:0);
+function groundXZ(u,v){
+ if(bed.turn)return [(.5-v)*bed.width,(u-.5)*bed.depth];
+ return [(u-.5)*bed.width,(v-.5)*bed.depth]
+}
+function normalized(x,z){
+ return bed.turn?[z/bed.depth+.5,.5-x/bed.width]:[x/bed.width+.5,z/bed.depth+.5]
+}
+function hand(x,y){
+ if(!bed.size)return [x/W,y/H];
+ return normalized(x-W/2,(y-H/2)/bed.slope)
+}
+function handDelta(dx,dy){
+ if(!bed.size)return [dx/W,dy/H];
+ const u=dx/bed.width,v=dy/(bed.depth*bed.slope);
+ return bed.turn?[v,-u]:[u,v]
+}
+function onSand(x,y){
+ if(!bed.size)return x>=0&&x<=W&&y>=0&&y<=H;
+ const [u,v]=hand(x,y);
+ return u>=0&&u<=1&&v>=0&&v<=1
+}
+function rakeGap(){
+ // Keep the teeth readable even at the far end of a large courtyard.
+ return bed.size?clamp(bed.metre*.075,7,30):clamp(13.3*K,8,16)
+}
 let cam={};
 function camera(t){
- let D=Math.max(W*1.24,H*1.38),theta=mix(Math.asin(.68),Math.atan(H*.354/D),t);
- cam={D,si:S(theta),co:C(theta),k:t/D,cx:W*(.5+t*panX),cy:H*(.5+t*(.178+panY))};
+ let D=Math.max(W*1.24,H*1.38),eye=.354,centre=.178;
+ if(bed?.size){
+  // A close seat looks down more steeply. Pull back for a deep or wide plot.
+  const near=Math.sqrt(2/bed.size.width);
+  D=Math.max(W*(1.33-.29*near),H*1.38,bed.depth*1.46);
+  eye=.24+.23*near;
+  centre=.135+.057*near
+ }
+ const theta=mix(Math.asin(bed?.slope??.68),Math.atan(H*eye/D),t);
+ cam={D,si:S(theta),co:C(theta),k:t/D,cx:W*(.5+t*panX),cy:H*(.5+t*(centre+panY))};
 }
 function project(x,z,y=0){
  let {si,co,k,cx,cy}=cam,f=1/(1-(co*z+si*y)*k);
@@ -68,15 +157,15 @@ function project(x,z,y=0){
 }
 function groundPoint(x,y){
  let {si,co,k,cx,cy}=cam,z=(y-cy)/Math.max(.001,si+(y-cy)*co*k);
- return [(x-cx)*(1-z*co*k)/W+.5,z/Z+.5]
+ return normalized((x-cx)*(1-z*co*k),z)
 }
-const at=(o,y=0)=>project((o.u-.5)*W,(o.v-.5)*Z,y);
+const at=(o,y=0)=>project(...groundXZ(o.u,o.v),y);
 function own(o){
- let a=o.a*pi/180,co=C(a),si=S(a),k=o.s*K,x=(o.u-.5)*W,z=(o.v-.5)*Z;
+ let a=angleOf(o)*pi/180,co=C(a),si=S(a),k=o.s*objectUnit(o.type),[x,z]=groundXZ(o.u,o.v);
  return (u,v,h=0)=>project(x+(co*u-si*v)*k,z+(si*u+co*v)*k,h*k)
 }
-function depth(o){return (o.v-.5)*Z+defs[o.type][2]*o.s*K*(tree(o.type)?.05:green(o.type)?(o.type==='small'?.12:-.92):o.type==='lamp'?.23:.22)}
-function scaleAt(o){return at(o)[2]*K*o.s}
+function depth(o){return groundXZ(o.u,o.v)[1]+defs[o.type][2]*o.s*objectUnit(o.type)*(tree(o.type)?.05:green(o.type)?(o.type==='small'?.12:-.92):o.type==='lamp'?.23:.22)}
+function scaleAt(o){return at(o)[2]*objectUnit(o.type)*o.s}
 function getObj(){return G.items.find(x=>x.i===selected)}
 
 
@@ -405,15 +494,15 @@ function makeSprite(type,s,angle,res,lite=false,tilt=0){
  sprites.set(key,art);return art
 }
 function sprite(o,lite=false){
- let [x,y,f]=at(o),scale=K*o.s*f;
+ let [x,y,f]=at(o),scale=objectUnit(o.type)*o.s*f;
  let res=lite?.66:Math.round(clamp(R*scale,1.25,2.4)*4)/4;
- return makeSprite(o.type,o.seed,o.a,res,lite,(x-cam.cx)*cam.k*.76)
+ return makeSprite(o.type,o.seed,angleOf(o),res,lite,(x-cam.cx)*cam.k*.76)
 }
 function placeArt(g,art,x,y,scale){g.drawImage(art.c,x-art.x*scale,y-art.y*scale,art.w*scale,art.h*scale)}
 function drawObjects(g,lite,t){
  let list=G.items.slice().sort((a,b)=>depth(a)-depth(b));
  for(let o of list){
-  let [x,y,f]=at(o),k=K*o.s*f,art=sprite(o,lite);
+  let [x,y,f]=at(o),k=objectUnit(o.type)*o.s*f,art=sprite(o,lite);
   if(x+art.x*k<0||x-art.x*k>W)continue;
   g.save();g.translate(x,y);
   if(catalogs.plant.includes(o.type)||o.type==='fern'){
@@ -434,7 +523,7 @@ let sand,texture,canopy,box,shadows,bg,ink;
 function cluster(){
  let islands=[];
  for(let o of G.items){
-  let [_,w,d]=defs[o.type],a=o.a*pi/180,x=(o.u-.5)*W,z=(o.v-.5)*Z,k=o.s*K;
+  let [_,w,d]=defs[o.type],a=angleOf(o)*pi/180,[x,z]=groundXZ(o.u,o.v),k=o.s*objectUnit(o.type);
   let rx=k*dist(w*C(a),d*S(a)),rz=k*dist(d*C(a),w*S(a));
   let b={x,z,rx,rz};
   for(let i=islands.length-1;i>=0;i--){
@@ -494,7 +583,7 @@ function rakeBase(wide=false,fast=false){
  g.fillRect(box.x,box.y,box.w,box.h);
  wash(g,W*.104,H*.08,W*.53,H*.86,.41,['#fffef8bb','#fffffb00']);
  g.lineCap=g.lineJoin='round';seed=419;
- let step=clamp(13.3*K,8,16)*G.space,bodies=cluster(),a=G.direction*pi/180,co=C(a),si=S(a),den=.68;
+ let step=rakeGap()*G.space,bodies=cluster(),a=(G.direction+(bed.turn?90:0))*pi/180,co=C(a),si=S(a),den=bed.slope;
  let islands=bodies.map(b=>{
   let w=b.rx+step*4.2,d=b.rz+step*5.5;
   return {x:b.x*co+b.z*si,y:(b.z*co-b.x*si)*den,w:dist(w*co,d*si),h:dist(w*si,d*co)*den}
@@ -539,15 +628,27 @@ function rakeBase(wide=false,fast=false){
   g.restore()
  }
  for(let p of G.strokes)drawRake(g,p);
+ if(bed.size){
+  // Carry the edge with the sand as the viewer changes seats.
+  const w=bed.width,h=bed.depth*bed.slope;
+  g.beginPath();g.rect(box.x,box.y,box.w,box.h);g.rect(-w/2,-h/2,w,h);
+  g.fillStyle=wide?'#b7b19f30':'#c8c4b5ef';g.fill('evenodd');
+  g.strokeStyle='#5b544973';g.lineWidth=3;g.strokeRect(-w/2-2,-h/2-2,w+4,h+4);
+  g.strokeStyle='#fffef688';g.lineWidth=2;g.strokeRect(-w/2-5,-h/2-5,w+10,h+10)
+ }
 }
 function drawRake(g,s){
- let pts=s.pts.map(([u,v])=>[(u-.5)*W,(v-.5)*H]),gap=10*K*s.space,half=s.kind==='fine'?1:s.kind==='wide'?4:2;
+ let pts=s.pts.map(([u,v])=>{
+  if(!bed.size)return [(u-.5)*W,(v-.5)*H];
+  const [x,z]=groundXZ(u,v);
+  return [x,z*bed.slope]
+ }),gap=(bed.size?rakeGap()*.78:10*K)*s.space,half=s.kind==='fine'?1:s.kind==='wide'?4:2;
  g.save();g.lineCap=g.lineJoin='round';
  if(s.kind==='circle'||pts.length===1){
-  let [x,y]=pts[0],d=pts.length===1?74*K:clamp(dist(x-pts.at(-1)[0],(y-pts.at(-1)[1])/.68),36*K,W*.61);
+  let [x,y]=pts[0],d=pts.length===1?74*K:clamp(dist(x-pts.at(-1)[0],(y-pts.at(-1)[1])/bed.slope),36*K,(bed.size?Math.max(bed.width,bed.depth):W)*.61);
   wash(g,x,y,d*1.24,d*.86,0,['#eeece3','#efede4','#efede5f8','#efede4ee','#eeeae000']);
   if(s.kind!=='erase')for(let j=d;j>3;j-=gap*1.28){
-   let row=[];for(let i=0;i<=140;i++){let a=i*T/140;row.push([x+C(a)*j+.7*S(3*a+j*.01),y+S(a)*j*.68+.58*S(7*a)])}furrow(g,row,1,1)
+   let row=[];for(let i=0;i<=140;i++){let a=i*T/140;row.push([x+C(a)*j+.7*S(3*a+j*.01),y+S(a)*j*bed.slope+.58*S(7*a)])}furrow(g,row,1,1)
   }
  }else{
   for(let [k,c] of [[2,'#eeece35c'],[1,'#eeece3dd'],[.4,'#efede5']])line(g,pts,c,(half+k)*gap*2);
@@ -558,13 +659,17 @@ function drawRake(g,s){
  }
  g.restore()
 }
+function farEdge(){
+ const z=bed.size&&G.mode==='garden'?-bed.depth/2:box.y/bed.slope;
+ return project(0,z)[1]
+}
 function layPlane(g,pc){
  let c=pc.canvas;
  if(!view){g.drawImage(c,box.x+W/2,box.y+H/2,box.w,box.h);return}
- let {cy,si,co,k,cx}=cam,last=project(0,box.y/.68)[1],bottom=H;
+ let {cy,si,co,k,cx}=cam,last=farEdge(),bottom=H;
  for(let y=Math.max(0,last);y<Math.min(H,bottom);y+=1){
   let z=(y-cy)/(si+(y-cy)*co*k),zz=(y+1-cy)/(si+(y+1-cy)*co*k),f=1/(1-z*co*k);
-  let sy=(z*.68-box.y)*box.res,sh=(zz-z)*.68*box.res;
+  let sy=(z*bed.slope-box.y)*box.res,sh=(zz-z)*bed.slope*box.res;
   g.drawImage(c,0,Math.max(0,sy),c.width,Math.max(.5,sh),cx+box.x*f,Math.floor(y),box.w*f,1.33);
  }
 }
@@ -577,7 +682,7 @@ function makeShadow(lite=false){
  let g=lite?surface(shadows,.73):layer(W,H,.73);
  let dark=G.weather==='rain'||G.weather==='snow',length=G.light===1?.52:1.15,sign=G.light===2?-1:1;
  for(let o of G.items){
-  let [x,y,f]=at(o),k=K*o.s*f,[,w,d,h]=defs[o.type],a=o.a*pi/180;
+  let [x,y,f]=at(o),k=objectUnit(o.type)*o.s*f,[,w,d,h]=defs[o.type],a=angleOf(o)*pi/180;
   g.save();g.translate(x,y);g.scale(k,k);
   let z=cam.si*f;
   if(o.type==='path'){for(let [u,v] of rockLists.path)wash(g,u*C(a)-v*S(a),(u*S(a)+v*C(a))*z,39,34*z+3,a*z,['#111319ce','#16181000']);g.restore();continue}
@@ -676,7 +781,7 @@ function distant(){
   ridge(g,width,h*.481,h*.35,1,.22,dark);
   ridge(g,width,h*.48,h*.303,4,.34,dark);
   if(mount){
-   let peaks=G.items.filter(o=>stone(o.type)).map(o=>[(o.u+.16)/1.32,clamp(.32+defs[o.type][3]*o.s/368,.3,.88),.042+o.s*.041]);
+   let peaks=G.items.filter(o=>stone(o.type)).map(o=>[((bed.size?.5+groundXZ(o.u,o.v)[0]/W:o.u)+.16)/1.32,clamp(.32+defs[o.type][3]*o.s/368,.3,.88),.042+o.s*.041]);
    if(!peaks.length)peaks=[[.36,1,.13],[.68,.68,.14]];
    ridge(g,width,h*.55,h*.46,7,.76,dark,false,peaks);
   }
@@ -695,7 +800,7 @@ function distant(){
    for(let z=b+5;z<h*.52;z+=11)for(let u=5;u<w-9;u+=11){g.fillStyle=coin(.15)?'#ffe7a7':'#d9dad362';g.fillRect(a+u,z,6,4)}
   }g.restore()
  }
- if(f==='temple')pagoda(g,margin+W*.808,h*.49,h/591,dark);
+ if(f==='temple')pagoda(g,margin+W*(bed.size&&!portrait?.894:.808),h*.49,h/591,dark);
  if(f!=='sea')ridge(g,width,h*.583,h*(f==='grove'?.32:.16),10,.74,dark,true);
  if(f==='grove'){
   for(let i=0;i<66;i++){
@@ -705,17 +810,21 @@ function distant(){
     line(g,[[x,y],[x+d*36,y-14]],dark,1.1);for(let l=0;l<9;l++)leaf(g,x+d*32+noise()*23,y-18+noise()*14,rnd(21,57),rnd(1.5,5.5),d>0?noise()*1.2:pi+noise()*1.17,dark)
    }g.restore()
   }
-  g.fillStyle=grad(g,h*.42,h*.56,night?['#39444d','#697677']:['#b8ac99','#e1d5bb']);g.fillRect(0,h*.42,width,h*.2);
-  g.fillStyle=dark;g.fillRect(0,h*.403,width,h*.022);
-  for(let j=0;j<width;j+=15){oval(g,j,h*.413,8,h*.011,dark);oval(g,j,h*.412,4,h*.005,'#f7ecde6d')}
-  for(let j=0;j<width;j+=300){g.fillRect(j,h*.422,11,h*.14);g.fillRect(j-2,h*.522,15,h*.04)}
+  const wall=bed.size?clamp(1.55*bed.metre*project(0,-bed.depth/2)[2]/(h*.157),.62,1.38):1;
+  if(bed.size){g.save();g.translate(0,h*.56*(1-wall));g.scale(wall,wall)}
+  g.fillStyle=grad(g,h*.42,h*.56,night?['#39444d','#697677']:['#b8ac99','#e1d5bb']);g.fillRect(0,h*.42,width/wall,h*.2);
+  g.fillStyle=dark;g.fillRect(0,h*.403,width/wall,h*.022);
+  for(let j=0;j<width/wall;j+=15){oval(g,j,h*.413,8,h*.011,dark);oval(g,j,h*.412,4,h*.005,'#f7ecde6d')}
+  for(let j=0;j<width/wall;j+=300){g.fillRect(j,h*.422,11,h*.14);g.fillRect(j-2,h*.522,15,h*.04)}
+  if(bed.size)g.restore()
  }
  for(let i=0;i<26;i++)wash(g,r()*width,h*rnd(.411,.559),rnd(129,431),rnd(2,31),.004,[air+'5c',air+'00']);
  stipple(g,12,.026);
 }
 function veranda(){
  let g=layer(W,H,R);frameArt=g;seed=77;
- let y=H*.928;
+ const post=bed.size?clamp(.16*bed.metre/W,.026,.059):.05;
+ let y=H*(bed.size?.96-.64*post:.928);
  g.fillStyle=grad(g,y,H,['#261e18','#77614a','#32251e']);g.fillRect(0,y,W,H-y);
  for(let i=0;i<1600;i++){
   let x=r()*W,k=r(),b=mix(y,H,k),w=rnd(.14,1.55);
@@ -726,8 +835,8 @@ function veranda(){
   line(g,[[x,y],[u,H]],'#100e0c',3);line(g,[[x+2,y],[u+3,H]],'#ead2ad66',1.4)
  }
  g.fillStyle='#1e1913';g.fillRect(0,y-3,W,4);
- for(let x of [-.012*W,W*.963]){
-  let w=.05*W;
+ for(let x of bed.size?[-.24*post*W,W*(1-.74*post)]:[-.012*W,W*.963]){
+  let w=post*W;
   let f=g.createLinearGradient(x,0,x+w,0);['#1b1814','#443326','#201b16','#14120e'].forEach((c,i)=>f.addColorStop(i/3,c));
   g.fillStyle=f;g.fillRect(x,0,w,y+13);
   for(let i=0;i<89;i++){let u=x+r()*w,v=r()*hSafe();line(g,[[u,v],[u+noise(),v+rnd(20,180)]],'#c0a67e19',rnd(.31,1.6))}
@@ -738,7 +847,8 @@ function veranda(){
 function groundScene(lite=false){
  let g=surface(plane,lite?.72:R);plane=g;
  if(!view){layPlane(g,sand);return}
- let horizon=project(0,box.y/.68)[1],delta=horizon-H*(.678-1.89706*S(Math.atan(.354*H/cam.D))/(1+1.89706*C(Math.atan(.354*H/cam.D))*H/cam.D)),night=isNight();
+ let horizon=farEdge(),delta=horizon-H*(.678-1.89706*S(Math.atan(.354*H/cam.D))/(1+1.89706*C(Math.atan(.354*H/cam.D))*H/cam.D)),night=isNight();
+ if(bed.size&&G.mode==='garden')delta=horizon-H*(G.place==='grove'?.56:.5);
  let [top,mid,paper,dark,air]=atmosphere();
  g.fillStyle=top;g.fillRect(0,0,W,H);
  g.drawImage(sky.canvas,W*(-.16+panX*.42),delta,W*1.32,H);
@@ -761,7 +871,7 @@ function groundScene(lite=false){
   for(let o of G.items.slice().sort((a,b)=>depth(a)-depth(b))){
    let [x,y,f]=at(o);
    pool.save();pool.translate(x,y+2);pool.scale(1,-.86);
-   placeArt(pool,sprite(o),0,0,K*o.s*f);pool.restore()
+   placeArt(pool,sprite(o),0,0,objectUnit(o.type)*o.s*f);pool.restore()
   }
   seed=123;
   for(let i=Math.max(0,Math.floor(horizon));i<H;i+=2){
@@ -929,7 +1039,7 @@ function climate(g,t){
   if(!water())g.globalAlpha=.88;
   g.fillStyle=water()?'#0c193855':'#06173233';g.fillRect(0,0,W,H);
   for(let o of G.items.filter(o=>o.type==='lamp')){
-   let [x,y,f]=at(o),s=f*o.s*K;
+   let [x,y,f]=at(o),s=f*o.s*objectUnit(o.type);
    wash(g,x,y-86*cam.co*s,81*s,78*s,0,['#ffdea864','#ffb54432','#ffbf4400']);
    wash(g,x,y+10,176*s,49*s,0,['#ffcf8182','#ffb74400'])
   }
@@ -987,7 +1097,7 @@ function elements(g,t){
  }
 }
 function glints(g,t){
- seed=341;let sun=celestial.x+W*panX*.42,j=project(0,box.y/.68)[1];
+ seed=341;let sun=celestial.x+W*panX*.42,j=farEdge();
  for(let i=0;i<210;i++){
   let f=r(),y=mix(j,H,f),x=sun+noise()*(29+141*f)+S(i+1.3*t)*16;
   g.globalAlpha=(1-f*.66)*(.44+.36*S(2.4*t+i*.87));line(g,[[x,y],[x+rnd(3,34),y]],'#fff6ce',rnd(.54,2))
@@ -1000,7 +1110,7 @@ function render(t=clock,lite=false){
  ctx.save();ctx.globalAlpha=1-.87*view;ctx.drawImage(texture.canvas,0,0,W,H);ctx.restore();
  if(isNight()&&!water()){
   ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle='#607594';
-  ctx.fillRect(0,view?Math.max(0,project(0,box.y/.68)[1]-1):0,W,H);ctx.restore()
+  ctx.fillRect(0,view?Math.max(0,farEdge()-1):0,W,H);ctx.restore()
  }
  if(view>.98&&water())glints(ctx,t);
  scatter(t);
@@ -1024,14 +1134,15 @@ function rebuild(paper=true){
 }
 let surfaceSize='';
 function resize(){
- const b=stage.getBoundingClientRect(),size=[b.width,b.height,devicePixelRatio].join('/');
+ const b=stage.getBoundingClientRect(),size=[b.width,b.height,devicePixelRatio,G.size].join('/');
  if(!b.width||!b.height||size===surfaceSize)return false;
  surfaceSize=size;portrait=innerWidth<innerHeight&&b.width<b.height*1.2;
  fade=frameCopy=null;
  W=portrait?Math.min(900,1550*b.width/b.height):1500;H=W*b.height/b.width;R=clamp(devicePixelRatio*b.width/W,1.07,1.67);
- K=portrait?.886:clamp(H/750,.61,1.16);Z=H/.68;
+ measureGarden();
  canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);preparePaper();veranda();rebuild();
  if(selected)showInspector();
+ if(tool==='sand'&&bed.size)menu();
  return true
 }
 let last=0;
@@ -1080,7 +1191,7 @@ function bending(t){
 }
 function rippling(t){
  if(!water()||entering||drag||paused)return;
- let h=project(0,box.y/.68)[1],c=plane.canvas;
+ let h=farEdge(),c=plane.canvas;
  ctx.save();ctx.globalAlpha=.58;ctx.resetTransform();
  for(let y=Math.ceil(h*R);y<c.height;y+=3){
   let j=y/R,d=((j-h)/(H-h)),phase=j*.183+S(j*.061);
@@ -1203,7 +1314,7 @@ function resetFocus(){
 }
 function applyState(h){
  fade=null;
- G=clone(h);if(!inside)G.mode='garden';uid=Math.max(uid,...G.items.map(x=>x.i));tool='';brush='five';resetFocus();shoal=[];scratches=[];rebuild();menu();setWind()
+ G=clone(h);if(!inside)G.mode='garden';uid=Math.max(uid,...G.items.map(x=>x.i));tool='';brush='five';resetFocus();shoal=[];scratches=[];if(!resize())rebuild();menu();setWind()
 }
 function undo(next=false){
  if(entering||inside||drag)return;
@@ -1211,6 +1322,22 @@ function undo(next=false){
  (next?hist:redo).push(snapshot());applyState(a.pop());saveSoon()
 }
 function message(s){hint.replaceChildren(glyph('hand'),el('span',s))}
+// Chrome may suppress the click immediately after a quick rake stroke.
+// A single stationary tap on a history button should still undo exactly once.
+function historyTap(button){
+ let start;
+ button.addEventListener('touchstart',e=>{
+  start=e.touches.length===1?e.touches[0]:null
+ },{passive:true});
+ button.addEventListener('touchend',e=>{
+  const end=e.changedTouches[0];
+  if(!start||e.touches.length||!e.cancelable||start.identifier!==end.identifier)return;
+  if(dist(end.clientX-start.clientX,end.clientY-start.clientY)>8)return;
+  if(!button.contains(document.elementFromPoint(end.clientX,end.clientY)))return;
+  e.preventDefault();
+  button.click()
+ },{passive:false})
+}
 function updateActions(){
  actions.replaceChildren();
  if(inside){
@@ -1218,7 +1345,8 @@ function updateActions(){
  }else{
   let prev=btn('復原',()=>undo(),'undo'),next=btn('重做',()=>undo(true),'redo');
   prev.disabled=!hist.length;next.disabled=!redo.length;
-  actions.append(prev,next,el('i'),btn('清庭',()=>{record();applyState(initial({}));toast('已清庭，可按「復原」取回。')},'clear'))
+  if(G.size){historyTap(prev);historyTap(next)}
+  actions.append(prev,next,el('i'),btn('清庭',()=>{record();applyState(initial({},G.size));toast('已清庭，可按「復原」取回。')},'clear'))
  }
  actions.append(el('i'),btn(paused?'播放動態':'暫停動態',()=>{paused=!paused;last=performance.now();updateActions();toast(paused?'風景已停駐':'風又來了')},paused?'play':'pause',false))
 }
@@ -1230,6 +1358,7 @@ function instructions(){
  else if(tool==='place')message('選一道風景，從緣側坐看。');
  else if(tool==='time')message('試著換個時辰，或讓庭裡落一場雨。');
  else if(tool)message('拖入庭中，或選好再點一下。');
+ else if(bed?.size)message(bed.size.name+' · '+(G.items.length?'拖動景物，或在砂上畫一筆。':'選一件景物，或在砂上畫一筆。'));
  else message(G.items.length?'拖動景物，或在砂上畫一筆。':'從下方選景物，或到「留存」換一座庭。')
 }
 function back(){tool='';brush='five';resetFocus();menu()}
@@ -1273,7 +1402,7 @@ function menu(){
    optionRow('手耙',Object.keys(brushes),Object.values(brushes),brush,k=>{brush=k;menu()}));
   let more=el('div',null,'sandopts');row.append(more);
   more.append(optionRow('間距',[.72,1,1.46],['密','中','疏'],G.space,k=>{record();G.space=k;rebuild();menu()}),
-   optionRow('方向',[0,32,90],['橫','斜','縱'],G.direction,k=>{record();G.direction=k;rebuild();menu()}));
+   optionRow('方向',bed.turn?[90,32,0]:[0,32,90],['橫','斜','縱'],G.direction,k=>{record();G.direction=k;rebuild();menu()}));
   row.append(btn('清除手跡',()=>{if(G.strokes.length){record();G.strokes=[];rebuild()}},'clear'))
  }else for(let key of catalogs[tool]){
   let b=choice(key,defs[key][0],()=>{
@@ -1304,7 +1433,7 @@ function hit(x,y,after=null,prefer=null){
  let objs=G.items.slice().sort((a,b)=>depth(b)-depth(a));
  let first=null,passed=after===null;
  for(let o of objs){
-  let [u,v,f]=at(o),k=K*o.s*f,art=sprite(o),a=(x-u)/k+art.x,b=(y-v)/k+art.y;
+  let [u,v,f]=at(o),k=objectUnit(o.type)*o.s*f,art=sprite(o),a=(x-u)/k+art.x,b=(y-v)/k+art.y;
   if(a<0||b<0||a>=art.w||b>=art.h)continue;
   let s=art.c.width/art.w;
   if(art.c.getContext('2d').getImageData(a*s,b*s,1,1).data[3]<=32)continue;
@@ -1325,16 +1454,16 @@ function showInspector(){
  btn('移除',removeObject,'clear',false),btn('完成調整',()=>{resetFocus();instructions()},'ok',false));
  let w=ins.offsetWidth,h=ins.offsetHeight;
  ins.style.left=clamp(x/W*stageWidth-w/2,4,stageWidth-w-4)+'px';
- let ya=(y+def[2]*K*o.s*.76+22)*stageHeight/H;
+ let ya=(y+def[2]*objectUnit(o.type)*o.s*.76+22)*stageHeight/H;
  const limit=stageHeight-h-7;
- let top=ya<limit?ya:(y-def[3]*o.s*K*.86-25)*stageHeight/H-h;
+ let top=ya<limit?ya:(y-def[3]*o.s*objectUnit(o.type)*.86-25)*stageHeight/H-h;
  if(top+h>stageHeight-60&&ins.offsetLeft+w>stageWidth-60)top=y/H*stageHeight-h-20;
  ins.style.top=clamp(top,5,Math.max(5,limit))+'px'
 }
 function removeObject(){if(!getObj()||inside)return;record();G.items=G.items.filter(o=>o.i!==selected);resetFocus();instructions();rebuild()}
 function add(type,u,v,old=null){
  if(G.items.length>=32){toast('這一庭最多容納三十二組景物。');return}
- record();let o=piece(type,clamp(u,.035,.965),clamp(v,.045,.95),old?.s??1,old?.a??0);if(old)o.seed=old.seed;
+ record();let o=piece(type,clamp(u,.035,.965),clamp(v,.045,.95),old?.s??1,old?.a??(bed.turn?270:0));if(old)o.seed=old.seed;
  G.items.push(o);resetFocus();selected=o.i;pickStyle();rebuild();showInspector();sift(u*2-1)
 }
 let activeDrop=null;
@@ -1356,7 +1485,7 @@ function startDrop(e,key,b){
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=ev=>{
   if(ev.pointerId!==e.pointerId)return;
   activeDrop=null;b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null;
-  if(ghost){ghost.remove();b.suppressClick=true;let [a,c]=point(ev);if(ev.type==='pointerup'&&a>=0&&a<=W&&c>=0&&c<=H)add(key,a/W,c/H)}
+  if(ghost){ghost.remove();b.suppressClick=true;let [a,c]=point(ev);if(ev.type==='pointerup'&&onSand(a,c))add(key,...hand(a,c))}
  }
 }
 function start(e){
@@ -1366,12 +1495,13 @@ function start(e){
  canvas.setPointerCapture(e.pointerId);
  // Keep dragging the selected layer, even when a taller object is in front.
  let o=inside||pending?null:hit(x,y,null,selected);
+ if(!inside&&!o&&bed.size&&!onSand(x,y)){canvas.releasePointerCapture(e.pointerId);return}
  drag={id:e.pointerId,x,y,lx:x,ly:y,px:panX,py:panY,moved:false,o,before:snapshot(),previous:selected};
  ins.hidden=true;
  if(inside){canvas.style.cursor='grabbing';return}
  if(pending)return;
  if(o){selected=o.i;drag.u=o.u;drag.v=o.v;canvas.style.cursor='grabbing';return}
- selected=null;drag.path={kind:brush,space:G.space,pts:[[x/W,y/H]]};
+ selected=null;drag.path={kind:brush,space:G.space,pts:[hand(x,y)]};
  if(!drag.previous){touch(x,y,clock,.44);sift(x/W*2-1)}
 }
 let queued=0;
@@ -1387,10 +1517,11 @@ function move(e){
   panX=clamp(d.px+dx/W,-.22,.22);panY=clamp(d.py+dy/H,-.11,.115);
   camera(view);
  }else if(d.o){
-  d.o.u=clamp(d.u+dx/W,.03,.97);d.o.v=clamp(d.v+dy/H,.05,.95)
+  const [du,dv]=handDelta(dx,dy);
+  d.o.u=clamp(d.u+du,.03,.97);d.o.v=clamp(d.v+dv,.05,.95)
  }else if(d.path){
   if(dist(x-d.lx,y-d.ly)<4)return;
-  let p=d.path.pts;p.push([x/W,y/H]);if(p.length>750)d.path.pts=p.filter((_,j)=>j%2===0);
+  let p=d.path.pts;p.push(hand(x,y));if(p.length>750)d.path.pts=p.filter((_,j)=>j%2===0);
   if(dist(x-d.lx,y-d.ly)>12||p.length%4===0){
    touch(x,y,clock,.52);if(p.length%8<2)sift(x/W*2-1)
   }
@@ -1412,12 +1543,12 @@ function finish(e){
  }
  if(inside){
   if(d.moved){camera(view);makeShadow();groundScene()}
-  else if(y>=project(0,box.y/.68)[1]&&y<=H*(G.mode==='garden'?.93:1)) {
+  else if(y>=farEdge()&&y<=H*(G.mode==='garden'?.93:1)) {
    touch(x,y,clock);release(x,y,clock,true);play('sine',498,.062,.86,x/W*2-1,0,1.3)
   }else bowl(220,x/W*2-1,.063);
   render();return
  }
- if(pending){add(pending,x/W,y/H);return}
+ if(pending){add(pending,...hand(x,y));return}
  if(d.o){
   if(d.moved){record(d.before);rebuild();sift(x/W*2-1)}
   else if(d.previous===d.o.i)selected=hit(d.x,d.y,d.previous)?.i??d.o.i;
@@ -1491,7 +1622,7 @@ function sitKey(e){
  if(k.startsWith('arrow')){
   e.preventDefault();let dx=(k==='arrowright')-(k==='arrowleft'),dy=(k==='arrowdown')-(k==='arrowup');
   if(inside){panX=clamp(panX-dx*.043,-.22,.22);panY=clamp(panY-dy*.035,-.11,.115);camera(view);makeShadow();groundScene();render()}
-  else if(o){record();o.u=clamp(o.u+dx*.013,.03,.97);o.v=clamp(o.v+dy*.019,.04,.96);rebuild();showInspector()}
+  else if(o){record();o.u=clamp(o.u+(bed.turn?dy:dx)*.013,.03,.97);o.v=clamp(o.v+(bed.turn?-dx:dy)*.019,.04,.96);rebuild();showInspector()}
  }
 }
 
@@ -1527,7 +1658,7 @@ async function writeBooks(next) {
   }
 }
 function usable(g) {
-  return g && Array.isArray(g.items) && g.items.length<=32 && g.items.every(o=>
+  return g && (g.size===undefined || !!sizeOf(g.size)) && Array.isArray(g.items) && g.items.length<=32 && g.items.every(o=>
     o && Object.hasOwn(defs,o.type) && [o.u,o.v,o.s,o.a,o.i,o.seed].every(Number.isFinite)
     && o.s>=.35 && o.s<=2 && o.u>=0 && o.u<=1 && o.v>=0 && o.v<=1)
     && Array.isArray(g.strokes) && g.strokes.length<=120 && g.strokes.every(p=>p && p.space>0
@@ -1537,17 +1668,112 @@ function usable(g) {
     && Object.hasOwn(places,g.place) && Object.hasOwn(weather,g.weather)
     && [0,1,2,3].includes(g.season) && [0,1,2,3].includes(g.light);
 }
-function modal(title){
+const chapters = [
+ ['沒有水的山水', 0,
+  '枯山水（Karesansui）是日本庭園中極具特色的藝術形式。它不依靠池塘與流水，而是運用石頭、白砂、青苔與草木，在有限的空間裡，呈現山川大海的意境。',
+  '眼前沒有一滴水，卻可以看見山、海與流動的風景。這正是枯山水迷人的地方。'],
+ ['白砂為海，奇石為山', 2,
+  '園丁用耙子在砂面劃出直線、波紋與同心圓，讓人聯想到海浪、河流，以及水面泛起的漣漪。',
+  '錯落有致的石頭，可以是海上的島嶼，也可以是遠方的山峰。石旁的一抹青苔，則彷彿是一片小小的森林。',
+  '相同的砂與石，在不同人的眼中，可以有截然不同的風景。'],
+ ['方寸之間，自有天地', 3,
+  '枯山水並沒有固定的大小。',
+  '京都龍安寺的石庭，寬約二十五公尺、深約十公尺，以十五顆石頭與大片白砂構成開闊的景色。',
+  '大德寺龍源院的東滴壺，則在非常小的空間裡，以五顆石頭呈現豐富的山水意象。',
+  '庭院的大小並不決定意境的大小。方寸之間，也能想像廣闊的天地。'],
+ ['留白之美', 1,
+  '造庭不一定要把每一個角落填滿。',
+  '石頭與石頭之間的距離、砂紋的疏密，以及刻意留下的空間，都是庭園的一部分。',
+  '從上方俯看，或坐在庭前慢慢欣賞，同一座庭也可能呈現不同的風景。',
+  '現在，來擺一座自己的庭吧。']
+];
+function focusHeading(){
+ const title=$('heading');
+ title.tabIndex=-1;
+ title.focus({preventScroll:true});
+ book.scrollTop=0;
+}
+function orientation(page=0,first=false){
+ const [title,index,...paragraphs]=chapters[page], scene=presets[index];
+ modal('認識枯山水','reading');
+ const head=book.firstChild;
+ if(first)head.lastChild.replaceWith(btn('略過',()=>chooseGarden(page)));
+ const spread=el('div',null,'spread'), figure=el('figure'), img=el('img');
+ img.src=scene.image;
+ img.alt=['松與石燈籠隔著白砂相望','楓樹的影子落在砂面上','雨中石組四周的環紋','野點傘與石塔之間的飛石'][index];
+ figure.append(img,el('figcaption','擺一座庭　·　'+scene.title));
+ const copy=el('div'), h=el('h3',title);
+ h.id='chapter';$('heading').setAttribute('aria-describedby',h.id);
+ h.prepend(el('small','0'+(page+1)+' / 04'));
+ copy.append(h,...paragraphs.map(txt=>el('p',txt)));
+ spread.append(figure,copy);
+ const controls=el('div',null,'turn');
+ if(page)controls.append(btn('上一頁',()=>orientation(page-1,first),'back'));
+ else controls.append(first?btn('回到息',host.leave,'back'):btn('操作說明',explain,'back'));
+ const last=page===chapters.length-1;
+ const next=btn(last?'擺一座庭':'下一頁',()=>{
+  if(!last)orientation(page+1,first);
+  else if(first)chooseGarden(page);
+  else book.close();
+ });
+ next.append(glyph('arrow'));controls.append(next);
+ book.append(spread,controls);
+ focusHeading();
+}
+
+// Keep selections local until the user starts the new garden. Existing albums and drafts
+// are untouched on Back, Escape, or a visit to the reader.
+function chooseGarden(fromPage=null){
+ const first=fromPage!==null;
+ modal('選擇庭院','choosing');
+ let size=sizeOf(G.size)??sizeOf('tea'), scene=first?presets[0]:null;
+ const list=el('div',null,'sizes'), scenes=el('div',null,'presets');
+ function select(group,button){
+  for(const b of group.children)b.setAttribute('aria-pressed',b===button)
+ }
+ list.setAttribute('role','group');list.setAttribute('aria-label','庭院尺度');
+ scenes.setAttribute('role','group');scenes.setAttribute('aria-label','起始庭景');
+ for(const s of sizes){
+  const b=el('button');
+  b.append(el('span',s.name),el('span',dimensions(s),'dimension'),
+   el('span',s.width*s.depth+' m²','area'),el('span',s.mood,'mood'));
+  b.setAttribute('aria-pressed',s===size);
+  b.onclick=()=>{size=s;select(list,b)};
+  list.append(b)
+ }
+ for(const p of [null,...presets]){
+  const b=btn(p?.title??'白砂',()=>{scene=p;select(scenes,b)});
+  if(p){const img=el('img');img.alt='';img.src=p.image;b.prepend(img)}
+  else b.prepend(el('span',null,'emptySand'));
+  b.setAttribute('aria-pressed',scene===p);
+  scenes.append(b)
+ }
+ const controls=el('div',null,'turn');
+ controls.append(btn('返回',()=>first?orientation(fromPage,true):archive(),'back'),btn('開始造庭',()=>{
+  if(!first)record();
+  book.close();inside=false;view=panX=panY=0;
+  applyState(initial(scene??{},size.id));
+  if(first)saveSoon();
+  canvas.focus({preventScroll:true})
+ }));
+ book.append(list,el('p','尺寸為短邊 × 長邊。五種尺度由參參設計，並非日本庭園的傳統分類。','sub'),
+  el('h3','從哪裡開始'),scenes);
+ if(!first)book.append(el('p','開始造庭會替換草稿。想保留眼前這一庭，可先返回「藏一庭」。','sub'));
+ book.append(controls);focusHeading()
+}
+function modal(title,style=''){
+ book.className=style;book.scrollTop=0;
  let head=el('div',null,'heading'),h=el('h2',title);h.id='heading';head.append(h,btn('關閉',()=>book.close(),'close',false));
  book.replaceChildren(head);if(!book.open)book.showModal()
 }
 function explain(){
  modal('擺一座庭');
+ book.append(btn('認識枯山水',()=>orientation(),'arrow'));
  for(let [title,txt] of [
   ['移石','從下方拖一件景物入庭，或先選再點想放的位置。輕點景物可調整大小、轉向、複製和移除。景物重疊時，反覆輕點可輪流選取，再拖曳移位。'],
   ['耙砂','在白砂上劃一筆，放開後等一會兒。從「砂紋」換底紋、選手耙，也能撫平一小塊。'],
   ['入庭','選一道借景，或按「入庭」坐下。拖曳環顧，輕點水面。山、水、月都是這座庭。想找阿仍時，點茶碗。'],
-  ['鍵盤','聚焦庭面後按 Enter 輪選景物，方向鍵移位或環顧，Delete 移除，空白鍵喚魚。Ctrl / ⌘ ＋ Z 復原，Esc 返回。'],
+  ['鍵盤','聚焦庭面後按 Enter 輪選景物，方向鍵移位或環顧，Delete 移除，空白鍵輕觸庭面。Ctrl / ⌘ ＋ Z 復原，Esc 返回。'],
   ['留存','可換一座庭、收藏自己的配置，或下載眼前的一幅畫。聲音由裝置合成，阿仍在這裡只用預寫的短句。這是一件互動作品，不是正式的禪修。']
  ]){book.append(el('h3',title),el('p',txt))}
 }
@@ -1568,9 +1794,12 @@ function archive(){
  book.append(el('p',memoryOK?'草稿自動保存在這台裝置。按「藏一庭」另存一份。可在山房匯出或清除資料。':'瀏覽器無法儲存，目前只留到關閉分頁。可另存畫面。','sub'));
  let starts=el('div',null,'presets');
  presets.forEach(preset=>{
-  let img=el('img');img.alt='';img.src=preset.image;let b=btn(preset.title,()=>{record();book.close();inside=false;view=0;panX=panY=0;applyState(initial(preset))});b.prepend(img);starts.append(b)
+  let img=el('img');img.alt='';img.src=preset.image;let b=btn(preset.title,()=>{record();book.close();inside=false;view=0;panX=panY=0;applyState(initial(preset,G.size))});b.prepend(img);starts.append(b)
  });
- book.append(el('h3','換一座庭'),starts);
+ const current=sizeOf(G.size);
+ const more=el('div',null,'newGarden');
+ more.append(btn('另起一庭',()=>chooseGarden(),'arrow'),el('span',current?current.name+'　'+dimensions(current):'選擇庭院尺度','sub'));
+ book.append(more,el('h3',current?'更換庭景・保留尺度':'換一座庭'),starts);
  if(host.hasClassic)book.append(btn('查看原版庭園與舊存檔',host.classic,'back'));
  if(books.length)book.append(el('h3','庭帖'));
  for(let [i,entry] of books.entries()){
@@ -1609,8 +1838,9 @@ window.startGarden = function startGarden(options) {
     uid = Math.max(uid,...G.items.map(o=>o.i));
   }
   initIcons();
-  menu();
   resize();
+  menu();
+  if(host.draft==null&&!host.hasClassic&&!options.album.length)orientation(0,true);
   window.addEventListener('resize',fitStage);
   if(window.ResizeObserver)new ResizeObserver(fitStage).observe(stage);
   if (!memoryOK) toast('瀏覽器未開放儲存，草稿只留在此分頁。');

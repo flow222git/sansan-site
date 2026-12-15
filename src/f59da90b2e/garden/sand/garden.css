@@ -171,4 +171,66 @@ dialog .heading{position:sticky;top:0;background:var(--bg);z-index:1}
  .sand .opts>span{font-size:12px;margin-right:3px}
  .opts button,.sand .opts button{font-size:13px;min-width:clamp(29px,6.4vw,37px);padding:0 1px}
 }
+
+/* The reader and the new garden use the existing paper, type and scene prints. */
+.newGarden,.turn{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.newGarden{margin:20px 0 12px;border-block:1px solid var(--line);padding:6px 0}
+.newGarden button,.turn button{min-height:44px}
+.reading,.choosing{padding:clamp(20px,3vw,42px);max-height:94dvh;box-shadow:0 8px 40px #39352c24}
+.reading::backdrop,.choosing::backdrop{background:#35372e55;backdrop-filter:blur(3px)}
+.reading{width:min(1000px,94%)}
+.reading .heading,.choosing .heading{margin:0 0 16px;padding:0 0 10px;min-height:48px}
+.reading h2,.choosing h2{outline:none}
+.reading h2{font-size:17px;color:var(--soft)}
+.reading .heading button,.choosing .heading button{width:auto;min-width:44px;min-height:44px}
+.spread{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:390px;padding-block:12px}
+.spread figure{margin:0}
+.spread img{display:block;width:100%;height:auto;aspect-ratio:40/21}
+.spread figcaption{margin-top:10px;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.spread h3{font-size:clamp(21px,2vw,26px);color:var(--ink);letter-spacing:.1em;margin:0 0 22px}
+.spread small{display:block;color:var(--rust);font:14px/2 var(--sans);letter-spacing:.14em;margin-bottom:4px}
+.spread p{font-size:16px;letter-spacing:.04em;line-height:1.92;margin:12px 0 0;user-select:text;text-wrap:pretty}
+.turn{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+.turn button:first-child{color:var(--soft)}
+.turn button:last-child{padding:0 20px;justify-content:center;min-width:116px;background:var(--ink);color:var(--bg);border-radius:2px;letter-spacing:.16em}
+.turn button:last-child:hover{background:#465647}
+.choosing{width:min(650px,94%)}
+.choosing .heading{margin:0}
+.sizes button{width:100%;display:grid;grid-template-columns:15px 1fr 1.4fr 1fr 2.4fr;gap:6px;min-height:52px;text-align:left;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.sizes button::before{content:"";border:1px solid #a4a497;width:9px;height:9px;border-radius:50%}
+.sizes button[aria-pressed=true]::before{background:var(--rust);border-color:var(--rust)}
+.dimension,.area{font:14px/1.45 var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.mood{font-size:14px;justify-self:end}
+.choosing .presets{display:flex;gap:clamp(6px,1.2vw,14px);margin-bottom:14px}
+.choosing .presets button{font-size:14px;min-height:48px}
+.emptySand{display:block;width:100%;aspect-ratio:40/21;background:linear-gradient(125deg,#dedcd1,#f2efe3);border:1px solid var(--line)}
+.choosing .presets button[aria-pressed=true]>:first-child{outline:2px solid var(--rust);outline-offset:2px}
+.choosing .turn{margin-top:14px}
+@media(max-width:740px) and (orientation:portrait){
+ .reading,.choosing{padding:12px 18px 18px}
+ .spread{display:block;min-height:0;padding:0}
+ .spread img{max-height:24dvh;width:100%;object-fit:contain}
+ .spread figcaption{display:none}
+ .spread h3{margin:16px 0 10px;font-size:21px;letter-spacing:.05em}
+ .spread small{display:inline;margin-right:12px;font-size:12px;letter-spacing:.04em}
+ .spread p{margin-top:8px;line-height:1.78;font-size:15px}
+ .turn{margin-top:16px;padding-top:10px}
+}
+@media(max-width:590px){
+ .sizes button{grid-template-columns:14px 1fr auto auto;gap:0 6px;padding:6px 0;min-height:60px}
+ .mood{grid-column:2/-1;justify-self:start;font-size:13px;color:var(--soft)}
+ .dimension,.area{font-size:13px}
+ .area{min-width:54px;text-align:right}
+ .choosing h3{margin-top:12px}
+ .choosing .presets button{font-size:13px;letter-spacing:0}
+}
+@media(max-height:620px){
+ .reading,.choosing{padding:10px 18px}
+ .spread{min-height:0;padding:0;gap:18px;grid-template-columns:.86fr 1.14fr}
+ .spread h3{font-size:19px;margin-bottom:8px}
+ .spread small{display:inline;margin-right:9px;font-size:12px}
+ .spread p{font-size:14px;line-height:1.68;margin-top:6px}
+ .turn{margin-top:10px;padding:6px 0}
+ .reading .heading,.choosing .heading{margin:0 0 6px;padding:0}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
