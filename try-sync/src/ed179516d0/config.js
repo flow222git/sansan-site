@@ -10,14 +10,9 @@ export const config = {
   garden3d: true,
   // 跨裝置同步（決策 E115，賽門 2026-12-16）：用 Google 帳號登入後，個人資料存到練息場的 Firebase，別台裝置登入同一個帳號就看得到。
   // enabled 改成 false：登入區塊不出現、不載入登入程式，資料只在各自的裝置。
-  // 這裡只放專案名稱與登入網域。Firebase 的網站識別碼不寫在程式裡，按登入時才向登入網域讀取（src/sync/auth.js）；
-  // 誰能讀寫由資料庫規則決定（docs/SYNC.md）。
+  // Firebase 的網站設定在 src/sync/firebase-web-config.js（公開的識別碼，不是金鑰）；誰能讀寫由資料庫規則決定（docs/SYNC.md）。
   sync: {
     enabled: true,
-    firebase: {
-      authDomain: 'jointoenjoy.firebaseapp.com',
-      projectId: 'jointoenjoy',
-    },
   },
   zen: {
     engine: 'mock', // 'mock'：示範對談；'http'：經由自家後端端點

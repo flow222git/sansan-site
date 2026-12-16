@@ -34,6 +34,7 @@ import { createMoments, IndexedDbMomentAdapter, MemoryMomentAdapter } from './pe
 import { createSync, watch } from './sync/index.js';
 import { loadAuth } from './sync/auth.js';
 import { photoCodec } from './sync/photo.js';
+import { firebaseWebConfig } from './sync/firebase-web-config.js';
 
 // 圖像的登錄表與節點對應表：第一次用到時才讀；讀不到就只用內建的素材，頁面照常。
 let visualsPromise = null;
@@ -99,7 +100,7 @@ applyTrialSwitch(window.location.search, trialStorage(), trialConfig?.trialKey);
 const rawAdapter = pickAdapter();
 const rawMoments = await pickMomentAdapter();
 const sync = createSync({
-  config: config.sync,
+  config: { ...config.sync, firebase: firebaseWebConfig },
   adapter: rawAdapter,
   momentAdapter: rawMoments,
   storage: trialStorage(),
