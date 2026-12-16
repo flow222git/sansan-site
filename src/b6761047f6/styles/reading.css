@@ -293,37 +293,52 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   75% { transform: translate(-7px, -1px) scaleX(.98); opacity: .37; }
 }
 
-/* 水中月。底圖保留紙紋，疊層等圖片讀到才播放。 */
+/* 水中月。前三秒如鏡。波前和第一道波峰同步，經過之處才露出碎光。 */
 .moon-frame { position: relative; }
 .moon-water { display: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .moon-water { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .moon-water__wisp { animation: moon-wisp 30s ease-in-out 6 both; }
-  .moon-water__glint { animation: moon-glint 7.5s ease-in-out var(--lag) 23 both; }
-  .moon-water__wave {
-    transform-box: fill-box; transform-origin: center;
-    animation: moon-wave 15s linear 12 both;
+  .moon-water {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   }
-  .moon-water__echo { animation-delay: 1.65s; }
+  .moon-water__wisp { animation: moon-wisp 18s ease-in-out 9 both; }
+  .moon-water__front { animation: moon-front 18s linear 9 both; }
+  .moon-water__glint {
+    transform-box: fill-box; transform-origin: center;
+    animation: moon-glint 18s ease-in-out var(--lag) 9 both;
+  }
+  .moon-water__wave { animation: moon-wave 18s linear 9 both; }
+  .moon-water__echo { animation-delay: .72s; }
+  .moon-water__last { animation-delay: 1.6s; }
 }
 @keyframes moon-wisp {
-  0% { transform: translateX(-170px); opacity: 0; }
-  40% { opacity: .27; }
-  72% { opacity: .17; }
-  100% { transform: translateX(192px); opacity: 0; }
+  0%, 17% { transform: translateX(-170px); opacity: 0; }
+  48% { opacity: .22; }
+  72% { opacity: .15; }
+  100% { transform: translateX(142px); opacity: 0; }
+}
+@keyframes moon-front {
+  0%, 17% { transform: scale(0); opacity: 0; }
+  19% { transform: scale(.14); opacity: 1; }
+  27% { transform: scale(.57); }
+  38%, 60% { transform: scale(1.13); opacity: 1; }
+  70% { transform: scale(1.08); opacity: .82; }
+  85%, 100% { transform: scale(.96); opacity: 0; }
 }
 @keyframes moon-glint {
-  0%, 100% { opacity: 0; transform: translate(0, 0); }
-  24% { opacity: .86; transform: translate(calc(var(--drift) * .48), 3px); }
-  52% { opacity: .28; transform: translate(var(--drift), -2px); }
-  76% { opacity: .68; transform: translate(calc(var(--drift) * -.32), 3px); }
+  0%, 17% { opacity: 0; transform: scaleX(.48); }
+  22% { opacity: .96; transform: translate(0, 0) scaleX(.7); }
+  34% { opacity: .83; transform: translate(var(--drift), -4px) scaleX(1.08); }
+  46% { opacity: .64; transform: translate(calc(var(--drift) * -.35), 3px) scale(.86, .78); }
+  57% { opacity: .86; transform: translate(calc(var(--drift) * .68), -1px) scaleX(1); }
+  69% { opacity: .78; transform: translate(0, 2px) scale(.70, 1.45); }
+  81%, 100% { opacity: 0; transform: translate(0, 0) scale(.51, 1.85); }
 }
 @keyframes moon-wave {
-  0% { opacity: 0; transform: scale(.025); }
-  5% { opacity: .8; transform: scale(.18); }
-  22% { opacity: .64; transform: scale(.54); }
-  47% { opacity: .31; transform: scale(1.02); }
-  72%, 100% { opacity: 0; transform: scale(1.44); }
+  0%, 17% { transform: scale(0); opacity: 0; }
+  19% { transform: scale(.14); opacity: .97; }
+  27% { transform: scale(.57); opacity: .65; }
+  38% { transform: scale(1.13, 1.01); opacity: .12; }
+  46%, 100% { transform: scale(1.43, 1.2); opacity: 0; }
 }
 
 /* 讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
