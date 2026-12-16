@@ -10,6 +10,7 @@ import { h, notFound, statusBadge, typeLabel, view } from '../ui/dom.js';
 import { countZh, tagCounts } from './koan-works.js';
 import { usableWorks } from './work-piece.js';
 import { visualForNode } from '../visual/for-node.js';
+import { moonWaterLayer } from '../visual/moon-water.js';
 import { storyMotionLayer } from '../visual/story-motion.js';
 
 /** 每一展可以進去坐坐的既有體驗，對應到網址。 */
@@ -94,6 +95,20 @@ export async function path(ctx, route) {
   return p.exhibit ? exhibitPage(ctx, p) : trailPage(ctx, p);
 }
 
+// 只有水中月單篇取細繪版。清單和首頁沿用原主圖，放大只看靜態全圖。
+function exhibitCover(id, cover) {
+  const moon = id === 'moon-in-water' && cover.exhibit?.path === id;
+  const art = moon ? cover.exhibit : cover;
+  const img = h('img', {
+    alt: art.alt, decoding: 'async',
+    style: `object-position:${art.focus?.x ?? 50}% ${art.focus?.y ?? 50}%`,
+    onLoad: moon ? () => img.insertAdjacentHTML('afterend', moonWaterLayer) : null,
+    src: art.file,
+  });
+  const frame = moon ? h('span', { class: 'moon-frame' }, img) : img;
+  return h('figure', { class: 'exhibit__cover' }, enlarge(frame, art.file, art.alt));
+}
+
 /** 一展：封面、一句話、導讀，然後每一件（圖、名、一行），最後是可以進去坐坐的地方與線下的邀請。 */
 async function exhibitPage(ctx, p) {
   const entries = new Map((await ctx.repo.entries(p.steps.map((s) => s.node))).map((e) => [e.id, e]));
@@ -111,7 +126,7 @@ async function exhibitPage(ctx, p) {
     p.title,
     h('p', { class: 'btn-row' }, h('a', { class: 'btn btn--plain', href: href('paths') }, '← 念')),
     h('h1', { class: 'page-title' }, p.title),
-    !story && cover && h('figure', { class: 'exhibit__cover' }, enlarge(h('img', { src: cover.file, alt: cover.alt, decoding: 'async', style: `object-position:${cover.focus?.x ?? 50}% ${cover.focus?.y ?? 50}%` }), cover.file, cover.alt)),
+    !story && cover && exhibitCover(p.id, cover),
     readingTools(ctx, 'path', p),
     h('details', { class: 'story-original' },
       h('summary', null, '看原來的介紹'),

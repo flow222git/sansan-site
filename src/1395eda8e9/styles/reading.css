@@ -293,6 +293,39 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   75% { transform: translate(-7px, -1px) scaleX(.98); opacity: .37; }
 }
 
+/* 水中月。底圖保留紙紋，疊層等圖片讀到才播放。 */
+.moon-frame { position: relative; }
+.moon-water { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .moon-water { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .moon-water__wisp { animation: moon-wisp 30s ease-in-out 6 both; }
+  .moon-water__glint { animation: moon-glint 7.5s ease-in-out var(--lag) 23 both; }
+  .moon-water__wave {
+    transform-box: fill-box; transform-origin: center;
+    animation: moon-wave 15s linear 12 both;
+  }
+  .moon-water__echo { animation-delay: 1.65s; }
+}
+@keyframes moon-wisp {
+  0% { transform: translateX(-170px); opacity: 0; }
+  40% { opacity: .27; }
+  72% { opacity: .17; }
+  100% { transform: translateX(192px); opacity: 0; }
+}
+@keyframes moon-glint {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  24% { opacity: .86; transform: translate(calc(var(--drift) * .48), 3px); }
+  52% { opacity: .28; transform: translate(var(--drift), -2px); }
+  76% { opacity: .68; transform: translate(calc(var(--drift) * -.32), 3px); }
+}
+@keyframes moon-wave {
+  0% { opacity: 0; transform: scale(.025); }
+  5% { opacity: .8; transform: scale(.18); }
+  22% { opacity: .64; transform: scale(.54); }
+  47% { opacity: .31; transform: scale(1.02); }
+  72%, 100% { opacity: 0; transform: scale(1.44); }
+}
+
 /* 讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
 .story-spread {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);

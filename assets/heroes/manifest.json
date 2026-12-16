@@ -41,7 +41,20 @@
         "y": 45
       },
       "aiGenerated": true,
-      "placeholder": false
+      "placeholder": false,
+      "exhibit": {
+        "path": "moon-in-water",
+        "file": "assets/heroes/hero-03-moon-in-water.svg",
+        "author": "Claude Code、點點／參參",
+        "source": "tools/make-heroes.mjs、tools/moon-water.mjs",
+        "license": "參參專案內部使用",
+        "alt": "一輪淡金的月亮懸在薄雲上，遠山與林岸之間有霧。水面上，月光碎成一道道長短不一的光痕。右上角一方朱印。",
+        "focus": {
+          "x": 49.375,
+          "y": 50
+        },
+        "aiGenerated": true
+      }
     },
     {
       "id": "asset-hero-04-cypress",
