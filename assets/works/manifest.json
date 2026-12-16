@@ -2132,18 +2132,19 @@
       "node": null,
       "kind": "work",
       "category": "illustration",
-      "author": "Claude Code／參參",
-      "source": "參參專案原創；tools/koan-works-e.mjs 以程式繪製，未臨摹或描繪任何既有作品",
+      "author": "Claude Code、點點／參參",
+      "source": "參參原創，tools/koan-works-e.mjs 繪製。2026-12-16 點點以 src/visual/geese.js 重繪雁群和水紋。",
       "license": "參參專案內部使用",
       "aiGenerated": true,
       "reviewStatus": "adopted",
       "label": "參參原創意象，據詩句或靜景構圖，非歷史場景重建",
       "medium": "淡灰的天、水的平",
-      "alt": "上半是淡灰的天，一行雁斜斜飛過。下半是一片平靜的水，水面上什麼倒影都沒有。右邊水邊有一叢蘆葦。",
+      "alt": "淡灰的天空裡，九隻雁展翅飛向遠方。水面泛著幾道細紋，沒有留下雁影。右岸有一叢蘆葦。",
       "focus": {
         "x": 50,
         "y": 50
       },
+      "baseFile": "assets/works/work-31-geese-no-trace-base.svg",
       "motion": null,
       "copy": {
         "author": "Claude Code",

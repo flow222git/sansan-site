@@ -5,6 +5,8 @@
 // - 「減少動態」與列印時整層不出現（樣式在 src/styles/main.css「一幅圖、一個故事」）。
 // - 眨眼與呼吸要動到人物，這裡不做；要做得由點點給分層。
 // 位置是 [x%, y%]，相對於圖框，所以圖是什麼比例都可以。這裡是純資料，沒有計時器。
+import { geeseLayer } from './geese.js';
+
 const INK = '#111';
 
 const STEAM = `<svg class="sm sm--steam" viewBox="0 0 20 60" preserveAspectRatio="none" style="left:%X%;top:%Y%"><path d="M10 60q-4 -10 0 -20t0 -20t0 -18" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/></svg>`;
@@ -137,6 +139,7 @@ const MODES = ['rotate', 'skew', 'flicker'];
  * 和幡一樣是畫的一部分：減少動態與列印時照樣在、停在原位（樣式 .work-part），所以不放在 .story-motion 裡。
  */
 export function workPartLayer(work) {
+  if (work?.id === 'work-31-geese-no-trace' && work.baseFile === 'assets/works/work-31-geese-no-trace-base.svg') return geeseLayer();
   const s = work?.motion?.sway;
   if (!PART_FILE.test(work?.partFile ?? '') || !ok(s?.origin) || !MODES.includes(s.mode) || !(Math.abs(s.deg) > 0 && Math.abs(s.deg) <= 12)) return '';
   return `<img class="work-part work-part--${s.mode}" src="${work.partFile}" alt="" aria-hidden="true" style="transform-origin:${s.origin[0]}% ${s.origin[1]}%;--deg:${s.deg}deg">`;

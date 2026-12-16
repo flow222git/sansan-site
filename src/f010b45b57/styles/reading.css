@@ -236,6 +236,63 @@ body:has(.read-sheet[open]) { overflow: hidden; }
   .read-sheet__bar { padding-block: .22rem; }
 }
 
+/* 〈雁過長空〉。以雁陣中央為透視中心，沿弧線飛遠，到遠岸上空後不再折返。
+   清單中的圖仍保留起飛姿態，打開單篇再開始計時。 */
+.geese-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .story-art .geese-flight {
+    transform-origin: 680px 285px;
+    animation: geese-away 38s linear both;
+  }
+  .story-art .goose, .story-art .goose-arm, .story-art .goose-hand {
+    transform-origin: 0 0;
+    animation: goose-lift var(--beat) ease-in-out var(--phase) 7;
+  }
+  .story-art .goose-arm { animation-name: goose-stroke; }
+  .story-art .goose-hand { animation-name: goose-feathers; }
+  .story-art .water-line {
+    transform-box: fill-box; transform-origin: center;
+    animation: lake-breeze 11s ease-in-out -2s 16;
+  }
+  .story-art .water-line--1 { animation-duration: 9s; animation-delay: -6s; animation-iteration-count: 20; }
+  .story-art .water-line--2 { animation-duration: 8s; animation-delay: -4s; animation-iteration-count: 22; }
+}
+@keyframes geese-away {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  22% { transform: translate(201px, -63px) scale(.82); opacity: .98; }
+  48% { transform: translate(405px, -102px) scale(.56); opacity: .89; }
+  73% { transform: translate(562px, -112px) scale(.31); opacity: .73; }
+  90% { transform: translate(645px, -102px) scale(.16); opacity: .44; }
+  to { transform: translate(681px, -94px) scale(.09); opacity: 0; }
+}
+/* 三次拍翼接一段滑翔。上收時腕部折起，下壓時翼尖稍晚跟上，身體隨升力起伏。 */
+@keyframes goose-stroke {
+  from, to { transform: rotate(-12deg); }
+  9%, 32%, 55% { transform: rotate(-38deg); }
+  21%, 44%, 67% { transform: rotate(24deg); }
+  79% { transform: rotate(-17deg); }
+  91% { transform: rotate(-9deg); }
+}
+@keyframes goose-feathers {
+  from, to { transform: rotate(12deg); }
+  5%, 28%, 51% { transform: rotate(36deg) scaleX(.89); }
+  15%, 38%, 61% { transform: rotate(-16deg); }
+  21%, 44%, 67% { transform: rotate(3deg); }
+  75% { transform: rotate(22deg); }
+  86% { transform: rotate(6deg); }
+}
+@keyframes goose-lift {
+  from, to { transform: translateY(0); }
+  10%, 33%, 56% { transform: translateY(3px); }
+  22%, 45%, 68% { transform: translateY(-3px); }
+  85% { transform: translateY(1px); }
+}
+@keyframes lake-breeze {
+  from, to { transform: translate(0, 0) scaleX(1); opacity: .65; }
+  38% { transform: translate(10px, 1.5px) scaleX(1.015); opacity: .87; }
+  75% { transform: translate(-7px, -1px) scaleX(.98); opacity: .37; }
+}
+
 /* 讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
 .story-spread {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
