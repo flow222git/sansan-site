@@ -1,0 +1,13 @@
+{
+  "id": "hero-09-boat",
+  "title": "寒江孤舟",
+  "asset": "asset-hero-09-boat",
+  "quote": "孤舟蓑笠翁，獨釣寒江雪。",
+  "attribution": "柳宗元〈江雪〉",
+  "inquiry": "一切都安靜下來之後，還剩下什麼？",
+  "primaryNode": "poem-snow",
+  "related": [
+    "poem-cloud"
+  ],
+  "reviewStatus": "draft"
+}

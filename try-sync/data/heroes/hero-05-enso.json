@@ -1,0 +1,14 @@
+{
+  "id": "hero-05-enso",
+  "title": "未完成圓相",
+  "asset": "asset-hero-05-enso",
+  "quote": "圓同太虛，無欠無餘。",
+  "attribution": "傳 僧璨《信心銘》",
+  "inquiry": "沒有合上的地方，是缺口，還是入口？",
+  "primaryNode": "enso",
+  "related": [
+    "poem-xinxinming-circle",
+    "painting-six-persimmons"
+  ],
+  "reviewStatus": "draft"
+}

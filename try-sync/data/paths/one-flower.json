@@ -1,0 +1,32 @@
+{
+  "id": "one-flower",
+  "title": "一枝花",
+  "question": null,
+  "summary": "花沒有必要成為答案。從花、枝葉、器物和間隔開始，看一件平常的物如何改變眼前的空間，再讀禪宗關於拈花的傳說。",
+  "steps": [
+    {
+      "node": "koan-flower",
+      "note": "以宋代禪門傳說讀拈花，而非歷史照片。"
+    },
+    {
+      "node": "words",
+      "note": "語言之外的表達與文字仍有價值。"
+    },
+    {
+      "node": "wabi",
+      "note": "選材及簡素美感，非禪的單一定義。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-11-flower",
+    "line": "一枝，自有天地。",
+    "question": "少一枝，是否也能成立？",
+    "experiences": [],
+    "offline": "挑一枝安全花材或落葉，放進家中已有的器皿，看看留出的空間。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

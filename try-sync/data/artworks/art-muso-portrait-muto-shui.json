@@ -1,0 +1,66 @@
+{
+  "id": "art-muso-portrait-muto-shui",
+  "type": "artwork",
+  "title": "夢窗國師像（無等周位筆）",
+  "summary": "夢窗疎石的肖像，官方登錄寫無等周位筆，南北朝時代，絹本著色，重要文化財，藏妙智院。站上另有夢窗本人的墨蹟「應無所住而生其心」，可以對照著看：一邊是他寫的字，一邊是別人眼中的他。官方資料庫裡的夢窗像不只這一幅，這裡選的是有畫者署名的一件。",
+  "era": "南北朝時代",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "妙智院（連結為文化廳「文化遺產線上」） 官方頁面：絹本著色夢窓国師像〈無等周位筆／〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/198640",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "夢窗疎石的肖像，官方登錄寫無等周位筆，南北朝時代，絹本著色，重要文化財，藏妙智院。站上另有夢窗本人的墨蹟「應無所住而生其心」，可以對照著看：一邊是他寫的字，一邊是別人眼中的他。官方資料庫裡的夢窗像不只這一幅，這裡選的是有畫者署名的一件。",
+    "medium": "若到官方頁面看，會發現那裡沒有作品照片，只有著錄：絹本著色一幅，南北朝時代，畫者無等周位，藏妙智院，1906 年指定為重要文化財。構圖沒有公開說明。可以先讀站上夢窗本人的墨蹟，記住那幾筆濃墨，等哪天在展覽見到這幅像，再把兩者放在一起看。\n\n夢窗疎石是鎌倉末到南北朝時代的禪僧，這幅是他的肖像，畫者有名有姓；官方資料庫裡的夢窗像不只這一幅。禪宗有為師父畫像的傳統，一般稱為頂相；但這幅是否屬於頂相、有沒有題贊、畫者與夢窗是什麼關係，官方頁面都沒有寫，這裡不推論。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "看過他的字，再看他的臉，兩者像不像？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 101,
+    "linkOnly": true,
+    "artist": "無等周位",
+    "artistOfficial": null,
+    "date": "南北朝時代",
+    "medium": "絹本著色",
+    "titleOfficial": "絹本著色夢窓国師像〈無等周位筆／〉",
+    "institution": "妙智院（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "重要文化財",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/198640",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "文化廳「文化遺產線上」頁面標明著作權保留（(C) The Agency for Cultural Affairs. All Rights Reserved），頁面沒有放作品照片；寺院或館方也沒有開放授權的影像。所以不放圖，只附官方頁面連結。",
+    "tags": [
+      "祖師",
+      "五山"
+    ],
+    "life": {
+      "theme": "lineage",
+      "text": "我們怎麼看自己，和別人怎麼描述我們，常常對不上。夢窗留下自己寫的字，也留下別人畫的像；一個出自他的手，一個出自旁人的眼睛。兩者不必互相證明誰比較真。也許我們也可以讓自己的說法和別人的印象並排放著，不急著要哪一邊認錯。",
+      "takeHome": "如果你願意，回想一句別人對你的描述，和你自己的說法放在一起看看。不必判斷誰對，只是並排。"
+    }
+  }
+}

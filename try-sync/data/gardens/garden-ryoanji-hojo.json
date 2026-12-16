@@ -1,0 +1,82 @@
+{
+  "id": "garden-ryoanji-hojo",
+  "type": "garden",
+  "title": "龍安寺方丈庭園（石庭）",
+  "summary": "方丈南側，白砂中五組十五石；作者與寓意不確定。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "京都市文化市民局・龍安寺",
+      "edition": "2023-03-24更新",
+      "locator": "方丈移築、庭園位置與五群十五石",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005637.html",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
+    },
+    {
+      "work": "京都府觀光連盟・龍安寺",
+      "edition": "官方觀光資料",
+      "locator": "白砂十五石；作者不明、寓意諸說",
+      "url": "https://www.kyoto-kankou.or.jp/info_search/3455",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
+    },
+    {
+      "work": "京都府・世界文化遺產 龍安寺",
+      "edition": "官方文化遺產資料",
+      "locator": "五組石排列數量；通稱虎子渡",
+      "url": "https://www.pref.kyoto.jp/isan/ryoanji.html",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
+    }
+  ],
+  "reading": {
+    "short": "方丈南側，白砂中五組十五石；作者與寓意不確定。",
+    "medium": "京都市記錄方丈南側為矩形庭，東、南、西面有牆，白砂內配置五群十五塊石。京都府列出五、二、三、二、三的組數。官方資料對長度有不同數字，本卡不以單一尺寸定論。",
+    "deep": "京都市推測庭園在十五世紀中期已形成，現方丈是火災後移築的建築。觀光資料另有不同年代與寓意說明；庭園現況不必等同最早的樣貌。作者未有確定認定。虎子渡是通稱與一種讀法，而非唯一答案。先觀察石群與白砂在視野中形成的節奏，再考慮象徵。"
+  },
+  "readingNote": "已查京都市及府官方資料；觀賞建議為策展文字，作者和年代不確定。",
+  "interpretations": [],
+  "inquiry": null,
+  "garden": {
+    "style": "karesansui",
+    "designer": null,
+    "period": "京都市推測十五世紀中期已成；精確作庭年代及後期改動待考",
+    "elements": [
+      "stones",
+      "sand",
+      "moss",
+      "void"
+    ],
+    "layout": "白砂矩形庭，三面牆，五群十五石；京都府列 5・2・3・2・3。",
+    "viewing": "從方丈側觀看不同石群及間隔；不要求數齊或解出唯一寓意。"
+  },
+  "accounts": [
+    {
+      "kind": "legend",
+      "title": "虎子渡",
+      "text": "京都府資料列此通稱；屬流傳的解讀之一。"
+    }
+  ],
+  "relations": [
+    {
+      "type": "garden_of",
+      "target": "temple-ryoanji",
+      "origin": "claude"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "verified",
+  "provenance": [
+    "claude-candidate",
+    "claude-draft",
+    "diandian-brief"
+  ],
+  "aliases": []
+}

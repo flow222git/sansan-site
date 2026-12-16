@@ -1,0 +1,9 @@
+{
+  "id": "guide-featured",
+  "reviewStatus": "draft",
+  "note": "本期策展：每次開啟網站後第一次到首頁，看到的是這一組。hero 是 data/heroes 裡的主圖 id；path 是 data/paths 裡帶 exhibit 的策展 id；首頁那一句用策展的 exhibit.line（參參自撰）。from／until 可省略（YYYY-MM-DD，含頭含尾），不設固定換展週期。檔案不在、過期、id 無效或讀取失敗，首頁就回到隨機的一入一境。待點點定。",
+  "title": "一盞茶",
+  "hero": "hero-02-tea",
+  "path": "a-cup-of-tea",
+  "from": "2026-12-06"
+}

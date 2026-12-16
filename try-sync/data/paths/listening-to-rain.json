@@ -1,0 +1,37 @@
+{
+  "id": "listening-to-rain",
+  "title": "聽雨",
+  "question": null,
+  "summary": "同是雨聲，少年、壯年與晚年的聽者有不同的感受。蔣捷以三處聽雨場景收攏生命的悲歡；不必在閱讀中要求自己平靜。",
+  "steps": [
+    {
+      "node": "impermanence",
+      "note": "不同年歲與情境是變化的觀看線索。"
+    },
+    {
+      "node": "no-abiding",
+      "note": "聽見聲音而不強迫自己產生特定感覺。"
+    },
+    {
+      "node": "practice",
+      "note": "日常感官經驗可以是覺察的入口。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-07-bamboo",
+    "line": "雨落下來，不必急著回答。",
+    "question": "同一陣雨，在不同時候聽來會一樣嗎？",
+    "experiences": [
+      {
+        "to": "garden",
+        "text": "在已有庭景裡試試細雨。"
+      }
+    ],
+    "offline": "有雨就聽片刻；沒雨，聽身旁自然存在的聲音，不開新的播放程式。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

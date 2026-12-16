@@ -1,0 +1,46 @@
+{
+  "id": "who",
+  "title": "本來面目",
+  "question": "如果不靠身分、記憶或評價，我會如何理解自己？",
+  "summary": "「我是誰」有許多種回答：職業、身分、關係、期待。這一展從自我與念頭的幾種說法出發，邀請你看看這些描述如何形成，又有哪些經驗尚未被說清楚。不急著下定義，也不替你做人格分類。",
+  "steps": [
+    {
+      "node": "no-self",
+      "note": "讀無我時不等於否定人的存在與價值。"
+    },
+    {
+      "node": "buddhanature",
+      "note": "佛性思想另有不同文本脈絡。"
+    },
+    {
+      "node": "awakening",
+      "note": "不把見性當心理分類或一次性測驗。"
+    },
+    {
+      "node": "huineng",
+      "note": "從慧能與《壇經》的介紹，留意「無念」的提問及版本差異。"
+    },
+    {
+      "node": "no-thought",
+      "note": "無念不是壓制念頭。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-05-enso",
+    "line": "不急著替自己取一個名字。",
+    "question": "除了你對自己的描述，此刻還有什麼？",
+    "experiences": [
+      {
+        "to": "master",
+        "text": "也可以不回答，坐一會兒。"
+      }
+    ],
+    "offline": "寫下一個此刻的自我描述；看看它是否能涵蓋所有經驗，寫完可不保存。"
+  },
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.2",
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

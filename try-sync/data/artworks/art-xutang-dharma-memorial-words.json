@@ -1,0 +1,66 @@
+{
+  "id": "art-xutang-dharma-memorial-words",
+  "type": "artwork",
+  "title": "虛堂智愚墨蹟（達磨忌拈香語）",
+  "summary": "南宋禪僧虛堂智愚的墨蹟，官方登錄的副題是「達磨忌拈香語」，也就是在達磨忌日拈香時說的法語。國寶，藏大德寺。官方頁面只寫到時代；全文與書寫年份沒有列出，這裡不補。",
+  "era": "南宋",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "大德寺（連結為文化廳「文化遺產線上」） 官方頁面：虚堂智愚墨蹟〈達磨忌拈香語／〉",
+      "edition": null,
+      "locator": null,
+      "url": "https://online.bunka.go.jp/db/heritages/detail/125814",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "official_page_record_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "南宋禪僧虛堂智愚的墨蹟，官方登錄的副題是「達磨忌拈香語」，也就是在達磨忌日拈香時說的法語。國寶，藏大德寺。官方頁面只寫到時代；全文與書寫年份沒有列出，這裡不補。",
+    "medium": "站上沒有這件的圖。若到文化廳頁面看，可以留意它的登錄名稱：虛堂智愚墨蹟，副題「達磨忌拈香語」，也就是在達磨忌日拈香時說的法語。官方頁面沒有作品照片，也沒有列出全文與書寫年份，所以這裡不解字義。\n\n達磨被禪宗奉為東土初祖，忌日拈香是紀念祖師的儀式。這件是南宋禪僧在這樣的場合留下的文字，讓人看見傳承不只在師徒之間，也透過紀念祖師的儀式維繫。國寶，藏大德寺。內容說些什麼，未見全文之前不推斷。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "紀念一位祖師的日子，該說些什麼？",
+  "relations": [],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 103,
+    "linkOnly": true,
+    "artist": "虛堂智愚",
+    "artistOfficial": null,
+    "date": "南宋",
+    "medium": "墨蹟 1 幅（官方頁面未寫質地）",
+    "titleOfficial": "虚堂智愚墨蹟〈達磨忌拈香語／〉",
+    "institution": "大德寺（連結為文化廳「文化遺產線上」）",
+    "objectNumber": null,
+    "designation": "國寶",
+    "url": "https://online.bunka.go.jp/db/heritages/detail/125814",
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "policyUrl": null,
+    "display": null,
+    "imageNote": "文化廳「文化遺產線上」頁面標明著作權保留（(C) The Agency for Cultural Affairs. All Rights Reserved），頁面沒有放作品照片；寺院或館方也沒有開放授權的影像。所以不放圖，只附官方頁面連結。",
+    "tags": [
+      "墨蹟",
+      "達磨"
+    ],
+    "life": {
+      "theme": "lineage",
+      "text": "有人離開以後，我們常不知道該怎麼記得他。忌日、一炷香、幾句話，是人們找到的一種方式。紀念不一定要很盛大，也不一定要說得很好。有時只是在某一天停下來，想起他，說一句話，或做一件他曾經在乎的事。",
+      "takeHome": "如果你願意，在想起一位已經離開的師長或朋友時，做一件小事延續他的心意。做不到也無妨，想起就好。"
+    }
+  }
+}

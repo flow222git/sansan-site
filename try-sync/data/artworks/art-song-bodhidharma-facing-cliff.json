@@ -1,0 +1,68 @@
+{
+  "id": "art-song-bodhidharma-facing-cliff",
+  "type": "artwork",
+  "title": "達磨面壁圖",
+  "summary": "館方著錄：南宋的絹本掛軸，畫禪宗在中國的初祖達磨，在嵩山崖壁前坐禪，身後是第一位得他傳授的弟子慧可。畫上一方閻次平的印，館方判定是偽託的。人物只佔下方一小角，崖壁與樹佔去大半畫面。",
+  "era": "南宋，十三世紀後半",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Bodhidharma Meditating Facing a Cliff（1972.41）",
+      "edition": null,
+      "locator": "1972.41",
+      "url": "https://clevelandart.org/art/1972.41",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：南宋的絹本掛軸，畫禪宗在中國的初祖達磨，在嵩山崖壁前坐禪，身後是第一位得他傳授的弟子慧可。畫上一方閻次平的印，館方判定是偽託的。人物只佔下方一小角，崖壁與樹佔去大半畫面。",
+    "medium": "人物只佔下方一小角：岩洞前一人披淺色袍坐著，旁邊另有一個較小的人影。崖壁和斜伸的樹佔去大半畫面。館方說，山石與衣褶用粗放的筆，兩人的臉卻畫得細，像能看進心裡。絹色暗，在小圖上要多看一會兒。\n\n館方著錄為南宋絹本，畫禪宗在中國的初祖達磨在嵩山崖前坐禪，身後是第一位得他傳授的弟子慧可。面壁是禪門流傳很廣的祖師傳說，和坐禪的記憶連在一起。畫上閻次平的印，館方判定是偽託，作者不詳。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "人這麼小、山這麼大，你的眼睛先停在哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-song-bodhidharma-facing-cliff"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 20,
+    "artist": "佚名（南宋）",
+    "artistOfficial": null,
+    "date": "南宋，十三世紀後半",
+    "medium": "絹本墨畫，掛軸",
+    "titleOfficial": "Bodhidharma Meditating Facing a Cliff",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1972.41",
+    "url": "https://clevelandart.org/art/1972.41",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1972.41",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含全幅裝裱；畫心 116.5 × 46.4 公分。絹色暗，人物在小圖上不易看清。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "達磨",
+      "祖師",
+      "宋元禪畫"
+    ],
+    "life": {
+      "theme": "practice",
+      "text": "我們很多時候需要一點聲音、一點回應，手機沒響，好像就少了什麼。畫裡的人面對一大片不說話的岩壁，四周沒有熱鬧。它不是要我們學著苦坐，只是讓人想到：安靜的時候，我們也還在，也還能看見自己此刻的樣子。",
+      "takeHome": "如果你願意，找一兩分鐘對著一面牆或一扇窗坐著，留意念頭來去。不必追求什麼境界，覺得不舒服就停下。"
+    }
+  }
+}

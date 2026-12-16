@@ -1,0 +1,67 @@
+{
+  "id": "art-sesshu-haboku-landscape-1495",
+  "type": "artwork",
+  "title": "破墨山水圖",
+  "summary": "雪舟 76 歲的作品，1495 年。墨一層一層潑上去、破開來，就成了山、樹和水邊的人家。上方的題字很長：最下一段是雪舟的自序，寫這幅是應弟子宗淵所求而畫；再上面是月翁周鏡等六位禪僧的詩。",
+  "era": "1495 年（室町時代・明應 4 年）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "ColBase（國立文化財機構）館藏著錄：破墨山水図（A-282）",
+      "edition": null,
+      "locator": "A-282",
+      "url": "https://colbase.nich.go.jp/collection_items/tnm/A-282?locale=ja",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "雪舟 76 歲的作品，1495 年。墨一層一層潑上去、破開來，就成了山、樹和水邊的人家。上方的題字很長：最下一段是雪舟的自序，寫這幅是應弟子宗淵所求而畫；再上面是月翁周鏡等六位禪僧的詩。",
+    "medium": "細長的直幅，上方大半是密密的題字與朱印；下方是淡墨遠山，近景用濃墨潑開，山腳有一間小屋，水邊有小舟。靠近看，很多地方只是墨的濃淡，退遠了才成為山與樹。館方著錄為雪舟等楊筆，1495 年，國寶。\n\n題字最下一段是雪舟的自序，寫這幅是應弟子宗淵所求而畫；再上是月翁周鏡等六位禪僧的詩。一幅畫裡同時留下師徒的往來與禪僧的題詠，這是它在禪的世界的位置。但破墨是一種筆墨技法，不必解成某種禪的教義。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "哪一筆是山，哪一筆只是墨？",
+  "relations": [],
+  "assets": [
+    "asset-art-sesshu-haboku-landscape-1495"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 13,
+    "artist": "雪舟等楊",
+    "artistOfficial": "雪舟等楊筆　雪舟自序・月翁周鏡ら六僧賛",
+    "date": "1495 年（室町時代・明應 4 年）",
+    "medium": "紙本墨畫掛軸",
+    "titleOfficial": "破墨山水図",
+    "institution": "東京國立博物館",
+    "objectNumber": "A-282",
+    "url": "https://colbase.nich.go.jp/collection_items/tnm/A-282?locale=ja",
+    "credit": "出典：ColBase（https://colbase.nich.go.jp/collection_items/tnm/A-282）；參參縮小尺寸",
+    "license": "CC BY 4.0 相容",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "policyUrl": "https://colbase.nich.go.jp/pages/term?locale=ja",
+    "display": null,
+    "imageNote": "ColBase 的影像，參參縮小了尺寸（原圖 662 × 2979）。",
+    "designation": "國寶",
+    "policyLabel": "ColBase 利用規約",
+    "tags": [
+      "山水"
+    ],
+    "life": {
+      "theme": "sensing",
+      "text": "有時我們想把每一件事都安排清楚：家裡的擺設、一天的行程、一句話該怎麼說。這幅畫的山，是從一片片說不清形狀的墨裡長出來的，近看模糊，退一步才成形。不是每個細節都要先確定，整體才會出現。",
+      "takeHome": "如果你願意，看這幅畫時先湊近，再慢慢退遠，留意山是在哪一刻出現的。看不出來也沒關係。"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img"><title>水中月</title><desc>一輪淡金的月亮懸在薄雲上，遠山與林岸之間有霧。平靜的湖面映出一輪完整的月亮。右上角一方朱印。</desc>
+<defs>
+<filter id="paper" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="31" result="fine"/>
+  <feColorMatrix in="fine" values="0 0 0 0 0.35  0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0.10 0" result="fiber"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="3" seed="32" result="big"/>
+  <feColorMatrix in="big" values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.36  0 0 0 0.16 -0.02" result="mottle"/>
+  <feMerge><feMergeNode in="mottle"/><feMergeNode in="fiber"/></feMerge>
+</filter>
+<filter id="fibers" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="33"/>
+  <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.32  0 0 0 -2.2 1.05"/>
+</filter>
+<filter id="torn" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="34" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="35" result="g"/>
+  <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0" result="ga"/>
+  <feComposite in="ga" in2="d" operator="in" result="grain"/>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="grain"/></feMerge>
+</filter>
+<filter id="tornEdge" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" seed="36" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="37" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="0.7"/>
+</filter>
+<filter id="dry" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.5 0.04" numOctaves="2" seed="38" result="s"/>
+  <feComponentTransfer in="s" result="m"><feFuncA type="discrete" tableValues="0 0 1 1 1"/></feComponentTransfer>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="39" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+  <feComposite in="d" in2="m" operator="in"/>
+</filter>
+<filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="310" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="60" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9"/>
+</filter>
+<filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur stdDeviation="3.5" result="b"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="311" result="n"/>
+  <feDisplacementMap in="b" in2="n" scale="10"/>
+</filter>
+<filter id="seal" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="312" result="n"/>
+  <feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="1 1 1 0.2 1 1 1"/></feComponentTransfer>
+  <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" seed="313" result="w"/>
+  <feDisplacementMap in="c" in2="w" scale="3"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="#EFE8D8"/>
+<rect width="1600" height="900" filter="url(#paper)"/>
+<rect width="1600" height="900" filter="url(#fibers)" opacity=".35"/>
+<defs>
+<linearGradient id="dusk" x2="0" y2="1">
+  <stop stop-color="#313e51"/><stop offset=".5" stop-color="#778894"/>
+  <stop offset=".83" stop-color="#aab2b0"/><stop offset="1" stop-color="#ddd1b1"/>
+</linearGradient>
+<radialGradient id="halo">
+  <stop offset=".21" stop-color="#fff4cd" stop-opacity=".73"/>
+  <stop offset=".45" stop-color="#faf1d0" stop-opacity=".24"/>
+  <stop offset="1" stop-color="#f5e9c1" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="lake" x2="0" y2="1">
+  <stop stop-color="#aeb9b8"/><stop offset=".24" stop-color="#718491"/>
+  <stop offset=".76" stop-color="#43596a"/><stop offset="1" stop-color="#334655"/>
+</linearGradient>
+<radialGradient id="light">
+  <stop stop-color="#f9e8b8" stop-opacity=".39"/><stop offset="1" stop-color="#f9e8b8" stop-opacity="0"/>
+</radialGradient>
+<filter id="lakeBrush" x="-5%" y="-15%" width="110%" height="130%">
+  <feTurbulence type="fractalNoise" baseFrequency=".006 .19" numOctaves="3" seed="31" result="s"/>
+  <feDisplacementMap in="SourceGraphic" in2="s" scale="28" xChannelSelector="R" yChannelSelector="G" result="ragged"/>
+  <feComponentTransfer in="s" result="bands"><feFuncA type="linear" slope="4" intercept="-1.55"/></feComponentTransfer>
+  <feComposite in="ragged" in2="bands" operator="in"/>
+</filter>
+<clipPath id="disc"><circle cx="790" cy="300" r="119"/></clipPath>
+<clipPath id="moonMirror"><ellipse cx="790" cy="780" rx="103" ry="85"/></clipPath>
+<radialGradient id="moonGlow">
+  <stop stop-color="#fff3c9" stop-opacity=".6"/><stop offset=".55" stop-color="#ffecbd" stop-opacity=".28"/>
+  <stop offset="1" stop-color="#ffe7ad" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<path d="M0 0H1600V657H0Z" fill="url(#dusk)" opacity=".94"/>
+<circle cx="790" cy="300" r="426" fill="url(#halo)"/>
+<g filter="url(#wash)" fill="#eee6cf" opacity=".3">
+  <path d="M-50 289Q176 207 305 288Q346 263 396 297Q427 309 660 329L-50 344Z"/>
+  <path d="M934 237Q1089 232 1179 191Q1255 195 1294 170Q1411 126 1538 181Q1655 188 1738 136V248Z"/>
+</g>
+<circle cx="790" cy="300" r="131" fill="#fff5d4" opacity=".56" filter="url(#bleed)"/>
+<circle cx="790" cy="300" r="121" fill="#fffae6" filter="url(#ink)"/>
+<g clip-path="url(#disc)">
+  <circle cx="790" cy="300" r="119" fill="#f9efd2"/>
+  <path d="M687 263L708 212L764 187L825 226L784 268L843 310L799 342L772 293L723 331ZM836 195L894 205L904 300L875 332L871 262L834 242ZM755 392L797 360L835 381L872 411L763 428Z" fill="#bcaa83" opacity=".29" filter="url(#wash)"/>
+  <circle cx="792" cy="300" r="116" fill="none" stroke="#fffcec" stroke-width="8" filter="url(#lakeBrush)"/>
+</g>
+<g fill="#e9e3d4" opacity=".35" filter="url(#bleed)">
+  <path d="M-20 399Q253 350 398 383Q451 394 719 374L426 406L135 397Z"/>
+  <path d="M950 379Q1103 371 1212 334Q1310 302 1462 347L1622 334V382L1308 368Z"/>
+</g>
+<g filter="url(#ink)">
+  <path d="M-10 455L79 425L136 449L168 442L279 485L399 471L548 522L639 510L759 550L851 556L1055 492L1136 477L1224 498L1351 425L1409 442L1610 346V661H-10Z" fill="#677987" opacity=".49"/>
+  <path d="M-20 469L105 481L155 468L232 481L397 566L549 565L720 604L902 557L981 567L1168 509L1214 524L1425 461L1515 470L1630 429V661H-20Z" fill="#465b6c" opacity=".64"/>
+  <path d="M-20 485L167 498L273 559L121 506ZM1125 573L1350 511L1451 487L1298 545ZM1304 504L1521 483L1350 523Z" fill="#e5e3d1" opacity=".25" filter="url(#lakeBrush)"/>
+</g>
+<path d="M-30 506Q326 560 602 569L938 568L1609 490V681H-30Z" fill="#e5dfcb" filter="url(#wash)" opacity=".63"/>
+<g filter="url(#torn)">
+  <path d="M-30 547Q150 541 343 603L474 610Q628 554 777 596L936 620L1167 562L1242 569L1361 526L1439 541L1630 491V665H-30Z" fill="#384d59"/>
+  <path d="M-20 571L288 612L461 631L600 621L794 651L1180 602L1242 612L1486 548L1610 574V666H-20Z" fill="#283b46"/>
+</g>
+<path d="M-10 616Q423 675 759 633T1640 589V678H-10Z" fill="#c7cbc3" opacity=".57" filter="url(#wash)"/>
+<path d="M-10 596L85 603L204 624L319 638L507 656H-10ZM1610 564L1516 577L1425 595L1395 594L1244 620L1122 656H1610Z" fill="#233541" filter="url(#ink)"/>
+<g fill="#233541"><path d="M1.3 608.4l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM5.6 609.9l-5 -11l3 1l2 -21.3l3 21.3l4 8ZM11.7 612l-5 -11l3 1l2 -19.4l3 19.4l4 8ZM14.6 612.9l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM22.2 615.2l-5 -11l3 1l2 -4l3 4l4 8ZM24.4 615.8l-5 -11l3 1l2 -20.7l3 20.7l4 8ZM31 617.6l-5 -11l3 1l2 -23.9l3 23.9l4 8ZM34.5 618.4l-5 -11l3 1l2 -20.3l3 20.3l4 8ZM38.6 619.2l-5 -11l3 1l2 -26.1l3 26.1l4 8ZM42.4 619.9l-5 -11l3 1l2 -23l3 23l4 8ZM48.2 620.7l-5 -11l3 1l2 -19.7l3 19.7l4 8ZM51.1 621.1l-5 -11l3 1l2 -21.7l3 21.7l4 8ZM55.7 621.5l-5 -11l3 1l2 -11.6l3 11.6l4 8ZM62.7 621.9l-5 -11l3 1l2 -25.4l3 25.4l4 8ZM67.1 621.9l-5 -11l3 1l2 -18.9l3 18.9l4 8ZM72.2 621.9l-5 -11l3 1l2 -23l3 23l4 8ZM77 621.8l-5 -11l3 1l2 -5.8l3 5.8l4 8ZM80.1 621.7l-5 -11l3 1l2 -12.3l3 12.3l4 8ZM83.4 621.5l-5 -11l3 1l2 -3.8l3 3.8l4 8ZM90.2 621.1l-5 -11l3 1l2 -25.1l3 25.1l4 8ZM93.6 620.9l-5 -11l3 1l2 -24.2l3 24.2l4 8ZM96.7 620.7l-5 -11l3 1l2 -12.5l3 12.5l4 8ZM101.3 620.4l-5 -11l3 1l2 -8.7l3 8.7l4 8ZM105.9 620.2l-5 -11l3 1l2 -15.4l3 15.4l4 8ZM111.6 620l-5 -11l3 1l2 -14.6l3 14.6l4 8ZM118.5 619.9l-5 -11l3 1l2 -17.1l3 17.1l4 8ZM123.5 620.1l-5 -11l3 1l2 -19.5l3 19.5l4 8ZM126.7 620.2l-5 -11l3 1l2 -18.5l3 18.5l4 8ZM131.7 620.6l-5 -11l3 1l2 -6.5l3 6.5l4 8ZM137.1 621.2l-5 -11l3 1l2 -21.3l3 21.3l4 8ZM140.1 621.6l-5 -11l3 1l2 -10.4l3 10.4l4 8ZM144.8 622.4l-5 -11l3 1l2 -19.7l3 19.7l4 8ZM150.7 623.6l-5 -11l3 1l2 -12.9l3 12.9l4 8ZM154.6 624.5l-5 -11l3 1l2 -5.5l3 5.5l4 8ZM157.7 625.3l-5 -11l3 1l2 -8.8l3 8.8l4 8ZM163.4 626.9l-5 -11l3 1l2 -2.5l3 2.5l4 8ZM167.9 628.2l-5 -11l3 1l2 -18l3 18l4 8ZM172.7 629.8l-5 -11l3 1l2 -11.1l3 11.1l4 8ZM178.6 631.7l-5 -11l3 1l2 -16l3 16l4 8ZM182.9 633.2l-5 -11l3 1l2 -2.8l3 2.8l4 8ZM186.8 634.6l-5 -11l3 1l2 -11.4l3 11.4l4 8ZM191.7 636.2l-5 -11l3 1l2 -11.8l3 11.8l4 8ZM196 637.7l-5 -11l3 1l2 -11.1l3 11.1l4 8ZM201 639.3l-5 -11l3 1l2 -5.7l3 5.7l4 8ZM204.8 640.4l-5 -11l3 1l2 -13.8l3 13.8l4 8ZM209.5 641.8l-5 -11l3 1l2 -11.4l3 11.4l4 8ZM214.5 643.1l-5 -11l3 1l2 -9.4l3 9.4l4 8ZM220.2 644.4l-5 -11l3 1l2 -10.8l3 10.8l4 8ZM222.5 644.9l-5 -11l3 1l2 -7.9l3 7.9l4 8ZM226.8 645.7l-5 -11l3 1l2 -9.8l3 9.8l4 8ZM230.9 646.3l-5 -11l3 1l2 -11.3l3 11.3l4 8ZM237.7 647.1l-5 -11l3 1l2 -9.4l3 9.4l4 8ZM239.5 647.3l-5 -11l3 1l2 -5.9l3 5.9l4 8ZM244.1 647.6l-5 -11l3 1l2 -3.4l3 3.4l4 8ZM252.2 647.8l-5 -11l3 1l2 -7.3l3 7.3l4 8ZM256.5 647.8l-5 -11l3 1l2 -5.4l3 5.4l4 8ZM258.5 647.8l-5 -11l3 1l2 -2.1l3 2.1l4 8ZM262.7 647.6l-5 -11l3 1l2 -8.6l3 8.6l4 8ZM268.6 647.3l-5 -11l3 1l2 -3.7l3 3.7l4 8ZM274.4 647l-5 -11l3 1l2 -6.6l3 6.6l4 8ZM278.8 646.7l-5 -11l3 1l2 -9.3l3 9.3l4 8ZM283.3 646.4l-5 -11l3 1l2 -6.9l3 6.9l4 8ZM288.4 646.1l-5 -11l3 1l2 -2l3 2l4 8ZM292.2 646l-5 -11l3 1l2 -3.9l3 3.9l4 8ZM295.9 645.9l-5 -11l3 1l2 -6l3 6l4 8ZM300.2 645.8l-5 -11l3 1l2 -3.4l3 3.4l4 8ZM304.2 645.8l-5 -11l3 1l2 -7.8l3 7.8l4 8ZM309.1 646l-5 -11l3 1l2 -7.2l3 7.2l4 8ZM313.1 646.2l-5 -11l3 1l2 -6.3l3 6.3l4 8ZM318.5 646.7l-5 -11l3 1l2 -6.4l3 6.4l4 8ZM323.7 647.3l-5 -11l3 1l2 -1.7l3 1.7l4 8ZM326.8 647.8l-5 -11l3 1l2 -4.2l3 4.2l4 8ZM332.7 648.9l-5 -11l3 1l2 -4.9l3 4.9l4 8ZM337.8 650l-5 -11l3 1l2 -5.9l3 5.9l4 8ZM341.6 650.9l-5 -11l3 1l2 -4.5l3 4.5l4 8ZM348.8 652.9l-5 -11l3 1l2 -1.5l3 1.5l4 8ZM352.9 654.2l-5 -11l3 1l2 -3.1l3 3.1l4 8ZM355.1 654.9l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM359 656.1l-5 -11l3 1l2 -4.9l3 4.9l4 8ZM364.6 658l-5 -11l3 1l2 -2.5l3 2.5l4 8ZM368.7 659.4l-5 -11l3 1l2 -1l3 1l4 8ZM374 661.3l-5 -11l3 1l2 -1.4l3 1.4l4 8Z"/><path transform="translate(1600 -36) scale(-1 1.015)" d="M1.3 608.4l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM5.6 609.9l-5 -11l3 1l2 -21.3l3 21.3l4 8ZM11.7 612l-5 -11l3 1l2 -19.4l3 19.4l4 8ZM14.6 612.9l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM22.2 615.2l-5 -11l3 1l2 -4l3 4l4 8ZM24.4 615.8l-5 -11l3 1l2 -20.7l3 20.7l4 8ZM31 617.6l-5 -11l3 1l2 -23.9l3 23.9l4 8ZM34.5 618.4l-5 -11l3 1l2 -20.3l3 20.3l4 8ZM38.6 619.2l-5 -11l3 1l2 -26.1l3 26.1l4 8ZM42.4 619.9l-5 -11l3 1l2 -23l3 23l4 8ZM48.2 620.7l-5 -11l3 1l2 -19.7l3 19.7l4 8ZM51.1 621.1l-5 -11l3 1l2 -21.7l3 21.7l4 8ZM55.7 621.5l-5 -11l3 1l2 -11.6l3 11.6l4 8ZM62.7 621.9l-5 -11l3 1l2 -25.4l3 25.4l4 8ZM67.1 621.9l-5 -11l3 1l2 -18.9l3 18.9l4 8ZM72.2 621.9l-5 -11l3 1l2 -23l3 23l4 8ZM77 621.8l-5 -11l3 1l2 -5.8l3 5.8l4 8ZM80.1 621.7l-5 -11l3 1l2 -12.3l3 12.3l4 8ZM83.4 621.5l-5 -11l3 1l2 -3.8l3 3.8l4 8ZM90.2 621.1l-5 -11l3 1l2 -25.1l3 25.1l4 8ZM93.6 620.9l-5 -11l3 1l2 -24.2l3 24.2l4 8ZM96.7 620.7l-5 -11l3 1l2 -12.5l3 12.5l4 8ZM101.3 620.4l-5 -11l3 1l2 -8.7l3 8.7l4 8ZM105.9 620.2l-5 -11l3 1l2 -15.4l3 15.4l4 8ZM111.6 620l-5 -11l3 1l2 -14.6l3 14.6l4 8ZM118.5 619.9l-5 -11l3 1l2 -17.1l3 17.1l4 8ZM123.5 620.1l-5 -11l3 1l2 -19.5l3 19.5l4 8ZM126.7 620.2l-5 -11l3 1l2 -18.5l3 18.5l4 8ZM131.7 620.6l-5 -11l3 1l2 -6.5l3 6.5l4 8ZM137.1 621.2l-5 -11l3 1l2 -21.3l3 21.3l4 8ZM140.1 621.6l-5 -11l3 1l2 -10.4l3 10.4l4 8ZM144.8 622.4l-5 -11l3 1l2 -19.7l3 19.7l4 8ZM150.7 623.6l-5 -11l3 1l2 -12.9l3 12.9l4 8ZM154.6 624.5l-5 -11l3 1l2 -5.5l3 5.5l4 8ZM157.7 625.3l-5 -11l3 1l2 -8.8l3 8.8l4 8ZM163.4 626.9l-5 -11l3 1l2 -2.5l3 2.5l4 8ZM167.9 628.2l-5 -11l3 1l2 -18l3 18l4 8ZM172.7 629.8l-5 -11l3 1l2 -11.1l3 11.1l4 8ZM178.6 631.7l-5 -11l3 1l2 -16l3 16l4 8ZM182.9 633.2l-5 -11l3 1l2 -2.8l3 2.8l4 8ZM186.8 634.6l-5 -11l3 1l2 -11.4l3 11.4l4 8ZM191.7 636.2l-5 -11l3 1l2 -11.8l3 11.8l4 8ZM196 637.7l-5 -11l3 1l2 -11.1l3 11.1l4 8ZM201 639.3l-5 -11l3 1l2 -5.7l3 5.7l4 8ZM204.8 640.4l-5 -11l3 1l2 -13.8l3 13.8l4 8ZM209.5 641.8l-5 -11l3 1l2 -11.4l3 11.4l4 8ZM214.5 643.1l-5 -11l3 1l2 -9.4l3 9.4l4 8ZM220.2 644.4l-5 -11l3 1l2 -10.8l3 10.8l4 8ZM222.5 644.9l-5 -11l3 1l2 -7.9l3 7.9l4 8ZM226.8 645.7l-5 -11l3 1l2 -9.8l3 9.8l4 8ZM230.9 646.3l-5 -11l3 1l2 -11.3l3 11.3l4 8ZM237.7 647.1l-5 -11l3 1l2 -9.4l3 9.4l4 8ZM239.5 647.3l-5 -11l3 1l2 -5.9l3 5.9l4 8ZM244.1 647.6l-5 -11l3 1l2 -3.4l3 3.4l4 8ZM252.2 647.8l-5 -11l3 1l2 -7.3l3 7.3l4 8ZM256.5 647.8l-5 -11l3 1l2 -5.4l3 5.4l4 8ZM258.5 647.8l-5 -11l3 1l2 -2.1l3 2.1l4 8ZM262.7 647.6l-5 -11l3 1l2 -8.6l3 8.6l4 8ZM268.6 647.3l-5 -11l3 1l2 -3.7l3 3.7l4 8ZM274.4 647l-5 -11l3 1l2 -6.6l3 6.6l4 8ZM278.8 646.7l-5 -11l3 1l2 -9.3l3 9.3l4 8ZM283.3 646.4l-5 -11l3 1l2 -6.9l3 6.9l4 8ZM288.4 646.1l-5 -11l3 1l2 -2l3 2l4 8ZM292.2 646l-5 -11l3 1l2 -3.9l3 3.9l4 8ZM295.9 645.9l-5 -11l3 1l2 -6l3 6l4 8ZM300.2 645.8l-5 -11l3 1l2 -3.4l3 3.4l4 8ZM304.2 645.8l-5 -11l3 1l2 -7.8l3 7.8l4 8ZM309.1 646l-5 -11l3 1l2 -7.2l3 7.2l4 8ZM313.1 646.2l-5 -11l3 1l2 -6.3l3 6.3l4 8ZM318.5 646.7l-5 -11l3 1l2 -6.4l3 6.4l4 8ZM323.7 647.3l-5 -11l3 1l2 -1.7l3 1.7l4 8ZM326.8 647.8l-5 -11l3 1l2 -4.2l3 4.2l4 8ZM332.7 648.9l-5 -11l3 1l2 -4.9l3 4.9l4 8ZM337.8 650l-5 -11l3 1l2 -5.9l3 5.9l4 8ZM341.6 650.9l-5 -11l3 1l2 -4.5l3 4.5l4 8ZM348.8 652.9l-5 -11l3 1l2 -1.5l3 1.5l4 8ZM352.9 654.2l-5 -11l3 1l2 -3.1l3 3.1l4 8ZM355.1 654.9l-5 -11l3 1l2 -5.1l3 5.1l4 8ZM359 656.1l-5 -11l3 1l2 -4.9l3 4.9l4 8ZM364.6 658l-5 -11l3 1l2 -2.5l3 2.5l4 8ZM368.7 659.4l-5 -11l3 1l2 -1l3 1l4 8ZM374 661.3l-5 -11l3 1l2 -1.4l3 1.4l4 8Z"/></g>
+<rect y="654" width="1600" height="246" fill="url(#lake)"/>
+<ellipse cx="790" cy="701" rx="286" ry="248" fill="url(#light)"/>
+<path d="M0 653L556 658L330 662L402 667L232 671L246 675L0 690ZM1600 652L1065 657L1375 672L1255 675L1600 694Z" fill="#213544" opacity=".62" filter="url(#ink)"/>
+<path d="M0 650L712 653L573 658L176 654ZM1600 650L874 654L1102 657L1599 658Z" fill="#d5d3bd" opacity=".64" filter="url(#ink)"/>
+<path d="M-10 645H439L328 668L345 676L137 686L301 692L171 701L216 717L-10 761ZM1087 645H1600V780L1425 746L1483 739L1249 720L1447 708L1120 680L1271 670Z" fill="#1e303b" filter="url(#lakeBrush)" opacity=".51"/>
+<path d="M-61.7 803.8q13.2 -2.6 36.7 -1l-22 2.6ZM1048.6 711q12 -1.7 33.3 -1l-20 1.7ZM1101.9 830.6q42.6 -4.6 118.2 -1l-70.9 4.6ZM-0.6 711.5q37.1 -3 103.1 -1l-61.9 3ZM133.4 714.5q37.5 -1.4 104.3 -1l-62.6 1.4ZM224.3 876.8q53.7 -5.4 149.3 -1l-89.6 5.4ZM1134.9 749.3q45 -2.7 125 -1l-75 2.7ZM241.9 867.6q43.2 -3.5 120.1 -1l-72.1 3.5ZM1064.8 739.2q22.1 -1 61.5 -1l-36.9 1ZM1090.9 830.2q64.9 -4.2 180.3 -1l-108.2 4.2ZM228.4 661.7q17.5 -2.2 48.7 -1l-29.2 2.2ZM426.9 851.8q31 -2.8 86.1 -1l-51.7 2.8ZM143.5 710.8q26.3 -1.4 73 -1l-43.8 1.4ZM1386.1 822.1q26.1 -2.1 72.6 -1l-43.6 2.1ZM168.5 795.4q49.8 -1.3 138.3 -1l-83 1.3ZM355.8 854.9q18.9 -4.8 52.6 -1l-31.6 4.8ZM1333.8 676.1q22.2 -1.9 61.7 -1l-37 1.9ZM44.9 899.7q79.4 -1.3 220.5 -1l-132.3 1.3ZM1349.9 733.3q14.8 -1.5 41.2 -1l-24.7 1.5ZM1091.2 770.8q20.1 -2.4 55.8 -1l-33.5 2.4ZM1357.8 853q63.1 -4.9 175.3 -1l-105.2 4.9ZM1088.1 718q38.4 -2.9 106.8 -1l-64.1 2.9ZM1192.1 819.4q11 -3.5 30.5 -1l-18.3 3.5ZM1176.9 900.5q81.9 -6.1 227.6 -1l-136.6 6.1ZM1405.8 708.4q24.9 -2.7 69.1 -1l-41.5 2.7ZM1138.7 765.6q41.2 -2 114.5 -1l-68.7 2ZM1054.9 669.6q27.2 -1.7 75.5 -1l-45.3 1.7ZM170.5 703.8q25 -2.9 69.4 -1l-41.6 2.9ZM268.5 689.2q10.1 -2.5 28 -1l-16.8 2.5ZM1249.8 761.1q43.8 -3.2 121.7 -1l-73 3.2ZM422.7 769.1q17.4 -1.6 48.2 -1l-28.9 1.6ZM128.8 823q44.3 -4.5 123.1 -1l-73.9 4.5ZM1109.4 779.8q33.4 -2 92.9 -1l-55.7 2ZM1119.7 687.3q22.1 -1.9 61.5 -1l-36.9 1.9ZM1370.9 681.2q9.6 -2.1 26.7 -1l-16 2.1ZM1122.1 755.1q18.9 -1.6 52.6 -1l-31.6 1.6ZM1255.6 824.1q63.4 -2.2 176 -1l-105.6 2.2ZM1317.6 736.4q37.8 -2.4 105.1 -1l-63.1 2.4ZM294.4 682.7q12.9 -1.4 35.7 -1l-21.4 1.4ZM1260.3 876.4q22.8 -5.3 63.3 -1l-38 5.3ZM1476.4 668.7q19.1 -1.4 53.1 -1l-31.9 1.4ZM497.7 763.8q8.4 -1 23.4 -1l-14 1ZM1078.7 693.9q15.4 -2 42.8 -1l-25.7 2ZM-84.4 866.7q23.5 -5 65.2 -1l-39.1 5ZM1095.9 803q37.1 -3.8 103 -1l-61.8 3.8ZM1060.1 879.5q70.7 -5.1 196.3 -1l-117.8 5.1ZM1449.9 806.9q34.2 -1.8 95.1 -1l-57.1 1.8ZM185.8 665.4q21.4 -2 59.4 -1l-35.6 2ZM1363 666.7q10.8 -1.6 29.9 -1l-17.9 1.6ZM451.9 687.6q25.7 -2.2 71.3 -1l-42.8 2.2Z" fill="#142435" opacity=".13"/>
+<path d="M52.2 898.2q33.6 -2.3 93.2 -1l-55.9 2.3ZM1118.9 757.5q45.9 -1.1 127.4 -1l-76.4 1.1ZM-66.7 659.4q23.3 -1.2 64.6 -1l-38.8 1.2ZM1056.2 780.2q28.3 -2.9 78.6 -1l-47.2 2.9ZM1374.8 706.2q6.3 -2.8 17.6 -1l-10.6 2.8ZM364.9 838.4q14.3 -1.4 39.7 -1l-23.8 1.4ZM1376.1 856.8q31.6 -1.4 87.7 -1l-52.6 1.4ZM1358.6 834.5q11.9 -3.4 33.1 -1l-19.9 3.4ZM1090.6 764.2q30.5 -3.3 84.7 -1l-50.8 3.3ZM294.1 662.2q10.9 -2.1 30.2 -1l-18.1 2.1ZM1160.8 678.7q7.8 -1.6 21.7 -1l-13 1.6ZM68.9 858.4q46 -2.4 127.8 -1l-76.7 2.4ZM1372 752.6q22.4 -3 62.3 -1l-37.4 3ZM1156.1 816.8q46.4 -1 129 -1l-77.4 1ZM434.3 838.2q18.4 -5.1 51.1 -1l-30.7 5.1ZM1521.2 739.5q43.1 -1.7 119.6 -1l-71.8 1.7ZM224.4 776.7q13.3 -2.9 37 -1l-22.2 2.9ZM1031.1 739.5q14.8 -1.7 41 -1l-24.6 1.7ZM1396.3 904.7q68.2 -5 189.5 -1l-113.7 5ZM1373.1 742.2q29.3 -1.7 81.4 -1l-48.8 1.7ZM1490.6 664.5q6.1 -2.1 17 -1l-10.2 2.1ZM203.7 809q18.7 -1.1 51.9 -1l-31.1 1.1ZM247.7 837.7q40.4 -2.1 112.2 -1l-67.3 2.1Z" fill="#d3dcd5" opacity=".18"/>
+<ellipse cx="790" cy="780" rx="259" ry="156" fill="url(#moonGlow)"/>
+<ellipse cx="790" cy="780" rx="107" ry="89" fill="#fff1c7" opacity=".49" filter="url(#bleed)"/>
+<ellipse cx="790" cy="780" rx="103" ry="85" fill="#fff3d0" opacity=".88" filter="url(#ink)"/>
+<g clip-path="url(#moonMirror)" opacity=".27">
+  <path transform="translate(790 780) scale(.86 -.71) translate(-790 -300)" d="M687 263L708 212L764 187L825 226L784 268L843 310L799 342L772 293L723 331ZM836 195L894 205L904 300L875 332L871 262L834 242ZM755 392L797 360L835 381L872 411L763 428Z" fill="#ac9f7f" filter="url(#wash)"/>
+  <path d="M671 731L875 726L911 731ZM666 803L885 795L907 803ZM691 844L918 836L876 845Z" fill="#fffbe2" filter="url(#lakeBrush)"/>
+</g>
+<path d="M589 718L725 715L680 718ZM848 742L978 743L884 745ZM608 769L778 767L724 770ZM810 823L972 821L921 824ZM666 854L810 853L698 856Z" fill="#fff3ce" opacity=".54"/>
+<path d="M630 738L739 737L692 739ZM833 789L940 788L900 791ZM645 809L759 808L711 811ZM827 847L922 846L881 849Z" fill="#425564" opacity=".37"/>
+<rect width="1600" height="900" filter="url(#paper)" opacity=".82"/>
+<rect width="1600" height="900" filter="url(#fibers)" opacity=".16"/><g filter="url(#seal)" opacity=".85"><rect x="1460" y="120" width="42" height="48.3" rx="3" fill="#A8442E"/>
+<path d="M1471.76 130.5v27.3M1483.1 128.4q5.04 12.6 0 31.5M1490.24 136.8h5.04" stroke="#F2E6D6" stroke-width="3.36" fill="none" stroke-linecap="round"/></g>
+</svg>

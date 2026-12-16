@@ -1,0 +1,69 @@
+{
+  "id": "koan-mu",
+  "type": "koan",
+  "seedType": "koan",
+  "title": "趙州狗子",
+  "summary": "僧問狗子還有佛性也無，趙州答無。",
+  "era": null,
+  "attribution": null,
+  "facets": [],
+  "original": null,
+  "sources": [
+    {
+      "work": "無門關",
+      "edition": null,
+      "locator": "T48n2005，第1則",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2005",
+      "checkedAt": null,
+      "verificationScope": null,
+      "citationType": "paraphrase",
+      "seedTitle": "無門關，T48n2005，第1則"
+    },
+    {
+      "work": "無門關（維基文庫全文轉錄）",
+      "edition": null,
+      "locator": "第1、6、37則及目錄（依卡片主題）",
+      "url": "https://zh.wikisource.org/zh-hant/無門關",
+      "checkedAt": "2026-12-05",
+      "verificationScope": "collection_and_case_locator_only",
+      "citationType": "paraphrase",
+      "seedTitle": "無門關（維基文庫全文轉錄）"
+    }
+  ],
+  "reading": {
+    "short": "僧問狗子還有佛性也無，趙州答無。",
+    "medium": "《無門關》第一則。不可把無字直接等同於否認佛性。",
+    "deep": ""
+  },
+  "outline": {
+    "prompt": "你是否急於把無解釋成有無二選一？",
+    "sourceLocator": "無門關，T48n2005，第1則",
+    "status": "outline_only"
+  },
+  "readingNote": "參參現代導讀，非唯一詮釋",
+  "interpretations": [],
+  "inquiry": "你是否急於把無解釋成有無二選一？",
+  "relations": [
+    {
+      "type": "questions",
+      "target": "buddhanature",
+      "origin": "seed"
+    },
+    {
+      "type": "features",
+      "target": "zhaozhou",
+      "origin": "seed"
+    },
+    {
+      "type": "practice_basis_for",
+      "target": "huatou",
+      "origin": "seed"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft_pending_primary_check",
+  "provenance": [
+    "diandian-seed-0.2"
+  ],
+  "aliases": []
+}

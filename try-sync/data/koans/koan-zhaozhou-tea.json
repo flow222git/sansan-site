@@ -1,0 +1,80 @@
+{
+  "id": "koan-zhaozhou-tea",
+  "type": "koan",
+  "title": "吃茶去",
+  "summary": "到過也好，沒到過也好，趙州都只說一句：吃茶去。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪語",
+    "禪行"
+  ],
+  "original": {
+    "text": "喫茶去。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "四家錄",
+      "edition": "CBETA D8942",
+      "locator": "卷三，0148a08–10，兩位來客",
+      "url": "https://cbetaonline.dila.edu.tw/zh-tw/mobile/D8942_003",
+      "checkedAt": "2026-12-05",
+      "citationType": "quote",
+      "verificationScope": "bibliographic_record_only"
+    },
+    {
+      "work": "宗門統要正續集",
+      "edition": "P1519",
+      "locator": "卷五，趙州問新到及院主問答",
+      "url": "https://tripitaka2.zensoul.org/P/P1519/5",
+      "checkedAt": "2026-12-05",
+      "citationType": "paraphrase",
+      "verificationScope": "bibliographic_record_only"
+    },
+    {
+      "work": "續集宗門統要",
+      "edition": "識典古籍所呈傳本 NA10238",
+      "locator": "卷四・師問新到及院主問答",
+      "url": "https://www.shidianguji.com/zh/book/NA10238/chapter/1m6d323njllpm",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase",
+      "verificationScope": "selected_passages_parallel_text"
+    }
+  ],
+  "reading": {
+    "short": "曾到過、未曾到過，語錄都記作同一句邀請。另有院主問答的傳本。",
+    "medium": "在帶院主的傳本裡，趙州問來僧是否曾到此處，兩種回答都得到吃茶的邀請。院主不解而問，趙州喚他，他答應後也收到同一邀請。\n\n參參把這三聲放在一起讀：可以先注意問答中的差別與重複，再看看手邊的一杯茶。這是策展讀法，不是公案唯一解答。",
+    "deep": "前一輪查核記錄分列《四家錄》卷三與《宗門統要正續集》卷五。本輪另讀《續集宗門統要》卷四（識典古籍所呈版本），確認院主問答也見於該傳本；卷次因版本而異，不混稱同一底本。故事在後代禪門文獻中流傳，不當成唐代逐字實錄。茶禪文化的歷史發展另考。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "日用即道",
+      "text": "以喝茶這樣的平常事，指向不離當下的修行。"
+    },
+    {
+      "kind": "interpretation",
+      "label": "不隨分別而轉",
+      "text": "「到」與「不到」是分別；同一句話不跟著分別走。"
+    }
+  ],
+  "inquiry": "此刻手邊的那件小事，你是在做它，還是在想它？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "zhaozhou"
+    },
+    {
+      "type": "illustrates",
+      "target": "concept-ordinary-mind"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "needs_review",
+  "provenance": [
+    "claude-demo",
+    "diandian-brief"
+  ],
+  "readingNote": "參參現代導讀；本輪未能重新開啟先前兩個確切底本網址，保留其原查核日期，另以卷四傳本核對問答。"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "art-zekkai-empty-mountain",
+  "type": "artwork",
+  "title": "絕海中津墨蹟「山空松子落」",
+  "summary": "絕海中津（1336–1405）的一行墨蹟，館方題名「山空，松子落」。五個字由上而下，前兩字還算端正，往下越寫越連，最後一字拉成長長的曲線。這句一般認為出自唐代韋應物的詩。絕海是南北朝到室町初期的禪僧，以漢詩著名。",
+  "era": "14 世紀後半（南北朝至室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：“The Mountain is Empty;  A Pinecone Falls”（2014.719.8）",
+      "edition": null,
+      "locator": "object 60473",
+      "url": "https://www.metmuseum.org/art/collection/search/60473",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "絕海中津（1336–1405）的一行墨蹟，館方題名「山空，松子落」。五個字由上而下，前兩字還算端正，往下越寫越連，最後一字拉成長長的曲線。這句一般認為出自唐代韋應物的詩。絕海是南北朝到室町初期的禪僧，以漢詩著名。",
+    "medium": "極窄的一行，五個字由上而下。前兩字還算端正，往下越寫越連，最後一字的末筆向左下拖長。左下角一方小印，上下是藍灰色織錦。館方題名是山空，松子落；字心約 87.6 公分高、21.7 公分寬。\n\n絕海中津是南北朝到室町初期的禪僧，以漢詩著名。這句一般認為出自唐代韋應物的詩，原是文人詩句，由禪僧寫成墨蹟掛起來看。它和禪院的詩文傳統相關，但空山不等於佛教說的空性，這裡只把它當一句安靜的詩讀。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "一顆松子落下的聲音，寫成字是什麼樣子？",
+  "relations": [],
+  "assets": [
+    "asset-art-zekkai-empty-mountain"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 87,
+    "artist": "絕海中津",
+    "artistOfficial": "Zekkai Chūshin 絶海中津",
+    "date": "14 世紀後半（南北朝至室町時代）",
+    "medium": "紙本墨書",
+    "titleOfficial": "“The Mountain is Empty;  A Pinecone Falls”",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2014.719.8",
+    "url": "https://www.metmuseum.org/art/collection/search/60473",
+    "credit": "Gift of Sylvan Barnet and William Burto, in honor of Elizabeth ten Grotenhuis and Merton Flemings, 2014",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（156 × 622），逐位元保存，沒有縮放；連裝裱一起；畫幅很窄。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "墨蹟",
+      "五山"
+    ],
+    "life": {
+      "theme": "sensing",
+      "text": "我們的耳朵常被大的聲音佔滿，通知、車聲、說話聲，小的聲音就被當成不存在。一顆松子落地，本來就在那裡，只是很少被聽見。這行字從端正寫到連綿，像是讓一個很小的聲響，有了足夠的位置。",
+      "takeHome": "如果你願意，停下來一會兒，找出身邊一個很小的聲音：冷氣、翻紙或遠處的鳥。聽不出來也可以。"
+    }
+  }
+}

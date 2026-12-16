@@ -1,0 +1,66 @@
+{
+  "id": "art-yelan-reclusive-poem",
+  "type": "artwork",
+  "title": "山居詩",
+  "summary": "館方著錄為也嬾性圭 17 世紀中葉的墨蹟，內容是一首求歸隱山居的漢詩。也嬾是明末的中國禪僧，館方記他的生卒為 1613?–1651。幾行行草從上寫到底，最後是小字落款。",
+  "era": "17 世紀中葉",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Chinese poem on seeking a reclusive life in the mountains（2020.396.7）",
+      "edition": null,
+      "locator": "object 845128",
+      "url": "https://www.metmuseum.org/art/collection/search/845128",
+      "checkedAt": "2026-12-08",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄為也嬾性圭 17 世紀中葉的墨蹟，內容是一首求歸隱山居的漢詩。也嬾是明末的中國禪僧，館方記他的生卒為 1613?–1651。幾行行草從上寫到底，最後是小字落款。",
+    "medium": "細長的紙上，幾行行草大字由上一路寫到底，字與字連著，筆有快有慢。最後是小字落款與兩方印，外面裱著藍色花紋織錦。還沒讀懂詩句以前，可以先看墨在哪裡濃、在哪裡淡，筆在哪裡停了一下。\n\n館方著錄為明末中國禪僧也嬾性圭的墨蹟，內容是一首求歸隱山居的漢詩。禪僧寫山居、寫歸隱並不少見，但想住進山裡和禪修不是同一件事。詩的原文沒有逐字核對，這裡不錄，也不替詩句下解釋。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "還沒讀懂詩句以前，筆的快慢你看得出來嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-yelan-reclusive-poem"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 8,
+    "artist": "也嬾性圭",
+    "artistOfficial": "Yelan Xinggui",
+    "date": "17 世紀中葉",
+    "medium": "紙本水墨掛軸",
+    "titleOfficial": "Chinese poem on seeking a reclusive life in the mountains",
+    "institution": "紐約大都會藝術博物館（The Metropolitan Museum of Art, New York）",
+    "objectNumber": "2020.396.7",
+    "url": "https://www.metmuseum.org/art/collection/search/845128",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2020",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（238 × 625），很窄，在清單裡會顯得小。詩的原文沒有逐字核對，這裡不錄。",
+    "tags": [
+      "墨蹟",
+      "黃檗"
+    ],
+    "life": {
+      "theme": "sensing",
+      "text": "有些日子，我們很想從一切退出來，搬到沒有人找得到的地方。這個願望不必急著否定。它也許在說：我們需要的是更長的睡眠、少一點聲音，或只是一個下午不被打擾。分辨清楚想要的是什麼，退出就不一定是唯一的路。",
+      "takeHome": "如果你願意，下次想逃開一切時，寫下你真正想要的是哪一種休息。寫不出來也沒關係。"
+    }
+  }
+}

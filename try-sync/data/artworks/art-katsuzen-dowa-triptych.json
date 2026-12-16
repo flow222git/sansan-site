@@ -1,0 +1,67 @@
+{
+  "id": "art-katsuzen-dowa-triptych",
+  "type": "artwork",
+  "title": "一行書三幅對",
+  "summary": "館方說明：17、18 世紀黃檗宗在日本興盛，喝禪道和（1634–1707）這樣的中國僧人隨之來到長崎；當地人想學中國的詩文、繪畫，尤其是書法。三幅各寫一句佛家語，館方英譯大意是金枝千年秀、優曇一葉開、玉葉萬年昌，合起來說生命的可貴。每一行都一路寫到底。",
+  "era": "17 世紀末至 18 世紀初",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Triptych of Calligraphy（2000.481.1-3）",
+      "edition": null,
+      "locator": "2000.481.1-3",
+      "url": "https://www.artic.edu/artworks/239818",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：17、18 世紀黃檗宗在日本興盛，喝禪道和（1634–1707）這樣的中國僧人隨之來到長崎；當地人想學中國的詩文、繪畫，尤其是書法。三幅各寫一句佛家語，館方英譯大意是金枝千年秀、優曇一葉開、玉葉萬年昌，合起來說生命的可貴。每一行都一路寫到底。",
+    "medium": "三幅直幅並排，黃色裱布，上端垂著藍色風帶。每幅一行五個行草大字，墨色濃黑，筆畫粗而連綿，從頂一路寫到底。大字旁各有一行小字落款和兩方朱印。先看三行的長度和墨色怎樣彼此呼應，再找哪一筆最重。\n\n館方說明：十七、十八世紀黃檗宗在日本興盛，喝禪道和（1634–1707）這樣的中國僧人隨之來到長崎，當地人想學中國詩文、繪畫，尤其是書法。三幅各寫一句佛家語，館方說合起來談生命的力量與珍貴。這是黃檗僧人的書法，吉祥語句不必解成深奧禪理。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "三幅並排，你的眼睛先停在哪一個字？",
+  "relations": [],
+  "assets": [
+    "asset-art-katsuzen-dowa-triptych"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "calligraphy",
+    "order": 64,
+    "artist": "喝禪道和",
+    "artistOfficial": "Katsuzen Dowa 喝禪道和 (Ch: Hechan Daohe) / Chinese, 1634–1707",
+    "date": "17 世紀末至 18 世紀初",
+    "medium": "紙本墨書，掛軸三幅",
+    "titleOfficial": "Triptych of Calligraphy",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "2000.481.1-3",
+    "url": "https://www.artic.edu/artworks/239818",
+    "credit": "The Art Institute of Chicago, Restricted Gift of Muriel Kallis Newman（2000.481.1-3）；Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），逐位元保存。三幅合拍在一張照片裡，含裱裝；館方題名是英文 Triptych of Calligraphy，這裡意譯。",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "黃檗",
+      "墨蹟"
+    ],
+    "life": {
+      "theme": "sensing",
+      "text": "日子重複久了，我們有時對身邊的事不太有感覺：早餐、出門的路、家人的聲音，都像背景。這三幅寫的是祝願的話，說生命長久、珍貴。祝願的話人人會說，寫成一行行濃黑的大字掛在牆上，卻讓人停下來，多看一眼平常的東西。",
+      "takeHome": "如果你願意，今天留意一件平常卻還值得珍重的小事，看見就好，不必勉強自己覺得感動。"
+    }
+  }
+}

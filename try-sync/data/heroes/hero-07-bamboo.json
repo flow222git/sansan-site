@@ -1,0 +1,21 @@
+{
+  "id": "hero-07-bamboo",
+  "title": "竹林",
+  "asset": "asset-hero-07-bamboo",
+  "quote": "一擊忘所知，更不假修治。",
+  "attribution": "香嚴智閑　見《景德傳燈錄》卷十一",
+  "inquiry": "有哪一個聲音，曾經讓你停下來？",
+  "primaryNode": "koan-xiangyan-bamboo",
+  "related": [
+    "master-xiangyan",
+    "koan-flower"
+  ],
+  "reviewStatus": "draft",
+  "quoteSource": {
+    "work": "景德傳燈錄",
+    "edition": "大正藏 T51 no.2076",
+    "locator": "卷十一〈鄧州香嚴智閑禪師〉；T51 p.284a14",
+    "url": "https://deerpark.app/cbeta/T2076/11"
+  },
+  "quoteNote": "2026-12-13 另回讀：《景德傳燈錄》卷十一與四部叢刊本皆作「修治」。《五燈會元》卷九作「修持」，原字有據但與所標出處不合，故依所標出處改字，不混用。擊竹一事不等於否定修行，也不保證頓悟。"
+}

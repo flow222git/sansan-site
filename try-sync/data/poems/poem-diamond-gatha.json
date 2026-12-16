@@ -1,0 +1,62 @@
+{
+  "id": "poem-diamond-gatha",
+  "type": "poem",
+  "title": "如夢幻泡影",
+  "summary": "《金剛經》卷末，以六種意象邀請觀照有為法。",
+  "era": "後秦譯",
+  "attribution": "《金剛經》，鳩摩羅什譯",
+  "facets": [
+    "禪理",
+    "禪文"
+  ],
+  "original": {
+    "text": "一切有為法，如夢、幻、泡、影，\n如露亦如電，應作如是觀。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "金剛般若波羅蜜經",
+      "edition": "姚秦鳩摩羅什譯，大正藏 T08 no.235，CBETA 漢文（Deerpark）",
+      "locator": "卷末偈；傳統分品第三十二〈應化非真分〉；p.752b",
+      "url": "https://deerpark.app/cbeta/T0235",
+      "checkedAt": "2026-12-06",
+      "citationType": "quote",
+      "verificationScope": "selected_passage_text_only"
+    }
+  ],
+  "reading": {
+    "short": "夢、幻、泡、影、露、電：不是否定現象，而是練習不將它們執取為恆常實體。",
+    "medium": "有為法是依條件而成立的現象。經末偈用六種意象指向它們的非恆常、非可固執性。偈前正在談受持、讀誦、演說與不取於相。\n\n夢與泡影仍可被經驗；用這些意象觀照，並不是說生活不存在、感受無意義。",
+    "deep": "羅什譯本的這段文字位於全經結尾，前文將說法與不取相放在一起。般若脈絡中的觀照有為法，與無常相通，但不可把空性化約為時間變化。譯本之間比喻數量、文字與句序可能不同，本卡只採所列羅什譯本，不將其他版本併入原文。參參的水中月是策展意象，不是此四句偈的原文字面。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "觀無常",
+      "text": "看見變化本身，而不是抓住其中一個片刻。"
+    },
+    {
+      "kind": "dispute",
+      "label": "非虛無",
+      "text": "「如夢」不等於「不存在」，兩者常被混淆。"
+    }
+  ],
+  "inquiry": "有什麼是你一直當作不會變的？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "poem-xinxinming-circle"
+    },
+    {
+      "type": "appears_in",
+      "target": "diamond"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "verified",
+  "provenance": [
+    "claude-demo",
+    "diandian-brief"
+  ],
+  "readingNote": "參參現代導讀，非唯一詮釋。"
+}

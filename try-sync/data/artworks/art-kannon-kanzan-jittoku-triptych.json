@@ -1,0 +1,67 @@
+{
+  "id": "art-kannon-kanzan-jittoku-triptych",
+  "type": "artwork",
+  "title": "白衣觀音・寒山拾得圖（三幅對）",
+  "summary": "三幅一組：中間是白衣觀音，左右是寒山與拾得。館方說兩側的寒山拾得大約是 14 世紀，中間的觀音大約是 15 世紀，可見三幅不是同時畫的，是後來才配成一組。觀音坐在水邊的岩石上，頭後有圓光；寒山、拾得各站一幅，墨色很淡。",
+  "era": "寒山拾得大約 14 世紀，觀音大約 15 世紀（館方著錄）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：White-Robed Kannon, Kanzan, and Jittoku（2018.853.4a–c）",
+      "edition": null,
+      "locator": "object 816191",
+      "url": "https://www.metmuseum.org/art/collection/search/816191",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "三幅一組：中間是白衣觀音，左右是寒山與拾得。館方說兩側的寒山拾得大約是 14 世紀，中間的觀音大約是 15 世紀，可見三幅不是同時畫的，是後來才配成一組。觀音坐在水邊的岩石上，頭後有圓光；寒山、拾得各站一幅，墨色很淡。",
+    "medium": "三幅並排：中幅白衣觀音坐在水邊岩上，頭後有圓光，上方伸出松枝；左右各站一人，是寒山與拾得，一個身體微側，一個披著髮。絹已變成深褐色，人物用淡墨畫成。站上的圖三幅連裝裱一起拍，人物很小，要湊近看。\n\n館方著錄兩側的寒山拾得大約是十四世紀，中間的觀音大約是十五世紀，三幅不是同時畫的，是後來才配成一組。把觀音與寒山拾得並置，是後人的觀看與收藏安排，不代表哪位畫者原本的構想，也不能拿來證明某種教義上的配對。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "不同時候畫的三幅放在一起，你看得出接縫嗎？",
+  "relations": [],
+  "assets": [
+    "asset-art-kannon-kanzan-jittoku-triptych"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 82,
+    "artist": "作者不詳（館方：Unidentified artist）",
+    "artistOfficial": "Unidentified artist",
+    "date": "寒山拾得大約 14 世紀，觀音大約 15 世紀（館方著錄）",
+    "medium": "絹本墨畫，三幅",
+    "titleOfficial": "White-Robed Kannon, Kanzan, and Jittoku",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "2018.853.4a–c",
+    "url": "https://www.metmuseum.org/art/collection/search/816191",
+    "credit": "Mary and Cheney Cowles Collection, Gift of Mary and Cheney Cowles, 2018",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（599 × 548），逐位元保存，沒有縮放；三幅連裝裱一起拍，人物很小。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "觀音",
+      "寒山拾得"
+    ],
+    "life": {
+      "theme": "compassion",
+      "text": "一個家、一段關係裡，常有幾種很不一樣的人：有人沉靜，有人不拘，有人在中間撐著。這三幅本來不屬於同一個時候，被放在一起後，各自保有原來的樣子，也成了一組。差異沒有被抹平，它們還是並排掛著。",
+      "takeHome": "如果你願意，想一個和你很不一樣的人，先看看他和你各自站在哪裡。不必急著讓彼此變得一樣。"
+    }
+  }
+}

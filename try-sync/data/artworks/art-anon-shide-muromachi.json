@@ -1,0 +1,66 @@
+{
+  "id": "art-anon-shide-muromachi",
+  "type": "artwork",
+  "title": "拾得圖",
+  "summary": "館方題名把拾得稱作「道教仙人」，主題標為拾得、道教仙人，這裡照錄。禪畫裡拾得常和寒山並稱，這一幅只畫他一人：雙手高舉一把掃帚，衣袍幾筆濃墨就交代完。右上有落款與印，館方沒有著錄作者，也沒有釋讀。",
+  "era": "15 世紀末至 16 世紀初（室町時代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Smithsonian’s National Museum of Asian Art 館藏著錄（Smithsonian Open Access）：The Taoist Immortal Shih-te（F1918.159）",
+      "edition": null,
+      "locator": "F1918.159",
+      "url": "https://asia.si.edu/object/F1918.159/",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名把拾得稱作「道教仙人」，主題標為拾得、道教仙人，這裡照錄。禪畫裡拾得常和寒山並稱，這一幅只畫他一人：雙手高舉一把掃帚，衣袍幾筆濃墨就交代完。右上有落款與印，館方沒有著錄作者，也沒有釋讀。",
+    "medium": "細長的紙上，上下大半空白。中段一個披頭散髮的人側著身，雙手把掃帚高舉過肩，衣袍只用幾筆濃墨就交代完，腳下是淡淡的地面。右上角有一行直書小字和印，館方沒有釋讀，也沒有著錄作者。\n\n拾得常和寒山並稱，是禪畫裡常見的人物；一般說法裡，他在寺院做雜役。不過館方題名把他稱作道教仙人，這和禪畫的慣例不同，這裡照錄。所以只能說這是禪畫常見的題材，不宜斷定這一幅在講禪的道理。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他手裡的掃帚，要掃的是什麼？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-shide-muromachi"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 58,
+    "artist": "日本畫家（館方未著錄作者）",
+    "artistOfficial": null,
+    "date": "15 世紀末至 16 世紀初（室町時代）",
+    "medium": "紙本墨畫",
+    "titleOfficial": "The Taoist Immortal Shih-te",
+    "institution": "史密森尼國立亞洲藝術館（Smithsonian’s National Museum of Asian Art，Freer Gallery of Art 典藏）",
+    "objectNumber": "F1918.159",
+    "url": "https://asia.si.edu/object/F1918.159/",
+    "credit": "National Museum of Asian Art, Smithsonian Institution, Freer Gallery of Art Collection, Gift of Charles Lang Freer（F1918.159）；Smithsonian Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.si.edu/openaccess",
+    "display": null,
+    "imageNote": "Smithsonian 影像伺服器（IDS）以長邊 1400 px 輸出的館方影像，逐位元保存。只有畫心。",
+    "policyLabel": "Smithsonian Open Access（CC0）",
+    "tags": [
+      "寒山拾得"
+    ],
+    "life": {
+      "theme": "daily",
+      "text": "洗碗、掃地、倒垃圾，同樣的事每天都回來，做完了也沒人看見。有時我們覺得這些事在偷走真正的生活。畫裡的人把掃帚舉得很高，像在做一件要緊的事；整幅畫的中心，就是那把掃帚。",
+      "takeHome": "如果你願意，今天挑一件不起眼的家事，從頭到尾做一次，留意手上的動作。不必做得特別好。"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hero-11-flower",
+  "title": "一朵花",
+  "asset": "asset-hero-11-flower",
+  "quote": "世尊拈花示眾，惟迦葉尊者破顏微笑。",
+  "attribution": "節自《無門關》第六則",
+  "inquiry": "有什麼是你懂了，卻說不出來的？",
+  "primaryNode": "koan-flower",
+  "related": [
+    "koan-xiangyan-bamboo"
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "path-ordinary-mind",
+  "title": "平常心",
+  "question": "什麼都不特別的時候，道在哪裡？",
+  "summary": "從一句問答出發，經過茶、樹、磚與雲，看「平常」是怎麼被一再指出來的。",
+  "steps": [
+    {
+      "node": "koan-ordinary-mind",
+      "note": "先聽南泉怎麼回答年輕的趙州。"
+    },
+    {
+      "node": "concept-ordinary-mind",
+      "note": "這句話更早來自馬祖。他說的「平常」是什麼？"
+    },
+    {
+      "node": "koan-zhaozhou-tea",
+      "note": "多年後，趙州自己成了老師。他怎麼說？"
+    },
+    {
+      "node": "koan-tree",
+      "note": "同一個人，另一個問題，同樣落在眼前。"
+    },
+    {
+      "node": "koan-polishing-tile",
+      "note": "往回走一步：馬祖年輕時，是怎麼被提醒的？"
+    },
+    {
+      "node": "poem-cloud",
+      "note": "最後離開禪門，看一位詩人怎麼走到水的盡頭。"
+    }
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

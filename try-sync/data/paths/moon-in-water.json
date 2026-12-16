@@ -1,0 +1,41 @@
+{
+  "id": "moon-in-water",
+  "title": "水中月",
+  "question": null,
+  "summary": "水裡的月亮看得見，撈不起來。借這個策展意象，並讀《金剛經》的譬喻、無住發心與有為法的變化。",
+  "steps": [
+    {
+      "node": "poem-diamond-gatha",
+      "note": "《金剛經》卷末以夢、幻、泡、影、露、電譬喻有為法。"
+    },
+    {
+      "node": "diamond",
+      "note": "把無住生心放回菩薩發心與布施的語境。"
+    },
+    {
+      "node": "no-abiding",
+      "note": "無住不是漠不關心，也不是消滅念頭。"
+    },
+    {
+      "node": "impermanence",
+      "note": "有為現象依條件變化；不必要求自己對失落立即平靜。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-03-moon",
+    "line": "看得見，撈不起。",
+    "experiences": [
+      {
+        "to": "master",
+        "text": "到禪室坐一會兒，看著一景。"
+      }
+    ],
+    "offline": "今晚要是有月亮，抬頭看一下。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft",
+    "diandian-brief"
+  ],
+  "note": "2026-12-06 點點修訂策展導讀（Issue #17）；line、summary、note 為參參自撰。封面及整體策展仍待定稿；各知識卡查核狀態獨立，不把策展比喻當原典引文。"
+}

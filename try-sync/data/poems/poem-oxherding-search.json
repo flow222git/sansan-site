@@ -1,0 +1,55 @@
+{
+  "id": "poem-oxherding-search",
+  "type": "poem",
+  "title": "尋牛",
+  "summary": "十牛圖的第一幅：撥開草叢去找牛，卻連腳印都還沒看見。",
+  "era": "宋",
+  "attribution": "廓庵師遠《十牛圖頌》第一",
+  "facets": [
+    "禪文",
+    "禪象",
+    "禪觀"
+  ],
+  "original": {
+    "text": "茫茫撥草去追尋，水闊山遙路更深。\n力盡神疲無處覓，但聞楓樹晚蟬吟。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "十牛圖頌",
+      "edition": null,
+      "locator": "第一・尋牛",
+      "url": "https://cbetaonline.dila.edu.tw/zh/X1269",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "找得筋疲力盡，只聽見蟬在叫。",
+    "medium": "十牛圖用牧童尋牛、得牛、馴牛到人牛俱忘的十幅圖，比喻修行的歷程。第一幅是「尋牛」：人已經出發去找，卻不知道牛在哪裡。頌文末句的蟬聲，有人讀作迷惘中的背景，也有人讀作線索其實一直都在。",
+    "deep": "牧牛圖有多個系統，圖數與結尾不同；廓庵的十圖最後以回到市集作結（各系統差異待查核後列出）。把十圖讀成固定的「階段」是方便說法；參參不以此作為任何程度的判定。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "牛未曾失",
+      "text": "所尋之物並未離開，是尋找的人背對著它。"
+    }
+  ],
+  "inquiry": "你在找的東西，有沒有可能一直在發出聲音？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "practice-zazen"
+    },
+    {
+      "type": "appears_in",
+      "target": "ox"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

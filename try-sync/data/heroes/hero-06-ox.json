@@ -1,0 +1,20 @@
+{
+  "id": "hero-06-ox",
+  "title": "牧牛人",
+  "asset": "asset-hero-06-ox",
+  "quote": "忙忙撥草去追尋，水闊山遙路更深。",
+  "attribution": "廓庵師遠《十牛圖頌》〈尋牛〉（卍續藏本）",
+  "inquiry": "你在找的，是牛，還是找牛的那個人？",
+  "primaryNode": "poem-oxherding-search",
+  "related": [
+    "practice-zazen"
+  ],
+  "reviewStatus": "draft",
+  "quoteSource": {
+    "work": "住鼎州梁山廓庵和尚十牛圖頌并序",
+    "edition": "卍新纂續藏 X64 no.1269",
+    "locator": "〈尋牛〉第一；X64 p.773c04",
+    "url": "https://deerpark.app/cbeta/X1269"
+  },
+  "quoteNote": "2026-12-13 另回讀：卍續藏本首頌作「忙忙」。現代流通本（如中台世界）作「茫茫」，最早出處未查明，不稱誤植；這裡依指定藏經本。"
+}

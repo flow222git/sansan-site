@@ -1,0 +1,413 @@
+/* 閱讀與觸控。館方影像保持完整，不在圖上加字或紙紋。 */
+.site-header { align-items: center; }
+.first-door a, .start__onward a, .exhibits-more a,
+.action__more a, .path-steps a, .exhibit__elsewhere a, .rest__away a,
+.view--action > p:first-child a, .view--breath > p:first-child a,
+.view--garden > p:first-child a, .exhibits-koans__head a, .work-piece__title a,
+.visit__jump a, .visit__brief a, .visit__block > p a, .onward a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+main summary { min-height: 44px; cursor: pointer; }
+.work-piece__more summary, .card-page__other-art summary, .visit__facets summary { padding-block: .65rem; }
+.field, .footprint, .pick__form { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.field :is(input, textarea, select) { min-width: 0; max-width: 100%; font-size: max(16px, 1rem); }
+main .btn[hidden] { display: none; }
+.pick__form input::file-selector-button {
+  margin-right: 1em; padding: .6rem 1rem; min-height: 44px; border: 1px solid var(--line);
+  background: var(--surface); border-radius: var(--torn); color: var(--ink); font: inherit;
+}
+
+/* 靜靜看，沿用首頁原本的動畫層。 */
+.encounter__image-wrap { aspect-ratio: 16 / 9; }
+.encounter__image-wrap--work { aspect-ratio: 16 / 10; }
+body:has(.view--home[data-pure], .viewer[open]) { overflow: hidden; }
+.view--home[data-pure] { position: fixed; inset: 0; z-index: 70; background: var(--washi); }
+.view--home[data-pure] .encounter { margin: 0; }
+.view--home[data-pure] .encounter__caption { display: none; }
+.view--home[data-pure] .encounter__pure { display: grid; place-items: center; height: 100vh; height: 100dvh; }
+.view--home[data-pure] .encounter__image-wrap { width: min(100%, 177.77dvh); border-radius: 0; }
+.view--home[data-pure] .encounter__image-wrap--work { width: min(100%, 160dvh); }
+.enlarge { display: block; width: 100%; padding: 0; background: none; border: 0; cursor: zoom-in; }
+.enlarge > span { display: block; }
+.view--path .exhibit__cover { max-width: 54rem; }
+.view--path .exhibit__cover img { max-height: none; }
+.view--card .card-page > .lede + .btn-row { margin-top: .85rem; }
+.viewer {
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); border: 0; background: var(--washi);
+}
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: var(--washi); }
+.viewer .btn-row { justify-content: center; padding: .45rem; }
+.viewer__canvas { display: flex; container-type: size; overflow: auto; overscroll-behavior: contain; }
+.viewer__status { margin: auto; padding: 1rem; letter-spacing: .1em; }
+.viewer__canvas img { flex: none; width: 100%; height: 100%; object-fit: contain; }
+.viewer__canvas[data-zoom] img { max-width: none; width: 225%; height: 225%; }
+@supports (width: 1cqw) {
+  .viewer__canvas[data-zoom] img { width: min(225cqw, calc(225cqh * var(--aspect, 1))); height: auto; margin: auto; }
+}
+
+/* 場。每個段落有自己的直達連結和收合開關。 */
+.visit__collection { margin-top: var(--space-3); border-top: 1px solid var(--line); }
+.visit__block--works .visit__collection { margin-top: 0; }
+.visit__collection > summary, .work-filter__panel > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .5em; padding-block: .8rem; color: var(--text-link);
+}
+.visit__collection > summary::-webkit-details-marker, .work-filter__panel > summary::-webkit-details-marker { display: none; }
+.visit__collection > summary::after, .work-filter__panel > summary::after { content: '＋'; }
+.visit__collection[open] > summary::after, .work-filter__panel[open] > summary::after { content: '−'; }
+.view--temples .visit__collection > summary > h2.section-title { margin-block: 0; color: var(--ink); scroll-margin-top: 1rem; }
+.visit__collection .section-title::after { display: none; }
+.visit__brief li, .rest__actions li { position: relative; }
+.visit__brief a::after, .rest__actions li a::after { content: ''; position: absolute; inset: 0; }
+.visit__brief { gap: 0; }
+.visit__jump a { min-width: 44px; justify-content: center; }
+.visit__facets { margin-block: .4rem; }
+
+/* 畫與故事、館藏。結果數與清除入口放在開關外面。 */
+.work-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; margin-top: var(--space-3); }
+.work-tools .work-filter { flex: 1; margin: 0; }
+.work-filter { margin-block: 1rem; }
+.work-filter__panel { border-block: 1px solid var(--line); }
+.work-filter__panel summary { letter-spacing: .06em; font-size: .93rem; }
+.work-filter__row { margin-bottom: .7rem; }
+.work-filter__status { flex-wrap: wrap; }
+.work-filter__status:empty { display: none; }
+.work-filter .chips .btn, .exhibits-koans__tags a.btn { min-height: 44px; }
+.work-jump { max-width: 100%; min-height: 48px; font: inherit; color: var(--text-link); background: transparent; border: 0; }
+.work-group__title, .visit__sub { scroll-margin-top: .5rem; }
+.work-group__title:focus, .visit__sub:focus, #visit-works:focus { outline: none; }
+.viewer button:focus-visible { outline-offset: 1px; }
+.work-piece__head { margin-top: var(--space-4); }
+
+/* 息。三種活動用三種材質，日常小事整列可點。 */
+.view--rest .rest__item { border: 0; padding: 0; }
+.rest__item img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--torn); margin-bottom: 1rem; }
+.breath__stage { scroll-margin: .5rem; }
+.breath__circle {
+  position: relative; width: min(15rem, 56vw, 36svh); border: 0;
+  background: radial-gradient(ellipse at 46% 42%, transparent 23%, #76856f10 48%, #687d6126 66%, transparent 70%);
+}
+.breath__circle::before, .breath__circle::after {
+  content: ''; position: absolute; inset: 1%;
+  border: solid rgba(82, 92, 68, .55); border-width: 1px 4px 2px 1px;
+  border-radius: 52% 48% 47% 53% / 50% 53% 47% 50%;
+  transform: rotate(-28deg) scale(calc(.66 + var(--breath) * .34));
+}
+.breath__circle::after { opacity: .42; border-width: 1px 1px 6px 0; transform: rotate(19deg) scale(calc(.75 + var(--breath) * .30)); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .breath__stage { grid-template-columns: 35% minmax(0, 1fr); gap: .5rem; align-items: center; }
+  .breath__circle { grid-row: 1 / 3; width: min(30vw, 60svh); }
+  .breath__controls { gap: .5rem; }
+}
+
+@media (max-width: 940px) {
+  .site-header { padding-block: .62rem; }
+  main { padding-block: .7rem 2.6rem; }
+  .view:not(.view--master, .view--own) { overflow-wrap: anywhere; }
+  .view :is(.lede, .node-item, .exhibit-card, .rest__item, .work-piece, .work-group__note, .small, .facts, .prose, .breath__care) .ph { display: inline; }
+  .view > .btn-row:first-child, .card-page__back { margin: 0; }
+  .exhibits-koans { margin-block: .65rem 1.3rem; padding-bottom: 1.1rem; letter-spacing: .04em; }
+  .exhibits-koans__head { margin-bottom: .35rem; }
+  .chips { gap: .4rem; }
+  .chips .btn, .chips a.btn { padding-inline: .7rem; letter-spacing: .03em; }
+  .exhibits { margin-top: 1.3rem; gap: 1.4rem .95rem; }
+  .exhibit-card h2 { letter-spacing: .1em; margin-top: .55rem; }
+  .exhibit-card p { font-size: .94rem; line-height: 1.65; }
+  .exhibit__cover img, .exhibit-card img { aspect-ratio: 16 / 9; max-height: none; }
+  .visit__jump { justify-content: space-between; margin-top: .55rem; border-bottom: 1px solid var(--line); }
+  .visit__jump a { flex: 1; font-size: 1rem; letter-spacing: .18em; text-decoration: none; }
+  .visit__front { margin-top: 1rem; gap: 1.2rem; }
+  .visit__brief { margin: 0; }
+  .visit__brief li { justify-content: space-between; border-bottom: 1px solid var(--line-soft); align-items: center; }
+  .visit__block > p { text-align: right; font-size: .94rem; }
+  .visit__collection { margin-top: .5rem; }
+  .visit__sub { margin-top: 1.5rem; }
+  .work-tools { gap: .55rem; }
+  .work-tools .work-filter { min-width: 0; }
+  .work-jump { width: 6.7rem; font-size: 1rem; }
+  .work-filter__panel summary { padding-block: .55rem; letter-spacing: 0; }
+  .work-tools:has([open]) .work-filter { flex-basis: 100%; }
+  .work-filter__row { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .work-filter__name { padding-top: .25rem; }
+  .work-group { margin-top: 1.35rem; }
+  .work-group__title { font-size: 1.25rem; padding-top: 1.1rem; }
+  .work-group__note { font-size: .95rem; line-height: 1.75; }
+  .work-piece__head { margin-top: 1.4rem; }
+  .work-piece__type, .work-piece__tags { font-size: .82rem; }
+  .work-piece .card-page__work { margin-block: .8rem; }
+  .work-piece__story p { line-height: 1.9; }
+  .rest__list, .breath__begin, .action__prepare { margin-top: 1.5rem; }
+  .rest__actions, .rest__away, .action__more { margin-top: 2rem; }
+  .rest__actions li { gap: .1em 1rem; }
+  .rest__actions li span { font-size: .94rem; }
+  .footprint, .facts, .facts dd, .notice { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exhibit-card h2 { font-size: 1.11rem; }
+  .exhibit-card:first-child, .exhibit-card:nth-child(8) { grid-column: 1 / -1; }
+  .exhibit-card:first-child h2, .exhibit-card:nth-child(8) h2 { font-size: 1.28rem; }
+  .exhibit-card:not(:first-child, :nth-child(8)) img { aspect-ratio: 4 / 3; }
+  .visit__collection .node-item--art {
+    grid-template-columns: minmax(5.8rem, 34%) minmax(0, 1fr);
+    gap: .4rem .8rem; align-items: center; padding-block: 1rem;
+  }
+  .visit__collection .node-item--art .node-item__art { grid-row: 1 / 3; margin: 0; }
+  .visit__collection .node-item--art > :not(.node-item__art) { grid-column: 2; }
+  .visit__collection .node-item__head { gap: .15em .5em; line-height: 1.55; }
+  .visit__collection .node-item__title { font-size: 1.1rem; }
+  .visit__collection .node-item__meta { letter-spacing: .04em; }
+  .visit__collection .node-item__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: .9rem; line-height: 1.65; }
+  .visit__kind .node-item__art img { aspect-ratio: 1; }
+  .rest__list { grid-template-columns: 1fr; gap: 1rem; }
+  .view--rest .rest__item { display: grid; grid-template-columns: 40% 1fr; gap: 0 1rem; align-items: end; padding-block: .35rem; }
+  .rest__item img { grid-row: 1 / span 2; height: 100%; min-height: 6.5rem; margin: 0; aspect-ratio: auto; }
+  .rest__item p { align-self: start; font-size: .95rem; line-height: 1.65; }
+  .view--breath .rest__item { padding: 1rem; }
+}
+
+/* 白話導讀、阿仍共讀與山房筆記 */
+.reading-invite { max-width: var(--measure); margin: .8rem 0 1.2rem; text-align: start; }
+.reading-invite__plain { line-height: 1.95; text-wrap: pretty; font-size: 1rem; color: var(--ink); }
+.read-row { display: flex; flex-flow: row wrap; gap: .15rem 1rem; align-items: center; }
+.read-row .btn { min-height: 44px; font-size: .92rem; }
+.reading-invite .read-row { margin-top: .28rem; color: var(--text-link); }
+.read-sheet .read-insert { justify-self: start; min-height: 44px; padding-inline: 0; font-size: .9rem; }
+.reading-invite .read-row button { display: inline-flex; gap: .48em; align-items: center; padding: .25rem 0; }
+.reading-invite .read-row button[aria-haspopup]::before { content: ''; width: .97em; height: .97em; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M20 3H4A2 2 0 0 0 2 5v10a2 2 0 0 0 2 2h2v5l6-5h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z M6 8h12M6 12h8'/%3E%3C/svg%3E") center/contain no-repeat; }
+.reading-invite .read-row button[data-write]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M3 17 17 3q1-1 2 0l2 2q1 1 0 2L7 21l-5 1ZM14 6l4 4M11 22h11'/%3E%3C/svg%3E"); }
+.work-piece .reading-invite { margin-bottom: .25rem; }
+.work-piece .work-piece__more { margin-top: 0; border-top: 1px solid var(--line-soft); }
+.work-piece:focus { outline: none; }
+.view--paths .exhibits-more ul { display: grid; gap: 1.25rem; max-width: var(--measure); }
+body:has(.read-sheet[open]) { overflow: hidden; }
+.read-sheet {
+  position: fixed; width: min(35rem, 96vw); max-width: none; max-height: 88vh; max-height: 90dvh;
+  padding: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--washi);
+  color: var(--ink); box-shadow: 0 14px 55px #28261c24; overscroll-behavior: contain; text-align: left;
+  font: 1rem/1.75 var(--font-serif); letter-spacing: .025em; overflow-wrap: anywhere;
+  --pad: clamp(1rem, 4vw, 1.8rem);
+}
+.read-sheet::backdrop { background: rgba(37, 40, 32, .46); }
+.read-sheet__bar { position: sticky; z-index: 1; top: 0; display: flex; align-items: center;
+  justify-content: space-between; padding: .45rem var(--pad); border-bottom: 1px solid var(--line); background: var(--washi); }
+.read-sheet__bar h2 { font-size: 1.13rem; letter-spacing: .12em; }
+.read-sheet__bar button { min-height: 44px; }
+.read-sheet__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; padding: 1.1rem var(--pad) var(--pad); }
+.read-sheet__body h3, .notebook h3 { margin: 0; font-size: 1.14rem; color: var(--text-moss); overflow-wrap: anywhere; }
+.read-sheet__body [hidden], .read-sheet__body :is([role=status], [role=note], .read-log):empty, .notebook-wrap [hidden] { display: none; }
+.read-context { border-left: 2px solid var(--moss); padding: 0 0 0 .9rem; font-size: .96rem; }
+.read-sheet textarea, .notebook-wrap input {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; border-radius: 4px;
+  border: 1px solid var(--line); background: #fffaf2; color: var(--ink); padding: .68rem .8rem;
+  font: 1rem/1.7 var(--font-sans); resize: vertical;
+}
+.read-sheet textarea { max-height: 50dvh; scroll-margin: 5rem; }
+.read-sheet [role=status], .read-sheet [role=note] { color: var(--text-link); }
+.read-log > div { margin-top: .75rem; scroll-margin-top: 4.5rem; }
+.read-log small { color: var(--text-link); letter-spacing: .08em; }
+.read-log__reply { padding: .8rem 1rem; background: #56604a0e; }
+.read-log__reply:focus { outline: none; }
+.read-log p, .notebook__text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.read-consent { margin: .7rem 0; }
+.read-consent summary { color: var(--text-link); padding-top: .4rem; }
+.read-compose .read-row { margin-top: .5rem; }
+.read-compose .read-prompts { margin: 0 0 .4rem; gap: 0 .85rem; }
+.read-prompts .btn { font-size: .84rem; padding-inline: 0; }
+.notebook-wrap { max-width: var(--measure); }
+.notebook-wrap input { margin: .8rem 0; }
+.notebook li { padding: 1rem 0 .8rem; border-bottom: 1px solid var(--line); }
+.notebook__title { display: flex; align-items: baseline; gap: .2rem 1rem; justify-content: space-between; flex-wrap: wrap; }
+.notebook__text { margin: .6rem 0; }
+.notebook-wrap h2:focus { outline: none; }
+@media(max-width: 660px) {
+  .view--master .zen__thank-row:has(.zen__notes) .zen__thank-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media(max-width: 560px) {
+  .read-sheet { width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 12px 12px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .read-sheet__body { gap: .5rem; }
+  .read-row { column-gap: .8rem; }
+  .read-sheet__bar { padding-block: .22rem; }
+}
+
+/* 〈雁過長空〉。以雁陣中央為透視中心，沿弧線飛遠，到遠岸上空後不再折返。
+   清單中的圖仍保留起飛姿態，打開單篇再開始計時。 */
+.geese-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .story-art .geese-flight {
+    transform-origin: 680px 285px;
+    animation: geese-away 38s linear both;
+  }
+  .story-art .goose, .story-art .goose-arm, .story-art .goose-hand {
+    transform-origin: 0 0;
+    animation: goose-lift var(--beat) ease-in-out var(--phase) 7;
+  }
+  .story-art .goose-arm { animation-name: goose-stroke; }
+  .story-art .goose-hand { animation-name: goose-feathers; }
+  .story-art .water-line {
+    transform-box: fill-box; transform-origin: center;
+    animation: lake-breeze 11s ease-in-out -2s 16;
+  }
+  .story-art .water-line--1 { animation-duration: 9s; animation-delay: -6s; animation-iteration-count: 20; }
+  .story-art .water-line--2 { animation-duration: 8s; animation-delay: -4s; animation-iteration-count: 22; }
+}
+@keyframes geese-away {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  22% { transform: translate(201px, -63px) scale(.82); opacity: .98; }
+  48% { transform: translate(405px, -102px) scale(.56); opacity: .89; }
+  73% { transform: translate(562px, -112px) scale(.31); opacity: .73; }
+  90% { transform: translate(645px, -102px) scale(.16); opacity: .44; }
+  to { transform: translate(681px, -94px) scale(.09); opacity: 0; }
+}
+/* 三次拍翼接一段滑翔。上收時腕部折起，下壓時翼尖稍晚跟上，身體隨升力起伏。 */
+@keyframes goose-stroke {
+  from, to { transform: rotate(-12deg); }
+  9%, 32%, 55% { transform: rotate(-38deg); }
+  21%, 44%, 67% { transform: rotate(24deg); }
+  79% { transform: rotate(-17deg); }
+  91% { transform: rotate(-9deg); }
+}
+@keyframes goose-feathers {
+  from, to { transform: rotate(12deg); }
+  5%, 28%, 51% { transform: rotate(36deg) scaleX(.89); }
+  15%, 38%, 61% { transform: rotate(-16deg); }
+  21%, 44%, 67% { transform: rotate(3deg); }
+  75% { transform: rotate(22deg); }
+  86% { transform: rotate(6deg); }
+}
+@keyframes goose-lift {
+  from, to { transform: translateY(0); }
+  10%, 33%, 56% { transform: translateY(3px); }
+  22%, 45%, 68% { transform: translateY(-3px); }
+  85% { transform: translateY(1px); }
+}
+@keyframes lake-breeze {
+  from, to { transform: translate(0, 0) scaleX(1); opacity: .65; }
+  38% { transform: translate(10px, 1.5px) scaleX(1.015); opacity: .87; }
+  75% { transform: translate(-7px, -1px) scaleX(.98); opacity: .37; }
+}
+
+/* 水中月。前三秒如鏡。波前和第一道波峰同步，經過之處才露出碎光。 */
+.moon-frame { position: relative; }
+.moon-water { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .moon-water {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .moon-water__wisp { animation: moon-wisp 18s ease-in-out 9 both; }
+  .moon-water__front { animation: moon-front 18s linear 9 both; }
+  .moon-water__glint {
+    transform-box: fill-box; transform-origin: center;
+    animation: moon-glint 18s ease-in-out var(--lag) 9 both;
+  }
+  .moon-water__wave { animation: moon-wave 18s linear 9 both; }
+  .moon-water__echo { animation-delay: .72s; }
+  .moon-water__last { animation-delay: 1.6s; }
+}
+@keyframes moon-wisp {
+  0%, 17% { transform: translateX(-170px); opacity: 0; }
+  48% { opacity: .22; }
+  72% { opacity: .15; }
+  100% { transform: translateX(142px); opacity: 0; }
+}
+@keyframes moon-front {
+  0%, 17% { transform: scale(0); opacity: 0; }
+  19% { transform: scale(.14); opacity: 1; }
+  27% { transform: scale(.57); }
+  38%, 60% { transform: scale(1.13); opacity: 1; }
+  70% { transform: scale(1.08); opacity: .82; }
+  85%, 100% { transform: scale(.96); opacity: 0; }
+}
+@keyframes moon-glint {
+  0%, 17% { opacity: 0; transform: scaleX(.48); }
+  22% { opacity: .96; transform: translate(0, 0) scaleX(.7); }
+  34% { opacity: .83; transform: translate(var(--drift), -4px) scaleX(1.08); }
+  46% { opacity: .64; transform: translate(calc(var(--drift) * -.35), 3px) scale(.86, .78); }
+  57% { opacity: .86; transform: translate(calc(var(--drift) * .68), -1px) scaleX(1); }
+  69% { opacity: .78; transform: translate(0, 2px) scale(.70, 1.45); }
+  81%, 100% { opacity: 0; transform: translate(0, 0) scale(.51, 1.85); }
+}
+@keyframes moon-wave {
+  0%, 17% { transform: scale(0); opacity: 0; }
+  19% { transform: scale(.14); opacity: .97; }
+  27% { transform: scale(.57); opacity: .65; }
+  38% { transform: scale(1.13, 1.01); opacity: .12; }
+  46%, 100% { transform: scale(1.43, 1.2); opacity: 0; }
+}
+
+/* 讓畫和故事在寬螢幕上並讀，窄螢幕先看畫。 */
+.story-spread {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start; column-gap: clamp(2rem, 5vw, 4.6rem);
+}
+.story-art { position: sticky; top: 1.8rem; margin: 0; }
+.story-art .card-page__work-frame { border: 0; }
+.story-art .card-page__work-frame > img { width: 100%; height: auto; }
+.story-page h1 { font-size: var(--step-3); letter-spacing: .16em; margin: 0 0 1rem; }
+.reading-invite .story-telling { margin-bottom: .68rem; }
+.story-telling { line-height: 1.94; font-size: 1.05rem; letter-spacing: .04em; line-break: strict; text-wrap: pretty; }
+.story-telling p + p { margin-top: .78em; }
+.story-page .reading-invite { margin: 1rem 0 .44rem; }
+.story-page .read-row { gap: 1.7rem; }
+.story-page .read-row .btn { font-size: 1rem; }
+.story-original { border-top: 1px solid var(--line); }
+.story-original summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .8em; padding: .6rem 0;
+  font-size: .96rem; letter-spacing: .12em; color: var(--text-moss); list-style: none;
+}
+.story-original summary::-webkit-details-marker { display: none; }
+.story-original summary::after {
+  content: ''; border-right: 1px solid; border-bottom: 1px solid; width: .54em; height: .54em;
+  margin-right: .25rem; transform: rotate(45deg) translateY(-.14em);
+}
+.story-original[open] > summary::after { transform: rotate(225deg); }
+.story-original blockquote { margin: .65rem 0; white-space: pre-line; line-height: 2; font-size: 1.18rem; letter-spacing: .065em; }
+.story-original p + p { margin-top: .8rem; }
+.story-original a { display: inline-flex; min-height: 44px; align-items: center; font-size: .88rem; }
+.story-more {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.4rem;
+  border-top: 1px solid var(--line); padding-top: 1.3rem;
+}
+.story-more a { display: flex; align-items: center; gap: .8rem; min-height: 44px; text-decoration: none; letter-spacing: .08em; }
+.story-more a[rel=next] { flex-direction: row-reverse; }
+.story-more a:hover span { text-decoration: underline; }
+.story-more img { flex: none; width: 4.6rem; height: auto; }
+.read-sheet .read-prompts button { text-align: left; letter-spacing: .06em; }
+.read-sheet .read-prompts[data-suggested] button:first-child { flex-basis: 100%; font-size: .98rem; color: var(--text-moss); }
+.read-sheet .read-compose .btn--primary { min-width: 8.1em; justify-content: center; }
+.read-sheet .read-compose .btn:disabled { cursor: wait; }
+.read-sheet .read-compose .btn[aria-busy=true] { color: var(--washi); background: var(--text-moss); border-color: transparent; }
+.read-sheet .read-compose .btn[aria-busy=true]::before {
+  content: ''; width: .92em; height: .92em; border-radius: 50%; border: 2px solid currentColor;
+  border-top-color: transparent; animation: story-wait 1s linear infinite;
+}
+@keyframes story-wait { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .read-sheet .read-compose .btn[aria-busy=true]::before { animation: none; }
+}
+@media (max-width: 940px) {
+  .view--story { max-width: 35rem; margin-inline: auto; }
+  .story-spread { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .story-art { position: static; }
+  .story-page h1 { margin-bottom: .75rem; font-size: 1.58rem; }
+  .story-telling { font-size: 1.02rem; line-height: 1.83; letter-spacing: .025em; }
+  .story-telling p + p { margin-top: .62em; }
+  .story-more {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 1.1rem; padding-top: .85rem; gap: .5rem;
+  }
+  .story-more a:not([rel]) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .story-more a[rel=next] { text-align: end; }
+  .story-more span { min-width: 0; }
+  .story-more a { gap: .48rem; font-size: .92rem; }
+  .story-more img { width: 3.3rem; }
+}
+@media (max-width: 380px) {
+  .story-more img { display: none; }
+}

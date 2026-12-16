@@ -1,0 +1,54 @@
+{
+  "id": "koan-xiangyan-bamboo",
+  "type": "koan",
+  "title": "香嚴擊竹",
+  "summary": "一片瓦礫打中竹子，一聲之下，多年的問題忽然落地。",
+  "era": "唐",
+  "attribution": null,
+  "facets": [
+    "禪語",
+    "禪文"
+  ],
+  "original": {
+    "text": "一擊忘所知，更不假修持。動容揚古路，不墮悄然機。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "景德傳燈錄",
+      "edition": null,
+      "locator": "卷十一・鄧州香嚴智閑禪師",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2076",
+      "checkedAt": null,
+      "citationType": "quote"
+    }
+  ],
+  "reading": {
+    "short": "讀遍了書找不到的，在一聲竹響裡遇見。",
+    "medium": "香嚴智閑博學善辯，卻被溈山一句「父母未生時」問住。他翻遍筆記找不到可答的話，於是燒掉所藏文字離去。某日除草，隨手拋出的瓦礫擊中竹子，一聲之下有所省悟，作了這首偈。",
+    "deep": "「更不假修持」常被引來說頓悟，但香嚴此前多年的參學、被問倒與放下，也是故事的一部分；頓與漸在這裡如何理解，歷來各有強調。偈文後半及故事細節，各燈錄略有不同，待查核後補入異文。"
+  },
+  "interpretations": [
+    {
+      "kind": "interpretation",
+      "label": "知解的盡頭",
+      "text": "「忘所知」不是否定學問，而是指出學問到不了的地方。"
+    }
+  ],
+  "inquiry": "有沒有哪個問題，是你讀過的東西都幫不上忙的？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "master-xiangyan"
+    },
+    {
+      "type": "associated_with",
+      "target": "koan-flower"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-demo"
+  ]
+}

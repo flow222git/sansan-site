@@ -1,0 +1,41 @@
+{
+  "id": "polishing-tile",
+  "title": "磨磚作鏡",
+  "question": null,
+  "summary": "磚與鏡，坐與成佛。懷讓和馬祖的問答使人回看正在使用的方法，是否與原來的目的相合。練習未必需要停下，但值得看清楚自己為何而做。",
+  "steps": [
+    {
+      "node": "koan-polishing-tile",
+      "note": "由磚與鏡的問答進入手段和目的。"
+    },
+    {
+      "node": "master-huairang",
+      "note": "對坐相的追問放回傳統法脈敘事。"
+    },
+    {
+      "node": "master-mazu",
+      "note": "將修行問答與其後教說區分。"
+    },
+    {
+      "node": "practice-zazen",
+      "note": "坐禪不是被否定的對象；不要模仿公案以放棄方法。"
+    }
+  ],
+  "exhibit": {
+    "cover": "asset-hero-10-tile",
+    "line": "磨了許久，想成為什麼？",
+    "question": "你正在磨的，是磚，還是對鏡的想像？",
+    "experiences": [
+      {
+        "to": "garden",
+        "text": "在石庭中走近磚石的意象。"
+      }
+    ],
+    "offline": "選一件每天做的練習，問自己為何而做；今天仍可以照常練。"
+  },
+  "reviewStatus": "draft",
+  "provenance": [
+    "diandian-brief"
+  ],
+  "note": "由點點的策展工作稿（research/exhibitions/drafts-04-12.json）轉入；line、summary、note、question 為參參自撰。封面暫用既有主圖；深讀、藝術選件與新知識卡候選尚未上；各知識卡的查核狀態各自獨立。"
+}

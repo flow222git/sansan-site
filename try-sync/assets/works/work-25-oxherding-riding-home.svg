@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img"><title>騎牛歸家</title><desc>傍晚，天是金色和淡紅色的，一輪低低的太陽。一頭牛慢慢往右走，背上坐著牧人，橫著一支笛子在吹。繩子不見了。遠處幾隻歸鳥。</desc>
+<defs><filter id="r" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="251" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter><filter id="r2" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="253" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter><filter id="w" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="3" seed="255" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" result="d"/><feGaussianBlur in="d" stdDeviation="24" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="266" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.5 0.15" result="a"/><feComposite in="b" in2="a" operator="in"/></filter><filter id="d" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.22" numOctaves="2" seed="257" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="260" result="e"/><feDisplacementMap in="c" in2="e" scale="10"/></filter><filter id="p"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="259"/><feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0 0.1  0 0 0 0.14 0"/></filter></defs>
+<rect width="1600" height="1000" fill="#ecdcbc"/>
+<g id="sky"><ellipse cx="800" cy="330" rx="1000" ry="210" fill="#dba55a" opacity=".55" filter="url(#w)"/><ellipse cx="500" cy="470" rx="760" ry="110" fill="#cf8466" opacity=".4" filter="url(#w)"/></g>
+<g id="sun" filter="url(#r2)"><circle cx="400" cy="430" r="92" fill="#cf8466" opacity=".85"/></g>
+<g id="far-hills" filter="url(#d)"><path d="M-40 640C200 540 420 600 640 540S1100 500 1640 600L1640 720L-40 720Z" fill="#b9a88c" opacity=".7"/></g>
+<g id="hill" filter="url(#r)"><path d="M-40 800C300 720 700 780 1000 740S1400 700 1640 740L1640 1010L-40 1010Z" fill="#8a7a66" opacity=".75"/></g>
+<g id="birds" filter="url(#r2)"><path d="M1158 250Q1170 236 1180 250Q1190 236 1202 250" fill="none" stroke="#2a231d" stroke-width="3.5" stroke-linecap="round" opacity=".7"/><path d="M1232.4 210Q1242 198.8 1250 210Q1258 198.8 1267.6 210" fill="none" stroke="#2a231d" stroke-width="2.8" stroke-linecap="round" opacity=".7"/><path d="M1314.6 262Q1323 252.2 1330 262Q1337 252.2 1345.4 262" fill="none" stroke="#2a231d" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M1086.8 300Q1094 291.6 1100 300Q1106 291.6 1113.2 300" fill="none" stroke="#2a231d" stroke-width="2.1" stroke-linecap="round" opacity=".7"/></g>
+<g id="ox" filter="url(#r2)"><g transform="translate(820 850) rotate(0) scale(1.6)" fill="#3a312a">
+    <g transform="translate(0 -2)">
+    <path fill="#221f1c" d="M-98 -97L-80 -51L-47 -18L-41 -8L-28 -18L-42 -27L-59 -58L-49 -95ZM45 -90L47 -43L25 -9L22 0H44L40 -9L67 -39L78 -83Z"/>
+    <path d="M-127 -93L-119 -50L-128 -11L-130 0H-109L-114 -10L-99 -44L-80 -75ZM61 -87L84 -40L102 -10L101 0H123L114 -12L104 -41L105 -85Z"/>
+    <path fill="#1e1b19" d="M-128 -11L-114 -10L-109 1H-131ZM102 -10H115L123 1H101Z"/>
+  </g>
+    <path d="M-155 -124C-155 -163 -137 -184 -101 -187C-52 -190 -10 -175 35 -187C81 -206 105 -177 139 -158L153 -119Q145 -91 120 -75L115 -65L103 -66Q81 -56 62 -64Q-13 -30 -87 -66C-111 -53 -138 -64 -146 -93Z"/>
+    <path d="M-149 -143Q-142 -178 -106 -183C-52 -186 -10 -170 37 -183Q71 -194 95 -179Q62 -183 36 -172C-17 -153 -73 -184 -93 -166Q-135 -165 -149 -143Z" fill="#bb9871" opacity=".37"/>
+    <path d="M-144 -117Q-132 -169 -91 -159Q-65 -148 -73 -116Q-76 -87 -112 -67Q-97 -81 -101 -84L-115 -76Q-94 -97 -97 -113Q-103 -155 -144 -117ZM52 -168Q77 -177 89 -144Q93 -108 71 -77Q78 -101 71 -120L67 -100Q64 -141 52 -168Z" fill="#997d61" opacity=".28"/>
+    <path d="M-139 -152Q-127 -173 -109 -173M-71 -174L-28 -170M97 -153Q106 -137 98 -120M-119 -46L-124 -20M88 -38L99 -19" fill="none" stroke="#d9ba89" stroke-width="1.4" opacity=".46"/>
+    <path d="M-89 -80Q-13 -41 64 -79Q16 -39 -61 -58Z" fill="#181715" opacity=".6"/>
+    <g transform="translate(119 -132) rotate(3)">
+      <path d="M20 -15Q52 -31 79 -46Q88 -53 84 -71Q104 -53 83 -31L58 -7Z" fill="#27231c"/>
+      <path d="M-6 -30Q32 -45 56 -26Q64 -17 65 -6L90 27Q107 32 100 47L87 57L59 49Q34 47 21 27Q3 48 -22 46Z"/>
+      <path d="M46 -25Q60 -20 63 -7L89 29L79 34Q72 13 56 8L45 -10L32 -4ZM1 2Q19 30 6 40L13 25Z" fill="#bc9262" opacity=".48"/>
+      <path d="M34 -22C3 -23 -22 -37 -35 -66Q-39 -32 -10 -18Q11 -4 34 -8Z" fill="#191815"/>
+      <path d="M-35 -66Q-24 -40 21 -23L7 -22Q-31 -32 -35 -66ZM58 -24Q89 -39 85 -61Q94 -42 58 -24Z" fill="#e3c59c" opacity=".74"/>
+      <path d="M34 -5Q13 -18 -9 -2Q14 14 34 1Z"/><path d="M24 -3Q7 -9 -1 -3Q8 3 24 -3Z" fill="#a7896c"/>
+      <path d="M40 4Q48 -1 53 5Q47 11 40 4Z" fill="#e2cc9b"/><circle cx="48" cy="5" r="3"/>
+      <path d="M75 34Q92 23 101 38L96 48L86 55L69 50Z" fill="#78604d"/>
+      <path d="M87 35Q99 32 94 41Q86 44 87 35ZM63 44L91 48L75 51Z" fill="#171613"/>
+    </g>
+  </g></g>
+<g id="tail" filter="url(#r2)"><g transform="translate(820 850) rotate(0) scale(1.6 1.6)" fill="#3a312a"><path d="M-151 -125C-184 -108 -168 -62 -185 -34" fill="none" stroke="#3a312a" stroke-width="5" stroke-linecap="round"/>
+<path d="M-183 -39C-198 -29 -186 -17 -201 -9Q-189 -10 -185 -17L-188 -10Q-173 -18 -183 -39Z" fill="#3a312a"/></g></g>
+<g id="rider" filter="url(#r2)"><g fill="#2a231d">
+    <g transform="translate(794 445) rotate(-6) scale(.92)"><path d="M-17 13Q-24 7 -23 -9C-21 -33 11 -34 17 -14L19 -7L25 1L20 2Q21 18 8 18L6 31L-17 26Z"/>
+    <path d="M-23 -8Q-3 -20 14 -12M12 -11L19 -6M8 19L-4 14" fill="none" stroke="#c29a66" stroke-width="2"/>
+    <path d="M-18 -23Q-24 -35 -8 -32Q-2 -31 -5 -23Z"/></g>
+    <path d="M778 457Q750 492 756 542L738 568Q777 581 833 564L815 474L801 458Z"/>
+    <path d="M781 542L834 530Q862 539 854 558L842 611L860 621L831 627L828 568L781 569ZM794 481L830 496L855 460L866 471L845 516L800 510Z"/>
+    <path d="M762 481Q777 471 801 496L821 463L835 471L809 523L769 510Z" stroke="#ae8655" stroke-width="2"/>
+    <path d="M790 460L925 441" stroke="#2a231d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M779 485L795 502L817 479M756 545L819 532M764 552L808 545M834 567L836 600M857 449L860 459M882 446L885 455" stroke="#c29a66" stroke-width="3" fill="none" opacity=".75"/>
+    <path d="M824 474L828 453M859 471L862 449" stroke="#2a231d" stroke-width="10" stroke-linecap="round"/>
+  </g></g>
+<g id="shadow"><ellipse cx="830" cy="862" rx="330" ry="20" fill="#2a231d" opacity=".25" filter="url(#w)"/></g>
+<rect width="1600" height="1000" filter="url(#p)"/>
+</svg>

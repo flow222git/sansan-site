@@ -1,0 +1,13 @@
+{
+  "id": "hero-03-moon",
+  "title": "水中月",
+  "asset": "asset-hero-03-moon",
+  "quote": "一切有為法，如夢幻泡影，如露亦如電，應作如是觀。",
+  "attribution": "《金剛經》　鳩摩羅什譯",
+  "inquiry": "水裡的月亮，撈得起來嗎？",
+  "primaryNode": "poem-diamond-gatha",
+  "related": [
+    "poem-xinxinming-circle"
+  ],
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "poem-xinxinming-circle",
+  "type": "poem",
+  "title": "圓同太虛",
+  "summary": "《信心銘》以太虛的圓滿，比照取捨分別造成的阻隔。",
+  "era": "傳統歸僧璨；成書年代未定",
+  "attribution": "傳 僧璨《信心銘》",
+  "facets": [
+    "禪文",
+    "禪理"
+  ],
+  "original": {
+    "text": "圓同太虛，無欠無餘。\n良由取捨，所以不如。",
+    "language": "lzh"
+  },
+  "sources": [
+    {
+      "work": "信心銘",
+      "edition": "大正藏 T48 no.2010，CBETA 漢文（Deerpark）",
+      "locator": "開篇，自〈至道無難〉至〈所以不如〉",
+      "url": "https://deerpark.app/cbeta/T2010",
+      "checkedAt": "2026-12-06",
+      "citationType": "quote",
+      "verificationScope": "selected_passage_text_only"
+    },
+    {
+      "work": "石野幹昌（Mikimasa Ishino），牛頭法融『心銘』と三祖僧璨『信心銘』",
+      "edition": "印度學佛教學研究 67(2), 2019",
+      "locator": "摘要；DOI 10.4259/ibk.67.2_844",
+      "url": "https://www.jstage.jst.go.jp/article/ibk/67/2/67_844/_article/-char/en",
+      "checkedAt": "2026-12-06",
+      "citationType": "paraphrase",
+      "verificationScope": "secondary_context_only"
+    }
+  ],
+  "reading": {
+    "short": "以虛空比喻不缺不餘，不把圓滿當成一件可取得的物品。",
+    "medium": "這四句緊接在開篇對揀擇、憎愛、順逆的反省之後。它談的是對立取捨如何使人難以契入所說的道，不是說生活中所有缺乏都只是想像。",
+    "deep": "傳本署名僧璨；現代研究並不必然接受此歸屬，石野幹昌2019年論文摘要把《心銘》與《信心銘》放入可能的八世紀思想形成脈絡。本卡不裁決確切年代。此處的太虛和圓滿是文字中的比喻；與圓相或庭園留白可策展並讀，但不能據此推論二者的歷史傳承。"
+  },
+  "interpretations": [
+    {
+      "kind": "dispute",
+      "label": "作者與年代",
+      "text": "傳統署名不等於同時代作者證明；研究尚有不同主張。"
+    }
+  ],
+  "inquiry": "當我說不夠時，我指的是實際需要，還是比較所帶來的不足感？",
+  "relations": [
+    {
+      "type": "associated_with",
+      "target": "enso"
+    }
+  ],
+  "assets": [],
+  "reviewStatus": "verified",
+  "provenance": [
+    "claude-demo",
+    "diandian-brief"
+  ],
+  "readingNote": "參參現代導讀，原文與作者歸屬分開。"
+}

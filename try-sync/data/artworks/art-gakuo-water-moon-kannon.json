@@ -1,0 +1,66 @@
+{
+  "id": "art-gakuo-water-moon-kannon",
+  "type": "artwork",
+  "title": "水月觀音",
+  "summary": "館方著錄：這幅水月觀音傳為岳翁藏丘所畫，他是以水墨畫著名的禪僧。觀音低頭看著水裡的月影，那是無常的象徵；手持柳枝與淨瓶，象徵療癒與潔淨。身後一輪大圓月，四周是竹林。",
+  "era": "室町，約 1500",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Cleveland Museum of Art 館藏著錄（Open Access API）：Water-Moon Kannon（1985.110）",
+      "edition": null,
+      "locator": "1985.110",
+      "url": "https://clevelandart.org/art/1985.110",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方著錄：這幅水月觀音傳為岳翁藏丘所畫，他是以水墨畫著名的禪僧。觀音低頭看著水裡的月影，那是無常的象徵；手持柳枝與淨瓶，象徵療癒與潔淨。身後一輪大圓月，四周是竹林。",
+    "medium": "觀音頭披長巾，赤腳站在水邊，身後是一個淡淡的大圓，四周有竹子。她低頭看向右下方，水面上有一個小小的月影，衣帶在腳邊飄起。館方說，她手持柳枝與淨瓶，象徵祛病與潔淨。\n\n館方說明，這幅傳為岳翁藏丘所畫，他是以水墨畫著名的禪僧；畫者是傳稱，不是定論。水中月影，館方說是無常的象徵。觀音信仰不專屬禪宗，這件和禪的關係，主要在傳稱畫者的身分與禪僧的水墨傳統。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "天上的月和水裡的月，她在看哪一個？",
+  "relations": [],
+  "assets": [
+    "asset-art-gakuo-water-moon-kannon"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "painting",
+    "order": 48,
+    "artist": "傳 岳翁藏丘",
+    "artistOfficial": "Gakuō Zōkyū (Japanese, active about 1482–1514)",
+    "date": "室町，約 1500",
+    "medium": "紙本墨畫，掛軸",
+    "titleOfficial": "Water-Moon Kannon",
+    "institution": "克里夫蘭美術館（The Cleveland Museum of Art）",
+    "objectNumber": "1985.110",
+    "url": "https://clevelandart.org/art/1985.110",
+    "credit": "The Cleveland Museum of Art, John L. Severance Fund 1985.110",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.clevelandart.org/open-access",
+    "display": null,
+    "imageNote": "館方 Open Access 網頁版影像，含裝裱；畫心 104.8 × 44 公分。",
+    "policyLabel": "Cleveland Museum of Art Open Access",
+    "tags": [
+      "觀音"
+    ],
+    "life": {
+      "theme": "compassion",
+      "text": "照顧一個人久了，我們會想把每件事都握在手裡：吃藥、睡眠、心情、復原的速度。有些事卻像水裡的月，看得見，撈不起來。畫裡的觀音只是低頭看著。關心可以很深，結果卻未必由我們決定。",
+      "takeHome": "如果你願意，今天照顧別人之後，也替自己倒一杯水，坐一下。不必因此覺得自己做得不夠。"
+    }
+  }
+}

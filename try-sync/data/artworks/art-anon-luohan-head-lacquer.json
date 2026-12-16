@@ -1,0 +1,66 @@
+{
+  "id": "art-anon-luohan-head-lacquer",
+  "type": "artwork",
+  "title": "羅漢頭像",
+  "summary": "館方說明：羅漢是靠自身苦修證悟的弟子；從 9 世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。這件用乾漆夾紵做成：浸過漆的粗布一層層貼在泥胎上，塑出五官，再掏去泥胎，眼睛嵌入有色的珠子。表面的彩繪已經剝落，館方說神情仍在。",
+  "era": "約 11 世紀（北宋、遼或金）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "Art Institute of Chicago 館藏著錄：Head of a Luohan（1928.259）",
+      "edition": null,
+      "locator": "1928.259",
+      "url": "https://www.artic.edu/artworks/88724",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方說明：羅漢是靠自身苦修證悟的弟子；從 9 世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。這件用乾漆夾紵做成：浸過漆的粗布一層層貼在泥胎上，塑出五官，再掏去泥胎，眼睛嵌入有色的珠子。表面的彩繪已經剝落，館方說神情仍在。",
+    "medium": "一顆頭像，高不到三十公分。光頭、大耳、顴骨高，嘴微張；眼睛是嵌進去的深色珠子，目光略偏一側。表面斑駁褐灰，原本的彩繪已經剝落，頸部斷口露出裡層的布。館方說，這是用浸漆的粗布一層層貼成的乾漆夾紵。\n\n館方說明，羅漢是靠自身苦修證悟的弟子；從九世紀起，羅漢的崇拜與造像主要在禪宗的脈絡中發展。所以這件頭像和禪院文化有關。但它原本供在哪座寺院、屬於哪一組羅漢，來源沒有記載，不能直接說它出自禪寺。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "他的眼睛看向哪裡？",
+  "relations": [],
+  "assets": [
+    "asset-art-anon-luohan-head-lacquer"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 59,
+    "artist": "中國工匠（佚名）",
+    "artistOfficial": "China",
+    "date": "約 11 世紀（北宋、遼或金）",
+    "medium": "夾紵乾漆",
+    "titleOfficial": "Head of a Luohan",
+    "institution": "芝加哥藝術博物館（Art Institute of Chicago）",
+    "objectNumber": "1928.259",
+    "url": "https://www.artic.edu/artworks/88724",
+    "credit": "The Art Institute of Chicago, Gift of the Orientals（1928.259）；Open Access（CC0）",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.artic.edu/open-access/open-access-images",
+    "display": null,
+    "imageNote": "館方 IIIF 影像伺服器的 843 px 寬版本（館方建議尺寸），逐位元保存。",
+    "policyLabel": "Art Institute of Chicago 開放影像（CC0）",
+    "tags": [
+      "羅漢"
+    ],
+    "life": {
+      "theme": "form",
+      "text": "身體會變，臉會變，有時我們怕的不是老，而是不再被認出來。這件頭像的彩繪掉了，身軀也不在了，連裡層的布都露出來，館方仍說它的神情還在。外表改變的時候，還留著什麼，或許值得慢慢看。",
+      "takeHome": "如果你願意，照鏡子時先不找哪裡變了，看看自己此刻的眼神。看不出什麼也沒關係。"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "art-bodhidharma-iron-seated",
+  "type": "artwork",
+  "title": "達磨坐像（鐵鑄）",
+  "summary": "館方題名「坐禪中的菩提達磨」，明代的鑄鐵像，高約 91 公分，館方沒有列作者與確切年代。頭上披巾垂到肩上，袈裟斜披，雙手在腹前相疊，坐在高高的台座上。鐵是很重的材料，這尊像卻很安靜。看看頭巾、衣領的線條，和台座正面那兩個漩渦紋。",
+  "era": "明代（館方未列確切年代）",
+  "attribution": null,
+  "facets": [
+    "禪象"
+  ],
+  "original": null,
+  "sources": [
+    {
+      "work": "The Metropolitan Museum of Art 館藏著錄：Bodhidharma Seated in Meditation（1975.413）",
+      "edition": null,
+      "locator": "object 61821",
+      "url": "https://www.metmuseum.org/art/collection/search/61821",
+      "checkedAt": "2026-12-09",
+      "verificationScope": "museum_record_and_image_rights_only",
+      "citationType": "paraphrase"
+    }
+  ],
+  "reading": {
+    "short": "館方題名「坐禪中的菩提達磨」，明代的鑄鐵像，高約 91 公分，館方沒有列作者與確切年代。頭上披巾垂到肩上，袈裟斜披，雙手在腹前相疊，坐在高高的台座上。鐵是很重的材料，這尊像卻很安靜。看看頭巾、衣領的線條，和台座正面那兩個漩渦紋。",
+    "medium": "一尊鑄鐵坐像，高約九十一公分，館方只有黑白照片。頭巾垂到兩肩，臉圓，雙眼下垂；袈裟從左肩斜披，左胸有一個結，雙手在腹前相疊。下方是方形台座，正面左右各有一個漩渦紋。鐵的表面看得到鑄造的接縫。\n\n館方題名是坐禪中的菩提達磨，明代鑄造，沒有列出作者、確切年代與原本安置的地方。達磨與坐禪的連結，來自禪門長久的傳說與圖像傳統。它是否出自禪寺、作什麼用途，來源都沒有說，這裡不推測。",
+    "deep": ""
+  },
+  "readingNote": "作者、年代、媒材依館方著錄；觀看的引導、與禪的關係、與生活的詮釋與提問為參參自撰（研究底稿：點點〈108 件文物生命策展盤點〉），是當代策展提案，不是館方引文，也不是宗門定論。",
+  "interpretations": [],
+  "inquiry": "同樣是坐著，鐵做的坐和人的坐，有什麼不一樣？",
+  "relations": [],
+  "assets": [
+    "asset-art-bodhidharma-iron-seated"
+  ],
+  "reviewStatus": "draft",
+  "provenance": [
+    "claude-draft"
+  ],
+  "artwork": {
+    "kind": "sculpture",
+    "order": 72,
+    "artist": "作者不詳（館方未列）",
+    "artistOfficial": null,
+    "date": "明代（館方未列確切年代）",
+    "medium": "鑄鐵",
+    "titleOfficial": "Bodhidharma Seated in Meditation",
+    "institution": "大都會藝術博物館（The Metropolitan Museum of Art，紐約）",
+    "objectNumber": "1975.413",
+    "url": "https://www.metmuseum.org/art/collection/search/61821",
+    "credit": "Gift of Fong Chow, in memory of his grandparents, Sir Shouson and Lady Yip Chow, 1975",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "policyUrl": "https://www.metmuseum.org/hubs/open-access",
+    "display": null,
+    "imageNote": "館方的預覽影像（426 × 625），逐位元保存，沒有縮放；是黑白照片。",
+    "policyLabel": "The Met Open Access",
+    "tags": [
+      "達磨",
+      "坐禪"
+    ],
+    "life": {
+      "theme": "practice",
+      "text": "有時身體一整天都繃著，肩膀抬著、手握著，連坐下來都像還在趕。這尊像用的是很重的鐵，坐姿卻不費力：雙手只是疊著，重量交給台座。安定也許不全是撐出來的，也可以是讓身體被底下的東西接住。",
+      "takeHome": "如果你願意，坐下時感覺一下椅子怎麼托住你、雙手放在哪裡。不必坐得端正，也不必因此放鬆。"
+    }
+  }
+}
