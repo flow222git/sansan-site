@@ -1,0 +1,1270 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background-color: var(--washi);
+  /* 和紙纖維：極淡的雜訊 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .21 0 0 0 0 .21 0 0 0 0 .19 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3 { font-weight: 500; line-height: 1.4; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: var(--text-link); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+a:hover { color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: var(--space-2); top: -4rem; z-index: 10;
+  padding: var(--space-1) var(--space-2); background: var(--ink); color: var(--washi);
+}
+.skip-link:focus { top: var(--space-2); color: var(--washi); }
+
+/* ── 頁首 ───────────────────────────── */
+.site-header, main {
+  width: min(100% - 2.4rem, var(--page));
+  margin-inline: auto;
+}
+.site-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--space-3); padding-block: var(--space-3) var(--space-2);
+}
+.wordmark { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.7em; min-height: 2.75rem; }
+/* 標誌：點點交付的雙參稜角字形。小小的，不搶首頁主圖。 */
+.wordmark__mark { display: block; height: 2.25rem; width: auto; }
+.wordmark__en { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.34em; color: var(--text-soft); }
+
+/* 導覽只有三個字（念／息／場）：每個字至少 44px 見方，好點。 */
+.site-nav { display: flex; gap: clamp(0.4rem, 2vw, 1.4rem); }
+.site-nav a {
+  color: var(--text-soft); text-decoration: none; font-size: var(--step-1);
+  padding: 0.5rem 0.1rem; min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center;
+  border-bottom: 1px solid transparent;
+}
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--clay); }
+
+main { flex: 1; padding-block: var(--space-3) var(--space-5); }
+
+.loading { color: var(--text-soft); letter-spacing: 0.5em; padding-block: var(--space-5); }
+
+.view { animation: settle 0.5s ease-out both; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 共用元件 ───────────────────────────── */
+.badge {
+  display: inline-block; font-family: var(--font-sans); font-size: 0.72rem; line-height: 1.5;
+  letter-spacing: 0.08em; padding: 0.1em 0.6em; color: var(--text);
+  background: var(--kareha); border-radius: var(--torn); white-space: nowrap; vertical-align: middle;
+}
+.badge--quiet { background: transparent; border: 1px solid var(--line); color: var(--text-soft); }
+/* 可以點的草稿標籤：通往導引頁的說明。樣子和一般標籤一樣，只多一條底線。 */
+a.badge--link { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.2em; }
+a.badge--link:hover { color: var(--text-link); }
+
+.btn {
+  font: inherit; font-size: var(--step-0); letter-spacing: 0.14em; color: var(--ink);
+  background: transparent; border: 1px solid var(--line); border-radius: var(--torn);
+  padding: 0.45rem 1.05rem; min-height: 2.75rem; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.4em;
+}
+.btn:hover { border-color: var(--ink); color: var(--ink); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+.btn--plain { border-color: transparent; padding-inline: 0.2rem; color: var(--text-link); }
+.btn--plain:hover { border-color: transparent; text-decoration: underline; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+.eyebrow { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.2em; color: var(--text-soft); }
+.page-title { font-size: var(--step-3); letter-spacing: 0.12em; margin-block: var(--space-1) var(--space-2); }
+.lede { color: var(--text-soft); max-width: var(--measure); }
+.section-title {
+  font-size: var(--step-1); letter-spacing: 0.16em; margin-block: var(--space-4) var(--space-2);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+.muted { color: var(--text-soft); }
+.small { font-family: var(--font-sans); font-size: var(--step--1); line-height: 1.7; }
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--space-2); }
+
+.notice {
+  font-family: var(--font-sans); font-size: var(--step--1); line-height: 1.7;
+  padding: var(--space-2) var(--space-3); background: var(--surface);
+  border-left: 3px solid var(--clay); border-radius: 0 6px 4px 0; max-width: var(--measure);
+}
+
+/* 節點清單 */
+.node-list { display: grid; gap: 0; max-width: 46rem; }
+.node-list > li { border-bottom: 1px solid var(--line-soft); }
+.node-item { display: grid; gap: 0.1rem; padding: var(--space-2) 0; text-decoration: none; color: inherit; }
+.node-item__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.7em; }
+.node-item__title { font-size: var(--step-1); color: var(--ink); letter-spacing: 0.1em; }
+.node-item:hover .node-item__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.node-item__meta { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.12em; color: var(--text-moss); }
+.node-item__summary { color: var(--text-soft); font-size: 0.95rem; }
+/* 圖文並列的清單（尋禪）：手機上圖在上、字在下；寬一點時圖在左。 */
+.node-item--art { grid-template-columns: 1fr; gap: 0.2rem var(--space-3); padding: var(--space-3) 0; }
+.node-item__art { display: grid; gap: 0.2rem; margin-bottom: 0.5rem; }
+.node-item__art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line-soft); background: #fff; }
+.node-item__art-note { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--text-soft); }
+.node-list__note { max-width: 46rem; margin: var(--space-2) 0 0; }
+@media (min-width: 640px) {
+  .node-item--art { grid-template-columns: 15rem 1fr; align-items: start; }
+  .node-item--art .node-item__art { grid-row: 1 / span 3; margin-bottom: 0; }
+  .node-item--art > :not(.node-item__art) { grid-column: 2; }
+}
+
+/* ── 首頁：一入一境 ───────────────────────── */
+.encounter {
+  display: grid; gap: var(--space-3) var(--space-4);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "figure words";
+  align-items: start; margin-top: var(--space-2);
+}
+.encounter__figure { grid-area: figure; margin: 0; position: relative; }
+.encounter__image-wrap {
+  aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface);
+  border-radius: 3px 14px 4px 18px / 12px 4px 16px 3px; position: relative;
+}
+.encounter__image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+/* 圖像未載入時的替代畫面：一張空白的紙與淡淡的圓 */
+.encounter__image-wrap.is-missing img { display: none; }
+.encounter__image-wrap.is-missing::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 34%; aspect-ratio: 1;
+  border: 2px solid var(--line); border-radius: 50%; border-right-color: transparent;
+}
+.encounter__caption {
+  display: flex; align-items: center; gap: 0.8em; margin-top: var(--space-1);
+  font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--text-soft);
+}
+
+.encounter__words { grid-area: words; }
+.encounter__words h2 { font-size: var(--step-3); letter-spacing: .14em; }
+.encounter__quote { margin: .8rem 0; font-size: 1.16rem; line-height: 1.85; letter-spacing: .08em; }
+.encounter__attr { color: var(--text-soft); font-size: var(--step--1); letter-spacing: .08em; }
+.encounter__next { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; letter-spacing: .08em; }
+
+.encounter__inquiry {
+  max-width: 26em; font-size: var(--step-1); color: var(--text-moss); padding-left: var(--space-2);
+  border-left: 1px solid var(--moss);
+}
+.encounter__more-body { max-width: 34em; padding: var(--space-1) 0 var(--space-2); }
+.encounter__more-body > p { margin: 0 0 var(--space-1); line-height: 1.9; }
+.encounter__inquiry small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
+
+/* 首頁的插畫（決策 E109）：插畫是 16:10，放進框裡等比蓋滿、置中，疊層跟著圖走。 */
+.encounter__image-wrap--work { container-type: size; }
+.encounter__image-wrap--work .card-page__work-frame {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: max(100cqw, 160cqh); border: 0;
+}
+.encounter__image-wrap--work .card-page__work-frame > img:first-child { display: block; width: 100%; height: auto; object-fit: initial; }
+
+/* 靜靜看：只留下圖 */
+.view--home[data-pure] .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure"; }
+.view--home[data-pure] :is(.encounter__words, .encounter__more, .first-door) { display: none; }
+
+.zen__closed { max-width: var(--measure); margin-top: var(--space-3); }
+/* 通用的小摺疊：一行標題，按了才展開。 */
+.fold > summary { cursor: pointer; min-height: 2.75rem; display: inline-flex; align-items: center; list-style: none; color: var(--text-soft); font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.12em; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "＋"; margin-right: 0.5rem; }
+.fold[open] > summary::before { content: "－"; }
+.fold > summary:hover { color: var(--ink); }
+/* 首頁：圖本身就是「靜靜看」的開關。 */
+.encounter__pure { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+/* 卡片頁的圖可以點（單獨看這幅畫）。 */
+.card-page__art > a { display: block; }
+.onward__back a + a { margin-left: 0.4em; }
+.onward__back { margin-top: var(--space-2); }
+.first-door { margin-top: var(--space-4); color: var(--text-soft); font-size: 0.95rem; }
+.first-door a { margin-left: 0.4em; }
+
+/* ── 第一次來（導引頁） ───────────────────────────── */
+.view--start { max-width: 44rem; }
+.start__section { margin-top: var(--space-4); }
+.start__section > p { margin-top: var(--space-2); }
+.start__section .section-title .badge { margin-left: 0.6em; }
+.start__section .section-title:focus { outline: none; }
+.start__aren > p:first-of-type { text-wrap: balance; }
+.start__aren .btn { margin-top: var(--space-2); }
+.start__cards { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); }
+.start__card { display: grid; gap: 0.5rem var(--space-3); color: inherit; text-decoration: none; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); }
+.start__card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line-soft); background: #fff; }
+.start__card-text { display: grid; gap: 0.2rem; align-content: start; }
+.start__card-text strong { font-weight: 500; font-size: var(--step-1); letter-spacing: 0.12em; color: var(--ink); }
+.start__card:hover strong { color: var(--text-link); }
+.start__card-type { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-soft); }
+@media (min-width: 560px) { .start__card { grid-template-columns: 11rem 1fr; align-items: start; } }
+.start__words { margin: var(--space-3) 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem var(--space-3); }
+.start__words dt { font-weight: 500; letter-spacing: 0.12em; color: var(--ink); }
+.start__words dd { margin: 0; }
+.start__onward { margin-top: var(--space-5); color: var(--text-soft); }
+
+/* ── 逛逛 ───────────────────────────── */
+.toolbar { display: grid; gap: var(--space-2); margin-block: var(--space-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips .btn { min-height: 2.75rem; padding: 0.2rem 0.85rem; font-size: 0.92rem; letter-spacing: 0.1em; }
+.chips .btn small { font-family: var(--font-sans); font-size: 0.7rem; opacity: 0.75; margin-left: 0.2em; }
+.field { display: grid; gap: 0.2rem; max-width: 24rem; }
+.field label { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); }
+.field input, .field textarea, .field select {
+  font: inherit; color: var(--ink); background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--line); border-radius: var(--torn); padding: 0.5rem 0.8rem; width: 100%;
+}
+.field textarea { resize: vertical; min-height: 5.5rem; line-height: 1.7; }
+
+/* ── 知識卡 ───────────────────────────── */
+.card-page { max-width: 44rem; }
+.card-page__back { margin-bottom: var(--space-3); }
+.path-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: var(--space-1) var(--space-2); margin-bottom: var(--space-3);
+  background: var(--surface); border-radius: var(--torn);
+  font-family: var(--font-sans); font-size: var(--step--1);
+}
+.card-page__meta { display: flex; flex-wrap: wrap; gap: 0.8em; align-items: center; }
+.card-page__art {
+  max-width: 34rem;
+  margin: var(--space-3) 0;
+}
+.card-page__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.card-page__art figcaption { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: space-between; }
+.meet__gaze { display: block; }
+.view--gaze { max-width: 46rem; margin-inline: auto; }
+.gaze__figure { margin: var(--space-2) 0 var(--space-3); }
+.gaze__figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.gaze__figure figcaption { margin-top: 0.4rem; }
+.gaze__meta { margin-bottom: 0.2rem; }
+.gaze__title { margin: 0; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.12em; }
+.gaze__actions { margin-top: var(--space-3); }
+.gaze__actions .btn { min-height: 2.75rem; }
+.gaze__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.gaze__list li { display: grid; gap: 0.2rem; align-content: start; }
+.gaze__list a { display: grid; gap: 0.35rem; text-decoration: none; }
+.gaze__list img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.gaze__list-title { letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 0.25em; }
+.gaze__related > p.small { margin-top: var(--space-2); }
+.gaze__onward { margin-top: var(--space-4); }
+.zen__multi { margin-top: var(--space-2); }
+.zen__multi-who { margin: var(--space-1) 0; }
+.zen__multi-out { margin-top: var(--space-2); }
+
+.original {
+  margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background: var(--surface); border-radius: 3px 16px 5px 12px / 12px 4px 14px 3px;
+  font-size: var(--step-1); line-height: 2.1; letter-spacing: 0.12em; white-space: pre-line; position: relative;
+}
+.original::before { content: ""; position: absolute; left: var(--space-3); top: var(--space-3); bottom: var(--space-3); width: 2px; background: var(--clay); opacity: 0.7; }
+.original footer { margin-top: var(--space-2); font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-soft); white-space: normal; }
+
+.layer + .layer { margin-top: var(--space-3); }
+/* 收著的層：一行標題，按了才展開。 */
+.layer--fold { border-top: 1px solid var(--line-soft); margin-top: var(--space-3); }
+.layer--fold + .layer--fold { margin-top: 0; }
+.layer--fold:last-of-type { border-bottom: 1px solid var(--line-soft); }
+.layer--fold > summary {
+  cursor: pointer; min-height: 3rem; display: flex; align-items: center; list-style: none;
+  font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss);
+}
+.layer--fold > summary::-webkit-details-marker { display: none; }
+.layer--fold > summary::before { content: "＋"; margin-right: 0.6rem; letter-spacing: 0; }
+.layer--fold[open] > summary::before { content: "－"; }
+.layer--fold > summary:hover { color: var(--ink); }
+.layer--fold[open] { padding-bottom: var(--space-3); }
+.layer--fold h2 { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss); margin-bottom: var(--space-1); }
+.layer > h2 { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.24em; color: var(--text-moss); margin-bottom: var(--space-1); }
+.reading-short { font-size: var(--step-1); }
+.inquiry { margin-top: var(--space-3); padding-left: var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); font-size: var(--step-1); }
+.inquiry small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
+
+.def-list { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.def-list dt { display: flex; gap: 0.6em; align-items: center; letter-spacing: 0.08em; }
+.def-list dd { margin: 0; color: var(--text-soft); }
+.source-list li { padding-block: 0.3rem; border-bottom: 1px dashed var(--line-soft); font-size: 0.95rem; }
+
+.relations li { display: flex; flex-wrap: wrap; gap: 0.8em; align-items: baseline; padding-block: 0.35rem; border-bottom: 1px solid var(--line-soft); }
+.relations__edge { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.14em; color: var(--text-moss); min-width: 4em; }
+
+.outline { margin-bottom: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px dashed var(--line); border-radius: var(--torn); }
+.outline__prompt { font-size: var(--step-1); }
+
+/* ── 禪徑 ───────────────────────────── */
+.path-steps { counter-reset: step; max-width: 40rem; margin-top: var(--space-3); border-left: 1px solid var(--line); margin-left: 0.6rem; }
+.path-steps li { counter-increment: step; position: relative; padding: 0 0 var(--space-3) var(--space-3); }
+.path-steps li::before {
+  content: counter(step); position: absolute; left: -0.75rem; top: 0.25rem; width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center; background: var(--washi); border: 1px solid var(--line); border-radius: 50%;
+  font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-soft); line-height: 1;
+}
+.path-steps p { color: var(--text-soft); font-size: 0.95rem; }
+.path-steps a { font-size: var(--step-1); letter-spacing: 0.1em; }
+
+/* ── 禪室 ───────────────────────────── */
+.chat { max-width: 40rem; display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.chat__log { display: grid; gap: var(--space-2); min-height: 6rem; }
+.chat__msg { padding: var(--space-2) var(--space-3); border-radius: var(--torn); max-width: 34em; }
+.chat__msg small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--text-soft); }
+.chat__msg--user { justify-self: end; border: 1px solid var(--line); }
+.chat__msg--master { background: var(--surface); }
+.chat__empty { color: var(--text-soft); }
+
+/* ── 手機 ───────────────────────────── */
+@media (max-width: 760px) {
+  html { font-size: 100%; }
+  .site-header { padding-top: var(--space-2); }
+  .wordmark__en { display: none; }
+  .encounter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "figure" "words"; gap: var(--space-2); }
+  .encounter__image-wrap { aspect-ratio: 4 / 3; }
+  .encounter__words h2 { font-size: 1.5rem; }
+  .original { padding-left: var(--space-3); font-size: 1.1rem; }
+  .original::before { left: var(--space-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- 寺院與庭園 ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin-block: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line-soft); }
+.tabs a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.1rem;
+  color: var(--text-soft); text-decoration: none; letter-spacing: 0.12em; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--clay); }
+.filter-row { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0.6rem; align-items: start; }
+.filter-row__label { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); padding-top: 0.75rem; }
+.chips a.btn { text-decoration: none; min-height: 2.75rem; padding: 0.2rem 0.85rem; display: inline-flex; align-items: center; }
+.chips a.btn[aria-current="true"], .chips .btn[aria-pressed="true"] { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+
+.facts { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0.55rem 1rem; max-width: var(--measure); margin-block: var(--space-2); }
+.facts dt { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); padding-top: 0.2em; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.temple-facts { margin-top: var(--space-3); }
+.feature-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+
+.account, .story { border-left: 2px solid var(--line); padding: 0.2rem 0 0.2rem 1rem; margin-block: var(--space-2); max-width: var(--measure); }
+.account--legend, .account--curatorial { border-left-style: dashed; }
+.account h3, .story__title { font-size: 1.05rem; margin: 0.4rem 0; font-weight: 500; }
+.account__kind, .story__head { margin: 0; }
+.story-list { list-style: none; padding: 0; }
+
+.footprint { margin-top: var(--space-3); display: grid; gap: var(--space-2); max-width: var(--measure); }
+.footprint .field { max-width: none; }
+
+
+@media (max-width: 640px) {
+  .filter-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .filter-row__label { padding-top: 0; }
+  .facts { grid-template-columns: 4.2em minmax(0, 1fr); }
+}
+
+/* ---- 隨意逛逛：相遇 ---- */
+.wander__actions { margin-block: var(--space-3); }
+.btn--primary { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+.btn--primary:hover { background: var(--clay); border-color: var(--clay); color: var(--washi); }
+.meet-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; max-width: 62rem; }
+/* 自然錯落：寬窄交替，但畫面順序就是 DOM 順序（不使用 dense 或 order）。 */
+.meet { grid-column: span 3; padding-top: var(--space-2); border-top: 1px solid var(--line-soft); min-width: 0; position: relative; }
+/* 整張相遇卡是一個連結：標題的連結蓋住整張卡。 */
+.meet__title a::after { content: ""; position: absolute; inset: 0; }
+.meet:hover .meet__title a { color: var(--text-link); }
+.meet:nth-child(5n + 1) { grid-column: span 4; }
+.meet:nth-child(5n + 2) { grid-column: span 2; margin-top: var(--space-3); }
+.meet:nth-child(5n + 5) { grid-column: 2 / span 4; }
+.meet__meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); }
+.meet__title { font-size: var(--step-1); font-weight: 500; letter-spacing: 0.1em; margin: 0.5rem 0; }
+.meet__title a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.meet__title a:hover { color: var(--text-link); }
+.meet__summary { color: var(--text); margin: 0.4rem 0; line-height: 1.9; }
+.meet__figure { margin: 0.4rem 0 0.8rem; position: relative; }
+.meet__figure img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+.meet__figure figcaption { margin-top: 0.4rem; }
+/* 一遇一象（Issue #11）：每一則都有圖。大圖滿版；小圖在標題旁，左右交錯。圖裡只有黑與白。 */
+.meet__figure--art svg, .meet__art svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line-soft); }
+.meet__figure--art img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; border: 1px solid var(--line-soft); }
+.meet__art img { background: #fff; border: 1px solid var(--line-soft); }
+.meet__art-note { margin-top: 0.15rem; font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--text-soft); text-align: right; }
+.meet__art { margin: 0.2rem 0 0.6rem var(--space-2); float: right; width: min(42%, 9.5rem); }
+.meet:nth-child(even) .meet__art { float: left; margin: 0.2rem var(--space-2) 0.6rem 0; }
+.meet__art img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.meet__actions, .meet__trail { clear: both; }
+.meet__note { margin-top: var(--space-3); max-width: var(--measure); }
+.meet__quote { margin: 0.6rem 0; padding: var(--space-3) 0 var(--space-3) var(--space-2); border-left: 2px solid var(--clay); font-size: var(--step-1); line-height: 2.1; white-space: pre-line; color: var(--ink); }
+.meet__quote footer { margin-top: 0.6rem; font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-soft); }
+.meet__inquiry { margin: 0.6rem 0; padding: var(--space-2) 0 var(--space-2) var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); font-size: var(--step-1); line-height: 2; }
+.meet__inquiry small { display: block; margin-bottom: 0.3rem; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
+.meet__actions { margin-top: 0.8rem; }
+.meet__actions .btn { min-height: 2.75rem; }
+.meet__trail { margin: 0.6rem 0 0; color: var(--text-soft); }
+.meet__trail a { display: inline-block; margin-right: 1.2em; padding-block: 0.65rem; }
+.onward { margin-top: var(--space-3); }
+.onward__list { list-style: none; padding: 0; margin: 0; max-width: var(--measure); }
+.onward__list li { border-bottom: 1px solid var(--line-soft); }
+.onward__list a { display: inline-block; padding-block: 0.7rem; }
+@media (max-width: 720px) {
+  .meet-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .meet, .meet:nth-child(n) { grid-column: auto; margin-top: 0; }
+}
+
+/* ---- 入庭：黑白枯山水（Issue #6）。庭內只用黑與白，兩種風格下都一樣。 */
+.view--garden { --garden-ink: #111; --garden-paper: #fff; }
+.view--garden [hidden] { display: none; }
+.garden__figure { margin: var(--space-3) 0 var(--space-1); }
+.garden__stage { background: var(--garden-paper); border: 1px solid var(--garden-ink); overflow: hidden; perspective: 900px; }
+.garden__svg { display: block; width: 100%; height: auto; transform-origin: 50% 62%; transition: transform 0.7s ease; }
+.garden__world { transition: transform 0.7s ease; }
+.garden__sand, .garden__frame { pointer-events: none; }
+.garden__stone { cursor: pointer; }
+.garden__stone:focus { outline: none; }
+.garden__hit { fill: transparent; stroke: none; }
+.garden__stone:focus-visible .garden__hit { stroke: var(--garden-ink); stroke-width: 1.5; stroke-dasharray: 5 6; }
+/* 石的四層（顏色與線寬寫在素材的屬性上）。遠觀：只有輪廓 */
+.garden__rock, .garden__cut, .garden__grain, .garden__sandgrain { display: none; }
+.garden__stone:hover .garden__outline { stroke-width: 10; }
+/* 漸近：選中的石顯出石面與刻面 */
+.garden__stone.is-chosen .garden__outline { display: none; }
+.garden__stone.is-chosen .garden__rock, .garden__stone.is-chosen .garden__cut { display: inline; }
+[data-depth="mid"] .garden__sandgrain, [data-depth="near"] .garden__sandgrain { display: inline; }
+/* 近觀：細刻與斜視 */
+[data-depth="near"] .garden__stone.is-chosen .garden__grain { display: inline; }
+[data-depth="near"] .garden__svg { transform: rotateX(34deg) scale(1.1); }
+.garden__caption { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin-top: 0.5rem; color: var(--text-soft); }
+.garden__hint { margin: 0.2rem 0 0; color: var(--text-soft); letter-spacing: 0.1em; }
+.garden__depths { display: flex; gap: 0.4rem; align-items: center; margin: var(--space-2) 0; color: var(--text-soft); letter-spacing: 0.16em; }
+.garden__depths li + li::before { content: "→"; margin-right: 0.4rem; }
+.garden__depths [aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.4em; }
+.garden__panel { max-width: var(--measure); min-height: 6.5rem; }
+.garden__title { font-size: var(--step-2); letter-spacing: 0.12em; margin: 0.3rem 0; }
+.garden__title a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.garden__title a:hover { color: var(--text-link); }
+.garden__summary { margin: 0.3rem 0; line-height: 1.9; }
+.garden__prompt { color: var(--text-soft); }
+.garden__open, .garden__controls { margin-top: var(--space-2); }
+.view--garden .btn { min-height: 2.75rem; }
+.garden__others { margin-top: var(--space-4); }
+.garden__others a { display: inline-block; padding-block: 0.65rem; }
+@media (prefers-reduced-motion: reduce) {
+  .garden__svg, .garden__world { transition: none; }
+}
+/* 寬螢幕：庭在左、文字與控制在右，整座庭和「再近一些」同時看得到 */
+@media (min-width: 960px) {
+  .view--garden { display: grid; grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr); column-gap: var(--space-4); grid-template-rows: repeat(6, auto) 1fr auto; }
+  .view--garden > * { grid-column: 1 / -1; }
+  .view--garden > .garden__figure { grid-column: 1; grid-row: 4 / span 4; margin-top: var(--space-3); }
+  .view--garden > :is(.garden__hint, .garden__depths, .garden__panel, .garden__controls) { grid-column: 2; }
+  .view--garden > .garden__hint { grid-row: 4; margin-top: var(--space-3); }
+  .view--garden > .garden__depths { grid-row: 5; }
+  .view--garden > .garden__panel { grid-row: 6; }
+  .view--garden > .garden__controls { grid-row: 7; align-self: start; }
+}
+
+/* ---- 拾禪：照片與文字的私人收藏 */
+.view--pick [hidden] { display: none; }
+.pick__private { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; margin-top: var(--space-2); }
+.pick__form { display: grid; gap: var(--space-2); margin-top: var(--space-3); max-width: 28rem; }
+.pick__form .field { max-width: none; }
+.pick__form input[type="file"] { padding: 0.5rem 0; border: 0; background: transparent; min-height: 2.75rem; max-width: 100%; }
+.pick__preview { width: 100%; max-height: 16rem; object-fit: contain; background: var(--surface); margin-top: 0.4rem; }
+.pick__form .btn, .pick__item .btn { min-height: 2.75rem; }
+.pick__form .field .btn { justify-self: start; margin-top: 0.4rem; }
+.pick__status { min-height: 1.6em; color: var(--text-link); }
+.pick__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4) var(--space-3); align-items: start; }
+.pick__photo { width: 100%; height: auto; background: var(--surface); }
+.pick__text { margin-top: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; }
+.pick__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; margin-top: 0.5rem; }
+.pick__meta .btn { margin-left: auto; }
+.pick__note { margin-top: var(--space-4); }
+
+/* ---- 我的一方庭（Issue #4）。庭內只用黑與白，顏色寫在 SVG 屬性上。 */
+.own__stage { margin-top: var(--space-3); border: 1px solid #111; background: #fff; max-width: 52rem; }
+.own__svg { display: block; width: 100%; height: auto; }
+.own__svg [data-stone]:focus { outline: none; }
+.own__status { min-height: 1.7em; margin-top: 0.4rem; color: var(--text-link); }
+.own__group { margin-top: var(--space-2); }
+.own__label { font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.3rem; }
+.view--own .btn { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; }
+.view--own .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.own__selected { margin-top: 0.3rem; }
+.own__help { margin-top: var(--space-3); }
+.own__others { margin-top: var(--space-3); }
+.own__others a { display: inline-block; padding-block: 0.65rem; }
+@media (min-width: 960px) {
+  .view--own { display: grid; grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); column-gap: var(--space-4); align-items: start; }
+  .view--own > * { grid-column: 2; }
+  .view--own > :is(.eyebrow, .page-title, .lede, .pick__private, .own__help, .own__others) { grid-column: 1 / -1; }
+  .view--own > .own__stage { grid-column: 1; grid-row: 5 / span 6; margin-top: var(--space-2); }
+}
+
+/* ---- 化境：禪室裡的創作面板與化境集（Issue #8） */
+.view--master [hidden] { display: none; }
+.art__slot { max-width: 40rem; }
+.art { margin-top: var(--space-4); }
+.art .btn, .view--works .btn { min-height: 2.75rem; }
+.art__brief { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.art__brief .field { max-width: none; }
+.art__set { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; align-items: center; }
+.art__set legend { float: left; width: 100%; font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.2rem; }
+.art__choice { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 0.7rem 0 0.3rem; cursor: pointer; }
+.art__choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--ink); }
+.art__choice:has(input:disabled) { color: var(--text-soft); cursor: default; }
+.art__summary { margin-top: var(--space-2); }
+.art__make { margin-top: var(--space-2); }
+.art__status { min-height: 1.7em; margin-top: 0.5rem; color: var(--text-link); }
+.art__results { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+.art__heading { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; font-size: var(--step-1); letter-spacing: 0.12em; margin-bottom: 0.6rem; }
+.art__frame { border: 1px solid #111; background: #fff; }
+.art__frame--print { max-width: 22rem; }
+.art__frame--garden { max-width: 40rem; }
+.art__frame--poem { border: 0; background: transparent; }
+.art__print, .art__garden { display: block; width: 100%; height: auto; }
+.art__poem p { font-size: var(--step-1); line-height: 2.2; letter-spacing: 0.14em; }
+.art__poem-edit { width: 100%; max-width: 26rem; font: inherit; font-size: var(--step-1); line-height: 2.1; letter-spacing: 0.12em; padding: 0.6rem 0.8rem; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.art__keep { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: center; margin-top: 0.7rem; }
+.art__keep input[type="text"] { min-height: 2.75rem; padding: 0 0.7rem; font: inherit; background: var(--surface); border: 1px solid var(--line); color: var(--ink); width: min(100%, 16rem); }
+.art__card .btn-row, .art__item .btn-row { margin-top: 0.6rem; }
+.art__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5) var(--space-4); align-items: start; margin-top: var(--space-4); list-style: none; padding: 0; }
+.art__note { margin-top: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.art__meta { margin-top: 0.4rem; }
+
+/* ---- 禪室改版（Issue #9）：黑白的景、大片留白、一段一段的文字。景裡只有黑與白。 */
+.zen__scene { margin: var(--space-3) 0 0; max-width: 40rem; }
+.zen__frame { background: #fff; border: 1px solid #111; }
+.zen__picture { display: block; width: 100%; height: auto; animation: zen-in 0.6s ease; }
+@keyframes zen-in { from { opacity: 0; } to { opacity: 1; } }
+/* 坐著看的畫：和景同一個框；出處一行小字，靜觀時收起來 */
+.zen__picture[hidden], .zen__painting-note[hidden] { display: none; }
+/* 坐一會兒的畫：外框由 .zen__frame 畫，裡面的作品框不再加一圈 */
+.zen__painting .card-page__work-frame { border: 0; }
+.zen__painting .card-page__work-frame > img:first-child { display: block; width: 100%; height: auto; }
+.zen__painting-note { margin: 0.3rem 0 0; }
+.view--master[data-still] .zen__painting-note { display: none; }
+.zen__scene-bar { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: center; margin-top: 0.4rem; color: var(--text-soft); letter-spacing: 0.12em; }
+.zen__scene-name { margin-right: auto; }
+.view--master .btn { min-height: 2.75rem; }
+.zen__back { display: none; }
+.zen__body { max-width: 40rem; margin-top: var(--space-4); }
+.zen__log { display: grid; gap: var(--space-3); margin: var(--space-4) 0; min-height: 4rem; }
+.zen__turn small { display: block; font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.14em; color: var(--text-soft); margin-bottom: 0.2rem; }
+.zen__turn p { line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 34em; }
+.zen__turn--user p { color: var(--text-soft); }
+.zen__turn--master { padding-left: 1rem; border-left: 1px solid var(--ink); }
+.zen__turn--master p { font-size: var(--step-1); letter-spacing: 0.06em; }
+.zen__empty { color: var(--text-soft); }
+.zen__form { display: grid; gap: var(--space-2); }
+.zen__status { min-height: 1.7em; color: var(--text-soft); }
+.zen__who { margin-top: var(--space-2); }
+.zen__who summary, .zen__multi summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; color: var(--text-soft); font-size: var(--step--1); letter-spacing: 0.08em; }
+.zen__who summary::before, .zen__multi summary::before { content: "＋"; margin-right: 0.5rem; }
+.zen__who[open] summary::before, .zen__multi[open] summary::before { content: "－"; }
+.zen__who summary::-webkit-details-marker, .zen__multi summary::-webkit-details-marker { display: none; }
+/* 靜觀：只留景與「回到對談」。對談還在，只是收起來。 */
+.view--master[data-still] .zen__head, .view--master[data-still] .zen__body, .view--master[data-still] .zen__scene-bar > :not(.zen__back) { display: none; }
+.view--master[data-still] .zen__back { display: inline-flex; margin-left: auto; }
+.view--master[data-still] .zen__scene { max-width: 56rem; margin-inline: auto; }
+body:has(.view--master[data-still]) .site-header { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .zen__picture { animation: none; }
+}
+/* 桌機：景在左邊留著，對談在右邊，不必捲過整張景才能說話。 */
+@media (min-width: 62rem) {
+  .view--master:not([data-still]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
+  .view--master:not([data-still]) > * { grid-column: 1 / -1; }
+  .view--master:not([data-still]) > .zen__scene { grid-column: 1; position: sticky; top: 1rem; }
+  .view--master:not([data-still]) > .zen__body { grid-column: 2; margin-top: var(--space-3); }
+}
+
+/* ---- 帶這一問，坐一會（Issue #14）：公案卡的承接入口，與禪室景旁的那一問。 */
+.sit-onward { margin-top: var(--space-3); }
+.sit-onward .btn { min-height: 2.75rem; }
+.zen__question { margin-top: var(--space-3); padding-left: 1rem; border-left: 1px solid var(--ink); }
+.zen__question-text { margin: 0; font-size: var(--step-1); line-height: 1.9; letter-spacing: 0.06em; }
+.zen__question-from { margin: 0.3rem 0 0; letter-spacing: 0.12em; }
+.zen__question-actions { margin-top: var(--space-2); }
+.view--master[data-still] .zen__question-actions, .view--master[data-still] .zen__question-from { display: none; }
+.view--master[data-still] .zen__question { max-width: 56rem; margin-inline: auto; border-left: 0; padding-left: 0; text-align: center; }
+
+/* ---- 境（賽門 2026-12-08；原名「全部的景」）：景與畫都列出來，自己挑。靜觀時收起來。 */
+.zen__choose { margin-top: var(--space-3); }
+.zen__choose[hidden] { display: none; }
+.zen__choose-title { margin: var(--space-2) 0 0.4rem; color: var(--text-soft); letter-spacing: 0.2em; }
+.zen__choices { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.8rem 0.6rem; }
+.zen__choice { display: grid; gap: 0.3rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.zen__choice img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); background: #fff; }
+.zen__choice[aria-pressed="true"] img { outline: 2px solid var(--ink); outline-offset: 2px; }
+.zen__choice:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zen__choice-name { font-size: var(--step--1); letter-spacing: 0.06em; line-height: 1.5; }
+.view--master[data-still] .zen__choose { display: none; }
+@media (min-width: 62rem) {
+  .view--master:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { position: static; }
+}
+
+/* ---- Gen Zen 對談試玩版（決策 E105；對使用者叫「阿仍」）。只掛在 data-trial 底下，試玩關閉時什麼都不變。
+   按「我知道了」之前是一般捲動的頁面（標題、阿仍的介紹、告知）。按了之後是對談版面（data-talking，第一百一十三輪）：
+   佔滿可見範圍的固定版面，頁面本身不捲——景在上、對談紀錄在中間自己捲、輸入列在最下面
+   （賽門 2026-12-08：回應出現時要往上捲才看到開頭；手機鍵盤一出來，上面的景就被推掉了）。
+   --zen-vv-h／--zen-vv-top／--zen-scene-cap 由頁面跟著 visualViewport 寫進來；沒有時退回 100dvh／100vh。 */
+.view--master[data-trial] .zen__trial-intro { display: grid; gap: 0.5rem; }
+.view--master[data-trial] .zen__trial-intro .small { color: var(--text-soft); }
+.view--master[data-trial] :is(.zen__exit, .zen__trial-aside, .zen__pending) { display: none; }
+.view--master[data-trial] .zen__pending { color: var(--text-soft); letter-spacing: 0.12em; }
+@media (min-width: 62rem) {
+  /* 桌機（同意前）：沿用雙欄，景那一欄放大（約 3:2），照舊固定 */
+  .view--master[data-trial]:not([data-still]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .view--master[data-trial]:not([data-still]) > .zen__scene { max-width: min(60rem, calc((100vh - 7rem) * 1.6)); }
+}
+
+/* 對談版面：整個坐一會兒固定在可見範圍裡 */
+.view--master[data-trial][data-talking]:not([data-still]) {
+  position: fixed; z-index: 50; left: 0; right: 0; top: var(--zen-vv-top, 0px);
+  height: var(--zen-vv-h, 100vh);
+  margin: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+@supports (height: 100dvh) {
+  .view--master[data-trial][data-talking]:not([data-still]) { height: var(--zen-vv-h, 100dvh); }
+}
+body:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
+html:has(.view--master[data-trial][data-talking]:not([data-still])) { overflow: hidden; overscroll-behavior: none; }
+body:has(.view--master[data-trial][data-talking]:not([data-still])) :is(.site-header, .to-top) { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) > :is(.zen__head, .zen__closing-slot) { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__trial-intro { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__exit { display: inline-flex; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__trial-aside { display: block; margin: 0.4rem 0 0; letter-spacing: 0.08em; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__pending { display: block; }
+/* 景：高度不超過上限；超過時上下裁成一條橫幅（置中裁），太扁時寬度收窄置中 */
+.view--master[data-trial][data-talking]:not([data-still]) > .zen__scene { flex: none; margin: 0; max-width: none; position: static; display: flex; flex-direction: column; min-height: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__frame {
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  width: 100%; max-height: var(--zen-scene-cap, 32vh); margin-inline: auto;
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__frame > * { flex: none; width: 100%; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-bar { flex-wrap: nowrap; gap: 0 0.3rem; margin-top: 0.2rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__scene-bar .btn { flex: none; padding-inline: 0.6rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__painting-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 帶著一問進來：那一問留兩行，按鈕一列 */
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question { margin-top: 0.3rem; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-text { font-size: var(--step-0); line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-from { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__question-actions { margin-top: 0.3rem; }
+/* 對談：紀錄自己捲，輸入列在最下面 */
+.view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial { flex: 1 1 auto; min-height: 0; max-width: none; margin: 0; display: flex; flex-direction: column; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial > .zen__log {
+  flex: 1 1 auto; min-height: 3rem; margin: 0.3rem 0 0; padding-block: 0.4rem 0.8rem;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  align-content: start; border-top: 1px solid var(--line-soft);
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form {
+  flex: none; gap: 0.3rem 0.5rem; padding-block: 0.4rem max(0.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+}
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > :not(.field, .btn-row) { grid-column: 1 / -1; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .zen__status:empty { display: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .zen__status { min-height: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form label { font-size: var(--step--1); color: var(--text-soft); letter-spacing: 0.1em; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form textarea { min-height: 2.75rem; height: 4.2rem; resize: none; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form > .btn-row { flex-direction: column; flex-wrap: nowrap; gap: 0.3rem; margin: 0; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__form:has(.field[hidden]) > .btn-row { grid-column: 1 / -1; flex-direction: row; }
+/* 可見範圍很矮（多半是鍵盤開著，data-low）：輸入框的標籤只留給報讀，輸入框矮一點，紀錄多留幾行 */
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form textarea { height: 2.9rem; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form > .btn-row { flex-direction: row; }
+/* 「重新開始」在鍵盤收起後回來；到上限（輸入框收起）時照舊看得到 */
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form:not(:has(.field[hidden])) > .btn-row .btn--plain { display: none; }
+/* 以感謝收束（Issue #22）：輸入列下面一行小字加安靜的「謝謝阿仍」，靠左，和右邊的「重新開始」分開。
+   鍵盤開著而且正在打字（data-low 且輸入框有焦點）時收起，不擠壓輸入；輸入框一失焦就回來，矮螢幕也看得到。 */
+.view--master[data-trial] .zen__thank-row:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; }
+.view--master[data-trial] .zen__thank-hint { margin: 0; color: var(--text-soft); letter-spacing: 0.08em; }
+.view--master[data-trial][data-talking][data-low]:not([data-still]) .zen__form:has(textarea:focus) > .zen__thank-row { display: none; }
+/* 收束之後：說明、兩個出口（回到參參、再開一席）與一行「會清掉」的小字 */
+.view--master[data-trial] .zen__closed-box:not([hidden]) { display: grid; gap: 0.3rem; }
+.view--master[data-trial] .zen__closed-box > .btn-row { margin: 0; }
+.view--master[data-trial] :is(.zen__closed-note, .zen__again-note) { margin: 0; color: var(--text-soft); letter-spacing: 0.06em; }
+/* 說明只是收束後焦點的落點（tabindex="-1"，不能按），不畫焦點框 */
+.view--master[data-trial] .zen__closed-note:focus { outline: none; }
+/* 境：清單佔掉對談那一塊，自己捲；選了就收起 */
+.view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { flex: 1 1 auto; }
+.view--master[data-trial][data-talking]:not([data-still]) .zen__choose:not([hidden]) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 0.3rem; padding-bottom: 1rem; }
+@media (max-width: 61.99rem) {
+  /* 手機：景滿寬；景的列、紀錄、輸入列左右留白 */
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__frame { border-inline: 0; border-top: 0; max-width: calc(var(--zen-scene-cap, 32vh) * 3.2); }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__scene > :not(.zen__frame) { padding-inline: 1rem; }
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__body--trial { padding-inline: 1rem; }
+  .view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) .zen__body--trial { display: none; }
+}
+@media (min-width: 62rem) {
+  /* 桌機：左右兩欄佔滿視窗高度。左邊景（整張縮小放得下，不裁），右邊紀錄與欄底的輸入列 */
+  .view--master[data-trial][data-talking]:not([data-still]) {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--space-5); padding: 1.2rem max(1.6rem, calc((100% - 80rem) / 2));
+  }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__scene { grid-column: 1; grid-row: 1; align-self: center; max-height: 100%; }
+  .view--master[data-trial][data-talking]:not([data-still]):has(.zen__choose:not([hidden])) > .zen__scene { align-self: stretch; }
+  .view--master[data-trial][data-talking]:not([data-still]) .zen__frame { max-width: calc(var(--zen-scene-cap, calc(100vh - 130px)) * 1.6); }
+  .view--master[data-trial][data-talking]:not([data-still]) > .zen__body--trial { grid-column: 2; grid-row: 1; height: 100%; }
+}
+
+/* ---- 坐一會兒的景（賽門 2026-12-08）：精繪的圖嵌進頁面才會動（縮圖是靜的）。
+   動得很慢，大半時間是靜的；沒有閃、沒有聲音。「減少動態」時完全不動。
+   這裡的動畫是循環的（使用者要求「能有動態就有動態」），其他地方仍然不用不停重複的動畫。 */
+.zen__live { aspect-ratio: 16 / 10; }
+.zen__live[hidden] { display: none; }
+.zen__art { display: block; width: 100%; height: 100%; }
+.zen__live .sit-m { transform-box: view-box; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* 石：樹冠輕輕晃，漏下的光慢慢移，紅葉偶爾落下來、躺在砂上，過一陣淡去 */
+.zen__live .sit-m--canopy { animation-name: sit-sway; animation-duration: 23s; animation-direction: alternate; }
+.zen__live .sit-m--dapple { animation-name: sit-dapple; animation-duration: 70s; animation-direction: alternate; }
+.zen__live .sit-m--leaf { transform-box: fill-box; transform-origin: center; animation-name: sit-leaf; animation-duration: 90s; animation-timing-function: linear; }
+.zen__live .sit-m--leaf1 { animation-delay: 0s; }
+.zen__live .sit-m--leaf2 { animation-delay: -30s; }
+.zen__live .sit-m--leaf3 { animation-delay: -60s; }
+/* 砂紋：雲影走過，蜻蜓停停飛飛 */
+.zen__live .sit-m--cloudshade { animation-name: sit-cloudshade; animation-duration: 150s; animation-timing-function: linear; }
+.zen__live .sit-m--dragonfly { transform-box: fill-box; transform-origin: center; animation-name: sit-dragonfly; animation-duration: 80s; }
+/* 月：雲過月，月影明暗，蘆葦擺 */
+.zen__live .sit-m--cloud { animation-name: sit-drift; animation-duration: 140s; animation-direction: alternate; }
+.zen__live .sit-m--g1 { animation-name: sit-glint; animation-duration: 6s; animation-direction: alternate; }
+.zen__live .sit-m--g2 { animation-name: sit-glint; animation-duration: 8.5s; animation-direction: alternate; animation-delay: -3s; }
+.zen__live .sit-m--g3 { animation-name: sit-glint; animation-duration: 11s; animation-direction: alternate; animation-delay: -5s; }
+.zen__live .sit-m--g4 { animation-name: sit-glint; animation-duration: 13.5s; animation-direction: alternate; animation-delay: -9s; }
+.zen__live .sit-m--reeds { animation-name: sit-reeds; animation-duration: 9s; animation-direction: alternate; }
+.zen__live .sit-m--reeds2 { animation-duration: 11s; animation-delay: -4s; }
+/* 茶：熱氣一縷一縷，炭火微亮，障子上的光慢慢變 */
+.zen__live .sit-m--steam { transform-box: fill-box; transform-origin: 50% 100%; animation-name: sit-steam; animation-duration: 10s; animation-timing-function: ease-out; }
+.zen__live .sit-m--s1 { animation-delay: 0s; }
+.zen__live .sit-m--s2 { animation-duration: 12s; animation-delay: -4s; }
+.zen__live .sit-m--s3 { animation-duration: 9s; animation-delay: -7s; }
+.zen__live .sit-m--s4 { animation-duration: 11s; animation-delay: -2s; }
+.zen__live .sit-m--s5 { animation-duration: 13s; animation-delay: -8s; }
+.zen__live .sit-m--ember { animation-name: sit-ember; animation-duration: 6s; animation-direction: alternate; }
+.zen__live .sit-m--shojilight { animation-name: sit-light; animation-duration: 47s; animation-direction: alternate; }
+/* 窗：竹子擺，竹葉飄落，牆上的影子移，板上的光變 */
+.zen__live .sit-m--bamboo { animation-name: sit-bamboo; animation-duration: 12s; animation-direction: alternate; }
+.zen__live .sit-m--b1 { animation-delay: 0s; }
+.zen__live .sit-m--b2 { animation-duration: 14s; animation-delay: -5s; }
+.zen__live .sit-m--b3 { animation-duration: 16s; animation-delay: -9s; }
+.zen__live .sit-m--bamboofall { transform-box: fill-box; transform-origin: center; animation-name: sit-bamboofall; animation-duration: 75s; animation-timing-function: linear; }
+.zen__live .sit-m--shadow { animation-name: sit-shadow; animation-duration: 13s; animation-direction: alternate; }
+.zen__live .sit-m--pool { animation-name: sit-light; animation-duration: 41s; animation-direction: alternate; }
+/* 山在有無間。近霧比遠霧快，風從入景時便已吹起。靜觀和對談共用同一條時間軸。 */
+.zen__live .sit-m--mist { --wind: sit-mist 44s linear -11s infinite; }
+.zen__live .sit-m--mist2 { --wind: sit-mist 29s linear -14s infinite; }
+.zen__live .sit-m--veil { --wind: sit-veil 17s ease-in-out -4s infinite; }
+.zen__live .sit-m--veil2 { --wind: sit-veil 23s ease-in-out -15s infinite; }
+.zen__live .sit-m--wisp { --wind: sit-wisp 22s linear -8s infinite; }
+.zen__live .sit-m--wisp2 { --wind: sit-wisp 31s linear -19s infinite; }
+.zen__live .sit-m--pine { transform-origin: 255px 550px; --wind: sit-pine 13s ease-in-out -1s infinite; }
+.zen__live .sit-m--pine2 { transform-origin: 1335px 805px; --wind: sit-pine 15s ease-in-out -13.5s infinite; }
+.zen__live .sit-m--birds { --wind: sit-birds 53s linear infinite; }
+.zen__live .sit-m--wings { --wind: sit-wings 6.8s linear infinite; }
+.zen__live .sit-m--wings2 { --wind: sit-wings 7.4s linear -2.2s infinite; }
+.zen__live[data-mountain] .sit-m { animation: var(--wind); }
+.zen__scene-bar .zen__wind { display: none; }
+/* 系統減少動態時，預設維持靜畫。只有本人點選播放後，單獨開這幅山景。 */
+@media (prefers-reduced-motion: reduce) {
+  .view--master .zen__scene-bar .zen__wind:not([hidden]) { display: inline-flex; }
+  .zen__live[data-mountain="play"] .sit-m, .zen__live[data-mountain="paused"] .sit-m { animation: var(--wind) !important; }
+  .zen__live[data-mountain="paused"] .sit-m { animation-play-state: paused !important; }
+  .view--master[data-trial][data-talking] .zen__scene-bar:has(.zen__wind:not([hidden])) .btn { padding-inline: .32rem; }
+}
+@media (max-width: 23.5rem) and (prefers-reduced-motion: reduce) {
+  .view--master[data-trial][data-talking] .zen__scene-bar:has(.zen__wind:not([hidden])) { gap: .12rem; }
+  .view--master[data-trial][data-talking] .zen__scene-bar:has(.zen__wind:not([hidden])) .btn { font-size: .85rem; padding-inline: .21rem; }
+  .view--master[data-trial][data-talking] .zen__scene-bar:has(.zen__wind:not([hidden])) .zen__scene-name { font-size: .76rem; letter-spacing: .03em; }
+}
+@media (max-width: 61.99rem) and (orientation: portrait) {
+  .view--master[data-still] .zen__scene:has(.zen__live[data-mountain]):not(:has(.zen__question)) {
+    display: grid; grid-template-columns: minmax(0,1fr); align-content: center;
+    margin-top: 0; min-height: calc(100svh - 2 * var(--space-3));
+  }
+}
+@keyframes sit-sway { from { transform: rotate(-0.25deg); } to { transform: rotate(0.25deg); } }
+@keyframes sit-dapple { from { transform: translate(-24px, 6px); opacity: 0.55; } to { transform: translate(30px, -8px); opacity: 1; } }
+@keyframes sit-leaf {
+  0% { transform: translate(var(--x), var(--y)) rotate(0deg); opacity: 0; }
+  2% { opacity: 1; }
+  6% { transform: translate(calc(var(--x) * 0.7), calc(var(--y) * 0.72)) rotate(140deg); }
+  10% { transform: translate(calc(var(--x) * 0.25), calc(var(--y) * 0.34)) rotate(260deg); }
+  15%, 92% { transform: translate(0, 0) rotate(360deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes sit-cloudshade { from { transform: translate(-1300px, -60px); } to { transform: translate(1500px, 80px); } }
+@keyframes sit-dragonfly {
+  0%, 38% { transform: translate(0, 0) rotate(0deg); }
+  42%, 70% { transform: translate(330px, 320px) rotate(40deg); }
+  74%, 96% { transform: translate(-560px, 380px) rotate(-30deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes sit-drift { from { transform: translate(-260px, 0); } to { transform: translate(320px, -10px); } }
+@keyframes sit-glint { from { stroke-opacity: 0.35; } to { stroke-opacity: 1; } }
+@keyframes sit-reeds { from { transform: rotate(-0.8deg); } to { transform: rotate(0.6deg); } }
+@keyframes sit-steam {
+  0% { transform: translateY(12px) scaleX(0.9); opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { transform: translateY(-70px) scaleX(1.25); opacity: 0; }
+}
+@keyframes sit-ember { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes sit-light { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes sit-bamboo { from { transform: rotate(-0.5deg); } to { transform: rotate(0.5deg); } }
+@keyframes sit-bamboofall {
+  0% { transform: translate(140px, -430px) rotate(-30deg); opacity: 0; }
+  2% { opacity: 1; }
+  7% { transform: translate(60px, -260px) rotate(40deg); }
+  12% { transform: translate(-20px, -90px) rotate(-10deg); }
+  16%, 92% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+}
+@keyframes sit-mist {
+  0%   { transform: translate(-540px, 12px); opacity: 0; }
+  21%  { transform: translate(-314px, -19px); opacity: .8; }
+  49%  { transform: translate(-11px, 17px); opacity: .55; }
+  76%  { transform: translate(281px, -26px); opacity: .92; }
+  100% { transform: translate(540px, -45px); opacity: 0; }
+}
+@keyframes sit-veil {
+  0%, 100% { transform: translate(-80px, 22px); opacity: .18; }
+  46% { transform: translate(48px, -36px); opacity: .86; }
+  72% { transform: translate(82px, -9px); opacity: .55; }
+}
+@keyframes sit-wisp {
+  0%   { transform: translate(-590px, 34px) scaleX(.76); opacity: 0; }
+  28%  { transform: translate(-260px, 14px) scaleX(.86); opacity: .76; }
+  60%  { transform: translate(118px, -42px) scaleX(1.19); opacity: .43; }
+  83%  { transform: translate(389px, -18px) scaleX(1.11); opacity: .63; }
+  100% { transform: translate(590px, -12px) scaleX(1.28); opacity: 0; }
+}
+@keyframes sit-pine {
+  0%, 100% { transform: rotate(-.32deg); }
+  19% { transform: rotate(1.18deg); }
+  31% { transform: rotate(.54deg); }
+  42% { transform: rotate(.81deg); }
+  68% { transform: rotate(-.54deg); }
+  86% { transform: rotate(.18deg); }
+}
+/* 兩隻遠鳥從霧裡顯出，拍幾下翅便滑翔。 */
+@keyframes sit-birds {
+  0%, 2% { transform: translate(0, 0); opacity: 0; }
+  6% { transform: translate(132px, -26px); opacity: .62; }
+  13% { transform: translate(366px, -78px); opacity: .82; }
+  20% { transform: translate(600px, -64px); opacity: .52; }
+  26%, 100% { transform: translate(800px, -98px); opacity: 0; }
+}
+@keyframes sit-wings {
+  0%, 15%, 30%, 45%, 100% { transform: scaleY(.58); }
+  4%, 19%, 34% { transform: scaleY(1.28); }
+  10%, 25%, 40% { transform: scaleY(-.56); }
+  75% { transform: scaleY(.35); }
+}
+@keyframes sit-shadow { from { transform: translate(-10px, 0) skewX(-2deg); } to { transform: translate(12px, 4px) skewX(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .zen__live .sit-m { animation: none; }
+}
+
+/* ---- 今日至此（Issue #13）：收束時只留景、一句話、一件作品。 */
+.zen__invite { margin: 0 0 var(--space-3); padding-left: 1rem; border-left: 1px solid var(--ink); color: var(--text-soft); letter-spacing: 0.1em; }
+.zen__consent { margin: 0; }
+.zen__consent .btn-row { margin-top: 0.6rem; }
+/* Gen Zen 對談試玩版（決策 E105）：告知的幾條與到上限的那一句 */
+.zen__trial-terms { margin: 0.4rem 0 0; padding-left: 1.2em; line-height: 1.9; }
+.zen__trial-full { color: var(--text-soft); }
+.zen__closing { max-width: 40rem; margin-top: var(--space-4); display: grid; gap: var(--space-3); justify-items: start; }
+.zen__closing-line { font-size: var(--step-2); line-height: 2; letter-spacing: 0.1em; color: var(--ink); max-width: 22em; }
+.zen__closing-line:focus { outline: none; }
+.zen__closing-work { width: 100%; }
+.zen__closing .art__frame--print { max-width: 20rem; }
+.view--master[data-closing] .zen__head, .view--master[data-closing] .zen__body, .view--master[data-closing] .zen__scene { display: none; }
+.view--master[data-closing] { display: block; }
+
+/* ── 策展 ───────────────────────── */
+.exhibits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); margin-top: var(--space-4); }
+.exhibit-card { position: relative; }
+.exhibit-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px 12px 4px 14px / 10px 4px 12px 3px; background: var(--surface); }
+.exhibit-card h2 { margin: var(--space-2) 0 0.2rem; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.18em; }
+.exhibit-card h2 a { color: var(--ink); text-decoration: none; }
+.exhibit-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.exhibit-card:hover h2 a { color: var(--text-link); }
+.exhibit-card p { margin: 0; color: var(--text-soft); }
+.exhibits-more { margin-top: var(--space-5); }
+.exhibit__question { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.14em; color: var(--ink); }
+.exhibits-more ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+.exhibit__cover { margin: var(--space-3) 0 0; }
+.exhibit__cover img { display: block; width: 100%; max-height: 20rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px 14px 4px 18px / 12px 4px 16px 3px; background: var(--surface); }
+.exhibit__line { margin: var(--space-3) 0 0; font-size: var(--step-2); letter-spacing: 0.2em; color: var(--ink); }
+.exhibit__line small { display: block; margin-top: 0.3rem; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--text-soft); }
+.exhibit__items { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); }
+.exhibit__item { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 var(--space-2); align-items: start; padding-top: var(--space-2); border-top: 1px solid var(--line-soft); }
+.exhibit__item img { grid-row: span 3; width: 5.5rem; aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--line-soft); }
+.exhibit__item a { color: var(--ink); text-decoration: none; font-size: var(--step-1); letter-spacing: 0.12em; }
+.exhibit__item a::after { content: ""; position: absolute; inset: 0; }
+.exhibit__item:hover a { color: var(--text-link); }
+.exhibit__item p { margin: 0.2rem 0 0; color: var(--text-soft); font-size: 0.95rem; line-height: 1.8; }
+.exhibit__elsewhere { margin-top: var(--space-4); max-width: var(--measure); }
+.exhibit__elsewhere p { margin: 0 0 var(--space-1); }
+@media (max-width: 760px) {
+  .exhibits { grid-template-columns: minmax(0, 1fr); }
+  .exhibit__cover img { aspect-ratio: 4 / 3; }
+  .exhibit__line { font-size: 1.35rem; letter-spacing: 0.12em; }
+}
+
+/* ── 路徑精煉：每頁一個去處 ───────────────────────── */
+.card-page .onward { margin-top: var(--space-4); border-top: 1px solid var(--line-soft); }
+.card-page .onward .relations { margin-top: 0; }
+.onward__back { margin-top: var(--space-3); }
+.wander__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-4); }
+.wander__find { color: var(--text-soft); font-size: var(--step--1); }
+.view--temples .lede a { margin-left: 0.6em; }
+.view--temples .fold.toolbar { margin-top: var(--space-2); }
+.view--temples #temples-gardens, .view--temples #temples-list { margin-top: var(--space-5); }
+.view--temples #temples-gardens:focus, .view--temples #temples-list:focus, .visit__block > .section-title:focus { outline: none; }
+/* 訪頁最上面的頁內連結：三個去處，一行排開，窄螢幕會換行。 */
+.visit__jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--step--1); letter-spacing: 0.08em; }
+/* 訪的前段：寺院與建築、庭園、書畫與器物三塊。窄螢幕直排；寬螢幕前兩塊並排，書畫與器物佔整列。 */
+.visit__front { display: grid; gap: var(--space-4) var(--space-5); margin-top: var(--space-4); }
+.visit__block > .section-title { margin-top: 0; }
+.visit__brief { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 0.5rem; }
+.visit__brief li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+.visit__brief a { letter-spacing: 0.08em; }
+/* 書畫與器物裡的小標（名品，只附官方連結）。 */
+.visit__sub { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); letter-spacing: 0.12em; font-weight: normal; }
+@media (min-width: 48rem) {
+  .visit__front { grid-template-columns: 1fr 1fr; }
+  .visit__block--works { grid-column: 1 / -1; }
+}
+/* 館方提供的原作影像：照原樣完整顯示。不疊紙紋、不裁切、不加白底與框線，不上動畫。 */
+.museum-image { display: block; }
+.museum-image img { display: block; max-width: 100%; height: auto; margin-inline: auto; object-fit: contain; border: 0; background: none; animation: none; transition: none; }
+.gaze__figure .museum-image img, .card-page__art .museum-image img { width: auto; max-height: 82vh; }
+.node-item__art.museum-image img, .gaze__list .museum-image img, .meet__figure--art.museum-image img, .meet__art.museum-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border: 0; background: none; }
+
+/* ── 換行：寧可在標點提早換行，也不要把一句話從中間折斷 ─────────────────────────
+   文字依標點切成一段一段（span.ph，見 src/ui/phrases.js）：放得下就整段留在同一行；
+   放不下時在段內平均分行，不會只掉一兩個字。標題與短句各行長度相近。 */
+main { line-break: strict; }
+.ph { display: inline-block; max-width: 100%; text-wrap: balance; }
+main :is(h1, h2, h3, blockquote, summary, a), .encounter__quote, .exhibit__line, .lede { text-wrap: balance; }
+main :is(p, li, dd, figcaption) { text-wrap: pretty; }
+
+/* ── 參／息／訪（決策 E60） ───────────────────────── */
+.rest__list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.rest__item { position: relative; padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: 3px 12px 4px 14px / 10px 4px 12px 3px; }
+.rest__item h2 { margin: 0 0 0.3rem; font-size: var(--step-1); font-weight: 500; letter-spacing: 0.18em; }
+.rest__item h2 a { color: var(--ink); text-decoration: none; }
+.rest__item h2 a::after { content: ""; position: absolute; inset: 0; }
+.rest__item:hover h2 a { color: var(--text-link); }
+.rest__item p { margin: 0; color: var(--text-soft); }
+.rest__actions { margin-top: var(--space-5); }
+.rest__actions > p { margin: 0; }
+.rest__actions ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.rest__actions li { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2em; align-items: baseline; padding: 0.6rem 0; border-top: 1px solid var(--line-soft); }
+.rest__actions li[hidden] { display: none; }
+.rest__actions li a { color: var(--ink); text-decoration: none; font-size: var(--step-1); letter-spacing: 0.18em; }
+.rest__actions li a:hover { color: var(--text-link); }
+.rest__actions li span { color: var(--text-soft); }
+.rest__actions .btn { margin-top: var(--space-1); }
+/* 禪行的一項、觀息（決策 E82） */
+.action__line { margin: 0 0 var(--space-1); font-size: var(--step-1); letter-spacing: 0.14em; color: var(--ink); }
+.action__prepare { margin-top: var(--space-4); max-width: var(--measure); color: var(--text-soft); }
+.action__steps { max-width: var(--measure); margin: var(--space-3) 0; padding-left: 1.4em; }
+.action__steps li { padding: 0.35rem 0; }
+.action__finish { max-width: var(--measure); }
+.action__more { margin-top: var(--space-5); }
+.action__more ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4em; }
+.breath__care { max-width: var(--measure); color: var(--text-soft); }
+.breath__begin { margin-top: var(--space-4); }
+.breath__begin > p { margin: var(--space-2) 0 0; }
+.breath__done { margin-top: var(--space-4); font-size: var(--step-1); letter-spacing: 0.14em; }
+.breath__stage { margin-top: var(--space-4); display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
+.breath__stage[hidden] { display: none; }
+.breath__circle { --breath: 0.5; width: min(15rem, 60vw); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; }
+.breath__cue { margin: 0; min-height: 1.5em; font-size: 1.8rem; letter-spacing: 0.2em; color: var(--ink); opacity: calc(0.45 + var(--breath) * 0.55); transform: scale(calc(0.85 + var(--breath) * 0.35)); }
+.breath__label { margin: 0; font-size: var(--step-1); letter-spacing: 0.2em; color: var(--ink); }
+.breath__text { margin: 0.3rem 0 0; min-height: 3.6em; max-width: 22em; color: var(--text-soft); }
+.breath__controls { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .breath__cue { opacity: 1; transform: none; } }
+.rest__away { margin-top: var(--space-5); }
+.rest__away ul { list-style: none; padding: 0; margin: var(--space-1) 0 0; }
+.rest__away li { padding: 0.5rem 0; border-top: 1px solid var(--line-soft); }
+.rest__away li a { margin-left: 0.6em; color: var(--text-soft); }
+@media (max-width: 40rem) { .rest__list { grid-template-columns: 1fr; } }
+
+/* ── 一方庭的境與觀庭（決策 E65） ───────────────────────── */
+/* 動：只動 transform 與 opacity。預設不動，按了才動；下一陣就自己停（沒有不停重複的動畫）；分頁看不見時暫停。 */
+@keyframes atmo-rain { from { transform: translate(18px, -70px); opacity: 0; } 15%, 85% { opacity: 1; } to { transform: translate(-18px, 70px); opacity: 0; } }
+@keyframes atmo-snow { from { transform: translate(0, -60px); opacity: 0; } 12%, 88% { opacity: 1; } to { transform: translate(26px, 150px); opacity: 0; } }
+@keyframes atmo-ripple { from { transform: scale(0.2); opacity: 0; } 18% { opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.atmo-ripple path { transform-box: fill-box; transform-origin: center; }
+.own__stage.is-moving .atmo-ripple path { animation: atmo-ripple 2.6s ease-out 9 both; }
+.own__stage.is-moving .atmo-rain path { animation: atmo-rain 1.4s linear 20 both; }
+.own__stage.is-moving .atmo-snow circle { animation: atmo-snow 9s linear 3 both; }
+.own__stage.is-paused .atmo-rain path, .own__stage.is-paused .atmo-ripple path, .own__stage.is-paused .atmo-snow circle { animation-play-state: paused; }
+.own__svg[data-dragging] .atmo { display: none; }
+/* 觀：只留這座庭。 */
+.own__watchbar { margin: 0 0 var(--space-2); }
+/* 觀庭鋪滿整個視窗（決策 E70）。進得了全螢幕就是全螢幕；進不了，這幾行也讓庭佔滿看得到的地方。 */
+.view--own.is-watching { display: block; position: fixed; inset: 0; z-index: 60; margin: 0; padding: 0; max-width: none; width: 100%; height: 100%; background: var(--watch-bg, var(--bg, #f2eee4)); overflow: hidden; }
+/* 滿螢幕（決策 E73）：庭沒有邊框，砂鋪到螢幕邊；「回來」過幾秒收起來，碰螢幕或按鍵再出來。 */
+.view--own.is-watching .own__stage { border: 0; background: none; }
+.view--own.is-watching .own__svg { overflow: visible; }
+@keyframes watchbar-rest { from, 80% { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+.view--own.is-watching .own__watchbar { animation: watchbar-rest 4s linear 1 both; }
+.view--own.is-watching .own__watchbar { position: absolute; z-index: 2; top: max(0.6rem, env(safe-area-inset-top)); left: max(0.6rem, env(safe-area-inset-left)); margin: 0; }
+.view--own.is-watching .own__watchbar button { background: var(--bg, #f2eee4); }
+.view--own.is-watching > :not(.own__stage):not(.own__watchbar):not(.own__3d):not(.own__status.is-alert) { display: none; }
+/* 坐看開不了的那一句：觀庭當下就要看得到（在紙紋上面、畫面下緣），不等按了「回來」。 */
+.view--own.is-watching .own__status.is-alert { position: absolute; z-index: 2; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 0.5rem 0.9rem; max-width: calc(100% - 2rem); background: var(--bg, #f2eee4); border: 1px solid var(--line); border-radius: var(--torn); text-align: center; }
+/* 立體的觀（決策 E77）：沒有框時畫布鋪滿整個螢幕；有框時畫布在庭的那一塊裡，上面蓋著框。 */
+.own__3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+/* 有框時坐看的畫面放在庭那一塊裡：往內收一點，框才蓋得住它的邊。 */
+.own__stage > .own__3d { inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); }
+.view--own.is-3d .own__stage { pointer-events: none; }
+.view--own.is-3d .own__stage .own__3d { pointer-events: auto; }
+.view--own.is-3d .own__svg { position: relative; }
+.view--own.is-watching .own__stage { position: absolute; top: 50%; left: 50%; margin: 0; max-width: none; width: min(100vw, calc(100vh * 1000 / 720)); width: min(100vw, calc(100dvh * 1000 / 720)); transform: translate(-50%, -50%); box-sizing: border-box; }
+/* 直拿的手機：庭是橫的，轉九十度才鋪得滿；把手機橫過來看。 */
+@media (orientation: portrait) and (max-width: 48rem) {
+  .view--own.is-watching .own__stage { width: min(100vh, calc(100vw * 1000 / 720)); width: min(100dvh, calc(100vw * 1000 / 720)); transform: translate(-50%, -50%) rotate(90deg); }
+  /* 坐看是眼前的景，不跟著轉：框照直的螢幕擺。 */
+  .view--own.is-watching.is-3d .own__stage { width: 100vw; transform: translate(-50%, -50%); }
+}
+.view--own.is-watching .own__svg [data-stone] { pointer-events: none; }
+/* 觀庭時砂鋪到庭的外面，紙也要跟著鋪滿整個畫面（決策 E88）：庭那一塊的紙收起來，改蓋在整頁上。 */
+.view--own.is-watching .own__stage.paper::after { display: none; }
+.view--own.is-watching::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper-texture) 0 0 / 320px 320px; mix-blend-mode: multiply; pointer-events: none; }
+body:has(.view--own.is-watching) .site-header { display: none; }
+
+/* ---- 景裡的小動靜（決策 E75）：每一景多一樣很小的東西，動一陣（約三分鐘）就靜下來。
+   只動位置與淡入淡出；次數有限；「減少動態」時整組不出現（平常的樣子就是看不見）。 */
+.zen__ambient .amb { opacity: 0; }
+@keyframes amb-bird { from { transform: translate(-30px, 108px); opacity: 0; } 8%, 90% { opacity: 1; } to { transform: translate(640px, 62px); opacity: 0; } }
+@keyframes amb-drift { from { transform: translate(30px, 70px) rotate(0deg); opacity: 0; } 10%, 88% { opacity: 1; } to { transform: translate(570px, 330px) rotate(320deg); opacity: 0; } }
+@keyframes amb-cloud { from { transform: translate(240px, 138px); opacity: 0; } 10%, 90% { opacity: 1; } to { transform: translate(470px, 158px); opacity: 0; } }
+@keyframes amb-steam { from { transform: translate(258px, 150px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(266px, 74px); opacity: 0; } }
+@keyframes amb-steam-late { from { transform: translate(284px, 152px); opacity: 0; } 30% { opacity: 1; } to { transform: translate(276px, 84px); opacity: 0; } }
+@keyframes amb-fall { from { transform: translate(296px, 104px) rotate(0deg); opacity: 1; } to { transform: translate(372px, 306px) rotate(200deg); opacity: 1; } }
+.zen__ambient .amb--bird { animation: amb-bird 38s linear 5 both; }
+.zen__ambient .amb--drift { animation: amb-drift 30s linear 6 both; }
+.zen__ambient .amb--cloud { animation: amb-cloud 46s linear 4 both; }
+.zen__ambient .amb--steam { animation: amb-steam 9s ease-out 20 both; }
+.zen__ambient .amb--steam.amb--late { animation: amb-steam-late 9s ease-out 4.5s 20 both; }
+.zen__ambient .amb--fall { animation: amb-fall 26s linear 7 both; }
+@media (prefers-reduced-motion: reduce) { .zen__ambient { display: none; } }
+/* ---- 主圖上的動靜（決策 E84）：疊在主圖上的一層，圖本身不動。只動位置與淡入淡出；次數有限，約三分鐘後靜下來；
+   「減少動態」或圖沒載入時整層不出現。位置寫在形狀裡（src/visual/hero-motion.js），這裡只管相對的移動。 */
+.hero-motion { position: absolute; top: 0; height: 100%; aspect-ratio: 16 / 9; pointer-events: none; }
+.hero-motion svg { display: block; width: 100%; height: 100%; }
+.hero-motion .hm { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.encounter__image-wrap.is-missing .hero-motion { display: none; }
+@keyframes hm-steam { from { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } to { transform: translate(10px, -150px); opacity: 0; } }
+@keyframes hm-glint { from { transform: translateX(0); opacity: 0; } 45%, 60% { opacity: 1; } to { transform: translateX(26px); opacity: 0; } }
+@keyframes hm-fall { from { transform: translate(0, 0) rotate(0deg); opacity: 0; } 8%, 86% { opacity: 1; } to { transform: translate(190px, 470px) rotate(200deg); opacity: 0; } }
+@keyframes hm-ripple { from { transform: scaleX(0.5); opacity: 0; } 40% { opacity: 1; } to { transform: scaleX(1.25); opacity: 0; } }
+.hero-motion .hm--steam { animation: hm-steam 9s ease-out 20 both; }
+.hero-motion .hm--glint { animation: hm-glint 7s ease-in-out 26 both; }
+.hero-motion .hm--fall { animation: hm-fall 26s linear 2s 7 both; }
+.hero-motion .hm--ripple { animation: hm-ripple 8s ease-out 22 both; }
+.hero-motion .hm--late { animation-delay: 3.2s; }
+.hero-motion .hm--later { animation-delay: 5.4s; }
+@media (prefers-reduced-motion: reduce) { .hero-motion { display: none; } }
+/* ---- 寺院與庭園的圖上的動靜（決策 E94）：疊在示意圖上的一層，圖本身不動。一張圖只有一樣（鳥、落葉、蜻蜓、蝴蝶、移過的光影），
+   由圖登錄的意象決定（src/visual/place-motion.js）。只動位置與淡入淡出；每一輪大半時間是空的；次數有限，約三分鐘後靜下來；
+   「減少動態」時整層不出現。館方影像沒有這一層。 */
+.place-motion { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.place-motion svg { display: block; width: 100%; height: 100%; }
+.place-motion .pm { opacity: 0; }
+@keyframes pm-bird { from { transform: translate(-20px, 92px); opacity: 0; } 5%, 50% { opacity: 1; } 56%, to { transform: translate(var(--pm-to-x, 620px), var(--pm-to-y, 54px)); opacity: 0; } }
+@keyframes pm-leaf { from { transform: translate(438px, -12px) rotate(0deg); opacity: 0; } 5%, 44% { opacity: 1; } 50%, to { transform: translate(352px, 408px) rotate(250deg); opacity: 0; } }
+@keyframes pm-dragonfly { from { transform: translate(-16px, 262px); opacity: 0; } 4% { opacity: 1; } 14%, 30% { transform: translate(150px, 244px); opacity: 1; } 38%, 52% { transform: translate(262px, 226px); opacity: 1; } 62%, to { transform: translate(470px, 150px); opacity: 0; } }
+@keyframes pm-butterfly { from { transform: translate(612px, 296px) rotate(-12deg); opacity: 0; } 5% { opacity: 1; } 18% { transform: translate(486px, 268px) rotate(10deg); } 30% { transform: translate(402px, 300px) rotate(-14deg); } 44% { transform: translate(296px, 262px) rotate(12deg); opacity: 1; } 58%, to { transform: translate(178px, 214px) rotate(-10deg); opacity: 0; } }
+@keyframes pm-shade { from { transform: translateX(-340px); opacity: 0; } 12%, 76% { opacity: 1; } 88%, to { transform: translateX(600px); opacity: 0; } }
+.place-motion .pm--bird { animation: pm-bird 48s linear 3s 4 both; }
+.place-motion .pm--leaf { animation: pm-leaf 40s linear 3s 5 both; }
+.place-motion .pm--dragonfly { animation: pm-dragonfly 36s ease-in-out 3s 5 both; }
+.place-motion .pm--butterfly { animation: pm-butterfly 38s ease-in-out 3s 5 both; }
+.place-motion .pm--shade { animation: pm-shade 58s linear 2s 3 both; }
+@media (prefers-reduced-motion: reduce) { .place-motion { display: none; } }
+@media print { .place-motion { display: none; } }
+/* 回到上方（賽門 2026-12-08）：右下角，捲過一個半螢幕才出現。靜觀、看庭院的全螢幕與列印時不出現。 */
+.to-top { position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 0.35em; min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem 0.85rem; font: inherit; font-size: var(--step--1); letter-spacing: 0.14em; color: var(--ink); background: var(--washi); border: 1px solid var(--line); border-radius: var(--torn); box-shadow: 0 2px 10px rgba(53, 54, 49, 0.08); cursor: pointer; }
+.to-top:hover { border-color: var(--ink); }
+.to-top[hidden] { display: none; }
+body:has(.view--master[data-still]) .to-top, body:has(.view--own.is-watching) .to-top { display: none; }
+@media print { .to-top { display: none; } }
+
+/* 一幅圖、一個故事（展頁首屏；Issue #15「一盞茶」樣本）。圖上不疊字。
+   動的只有疊上去的茶煙與葉片：只動位置與淡入淡出，次數有限，約三分鐘後靜下來，沒有按鈕（賽門 2026-12-07：「自己停，不加按鈕」）；
+   「減少動態」與列印時整層不出現。 */
+.tale { margin-top: var(--space-3); max-width: 46rem; }
+.tale__figure { margin: 0; }
+.tale__frame { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line-soft); }
+.tale__frame img { display: block; width: 100%; height: auto; }
+.tale__frame--empty { aspect-ratio: 3 / 2; display: grid; place-items: center; border-style: dashed; color: var(--text-soft); font-size: 0.8rem; letter-spacing: 0.3em; }
+.tale__title { margin: var(--space-3) 0 0; font-size: var(--step-1); letter-spacing: 0.18em; color: var(--ink); }
+.tale__body { margin-top: var(--space-2); max-width: var(--measure); }
+.tale__body p { margin: 0 0 0.9em; line-height: 2.05; }
+.tale__label { margin: var(--space-2) 0 0; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--text-soft); }
+.tale__label span { margin-left: 0.4em; letter-spacing: 0.06em; }
+.tale + .exhibit__line { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line-soft); font-size: var(--step-1); }
+.story-motion { position: absolute; inset: 0; pointer-events: none; }
+.story-motion svg { position: absolute; overflow: visible; opacity: 0; }
+/* 茶氣要淡：細、糊一點、升得不高（賽門 2026-12-07：「應該要有少少輕煙就好，現在跑上去一根很怪」） */
+.story-motion .sm--steam { filter: blur(0.7px); }
+.story-motion .sm--steam { width: 4%; margin-left: -2%; transform-origin: 50% 100%; animation: sm-steam 14s ease-in-out 2s 12 both; }
+.story-motion .sm--steam + .sm--steam { animation-delay: 9s; animation-duration: 17s; animation-iteration-count: 10; }
+.story-motion .sm--leaf { width: 3.2%; animation: sm-leaf 9s ease-in-out 4s 18 both; transform-origin: 0 50%; }
+@keyframes sm-steam { from { transform: translateY(-75%) scaleY(0.8); opacity: 0; } 30% { opacity: 0.2; } 65% { opacity: 0.12; } to { transform: translate(8%, -125%) scaleY(1.05); opacity: 0; } }
+.story-motion .sm--leaf:nth-of-type(2n) { animation-delay: 7s; animation-duration: 11s; animation-iteration-count: 15; }
+.story-motion .sm--leaf:nth-of-type(3n) { animation-delay: 11s; animation-duration: 13s; animation-iteration-count: 13; }
+.story-motion .sm--dust { width: 0.7%; animation: sm-dust 8s ease-out 3s 21 both; }
+.story-motion .sm--dust:nth-of-type(2) { animation-delay: 4.5s; }
+.story-motion .sm--dust:nth-of-type(3) { animation-delay: 6s; }
+.story-motion .sm--dust:nth-of-type(4) { animation-delay: 7.5s; }
+.story-motion .sm--dust:nth-of-type(5) { animation-delay: 9s; }
+.story-motion .sm--snow { width: 0.9%; animation: sm-snow 8s linear 1s 21 both; }
+@keyframes sm-snow { from { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } to { transform: translate(-300%, 2600%); opacity: 0; } }
+.story-motion .sm--flutter { width: 7%; transform-origin: 12% 45%; animation: sm-flutter 7s ease-in-out 3s 24 both; }
+@keyframes sm-flutter { from, to { transform: rotate(0deg); opacity: 1; } 50% { transform: rotate(8deg) translateY(4%); opacity: 1; } }
+/* 一喝：一道衝出去、一把朱點跟著飛，不到一秒半；然後靜到這一輪結束。每 12 秒一聲，14 聲後停。 */
+.story-motion .sm--surge { width: 100%; height: 100%; animation: sm-surge 12s ease-out 1.5s 14 both; }
+/* 一喝的那一下，整幅畫跟著震一震（賽門 2026-12-07：「一喝力道太輕」）。只在那一聲的頭半秒；減少動態與列印時不震。 */
+.card-page__work-frame--shout img { animation: sm-jolt 12s ease-out 1.5s 14 both; }
+@keyframes sm-jolt { from { transform: none; } 0.8% { transform: translate(-1.2%, 0.9%) scale(1.05); } 2% { transform: translate(0.9%, -0.6%) scale(1.035); } 3.4% { transform: translate(-0.5%, 0.3%) scale(1.015); } 5%, to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card-page__work-frame--shout img { animation: none; } }
+@media print { .card-page__work-frame--shout img { animation: none; } }
+@keyframes sm-surge { from { transform: scale(0.12); opacity: 0; } 1.2% { opacity: 1; } 5% { opacity: 0.9; } 12% { transform: scale(1.1); opacity: 0; } to { transform: scale(1.1); opacity: 0; } }
+.story-motion .sm--shout { animation: sm-shout 12s ease-out 1.5s 14 both; }
+@keyframes sm-shout { from { transform: translate(0, 0); opacity: 0; } 1.5% { opacity: 1; } 16% { transform: translate(2400%, -970%); opacity: 0; } to { transform: translate(2400%, -970%); opacity: 0; } }
+.story-motion .sm--fall { width: 2.4%; animation: sm-fall 11s ease-in 1s 15 both; }
+@keyframes sm-fall { from { transform: translate(0, 0) rotate(0deg); opacity: 0; } 6% { opacity: 0.95; } 35% { transform: translate(-220%, 900%) rotate(70deg); } 65% { transform: translate(120%, 1900%) rotate(-40deg); opacity: 0.9; } 92% { opacity: 0.6; } to { transform: translate(-150%, 3000%) rotate(110deg); opacity: 0; } }
+/* 幡整片飄：繞著竿子上的接點擺，幡尾另外多擺一點。有限次數；減少動態與列印時幡還在，只是不動。 */
+.work-cloth { position: absolute; inset: 0; pointer-events: none; }
+.work-cloth svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.work-cloth .wc--cloth { transform-box: view-box; transform-origin: 12.8% 21%; animation: wc-cloth 6.5s ease-in-out 1s 26 both; }
+.work-cloth .wc--tail { transform-box: fill-box; transform-origin: 10% 30%; animation: wc-tail 2.6s ease-in-out 1s 65 both; }
+@keyframes wc-cloth { from, to { transform: rotate(0deg) skewY(0deg) scaleX(1); } 22% { transform: rotate(3deg) skewY(-4deg) scaleX(0.96); } 50% { transform: rotate(-2deg) skewY(3deg) scaleX(1.03); } 76% { transform: rotate(4deg) skewY(-2deg) scaleX(0.98); } }
+@keyframes wc-tail { from, to { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+@media (prefers-reduced-motion: reduce) { .work-cloth .wc { animation: none; } }
+@media print { .work-cloth .wc { animation: none; } }
+@keyframes sm-dust { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.7; } to { transform: translate(900%, -1400%); opacity: 0; } }
+/* 公案作品（決策 E98）：卡片頁最上面的一幅，比一般卡圖寬。動靜用上面同一層。 */
+.card-page__work { max-width: 46rem; margin: var(--space-3) 0; }
+.card-page__work-frame { position: relative; overflow: hidden; border: 1px solid var(--line-soft); }
+.card-page__work img { display: block; width: 100%; height: auto; }
+.card-page__work figcaption { margin-top: 0.4rem; }
+.work-piece { max-width: 46rem; margin-bottom: var(--space-4); }
+.work-filter { margin-top: var(--space-4); display: grid; gap: 0.7rem; }
+.work-filter__row { display: grid; grid-template-columns: 3em 1fr; gap: 0.6rem; align-items: start; }
+.work-filter__name { padding-top: 0.75rem; letter-spacing: 0.15em; }
+.work-filter .chips .btn { min-height: 2.4rem; font-size: 0.85rem; }
+.work-filter__more summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); padding: 0.7rem 0; }
+.work-filter__more[open] { display: grid; gap: 0.7rem; }
+.work-filter__status { min-height: 2.75rem; margin: 0; display: flex; align-items: center; }
+.work-piece__tags { margin: 0.2em 0 0; letter-spacing: 0.06em; }
+.work-piece[hidden], .work-group[hidden] { display: none; }
+.work-group { margin-top: var(--space-6, 4rem); }
+.work-group__title { margin: 0; font-size: var(--step-2, 1.5rem); letter-spacing: 0.2em; font-weight: 500; padding-top: var(--space-3); border-top: 1px solid var(--line, rgba(0, 0, 0, 0.12)); }
+.work-group__note { max-width: var(--measure); margin: 0.6em 0 0; line-height: 1.9; }
+.work-piece__head { margin: var(--space-5) 0 0; }
+.work-piece__head .work-piece__title { margin: 0; }
+.work-piece__type { margin: 0.3em 0 0; letter-spacing: 0.08em; }
+.work-piece__title { margin: var(--space-5) 0 0; font-size: var(--step-1); letter-spacing: 0.18em; font-weight: 500; }
+.work-piece__title a { color: inherit; }
+.paths-heading, .paths-hut { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.paths-heading { justify-content: space-between; }
+.paths-hut { min-height: 2.75rem; text-decoration: none; letter-spacing: .1em; }
+.paths-hut > span:last-child { text-decoration: underline; text-underline-offset: .3em; }
+.exhibits-koans { margin: var(--space-3) 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-soft); letter-spacing: 0.12em; }
+.exhibits-koans__head { margin: 0 0 0.6rem; }
+.exhibits-koans__tags .btn { min-height: 2.4rem; font-size: 0.85rem; text-decoration: none; }
+.work-piece__story { max-width: var(--measure); margin-top: var(--space-2); }
+.work-piece__story p { margin: 0 0 0.9em; line-height: 2.05; }
+.work-piece__credit { margin: 0; letter-spacing: 0.12em; }
+.card-page__other-art { margin: var(--space-2) 0 var(--space-3); }
+.card-page__other-art summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); }
+.card-page__other-art .card-page__art { margin-top: var(--space-2); }
+.work-piece__more { max-width: var(--measure); margin-top: var(--space-2); }
+.work-piece__more summary { cursor: pointer; font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--text-soft); }
+.work-piece__more p { margin: 0.8em 0 0; line-height: 1.95; }
+/* 炭火與香頭的微光、洗米的水紋（第七類〈禪與生活的藝〉）。一樣有限次數，約三分鐘後靜下來。 */
+.story-motion .sm--glow { filter: blur(6px); animation: sm-glow 5s ease-in-out 1s 36 both; }
+@keyframes sm-glow { from, to { transform: scale(0.9); opacity: 0.15; } 40% { transform: scale(1.06); opacity: 0.55; } 70% { opacity: 0.3; } }
+.story-motion .sm--ripple { width: 9%; margin: -1.6% 0 0 -4.5%; animation: sm-ripple 6s ease-out 1.5s 30 both; }
+@keyframes sm-ripple { from { transform: scale(0.3); opacity: 0; } 15% { opacity: 0.6; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes sm-leaf { from, to { transform: rotate(-3deg); opacity: 0.85; } 50% { transform: rotate(5deg) translateY(4%); opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .story-motion { display: none; } }
+@media print { .story-motion { display: none; } }
+/* 有 hidden 的就真的不顯示（.btn、.btn-row 自己設了 display，會蓋掉 hidden） */
+.rest__actions [hidden], .view--breath [hidden], .own__watchbar [hidden] { display: none; }
+
+/* ---- 坐一會兒的畫一直動（決策 E104；賽門 2026-12-08：「像景一樣一直動」「兩邊都要」）：坐一會兒的十六幅在坐一會兒與畫與故事頁都不停。
+   只動位置與濃淡，一輪至少 6 秒。不停的動畫只在這一段與「坐一會兒的景」；這一段要放在 .story-motion 各條之後（同樣的權重，後寫的蓋過有限次數）。
+   「減少動態」與列印時整層不出現的規則在上面「一幅圖、一個故事」那一段。 */
+.story-motion .sm--mist { filter: blur(10px); animation: sm-mist 70s ease-in-out 0s 3 alternate both; }
+@keyframes sm-mist { from { transform: translateX(-8%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(8%); opacity: 0.6; } }
+.story-motion .sm--shimmer { width: 2.2%; margin-left: -1.1%; animation: sm-shimmer 7s ease-in-out 0s 25 both; }
+@keyframes sm-shimmer { from, to { transform: translateX(-20%) scaleX(0.7); opacity: 0.1; } 50% { transform: translateX(20%) scaleX(1.1); opacity: 0.8; } }
+.story-motion .sm--drip { width: 0.8%; margin-left: -0.4%; animation: sm-drip 9s ease-in 2s 20 both; }
+@keyframes sm-drip { from { transform: translateY(0); opacity: 0; } 8% { opacity: 0.9; } 60% { transform: translateY(1500%); opacity: 0.9; } 66%, to { transform: translateY(1700%); opacity: 0; } }
+.story-motion .sm--rings { width: 10%; margin: -5% 0 0 -5%; animation: sm-rings 9s ease-out 1s 20 both; }
+@keyframes sm-rings { from { transform: scale(0.15); opacity: 0; } 10% { opacity: 0.55; } to { transform: scale(2.4); opacity: 0; } }
+.story-motion .sm--bird { width: 1.6%; animation: sm-bird 48s ease-in-out 0s 4 alternate both; }
+@keyframes sm-bird { from { transform: translate(0, 0); opacity: 0.6; } 50% { transform: translate(400%, -60%); opacity: 0.7; } to { transform: translate(800%, 20%); opacity: 0.6; } }
+.story-motion .sm--light { filter: blur(24px); animation: sm-light 40s ease-in-out 0s 5 alternate both; }
+@keyframes sm-light { from { transform: translate(0, 0); opacity: 0.25; } 50% { opacity: 0.5; } to { transform: translate(var(--dx), var(--dy)); opacity: 0.25; } }
+.story-motion .sm--breathe { animation: sm-breathe 12s ease-in-out 0s 15 both; }
+@keyframes sm-breathe { from, to { transform: scale(0.97); opacity: 0.05; } 50% { transform: scale(1.04); opacity: 0.35; } }
+.story-motion.story-motion--loop svg { animation-iteration-count: infinite; }
+/* 重畫的那一塊：疊在底圖上，同樣大小，繞 transform-origin 慢慢擺。停下來時（減少動態、列印）回到原位，畫面和完整的那張一樣。 */
+.work-part { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.work-part--rotate { animation: wp-rotate 9s ease-in-out 0s infinite alternate both; }
+@keyframes wp-rotate { from { transform: rotate(calc(var(--deg) * -1)); } to { transform: rotate(var(--deg)); } }
+.work-part--skew { animation: wp-skew 7s ease-in-out 0s infinite alternate both; }
+@keyframes wp-skew { from { transform: skewX(calc(var(--deg) * -1)); } to { transform: skewX(var(--deg)); } }
+.work-part--flicker { animation: wp-flicker 6s ease-in-out 0s infinite both; }
+@keyframes wp-flicker { from, to { transform: skewX(0deg) scaleY(1); opacity: 1; } 30% { transform: skewX(var(--deg)) scaleY(1.06); opacity: 0.92; } 55% { transform: skewX(calc(var(--deg) * -0.6)) scaleY(0.97); opacity: 1; } 80% { transform: skewX(calc(var(--deg) * 0.4)) scaleY(1.03); opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) { .work-part { animation: none; } }
+@media print { .work-part { animation: none; } }
+
+/* ---- 文物與生活（決策 E112）：卡片上「怎麼看・與生活」裡的一段，標明是參參的當代詮釋 */
+.artwork-life { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--line-soft); }
+.artwork-life h3 { margin: 0 0 var(--space-1); font-size: var(--step-1); }
+.artwork-life h3 small { font-size: 0.78rem; letter-spacing: 0.08em; font-weight: normal; }
+.artwork-life__take { padding-left: var(--space-2); border-left: 1px solid var(--moss); color: var(--text-moss); }
+.artwork-life__take small { display: block; font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-soft); }
+
+/* 擺一座庭有自己的頁首與「回到息」。離開本頁就恢復站上的導覽。 */
+body:has(.sand-garden) :is(.site-header, .to-top) { display: none; }
+body:has(.sand-garden) { margin: 0; padding: 0; overflow: hidden; }
+#main:has(.sand-garden), .view--sand-garden { margin: 0; padding: 0; width: 100%; max-width: none; animation: none; }
+.sand-garden { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #f7f6f0; }
+
+/* 山房：帶到別的裝置（登入與同步） */
+.sync-box { border: 1px solid var(--line); border-radius: 6px; padding: var(--space-3); max-width: 44rem; }
+.sync-box .btn[disabled] { opacity: 0.55; cursor: default; }
