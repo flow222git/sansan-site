@@ -213,6 +213,47 @@
       "width": 1200,
       "height": 1592,
       "story": "ordinary-mind"
+    },
+    {
+      "id": "print-oxherding-seeking-cord",
+      "file": "assets/prints/oxherding-seeking/seeking-still.webp",
+      "layers": [
+        "assets/prints/oxherding-seeking/cord.webp"
+      ],
+      "alt": "遠山下，牧人一手拂過腰下的草穗，另一手拖著一條空繩。土路隱進霧裡。",
+      "source": "保留參參原作〈尋牛〉的層山、牧人和空繩，草及腰下，不畫牛與腳印。產圖：npm run make:ox-print",
+      "focus": {
+        "x": 43,
+        "y": 73
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "oxherding-seeking"
+    },
+    {
+      "id": "print-oxherding-seeking-lost-heart",
+      "file": "assets/prints/oxherding-seeking/lost-heart-still.webp",
+      "layers": [
+        "assets/prints/oxherding-seeking/path.webp",
+        "assets/prints/oxherding-seeking/further.webp",
+        "assets/prints/oxherding-seeking/middle.webp",
+        "assets/prints/oxherding-seeking/lower.webp"
+      ],
+      "alt": "還是這條路，還是這個人。繩子不見了，牧人的手空著，霧從山腳漫過來。",
+      "source": "與〈尋牛〉共用山路、牧人和霧，收起手裡的空繩。參參借圖並讀《孟子・告子上》。產圖：npm run make:ox-print",
+      "focus": {
+        "x": 43,
+        "y": 73
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "oxherding-seeking"
     }
   ]
 }
