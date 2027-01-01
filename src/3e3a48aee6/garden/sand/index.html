@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f4ed">
+<title>參參 ｜ 擺一座庭</title>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="garden.css"></head>
+<body>
+<main>
+<header>
+ <button type="button" class="brand" id="toRest" aria-label="回到息" title="回到息"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" role="img" aria-label="參參：雙參稜角木版字形"><g fill="#797b60"><path d="M101 135 L183 40 L198 43 L217 55 L212 75 Z"/><path d="M8 215 L200 96 L218 96 L266 116 L285 150 L210 131 Z"/><path d="M139 206 L196 143 L204 144 L219 153 L215 166 Z"/><path d="M70 284 L176 228 L213 170 L225 173 L243 191 L202 239 Z"/><path d="M295 165 L355 92 L367 95 L383 107 L379 120 Z"/><path d="M246 218 L369 135 L382 135 L439 157 L458 184 L375 165 Z"/><path d="M315 234 L365 177 L376 178 L389 188 L383 200 Z"/><path d="M259 300 L352 251 L387 199 L398 200 L412 215 L376 257 Z"/></g></svg><span>← 息</span></button><i></i><h1>擺一座庭</h1>
+ <nav aria-label="庭園工具">
+ <button id="sound" aria-pressed="false" aria-label="開啟聲音"><b data-icon="sound"></b><span id="audioText">聲音</span></button>
+ <button id="keep" aria-label="留存庭園"><b data-icon="save"></b><span>留存</span></button>
+ <button id="help" aria-label="操作說明" title="操作說明"><b data-icon="help"></b></button>
+ <button id="enter">入庭<b data-icon="arrow"></b></button>
+ </nav>
+</header>
+<section id="stage" aria-label="庭園畫面">
+ <canvas id="scene" tabindex="0" aria-label="砂庭。拖曳景物移動，劃砂耙紋，按 Tab 後使用工具。"></canvas>
+ <div id="inspector" hidden></div>
+ <button id="full" title="全畫面" aria-label="全畫面"><b data-icon="full"></b></button>
+ <div id="toast" role="status"></div>
+ <div id="tea" hidden></div>
+</section>
+<section id="under">
+ <div id="hint"></div>
+ <div id="actions"></div>
+</section>
+<section id="shelf" aria-label="造庭工具"></section>
+</main>
+<dialog id="book" aria-labelledby="heading"></dialog>
+<script src="garden.js"></script></body></html>
