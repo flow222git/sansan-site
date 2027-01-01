@@ -1,0 +1,76 @@
+<div class="room sheet">
+ <div class="sun" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+ <section class="composition" aria-labelledby="heading">
+  <div class="word">
+    <div class="subtitle">漸盈・不欲盈</div>
+    <div class="title"><h1 id="heading">一滴<b>，</b>與留白</h1>
+    <svg class="seal" viewBox="0 0 44 46" aria-hidden="true">
+    <defs><filter id="chop" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".36" numOctaves="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2.1" xChannelSelector="R" yChannelSelector="B"/></filter></defs>
+    <g filter="url(#chop)"><path fill="currentColor" d="M1 2L15 1 43 3 42 43 17 45 1 43Z"/><g stroke="#f2ead5" stroke-linecap="square" fill="none"><path stroke-width="1.7" d="M5 5l34 1-1 34-33-.5Z"/><path stroke-width="2.8" d="M22 9Q20 14 15 16L28 16 25 12M22 16Q18 22 9 24 M21 17L34 24 M23 21L15 25 M27 24L14 30 M30 27Q24 34 13 35"/></g></g>
+    </svg></div>
+    <div class="verse"><p>一滴水，看不見多少變化。<br>再一滴，也只是微微的漣漪。</p>
+    <p>日子久了，水漸漸多了。</p><p>只是，一個碗，<br>一定要盛滿嗎？</p>
+      <button type="button" id="read" aria-haspopup="dialog" aria-controls="unfold"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 7C9.8 5 6 4.8 2.5 5.2V20C6 19.7 9.7 19.9 13 22C16.3 19.9 20 19.7 23.5 20V5.2C20 4.8 16.2 5 13 7ZM13 7V22"/></svg>讀原典</button>
+    </div>
+  </div>
+  <div class="studio">
+    <div class="painting" role="img" aria-label="清水一滴滴落入青釉碗中，水面漸升，最後停在碗沿下方。">
+     <div class="cast"></div><div class="base"></div>
+     <img class="ceramic" alt="" draggable="false" src="assets/one-drop/bowl.webp">
+     <canvas id="water" width="1152" height="504"></canvas>
+     <canvas id="splash" width="360" height="720"></canvas>
+     <svg id="bead" viewBox="0 0 60 90" aria-hidden="true">
+      <defs>
+       <radialGradient id="glass" cx=".49" cy=".62" r=".56">
+         <stop stop-color="#e0eae2" stop-opacity=".58"/><stop offset=".39" stop-color="#c4d8cc" stop-opacity=".82"/>
+         <stop offset=".6" stop-color="#789a91" stop-opacity=".86"/><stop offset=".82" stop-color="#304e49"/><stop offset=".92" stop-color="#c6ccc0"/><stop offset="1" stop-color="#77867c"/>
+       </radialGradient>
+       <linearGradient id="pool" x1=".27" y1="0" x2=".51" y2="1"><stop stop-color="#e6dbc0"/><stop offset=".46" stop-color="#fffcdf"/><stop offset=".75" stop-color="#8caba3"/><stop offset="1" stop-color="#1b3431"/></linearGradient>
+       <radialGradient id="shine"><stop stop-color="#fff"/><stop offset=".39" stop-color="#fffff6" stop-opacity=".93"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M30 6C29 25 9 40 9 58 A21 21 0 1 0 51 58 C51 41 34 28 30 6Z" fill="url(#glass)" stroke="#697a6b" stroke-width="1.1"/>
+      <path d="M29.6 14C31 31 15 43 16 53C24 46 41 45 47 55C48 47 34 35 29.6 14Z" fill="#fff8e1" opacity=".84"/>
+      <path d="M14 56C19 51 33 52 45 57C48 67 39 75 30 75C20 75 13 66 14 56" fill="url(#pool)"/>
+      <path d="M10.5 60C13 44 34 43 46 55C36 51 20 56 15 64Z" fill="#33534c" opacity=".65"/>
+      <path d="M13 50Q10 65 22 72M46 44Q57 64 38 75M22 31L28 20" fill="none" stroke="#fffff9" stroke-width="1.5" opacity=".93"/>
+      <ellipse cx="19" cy="51" rx="4" ry="7" transform="rotate(34 19 51)" fill="#fff"/><circle cx="25" cy="46" r="1.8" fill="white"/><circle cx="37" cy="66" r="8" fill="url(#shine)"/>
+     </svg>
+    </div>
+  </div>
+ </section>
+</div>
+<dialog id="unfold" aria-labelledby="bookTitle">
+ <div class="sheet page">
+  <div class="topline"><h2 id="bookTitle">漸盈・不欲盈</h2><button type="button" class="return" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>回到碗邊</button></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="作品展讀">
+   <article>
+    <p>佛典說，不要輕視小善。</p>
+    <blockquote data-kind="quote">莫輕小善，以為無福；<br>水滴雖微，漸盈大器；<br>凡福充滿，從纖纖積。<cite>——《法句經》〈惡行品〉</cite></blockquote>
+    <p>每一滴都很小，卻不是沒有重量。佛典水滴譬喻談的是善行與福德的累積，不只是努力或自我成長。</p>
+    <p>老子卻說：</p>
+    <blockquote data-kind="quote">保此道者不欲盈。<cite>——《道德經》第十五章</cite></blockquote>
+    <p>老子這裡談的不是福德累積，而是守道時不追求過滿。</p>
+    <p>一個說「漸盈」，一個說「不欲盈」。</p>
+    <p>也許，值得累積的是我們給世界的善意；可以留一點空間的，是我們對自己的要求。</p>
+    <p>不必等到能做一件了不起的事，才開始好好待人。<br>也不必把今天能做的一切，都變成明天的功課。</p>
+    <p>今天，聽完一個人說的話。<br>替一個人少添一點麻煩。<br>或是在本來想責備的那一刻，稍稍停一下。</p>
+    <p>一滴，就有意義。<br>留白，也有意義。</p>
+    <section class="invit"><p>今天，有沒有一件你能做的小善？</p><p>不必記錄，不必計分。<br>做完，便讓這一天繼續。</p></section>
+    <details>
+      <summary>原典與策展註記</summary>
+      <h3>《法句經》〈惡行品第十七〉</h3>
+      <p>漢譯《法句經》，大正藏 T04，第 210 號。本作引完整的善行偈。經中也有相對的小惡偈，提醒微小的惡業也會積累。可與巴利《法句》第 122 偈對讀。</p>
+      <p><a href="https://dlbs.liberal.ntu.edu.tw/FULLTEXT/sutra/chi_pdf/sutra2/T04n0210.pdf#page=19" target="_blank" rel="noopener noreferrer">臺大佛學數位圖書館（PDF）</a>　<a href="https://cbetaonline.dila.edu.tw/T0210" target="_blank" rel="noopener noreferrer">CBETA</a>　<a href="https://suttacentral.net/dhp116-128/en/sujato" target="_blank" rel="noopener noreferrer">巴利《法句》</a></p>
+      <h3>《道德經》王弼本・第十五章</h3>
+      <p>「孰能濁以靜之徐清？孰能安以久動之徐生？保此道者不欲盈。」王弼於「不欲盈」下注「盈必溢也」。</p>
+      <p><a href="https://zh.wikisource.org/zh-hant/道德經_(王弼本)#十五章" target="_blank" rel="noopener noreferrer">王弼本原文</a></p>
+      <h3>這件作品的讀法</h3>
+      <p>把善意留給世界，把餘裕留給自己，是這件作品並讀兩段經文時生出的想法。兩段原典各有脈絡，並無意主張兩者出自同一學說或曾直接對話。</p>
+      <h3>關於這只碗</h3>
+      <p>陶碗與漣漪是今日的創作。碗中的水量不衡量人的功德，也不規定何時該停止行善。留白之中，仍有我們願意承擔的事。</p>
+    </details>
+    <div class="footnote"><button type="button" class="return">回到碗邊</button></div>
+   </article>
+  </div>
+ </div>
+</dialog>
