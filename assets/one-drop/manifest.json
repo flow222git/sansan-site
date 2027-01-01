@@ -1,0 +1,65 @@
+{
+  "title": "一滴，與留白",
+  "assets": [
+    {
+      "id": "one-drop-cover",
+      "file": "assets/one-drop/cover.webp",
+      "alt": "一滴清水懸在青釉碗上方，水面映著竹葉。",
+      "source": "作品初始畫面的無字縮圖",
+      "width": 652,
+      "height": 400,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型"
+    },
+    {
+      "id": "one-drop-bowl",
+      "file": "assets/one-drop/bowl.webp",
+      "alt": "青釉陶碗的手作碗沿與細碎釉斑。",
+      "source": "依碗身剖面旋轉成形，以程式渲染釉色和光影",
+      "width": 1440,
+      "height": 907,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型"
+    },
+    {
+      "id": "one-drop-paper",
+      "file": "assets/one-drop/paper.webp",
+      "alt": "和紙纖維底紋。",
+      "source": "程式繪製的紙紋",
+      "width": 640,
+      "height": 640,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型"
+    },
+    {
+      "id": "one-drop-willow",
+      "file": "assets/one-drop/willow.webp",
+      "alt": "紙面淡淡的竹影。",
+      "source": "程式繪製的枝葉投影",
+      "width": 1000,
+      "height": 780,
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "author": "參參・點點",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型"
+    }
+  ]
+}
