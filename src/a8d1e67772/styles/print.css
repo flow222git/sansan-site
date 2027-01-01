@@ -1,0 +1,135 @@
+/* 換個角度看（決策 P15）：一張會換的版畫，旁邊幾句直排的字。結構在 src/views/angle.js 與 src/visual/ 的 moon-print.js、brick-print.js、meal-print.js。 */
+.angle {
+  display: grid; grid-template-columns: minmax(0, 31rem) auto; justify-content: center;
+  column-gap: clamp(2.4rem, 5vw, 5rem);
+}
+.print { grid-column: 2; grid-row: 1; position: sticky; top: 1.8rem; align-self: start; margin: 0; width: min(44vw, max(min(82vh, 46rem), 30rem) * 1200 / 1592); }
+.angle__words { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-width: 0; }
+.angle__side { transition: opacity .9s ease .25s; }
+.angle__side[hidden] { display: none; }
+@starting-style { .angle__side { opacity: 0; } }
+.angle__tate { writing-mode: vertical-rl; height: 25rem; max-width: 100%; margin-left: auto; line-height: 2.15; font-size: 1.12rem; letter-spacing: .1em; }
+.angle__tate :is(h1, h2) { margin: 0 0 0 1.9rem; font-size: 2.5rem; font-weight: 500; line-height: 1.2; letter-spacing: .26em; }
+.angle__tate .story-telling { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+.angle__tate p { margin: 0 0 0 .8rem; text-align: start; }
+.angle__tate p + p { margin-top: 0; }
+.angle__side .story-original { margin-top: 1.2rem; }
+.angle__turn { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.angle__turn button {
+  appearance: none; position: relative; width: 52px; height: 60px; padding: 0 0 12px; border: 0; background: none;
+  font: inherit; font-size: 1.5rem; color: var(--text-soft); cursor: pointer;
+}
+.angle__turn button::after {
+  content: ''; position: absolute; left: 50%; bottom: 8px; width: 7px; height: 7px; margin-left: -3.5px;
+  border-radius: 50%; background: #b3412c; transform: scale(0); transition: transform .5s ease;
+}
+.angle__turn button[aria-pressed=true] { color: var(--ink); }
+.angle__turn button[aria-pressed=true]::after { transform: scale(1); }
+.angle__turn button:focus-visible { outline-offset: -2px; }
+.angle__words .read-row { gap: 1.7rem; justify-content: flex-end; }
+
+/* 圖層。紙就是網頁本身，版面的邊是刻出來的，不加框。 */
+.print__plate, .print__plate img, .print__turned, .print__light, .print__cloud { display: block; }
+.print__plate { position: relative; }
+.print__plate > img, .print__turned > img { width: 100%; height: auto; }
+:is(.print__lights, .print__turned, .print__glow, .print__sky, .print__scene, .print__earth) { position: absolute; inset: 0; }
+:is(.print__light, .print__cloud, .print__light img, .print__glow img, .print__low) { position: absolute; }
+.print__light img { inset: 0; width: 100%; height: 100%; }
+.print__cloud img { height: 100%; }
+/* 動法寫在 --move：平常直接用，「減少動態」時讀者自己按了播放才用。 */
+:is(.print__light, .print__light img + img, .print__shade, .print__glow, .print__glow img + img, .print__low, .print__veil, .print__cloud, .print__move) { animation: var(--move); }
+/* 禪：人走到哪裡，月亮就映在哪一段水上。一次只有一處。 */
+.print__light { opacity: 0; --move: print-pass var(--round) ease-in-out var(--at) infinite backwards; }
+.print__light:first-child { opacity: 1; }
+.print__light img + img { opacity: 0; --move: print-shimmer var(--beat) ease-in-out infinite alternate; }
+/* 儒：雲飄過月亮，每一碗一起暗、一起亮。水一直在。 */
+.print__shade { position: absolute; inset: 35.6% 1.1% .85%; background: rgba(7, 20, 26, .34); opacity: 0; --move: print-dim var(--drift) linear var(--since) infinite; }
+.print__glow { --move: print-lit var(--drift) linear var(--since) infinite; }
+.print__glow img + img { opacity: 0; --move: print-shimmer 2s ease-in-out infinite alternate; }
+.print__sky { overflow: hidden; clip-path: inset(.84% 1.08%); }
+.print__low { --move: print-low 64s ease-in-out -16s infinite alternate; }
+.print__veil { position: absolute; left: 47%; top: 1%; width: 38%; aspect-ratio: 1; opacity: 0; background: radial-gradient(closest-side, rgba(250, 238, 200, .34), rgba(250, 238, 200, .12) 48%, transparent); --move: print-dim var(--drift) linear var(--since) infinite; }
+.print__cloud { transform: translateX(var(--rest)); --move: print-drift var(--drift) linear var(--since) infinite; }
+/* 磨磚作鏡：磨磚與拔苗。位置、支點與每株苗垂下去的時刻在 brick-print.js。 */
+.print__scene { container-type: inline-size; }
+.print__scene img { position: absolute; max-width: none; }
+/* 換面像再印一版：從地平線往下一點一點印上去，月亮和天空不動。 */
+.print__turned {
+  -webkit-mask: linear-gradient(#000 0 44%, transparent 56% 100%) 0 100% / 100% 230%; mask: linear-gradient(#000 0 44%, transparent 56% 100%) 0 100% / 100% 230%;
+  transition: -webkit-mask-position 1.5s cubic-bezier(.45, .05, .35, 1), mask-position 1.5s cubic-bezier(.45, .05, .35, 1);
+}
+.print[data-turned] .print__turned { -webkit-mask-position: 0 0; mask-position: 0 0; }
+/* 看不見的那一面停住 */
+.print[data-turned] .print__front *, .print:not([data-turned]) .print__turned * { animation-play-state: paused !important; }
+/* 平常心是道：三面。後兩面共用石階，石階上的東西用淡入淡出換；回到第一面時，等石階收完才拿掉。 */
+.print__fill { position: absolute; inset: 0; display: block; }
+.print__in { clip-path: inset(.95% 1.15%); }
+.print__in, .print__face { overflow: hidden; } /* 會動的東西不把頁面撐寬 */
+.print__face { opacity: 0; transition: opacity .7s ease; }
+.print[data-face="0"] .print__face { transition-delay: 1.5s; }
+.print[data-face="1"] .print__face--1, .print[data-face="2"] .print__face--2 { opacity: 1; }
+.print:not([data-face="1"]) .print__face--1 *, .print:not([data-face="2"]) .print__face--2 * { animation-play-state: paused !important; }
+.print__play { display: none; margin-left: auto; min-height: 44px; padding: 0 .3rem; border: 0; background: none; font: inherit; font-size: .95rem; letter-spacing: .12em; color: var(--text-soft); text-decoration: underline; text-underline-offset: .35em; cursor: pointer; }
+@keyframes brick-saw { from { transform: translate(.5cqw, -.08cqw); } to { transform: translate(-2.5cqw, .38cqw); } }
+@keyframes brick-lean { from { transform: rotate(.5deg); } to { transform: rotate(-2.4deg); } }
+@keyframes brick-heap { 0% { opacity: 0; transform: scale(.45, .2); } 4% { opacity: 1; } 84%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes brick-dust { 0% { opacity: 0; transform: translate(.9cqw, -1.5cqw); } 18% { opacity: 1; } 62% { opacity: .9; } 100% { opacity: 0; transform: translate(-1.1cqw, 2.9cqw); } }
+@keyframes brick-heave { 0%, 6% { transform: rotate(-1deg); } 15% { transform: rotate(-.3deg); } 22% { transform: rotate(-.9deg); } 32% { transform: rotate(.2deg); } 39% { transform: rotate(-.6deg); } 54%, 80% { transform: rotate(1.8deg); } 96%, 100% { transform: rotate(-1deg); } }
+/* 四季：下一季在上面慢慢浮出來，蓋滿了，底下那一季才收掉 */
+@keyframes meal-summer { 0%, 22% { opacity: 0; } 27%, 53% { opacity: 1; } 53.1%, 100% { opacity: 0; } }
+@keyframes meal-autumn { 0%, 47% { opacity: 0; } 52%, 78% { opacity: 1; } 78.1%, 100% { opacity: 0; } }
+@keyframes meal-winter { 0%, 72% { opacity: 0; } 77%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes meal-petals { 0%, 20% { opacity: 1; } 25%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes meal-snow { 0%, 74% { opacity: 0; } 79%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes meal-fall { from { transform: translateY(-50%); } to { transform: none; } }
+@keyframes meal-drift { from { transform: translateX(-1.2cqw); } to { transform: translateX(1.6cqw); } }
+@keyframes meal-sway { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
+@keyframes meal-bend { from { transform: rotate(-1.4deg); } to { transform: rotate(2deg); } }
+@keyframes meal-ends { 0% { opacity: 0; } 3%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes meal-legs-a { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes meal-legs-b { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes print-pass { 0%, 12.6%, 100% { opacity: 0; } 3.2%, 9.4% { opacity: 1; } }
+@keyframes print-shimmer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes print-drift { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes print-low { from { transform: translateX(-5%); } to { transform: translateX(6%); } }
+/* 月光的明暗照雲真的遮了多少：由 moon-print-data.js 的 seen 換算，(seen - 0.2) ÷ 0.74，夾在 0 到 1（測試會對）。 */
+@keyframes print-lit {
+  0% { opacity: 0.75; } 2% { opacity: 0.826; } 4% { opacity: 0.926; } 6% { opacity: 1; } 8% { opacity: 1; } 10% { opacity: 1; }
+  12% { opacity: 0.996; } 14% { opacity: 0.953; } 16% { opacity: 0.888; } 18% { opacity: 0.814; } 20% { opacity: 0.749; } 22% { opacity: 0.699; }
+  24% { opacity: 0.654; } 26% { opacity: 0.647; } 28% { opacity: 0.662; } 30% { opacity: 0.685; } 32% { opacity: 0.72; } 34% { opacity: 0.785; }
+  36% { opacity: 0.869; } 38% { opacity: 0.935; } 40% { opacity: 0.988; } 42% { opacity: 0.964; } 44% { opacity: 0.886; } 46% { opacity: 0.755; }
+  48% { opacity: 0.573; } 50% { opacity: 0.403; } 52% { opacity: 0.281; } 54% { opacity: 0.177; } 56% { opacity: 0.103; } 58% { opacity: 0.093; }
+  60% { opacity: 0.146; } 62% { opacity: 0.259; } 64% { opacity: 0.391; } 66% { opacity: 0.531; } 68% { opacity: 0.684; } 70% { opacity: 0.796; }
+  72% { opacity: 0.872; } 74% { opacity: 0.936; } 76% { opacity: 0.973; } 78% { opacity: 0.972; } 80% { opacity: 0.942; } 82% { opacity: 0.882; }
+  84% { opacity: 0.82; } 86% { opacity: 0.777; } 88% { opacity: 0.734; } 90% { opacity: 0.686; } 92% { opacity: 0.642; } 94% { opacity: 0.604; }
+  96% { opacity: 0.619; } 98% { opacity: 0.681; } 100% { opacity: 0.75; }
+}
+@keyframes print-dim {
+  0% { opacity: 0.25; } 2% { opacity: 0.174; } 4% { opacity: 0.074; } 6% { opacity: 0; } 8% { opacity: 0; } 10% { opacity: 0; }
+  12% { opacity: 0.004; } 14% { opacity: 0.047; } 16% { opacity: 0.112; } 18% { opacity: 0.186; } 20% { opacity: 0.251; } 22% { opacity: 0.301; }
+  24% { opacity: 0.346; } 26% { opacity: 0.353; } 28% { opacity: 0.338; } 30% { opacity: 0.315; } 32% { opacity: 0.28; } 34% { opacity: 0.215; }
+  36% { opacity: 0.131; } 38% { opacity: 0.065; } 40% { opacity: 0.012; } 42% { opacity: 0.036; } 44% { opacity: 0.114; } 46% { opacity: 0.245; }
+  48% { opacity: 0.427; } 50% { opacity: 0.597; } 52% { opacity: 0.719; } 54% { opacity: 0.823; } 56% { opacity: 0.897; } 58% { opacity: 0.907; }
+  60% { opacity: 0.854; } 62% { opacity: 0.741; } 64% { opacity: 0.609; } 66% { opacity: 0.469; } 68% { opacity: 0.316; } 70% { opacity: 0.204; }
+  72% { opacity: 0.128; } 74% { opacity: 0.064; } 76% { opacity: 0.027; } 78% { opacity: 0.028; } 80% { opacity: 0.058; } 82% { opacity: 0.118; }
+  84% { opacity: 0.18; } 86% { opacity: 0.223; } 88% { opacity: 0.266; } 90% { opacity: 0.314; } 92% { opacity: 0.358; } 94% { opacity: 0.396; }
+  96% { opacity: 0.381; } 98% { opacity: 0.319; } 100% { opacity: 0.25; }
+}
+@media (max-width: 940px) {
+  .angle { display: block; }
+  .print { position: static; width: auto; }
+  .angle__words { padding-top: .4rem; }
+  .angle__turn { order: -1; justify-content: center; gap: 1.4rem; margin: .2rem 0 0; }
+  .angle__tate { writing-mode: horizontal-tb; height: auto; margin: .2rem 0 0; line-height: 1.95; font-size: 1.08rem; letter-spacing: .05em; }
+  .angle__tate :is(h1, h2) { margin: 0 0 .7rem; font-size: 1.7rem; letter-spacing: .2em; }
+  .angle__tate p { margin: 0 0 .7rem; }
+  .angle__words .read-row { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print__play { display: block; }
+  .print[data-play] :where(.print__light, .print__light img + img, .print__shade, .print__glow, .print__glow img + img, .print__low, .print__veil, .print__cloud, .print__move) { animation: var(--move) !important; }
+}
+@media print {
+  .print__plate * { animation: none !important; }
+  .print__play, .angle__turn { display: none; }
+}

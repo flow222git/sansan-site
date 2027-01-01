@@ -1,0 +1,218 @@
+{
+  "title": "換個角度看的版畫",
+  "assets": [
+    {
+      "id": "print-thousand-rivers-river",
+      "file": "assets/prints/thousand-rivers/river-still.webp",
+      "layers": [
+        "assets/prints/thousand-rivers/river.webp",
+        "assets/prints/thousand-rivers/river-light-1a.webp",
+        "assets/prints/thousand-rivers/river-light-1b.webp",
+        "assets/prints/thousand-rivers/river-light-2a.webp",
+        "assets/prints/thousand-rivers/river-light-2b.webp",
+        "assets/prints/thousand-rivers/river-light-3a.webp",
+        "assets/prints/thousand-rivers/river-light-3b.webp",
+        "assets/prints/thousand-rivers/river-light-4a.webp",
+        "assets/prints/thousand-rivers/river-light-4b.webp",
+        "assets/prints/thousand-rivers/river-light-5a.webp",
+        "assets/prints/thousand-rivers/river-light-5b.webp",
+        "assets/prints/thousand-rivers/river-light-6a.webp",
+        "assets/prints/thousand-rivers/river-light-6b.webp",
+        "assets/prints/thousand-rivers/river-light-7a.webp",
+        "assets/prints/thousand-rivers/river-light-7b.webp",
+        "assets/prints/thousand-rivers/river-light-8a.webp",
+        "assets/prints/thousand-rivers/river-light-8b.webp",
+        "assets/prints/thousand-rivers/river-light-9a.webp",
+        "assets/prints/thousand-rivers/river-light-9b.webp"
+      ],
+      "alt": "月夜的河灘。一大片水繞過沙洲，一彎一彎退到山腳。水上只有一片碎碎的月光，慢慢從眼前移到遠處的河彎，再回到眼前。很小的紅船停在水上，近處是蘆葦。",
+      "source": "程式算出刻線、木紋與水面；產圖：npm run make:moon-print",
+      "focus": {
+        "x": 50,
+        "y": 60
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "thousand-rivers-moon"
+    },
+    {
+      "id": "print-thousand-rivers-bowls",
+      "file": "assets/prints/thousand-rivers/bowls-still.webp",
+      "layers": [
+        "assets/prints/thousand-rivers/bowls.webp",
+        "assets/prints/thousand-rivers/bowls-light-a.webp",
+        "assets/prints/thousand-rivers/bowls-light-b.webp",
+        "assets/prints/thousand-rivers/cloud-1.webp",
+        "assets/prints/thousand-rivers/cloud-2.webp",
+        "assets/prints/thousand-rivers/cloud-3.webp",
+        "assets/prints/thousand-rivers/cloud-low.webp"
+      ],
+      "alt": "同一輪月。河不見了，地上擺著大大小小的碗，月光落在每一碗水裡。一只紅碗打破了，水流了一地，月光還在上面。幾片雲慢慢飄過，遮住月亮時每一碗都一起暗下來，雲走了又一起亮。",
+      "source": "與河那張同一塊版、同一輪月；碗與潑出來的水依《朱子語類》卷十八「如排數器水」一段",
+      "focus": {
+        "x": 50,
+        "y": 60
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "thousand-rivers-moon"
+    },
+    {
+      "id": "print-polishing-tile-yard",
+      "file": "assets/prints/polishing-tile/yard-still.webp",
+      "layers": [
+        "assets/prints/polishing-tile/yard.webp",
+        "assets/prints/polishing-tile/monk.webp",
+        "assets/prints/polishing-tile/brick.webp",
+        "assets/prints/polishing-tile/heap.webp",
+        "assets/prints/polishing-tile/dust-1.webp",
+        "assets/prints/polishing-tile/dust-2.webp",
+        "assets/prints/polishing-tile/dust-3.webp"
+      ],
+      "alt": "傍晚的院子，一輪很大的落日貼著遠山。左邊一人靜坐；右邊的老師跪在石頭旁，一推一拉磨著一塊紅磚，磚粉落在地上，越積越多。磚還是磚，什麼也沒照出來。",
+      "source": "程式畫出人物、磚石與院子，再加上刻線與木紋；依《景德傳燈錄》卷五懷讓磨磚一段，非歷史場景重建。產圖：npm run make:brick-print",
+      "focus": {
+        "x": 58,
+        "y": 55
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "tile"
+    },
+    {
+      "id": "print-polishing-tile-field",
+      "file": "assets/prints/polishing-tile/field-still.webp",
+      "layers": [
+        "assets/prints/polishing-tile/arm.webp",
+        "assets/prints/polishing-tile/dry-1.webp",
+        "assets/prints/polishing-tile/dry-10.webp",
+        "assets/prints/polishing-tile/dry-2.webp",
+        "assets/prints/polishing-tile/dry-3.webp",
+        "assets/prints/polishing-tile/dry-4.webp",
+        "assets/prints/polishing-tile/dry-5.webp",
+        "assets/prints/polishing-tile/dry-6.webp",
+        "assets/prints/polishing-tile/dry-7.webp",
+        "assets/prints/polishing-tile/dry-8.webp",
+        "assets/prints/polishing-tile/dry-9.webp",
+        "assets/prints/polishing-tile/farmer.webp",
+        "assets/prints/polishing-tile/field.webp",
+        "assets/prints/polishing-tile/green-1.webp",
+        "assets/prints/polishing-tile/green-10.webp",
+        "assets/prints/polishing-tile/green-2.webp",
+        "assets/prints/polishing-tile/green-3.webp",
+        "assets/prints/polishing-tile/green-4.webp",
+        "assets/prints/polishing-tile/green-5.webp",
+        "assets/prints/polishing-tile/green-6.webp",
+        "assets/prints/polishing-tile/green-7.webp",
+        "assets/prints/polishing-tile/green-8.webp",
+        "assets/prints/polishing-tile/green-9.webp",
+        "assets/prints/polishing-tile/soil.webp",
+        "assets/prints/polishing-tile/sprout.webp"
+      ],
+      "alt": "同一輪落日。院子換成一壟一壟的田，綁紅頭巾的人跪在同一個位置，把手上那株苗往上拉高一截，根還在土裡。前面已經拉過的苗，一株接一株垂下去，變黃。",
+      "source": "與院子那張同一輪落日、同一個跪著的人；田與苗依《孟子・公孫丑上》宋人揠苗一段。產圖：npm run make:brick-print",
+      "focus": {
+        "x": 58,
+        "y": 55
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "tile"
+    },
+    {
+      "id": "print-ordinary-mind-path",
+      "file": "assets/prints/ordinary-mind/path-still.webp",
+      "layers": [
+        "assets/prints/ordinary-mind/autumn.webp",
+        "assets/prints/ordinary-mind/petals.webp",
+        "assets/prints/ordinary-mind/snow.webp",
+        "assets/prints/ordinary-mind/spring.webp",
+        "assets/prints/ordinary-mind/summer.webp",
+        "assets/prints/ordinary-mind/sway.webp",
+        "assets/prints/ordinary-mind/winter.webp"
+      ],
+      "alt": "田野裡一條小路彎到遠處。兩個人站在路上說話，披紅袈裟的是老師，年輕的學生一手指著路的前面。旁邊一間茅屋、一棵老樹。樹開花、長葉、落葉、積雪，秋天那一段有一輪月亮；四季一輪一輪過去，兩個人一直站在那裡。",
+      "source": "構圖取自參參原本的同名作品（一條小路、兩個人、茅屋）；四季依無門慧開頌《無門關》第十九則。人物與田野為當代想像，非歷史場景重建。產圖：npm run make:meal-print",
+      "focus": {
+        "x": 45,
+        "y": 40
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "ordinary-mind"
+    },
+    {
+      "id": "print-ordinary-mind-ants",
+      "file": "assets/prints/ordinary-mind/ants-still.webp",
+      "layers": [
+        "assets/prints/ordinary-mind/ant-1.webp",
+        "assets/prints/ordinary-mind/ant-2.webp",
+        "assets/prints/ordinary-mind/load-1.webp",
+        "assets/prints/ordinary-mind/load-2.webp",
+        "assets/prints/ordinary-mind/spilled.webp",
+        "assets/prints/ordinary-mind/step.webp",
+        "assets/prints/ordinary-mind/tile.webp",
+        "assets/prints/ordinary-mind/weed.webp"
+      ],
+      "alt": "同一片田野，眼睛往下看，眼前是一塊石階。石階上掉了幾粒飯，一隊螞蟻把飯粒一粒一粒搬進石縫。石縫裡長著一叢雜草，旁邊有一片碎瓦。",
+      "source": "與小路那張同一片田野；螞蟻、稗草、瓦甓依《莊子・知北遊》東郭子問道一段。產圖：npm run make:meal-print",
+      "focus": {
+        "x": 50,
+        "y": 78
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "ordinary-mind"
+    },
+    {
+      "id": "print-ordinary-mind-meal",
+      "file": "assets/prints/ordinary-mind/meal-still.webp",
+      "layers": [
+        "assets/prints/ordinary-mind/greens-0.webp",
+        "assets/prints/ordinary-mind/greens-1.webp",
+        "assets/prints/ordinary-mind/mush-0.webp",
+        "assets/prints/ordinary-mind/mush-1.webp",
+        "assets/prints/ordinary-mind/mush-2.webp",
+        "assets/prints/ordinary-mind/pickle-0.webp",
+        "assets/prints/ordinary-mind/pickle-1.webp",
+        "assets/prints/ordinary-mind/rice-0.webp",
+        "assets/prints/ordinary-mind/rice-1.webp",
+        "assets/prints/ordinary-mind/rice-2.webp",
+        "assets/prints/ordinary-mind/table.webp",
+        "assets/prints/ordinary-mind/tofu-0.webp",
+        "assets/prints/ordinary-mind/tofu-1.webp",
+        "assets/prints/ordinary-mind/tofu-2.webp"
+      ],
+      "alt": "同一塊石階，放著一個木托盤：一碗六分滿的飯，四道菜，青菜、豆腐、香菇紅蘿蔔、醃蘿蔔。飯和菜一口一口少下去，盤子一個一個空了，最後只剩空碗空盤。",
+      "source": "與小路那張同一片田野、與螞蟻那張同一塊石階；依《中庸》「人莫不飲食也，鮮能知味也」。碗盤與菜色為當代想像，非歷史器物。產圖：npm run make:meal-print",
+      "focus": {
+        "x": 50,
+        "y": 75
+      },
+      "author": "參參・勞德",
+      "license": "參參專案原創",
+      "aiGenerated": "AI 撰寫繪圖程式，未使用生成式圖像模型",
+      "width": 1200,
+      "height": 1592,
+      "story": "ordinary-mind"
+    }
+  ]
+}
